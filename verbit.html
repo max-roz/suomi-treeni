@@ -668,7 +668,7 @@ function renderCard() {
   } else {
     const ph = direction === 'inf-to-form' ? 'Введите форму глагола...' : 'Введите инфинитив...';
     area.innerHTML = hdr + `<div class="word-box"><div class="word-main">${sentenceHTML}</div></div>` +
-      `<input type="text" id="typeInput" class="answer-input" placeholder="${ph}" autocomplete="off" autocapitalize="none" spellcheck="false" onkeydown="if(event.key==='Enter')checkTyping()">` +
+      `<input type="text" id="typeInput" class="answer-input" placeholder="${ph}" autocomplete="new-password" autocapitalize="none" spellcheck="false" onkeydown="if(event.key==='Enter')checkTyping()">` +
       `<div id="typeFeedback"></div><div class="buttons" id="typeBtns">` +
       `<button class="btn-secondary" onclick="showAns()">Подсказка</button><button class="btn-primary" onclick="checkTyping()">Проверить</button></div>`;
   }
