@@ -1296,6 +1296,7 @@ function init() {
     return;
   }
   loadStorage();
+  applyTheme();
   $("modesBar").innerHTML =
     `<button class="tab-btn active" onclick="setMode('flashcards', this)">${ICONS.cards} Карточки</button>` +
     `<button class="tab-btn" onclick="setMode('quiz', this)">${ICONS.quiz} Тест</button>` +
@@ -1304,12 +1305,9 @@ function init() {
   const lessons = [...new Set(dictionary.map(w => w.k))].sort((a, b) => a - b);
   selectedLessons.add(lessons.at(0));
   renderChips(lessons);
-  resetSession();
-    loadStorage();
-  applyTheme();
-
   setMode('flashcards', document.querySelector('.tab-btn'));
 }
+
 function toggleMute() { isMuted = !isMuted; saveStorage(); updateMuteBtn(); }
 function updateMuteBtn() {
   const b = $("muteBtn");
@@ -1502,7 +1500,7 @@ function clearHint() {
   const fb = $("typeFeedback");
   if (fb && !fb.querySelector('.wrong')) fb.innerHTML = '';
 }
-
+let skipFirstAutoSpeak = true;
 function renderCard() {
   const inL = dictionary.filter(w => selectedLessons.has(w.k));
   const done = inL.filter(w => learnedWords.has(w.fi)).length;
@@ -1554,7 +1552,7 @@ if (!isAndroid) {
   setTimeout(() => { const sb = $("speakBtn"); if (sb) sb.disabled = true; }, 0);
 }
 
-  if (currentMode === 'flashcards') {
+    if (currentMode === 'flashcards') {
     const f = isFi ? w.fi : w.ru, b = isFi ? w.ru : w.fi;
     area.innerHTML = hdr +
       '<div class="word-box fixed-card">' +
@@ -1565,8 +1563,12 @@ if (!isAndroid) {
         ? '<button class="btn-primary" onclick="isFlipped=true;renderCard()">Показать перевод</button>'
         : '<button class="btn-primary" onclick="nextCard(false, true)">Следующее слово</button>') +
       '</div>';
-    if ((isFi && !isFlipped) || (!isFi && isFlipped)) speak(w.fi, 'fi', false);
+    if ((isFi && !isFlipped) || (!isFi && isFlipped)) {
+      if (skipFirstAutoSpeak) { skipFirstAutoSpeak = false; }
+      else { speak(w.fi, 'fi', false); }
+    }
   } else if (currentMode === 'quiz') {
+
     const opts = getSmartOptions(w);
     area.innerHTML = hdr +
       '<div class="word-box"><div class="word-main">' + boxWord + '</div></div>' +
@@ -1578,10 +1580,17 @@ if (!isAndroid) {
     const ph = isFi ? 'Напишите по-русски...' : 'Напишите по-фински...';
     area.innerHTML = hdr +
       '<div class="word-box"><div class="word-main">' + boxWord + '</div></div>' +
-     '<input type="search" id="typeInput" class="answer-input" placeholder="' + ph + '" ' +
-'autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" ' +
-'onfocus="clearHint()" oninput="clearHint()" ' +
-'onkeydown="if(event.key===\'Enter\')checkTyping()">' +
+
+     
+
+
+     '<input type="search" id="typeInput" class="answer-input" placeholder="' + ph + '" readonly ' +
+     'autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" ' +
+     'onfocus="this.removeAttribute(\'readonly\');clearHint()" oninput="clearHint()" ' +
+     'onkeydown="if(event.key===\'Enter\')checkTyping()">' +
+
+
+     
       '<div id="typeFeedback"></div><div class="buttons" id="typeBtns">' +
       '<button class="btn-secondary" onclick="showAns()">Подсказка</button>' +
       '<button class="btn-primary" onclick="checkTyping()">Проверить</button></div>';
