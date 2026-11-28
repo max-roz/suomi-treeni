@@ -17,7 +17,7 @@
 ## ⚙️ Функции и запуск
 
 * **Озвучка и удобство:** синтез речи (Web Speech API / Google TTS), панель с буквами `ä`, `ö`, `å`, умное сохранение прогресса и темная/светлая тема.
-* **Локальный запуск:** скачайте [ZIP-архив репозитория]([https://github.com](https://github.com/max-roz/suomi-treeni/archive/refs/heads/main.zip), распакуйте его и запустите `index.html` без необходимости подключения к интернету.
+* **Локальный запуск:** скачайте [ZIP-архив репозитория]([https://github.com] https://github.com/max-roz/suomi-treeni/archive/refs/heads/main.zip) , распакуйте его и запустите `index.html` без необходимости подключения к интернету.
 * **Стек:** чистый HTML5, CSS3 и Vanilla JavaScript без фреймворков.
 
 
