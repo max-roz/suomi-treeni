@@ -727,7 +727,7 @@ function renderCard() {
     area.innerHTML = hdr +
       '<div class="word-box"><div class="sentence">' + sentHtml + '</div></div>' +
       '<input type="text" id="typeInput" name="q_' + Date.now() + '" class="answer-input" placeholder="Введите слово..." ' +
-      'autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" ' +
+      'autocomplete="new-password" autocorrect="off" autocapitalize="none" spellcheck="false" ' +
       'onfocus="clearHintOnEdit()" oninput="clearHintOnEdit()" ' +
       'onkeydown="if(event.key===\'Enter\'){answered?nextItem(false):checkTyping()}">' +
       '<div id="typeFeedback"></div>' +
