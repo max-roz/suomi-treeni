@@ -8,6 +8,8 @@
 <meta name="theme-color" content="#1e3c72">
 <title>Suomen sanasto A1</title>
 <style>
+ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+
      :root {
     --primary: #2a5298; --primary-dark: #1e3c72; --primary-light: #e8eef7;
     --bg-grad-start: #1e3c72; --bg-grad-end: #2a5298;
@@ -1576,10 +1578,10 @@ if (!isAndroid) {
     const ph = isFi ? 'Напишите по-русски...' : 'Напишите по-фински...';
     area.innerHTML = hdr +
       '<div class="word-box"><div class="word-main">' + boxWord + '</div></div>' +
-      '<input type="text" id="typeInput" name="q_field_' + Date.now() + '" class="answer-input" placeholder="' + ph + '" ' +
-      'autocomplete="new-password" autocorrect="off" autocapitalize="none" spellcheck="false" inputmode="text" ' +
-      'onfocus="clearHint()" oninput="clearHint()" ' +
-      'onkeydown="if(event.key===\'Enter\')checkTyping()">' +
+     '<input type="search" id="typeInput" class="answer-input" placeholder="' + ph + '" ' +
+'autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" ' +
+'onfocus="clearHint()" oninput="clearHint()" ' +
+'onkeydown="if(event.key===\'Enter\')checkTyping()">' +
       '<div id="typeFeedback"></div><div class="buttons" id="typeBtns">' +
       '<button class="btn-secondary" onclick="showAns()">Подсказка</button>' +
       '<button class="btn-primary" onclick="checkTyping()">Проверить</button></div>';
