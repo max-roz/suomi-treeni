@@ -67,10 +67,10 @@
   .umlauts { display: flex; gap: 5px; }
   .umlaut-btn { height: 34px; width: 34px; font-size: 15px; font-weight: 700; background: var(--primary-light); color: var(--primary-dark); border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; }
   .word-box { text-align: center; padding: 12px 10px; background: var(--surface-bg); border-radius: 14px; border: 1px solid var(--border-color); margin-bottom: 7px; display: flex; flex-direction: column; justify-content: center; min-height: 64px; }
-  .word-box.fixed-card { min-height: 118px; }
+   .word-box.fixed-card { height: 130px; justify-content: flex-start; padding-top: 20px; }
   .word-main { font-size: 19px; font-weight: 700; color: var(--primary-dark); margin: 0; line-height: 1.35; }
   .word-sub { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
-  .word-trans { font-size: 16px; font-weight: 500; color: var(--text-main); margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border-input); line-height: 1.35; }
+   .word-trans { font-size: 16px; font-weight: 500; color: var(--text-main); margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border-input); line-height: 1.35; min-height: 54px; }
   .blank-slot { display: inline-block; min-width: 72px; border-bottom: 2px solid var(--primary); color: var(--primary); padding: 0 4px; }
   button { font-family: inherit; border: none; cursor: pointer; }
   .buttons { display: flex; gap: 8px; margin-top: 8px; }
@@ -109,7 +109,7 @@
   .rule-table th { background: var(--surface-alt); color: var(--primary-dark); }
   #gameArea { display: flex; flex-direction: column; flex: none; }
   .stats, .footer-bar { flex-shrink: 0; }
-  @media (min-width: 640px) and (max-height: 520px) {
+  @media (min-width: 640px) and (max-height: 500px) {
     .wrap { max-width: 960px; flex-direction: row; align-items: stretch; }
     .panel-top { width: 45%; overflow-y: auto; }
     .panel-main { width: 55%; overflow-y: auto; padding: 10px 12px; }
@@ -342,7 +342,7 @@ const verbsDB = [
   { t: 5, inf: "villitä", ru: "подстрекать / заводить", s1: "villitse", v3: "villitsee", v6: "villitsevät", obj: "yleisöä" }
 ];
 const $ = id => document.getElementById(id);
-const STORAGE_KEY = 'sm_verbs_v1', MUTE_KEY = 'sm_verbs_mute_v1', THEME_KEY = 'sm1_theme_v1';
+const STORAGE_KEY = 'sm_verbs_v1', MUTE_KEY = 'sm_verbs_mute_v1', THEME_KEY = 'sm_verbs_theme_v1';
 let isDark = false, learnedTasks = new Set(), isMuted = false, selectedTypes = new Set();
 let currentMode = 'flashcards', direction = 'inf-to-form', polarity = 'both', roundLimit = 10;
 let pool = [], totalInRound = 0, learnedCount = 0, errorCount = 0, isFlipped = false;
@@ -620,16 +620,17 @@ function renderCard() {
   const negTag = (currentMode !== 'flashcards' && task.isNeg) ? `<span class="tag tag-neg">Отрицание</span>` : '';
   const hdr = `<div class="header-row"><div class="tag-group"><span class="tag">Тип ${v.t}</span>${negTag}</div>${umlauts}${speakBtn}</div>`;
 
-  if (currentMode === 'flashcards') {
+    if (currentMode === 'flashcards') {
     area.innerHTML = hdr +
       `<div class="word-box fixed-card"><div class="word-main">${v.inf}</div>` +
-      `<div class="word-trans">${isFlipped ? `<b>${v.ru}</b><div class="word-sub">minä <b>${v.s1}n</b> · hän <b>${v.v3}</b> · en <b>${v.s1}</b></div>` : ''}</div></div>` +
+      `<div class="word-trans" style="${isFlipped ? '' : 'opacity:0;'}"><b>${v.ru}</b><div class="word-sub">minä <b>${v.s1}n</b> · hän <b>${v.v3}</b> · en <b>${v.s1}</b></div></div></div>` +
       `<div class="buttons">${!isFlipped
         ? `<button class="btn-primary" onclick="isFlipped=true;renderCard()">Показать перевод и формы</button>`
         : `<button class="btn-primary" onclick="nextCard(false, true)">Следующий глагол</button>`}</div>`;
     if (!isFlipped) speak(v.inf, false);
     return;
   }
+
 
   const prefix = task.isNeg ? `${task.p.pron} ${task.p.neg}` : task.p.pron;
   const sentenceHTML = direction === 'inf-to-form'
