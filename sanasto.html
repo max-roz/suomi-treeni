@@ -1278,6 +1278,7 @@ function init() {
     return;
   }
   loadStorage();
+  applyTheme();
   $("modesBar").innerHTML =
     `<button class="tab-btn active" onclick="setMode('flashcards', this)">${ICONS.cards} Карточки</button>` +
     `<button class="tab-btn" onclick="setMode('quiz', this)">${ICONS.quiz} Тест</button>` +
@@ -1286,12 +1287,9 @@ function init() {
   const lessons = [...new Set(dictionary.map(w => w.k))].sort((a, b) => a - b);
   selectedLessons.add(lessons.at(0));
   renderChips(lessons);
-  resetSession();
-    loadStorage();
-  applyTheme();
-
   setMode('flashcards', document.querySelector('.tab-btn'));
 }
+
 function toggleMute() { isMuted = !isMuted; saveStorage(); updateMuteBtn(); }
 function updateMuteBtn() {
   const b = $("muteBtn");
