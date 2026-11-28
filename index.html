@@ -5,7 +5,11 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=overlays-content">
 <meta name="theme-color" content="#1e3c72">
-<title>Suomi Treneri — Тренажеры финского языка (уровень A1)</title>
+
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-512.png">
+
+<title>Suomi-treeni — Тренажеры финского языка (уровень A1)</title>
 <meta name="description" content="Бесплатное веб-приложение с тренажерами финского языка (A1): лексика по 9 темам учебника Suomen mestari 1, спряжение 100 глаголов 1–5 типов, падежи Partitiivi и Genetiivi.">
 <meta name="keywords" content="финский язык, учить финский, тренажер финского языка, suomen mestari 1, финские глаголы, партитив, генитив, финская лексика A1">
 
@@ -215,6 +219,9 @@ function toggleHelp(show) {
 
 loadStats();
 applyTheme();
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
 </script>
 </body>
 </html>
