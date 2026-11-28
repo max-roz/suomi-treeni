@@ -1212,6 +1212,7 @@ const dictionary = [
 </script>
 
 <script>
+const isAndroid = /Android/i.test(navigator.userAgent);
 const $ = id => document.getElementById(id);
 const STORAGE_KEY = 'sm1_learned_v1', MUTE_KEY = 'sm1_muted_v1', THEME_KEY = 'sm1_theme_v1';
 let isDark = false;
@@ -1291,11 +1292,15 @@ function init() {
 }
 
 function toggleMute() { isMuted = !isMuted; saveStorage(); updateMuteBtn(); }
+
 function updateMuteBtn() {
   const b = $("muteBtn");
   b.innerHTML = isMuted ? `${ICONS.volOff} Звук` : `${ICONS.volOn} Звук`;
   b.classList.toggle('muted', isMuted);
+  if (!isAndroid) { b.disabled = true; b.classList.remove('muted'); }
 }
+
+     
 function renderChips(l) {
   $("lessonsContainer").innerHTML = l.map(k =>
     `<div class="chip ${selectedLessons.has(k) ? 'active' : ''}" onclick="toggleLesson(${k})">${k}</div>`
@@ -1402,10 +1407,13 @@ if ('speechSynthesis' in window) {
   window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
 }
 
+
 function speak(text, lang = 'fi', manual = false) {
+  if (!isAndroid) return;
   if ((isMuted && !manual) || isSpeaking) return;
   const btn = $("speakBtn");
   let fallbackCalled = false;
+     
 
   const reset = () => {
     isSpeaking = false;
