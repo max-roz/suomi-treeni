@@ -1,4 +1,5 @@
 {
+  "id": "/suomi-treeni/",
   "name": "Suomi-treeni — Тренажер финского языка",
   "short_name": "Suomi-treeni",
   "description": "Тренажер финского языка уровня A1: лексика, глаголы 1–5 типов, партитив и генитив.",
@@ -10,10 +11,16 @@
   "theme_color": "#1e3c72",
   "icons": [
     {
-      "src": "icon-512.png",
+      "src": "/suomi-treeni/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/suomi-treeni/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
