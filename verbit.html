@@ -37,7 +37,8 @@
   }
   .wrap { max-width: 540px; width: 100%; height: 100%; display: flex; flex-direction: column; gap: 5px; }
   .panel { background: var(--panel-bg); border-radius: 18px; box-shadow: 0 10px 32px rgba(0,0,0,0.22); padding: 12px 14px; width: 100%; }
-  .panel-top { flex-shrink: 0; padding-bottom: 10px; }
+.panel-top { flex-shrink: 0; height: 214px; display: flex; flex-direction: column; justify-content: space-between; padding-bottom: 10px; }
+  
   .panel-main { flex: 1; display: flex; flex-direction: column; overflow-y: auto; }
   .icon { width: 15px; height: 15px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
   .icon-md { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
@@ -45,13 +46,13 @@
   .section-head { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 6px; }
   .link-btn { background: none; border: none; color: var(--primary); font-size: 11.5px; font-weight: 600; cursor: pointer; text-decoration: underline; padding: 0; height: auto; }
   .lessons-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 8px; }
-  .chip { height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 9px; font-size: 13px; font-weight: 700; background: var(--surface-alt); color: var(--text-muted); cursor: pointer; user-select: none; }
+   .chip { height: 34px; display: flex; align-items: center; justify-content: center; border-radius: 9px; font-size: 13px; font-weight: 700; background: var(--surface-alt); color: var(--text-muted); cursor: pointer; user-select: none; }
   .chip.active { background: var(--primary); color: #fff; }
   .global-progress { display: flex; justify-content: space-between; align-items: center; background: var(--surface-prog); padding: 6px 10px; border-radius: 9px; font-size: 12px; color: var(--text-body); margin-bottom: 8px; }
   .controls-stack { display: flex; flex-direction: column; gap: 6px; }
   .modes-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-  .settings-row { display: grid; grid-template-columns: 1.4fr 0.9fr 1fr 1fr; gap: 5px; }
-  .tab-btn, .mini-btn { height: var(--btn-h); border-radius: 10px; font-weight: 700; font-size: 12.5px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 0 4px; }
+  .settings-row { display: grid; grid-template-columns: 1.4fr 0.9fr 1fr 1fr; gap: 6px; }
+  .tab-btn, .mini-btn { height: var(--btn-h); border-radius: 10px; font-family: inherit; font-weight: 700; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 0 4px; }
   .tab-btn { border: 1.5px solid var(--border-tab); background: var(--surface-alt); color: var(--primary); }
   .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
   .mini-btn { border: 1.5px solid var(--primary); background: var(--panel-bg); color: var(--primary); }
@@ -68,10 +69,16 @@
   .umlaut-btn { height: 34px; width: 34px; font-size: 15px; font-weight: 700; background: var(--primary-light); color: var(--primary-dark); border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; }
   .word-box { text-align: center; padding: 12px 10px; background: var(--surface-bg); border-radius: 14px; border: 1px solid var(--border-color); margin-bottom: 7px; display: flex; flex-direction: column; justify-content: center; min-height: 64px; }
    .word-box.fixed-card { height: 130px; justify-content: flex-start; padding-top: 20px; }
-  .word-main { font-size: 19px; font-weight: 700; color: var(--primary-dark); margin: 0; line-height: 1.35; }
+    .word-main { font-size: 21px; font-weight: 700; color: var(--primary-dark); margin: 0; line-height: 1.3; }
+
   .word-sub { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
    .word-trans { font-size: 16px; font-weight: 500; color: var(--text-main); margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border-input); line-height: 1.35; min-height: 54px; }
-  .blank-slot { display: inline-block; min-width: 72px; border-bottom: 2px solid var(--primary); color: var(--primary); padding: 0 4px; }
+    .blank-wrap { display: inline-flex; flex-direction: column; align-items: center; vertical-align: bottom; margin: 0 3px; line-height: 1; }
+    .blank-hint { font-size: 20px; font-weight: 600; color: var(--primary-dark); margin-bottom: 2px; }
+
+  .blank-slot { display: inline-block; min-width: 76px; height: 2px; border-bottom: 1.5px solid var(--primary-dark); }
+
+
   button { font-family: inherit; border: none; cursor: pointer; }
   .buttons { display: flex; gap: 8px; margin-top: 8px; }
   .btn-primary, .btn-success, .btn-wrong, .btn-secondary { height: var(--btn-h); flex: 1; border-radius: 11px; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-align: center; gap: 6px; padding: 0 8px; }
@@ -123,7 +130,8 @@
   <div class="panel panel-top">
         <div class="section-head">
       <div style="display:flex; align-items:center; gap:8px;">
-        <a href="index.html" class="link-btn" style="text-decoration:none; font-size:12px;">← Меню</a>
+       <a href="index.html" class="link-btn" style="text-decoration:none; font-size:12px; display:inline-flex; align-items:center; gap:3px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg> Меню</a>
+
         <span style="opacity:0.4;">|</span>
         <span>Типы глаголов:</span>
       </div>
@@ -141,7 +149,8 @@
     <div class="controls-stack">
       <div class="modes-row" id="modesBar"></div>
       <div class="settings-row">
-        <button class="mini-btn" id="dirBtn" onclick="toggleDirection()">Инф → Форма</button>
+        <button class="mini-btn" id="dirBtn" onclick="toggleDirection()">Инфинитив <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg> Форма</button>
+
         <button class="mini-btn" id="polBtn" onclick="togglePolarity()">+ / −</button>
         <button class="mini-btn" id="muteBtn" onclick="toggleMute()"></button>
         <button class="mini-btn" id="sizeBtn" onclick="toggleRoundSize()">10 форм</button>
@@ -224,7 +233,7 @@
           — <b>Ввод</b>: ручной ввод глагола с клавиатуры (для отрицания вводите только сам глагол после <i>en/et/ei...</i>, например <i>puhu</i>).
         </li>
         <li><b>Настройки:</b><br>
-          — <b>Инф → Форма</b> / <b>Форма → Инф</b>: поставить глагол из скобок в нужную форму или угадать инфинитив по готовому предложению;<br>
+          — <b>Инфинитив → Форма</b> / <b>Форма → Инфинитив</b>: поставить глагол из скобок в нужную форму или угадать инфинитив по готовому предложению;<br>
           — <b>+ / −</b>: переключает утверждение (<b>+</b>), отрицание (<b>−</b>) или оба варианта вместе (<b>+ / −</b>).
         </li>
       </ul>
@@ -456,9 +465,11 @@ function toggleRoundSize() {
 
 function toggleDirection() {
   direction = direction === 'inf-to-form' ? 'form-to-inf' : 'inf-to-form';
-  $("dirBtn").textContent = direction === 'inf-to-form' ? 'Инф → Форма' : 'Форма → Инф';
+  const chev = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>';
+  $("dirBtn").innerHTML = direction === 'inf-to-form' ? `Инфинитив ${chev} Форма` : `Форма ${chev} Инфинитив`;
   resetSession();
 }
+
 
 function togglePolarity() {
   polarity = polarity === 'both' ? 'pos' : polarity === 'pos' ? 'neg' : 'both';
@@ -639,8 +650,8 @@ function renderCard() {
 
 
   const prefix = task.isNeg ? `${task.p.pron} ${task.p.neg}` : task.p.pron;
-  const sentenceHTML = direction === 'inf-to-form'
-    ? `${prefix} <span class="blank-slot">_____</span> (${v.inf}) ${v.obj}.`
+    const sentenceHTML = direction === 'inf-to-form'
+    ? `${prefix} <span class="blank-wrap"><span class="blank-hint">(${v.inf})</span><span class="blank-slot"></span></span> ${v.obj}.`
     : `${prefix} <span style="color:var(--primary);text-decoration:underline">${task.form}</span> ${v.obj}.<div class="word-sub">Назовите инфинитив глагола</div>`;
 
   if (currentMode === 'quiz') {

@@ -28,26 +28,34 @@
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { height: 100dvh; margin: 0; padding: 0; overflow: hidden; }
-  body {
+   body {
     font-family: -apple-system, 'Segoe UI', Roboto, system-ui, sans-serif;
     background: linear-gradient(135deg, var(--bg-grad-start) 0%, var(--bg-grad-end) 100%);
-    padding: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 6px; display: flex; flex-direction: column; align-items: center;
     color: var(--text-main);
   }
-  .wrap { max-width: 540px; width: 100%; max-height: 100%; display: flex; flex-direction: column; }
-  .panel { background: var(--panel-bg); border-radius: 18px; box-shadow: 0 10px 32px rgba(0,0,0,0.22); padding: 16px 16px 12px; width: 100%; display: flex; flex-direction: column; overflow-y: auto; }
-  .app-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border-color); }
-  .brand { display: flex; align-items: center; gap: 10px; }
-  .fi-flag { width: 28px; height: 20px; background: #fff; border: 1px solid #cbd5e1; border-radius: 4px; position: relative; overflow: hidden; flex-shrink: 0; }
+  .wrap { max-width: 540px; width: 100%; height: 100%; display: flex; flex-direction: column; }
+  .panel {
+    background: var(--panel-bg); border-radius: 18px;
+    box-shadow: 0 10px 32px rgba(0,0,0,0.22);
+    padding: 16px 16px 12px; width: 100%; flex: 1;
+    display: flex; flex-direction: column; overflow-y: auto;
+  }
+  .menu-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+
+ .app-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border-color); }
+    .brand { display: flex; align-items: flex-start; gap: 10px; }
+  .fi-flag { width: 28px; height: 20px; margin-top: 2px; background: #fff; border: 1px solid #cbd5e1; border-radius: 4px; position: relative; overflow: hidden; flex-shrink: 0; }
   .fi-flag::before { content: ""; position: absolute; left: 7px; top: 0; bottom: 0; width: 4px; background: #003580; }
   .fi-flag::after { content: ""; position: absolute; top: 7px; left: 0; right: 0; height: 4px; background: #003580; }
   .app-title { font-size: 18px; font-weight: 800; color: var(--primary-dark); margin: 0; line-height: 1.2; }
   .app-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
   .section-head { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.3px; }
-  .menu-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
-  .module-btn { display: flex; align-items: center; gap: 12px; background: var(--surface-bg); border: 1.5px solid var(--border-tab); border-radius: 14px; padding: 12px 14px; text-decoration: none; color: var(--text-main); transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease; }
-  .module-btn:hover, .module-btn:active { border-color: var(--primary); background: var(--surface-alt); transform: translateY(-1px); }
-  .mod-icon { width: 42px; height: 42px; border-radius: 11px; background: var(--primary-light); color: var(--primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+     .module-btn { display: flex; align-items: flex-start; gap: 12px; background: var(--surface-bg); border: 1.5px solid var(--border-tab); border-radius: 14px; padding: 12px 14px; text-decoration: none; color: var(--text-main); transition: border-color 0.15s ease, background 0.15s ease; }
+   .module-btn:hover, .module-btn:active {
+    border-color: var(--primary); background: var(--surface-alt);
+  }
+ .mod-icon { width: 42px; height: 42px; border-radius: 11px; background: var(--primary-light); color: var(--primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
   .mod-icon svg { width: 21px; height: 21px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
   .mod-info { flex: 1; min-width: 0; }
   .mod-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 3px; }
@@ -74,7 +82,7 @@
       <div class="brand">
         <div class="fi-flag" aria-hidden="true"></div>
         <div>
-          <h1 class="app-title">Suomi Treneri · A1</h1>
+          <h1 class="app-title">Suomi Treneri</h1>
           <div class="app-sub">Тренажер финского языка</div>
         </div>
       </div>
@@ -84,53 +92,56 @@
 
     <div class="menu-list">
       <a href="sanasto.html" class="module-btn">
-        <div class="mod-icon">
-          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>
+               <div class="mod-icon">
+          <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
         </div>
+
         <div class="mod-info">
           <div class="mod-top">
-            <span class="mod-title">Словарь · Sanasto</span>
-            <span class="mod-badge">9 тем</span>
+            <span class="mod-title">Лексика</span>
+            
           </div>
-          <div class="mod-desc">Базовая лексика уровня A1 (Suomen mestari 1). Карточки, тест, ввод и озвучка.</div>
-          <div class="mod-prog" id="progSanasto"></div>
+          <div class="mod-desc">Базовая лексика уровня A1 (Suomen mestari 1)</div>
+          
         </div>
-        <span class="mod-arrow">›</span>
+       
       </a>
 
       <a href="verbit.html" class="module-btn">
-        <div class="mod-icon">
-          <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                <div class="mod-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
         </div>
+
         <div class="mod-info">
           <div class="mod-top">
-            <span class="mod-title">Глаголы · Verbit</span>
-            <span class="mod-badge">Типы 1–5</span>
+            <span class="mod-title">Глаголы</span>
+            
           </div>
-          <div class="mod-desc">Спряжение 100 частых глаголов в настоящем времени (Preesens), K-P-T и справочник.</div>
-          <div class="mod-prog" id="progVerbit"></div>
+          <div class="mod-desc">Спряжение 100 частых глаголов в настоящем времени</div>
+          
         </div>
-        <span class="mod-arrow">›</span>
+        
       </a>
 
       <a href="sijamuodot.html" class="module-btn">
-        <div class="mod-icon">
-          <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                <div class="mod-icon">
+          <svg viewBox="0 0 24 24"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.24c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.24c-.464.18-.894.527-.967 1.02Z"/></svg>
         </div>
+
         <div class="mod-info">
           <div class="mod-top">
-            <span class="mod-title">Падежи · Sijamuodot</span>
-            <span class="mod-badge">Part / Gen</span>
+            <span class="mod-title">Падежи</span>
+            
           </div>
-          <div class="mod-desc">Partitiivi и Genetiivi в предложениях: выбор формы, ввод с клавиатуры и правила.</div>
-          <div class="mod-prog" id="progCases"></div>
+          <div class="mod-desc">Partitiivi и Genetiivi</div>
+         
         </div>
-        <span class="mod-arrow">›</span>
+      
       </a>
     </div>
 
     <div class="footer-bar">
-      <span>Suomi Treneri · A1</span>
+      <span></span>
       <div style="display:flex; align-items:center; gap:8px;">
         <button type="button" class="link-btn" id="themeBtn" onclick="toggleTheme()">Тёмная тема</button>
         <span>·</span>
@@ -148,8 +159,8 @@
     <p style="margin:0 0 8px;">Бесплатный комплекс для отработки базовой лексики и грамматики финского языка (уровень A1).</p>
     <ul style="margin:0; padding-left:16px; display:flex; flex-direction:column; gap:5px;">
       <li>Весь прогресс сохраняется автоматически в памяти вашего устройства.</li>
-      <li>В каждом разделе доступны режимы тестирования, ручного ввода с финской раскладкой (<b>ä, ö, å</b>) и озвучивание фраз.</li>
-      <li>Работает как в браузере, так и в автономном режиме.</li>
+      <li>Доступны режимы тестирования, ручного ввода с финской раскладкой (<b>ä, ö, å</b>) и озвучивание фраз (только на Android).</li>
+      <li>Работает как в онлайн, так и в автономном режиме.</li>
     </ul>
     <button type="button" class="btn-primary" onclick="toggleHelp(false)">Понятно</button>
   </div>
