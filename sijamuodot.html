@@ -728,10 +728,13 @@ function renderCard() {
   if (currentMode === 'typing') {
     area.innerHTML = hdr +
       '<div class="word-box"><div class="sentence">' + sentHtml + '</div></div>' +
-'<input type="search" id="typeInput" class="answer-input" placeholder="' + ph + '" ' +
-'autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" ' +
-'onfocus="clearHint()" oninput="clearHint()" ' +
-'onkeydown="if(event.key===\'Enter\')(answered?nextItem(false):checkTyping())">' +
+
+
+        '<input type="search" id="typeInput" class="answer-input" placeholder="Введите слово в нужном падеже..." readonly ' +
+        'autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" ' +
+        'onfocus="this.removeAttribute(\'readonly\');clearHintOnEdit()" oninput="clearHintOnEdit()" ' +
+        'onkeydown="if(event.key===\'Enter\')(answered?nextItem(false):checkTyping())">' +
+
 
       '<div id="typeFeedback"></div>' +
       '<div class="buttons" id="typeBtns">' +
