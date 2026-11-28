@@ -8,6 +8,8 @@
 <meta name="theme-color" content="#1e3c72">
 <title>Partitiivi ja Genetiivi — Грамматика A1</title>
 <style>
+    input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+
   :root {
     --primary: #2a5298; --primary-dark: #1e3c72; --primary-light: #e8eef7;
     --bg-grad-start: #1e3c72; --bg-grad-end: #2a5298;
@@ -726,10 +728,11 @@ function renderCard() {
   if (currentMode === 'typing') {
     area.innerHTML = hdr +
       '<div class="word-box"><div class="sentence">' + sentHtml + '</div></div>' +
-      '<input type="text" id="typeInput" name="q_' + Date.now() + '" class="answer-input" placeholder="Введите слово..." ' +
-      'autocomplete="new-password" autocorrect="off" autocapitalize="none" spellcheck="false" ' +
-      'onfocus="clearHintOnEdit()" oninput="clearHintOnEdit()" ' +
-      'onkeydown="if(event.key===\'Enter\'){answered?nextItem(false):checkTyping()}">' +
+'<input type="search" id="typeInput" class="answer-input" placeholder="' + ph + '" ' +
+'autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" ' +
+'onfocus="clearHint()" oninput="clearHint()" ' +
+'onkeydown="if(event.key===\'Enter\')(answered?nextItem(false):checkTyping())">' +
+
       '<div id="typeFeedback"></div>' +
       '<div class="buttons" id="typeBtns">' +
       '<button class="btn-secondary" onclick="showHint()">Подсказка</button>' +
