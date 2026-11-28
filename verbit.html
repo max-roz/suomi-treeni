@@ -341,6 +341,7 @@ const verbsDB = [
   { t: 5, inf: "lääkitä", ru: "лечить лекарствами", s1: "lääkitse", v3: "lääkitsee", v6: "lääkitsevät", obj: "potilasta" },
   { t: 5, inf: "villitä", ru: "подстрекать / заводить", s1: "villitse", v3: "villitsee", v6: "villitsevät", obj: "yleisöä" }
 ];
+const isAndroid = /Android/i.test(navigator.userAgent);
 const $ = id => document.getElementById(id);
 const STORAGE_KEY = 'sm_verbs_v1', MUTE_KEY = 'sm_verbs_mute_v1', THEME_KEY = 'sm1_theme_v1';
 let isDark = false, learnedTasks = new Set(), isMuted = false, selectedTypes = new Set();
@@ -421,6 +422,8 @@ function updateMuteBtn() {
   const b = $("muteBtn");
   b.innerHTML = isMuted ? `${ICONS.volOff} Звук` : `${ICONS.volOn} Звук`;
   b.classList.toggle('muted', isMuted);
+  if (!isAndroid) { b.disabled = true; b.classList.remove('muted'); 
+
 }
 
 function renderChips() {
@@ -540,6 +543,7 @@ function resetSession(onlyM = false, all = false) {
 }
 
 function speak(text, manual = false) {
+  if (!isAndroid) return;
   if ((isMuted && !manual) || isSpeaking) return;
   const btn = $("speakBtn");
   const reset = () => { isSpeaking = false; if (btn) { btn.disabled = false; btn.innerHTML = ICONS.speak; } };
