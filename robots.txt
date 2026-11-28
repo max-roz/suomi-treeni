@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://max-roz.github.io/suomi-treeni/sitemap.xml

@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=overlays-content">
+<meta name="theme-color" content="#1e3c72">
+<title>Suomen sanasto A1</title>
+<style>
+     :root {
+    --primary: #2a5298; --primary-dark: #1e3c72; --primary-light: #e8eef7;
+    --bg-grad-start: #1e3c72; --bg-grad-end: #2a5298;
+    --panel-bg: #ffffff; --surface-bg: #f7f9fc; --surface-alt: #f0f4fa; --surface-prog: #f4f7fc;
+    --border-color: #eef2f7; --border-input: #d0dbe8; --border-tab: #dbe5f4;
+    --text-main: #222222; --text-muted: #666666; --text-subtle: #888888; --text-body: #334155;
+    --tag-bg: #e3f0ff; --tag-text: #1e5aa8;
+    --success-bg: #e6f7ec; --success-text: #1a7f3c; --success-border: #7ed3a0;
+    --error-bg: #fdecec; --error-text: #b32d2d; --error-border: #f5a3a3;
+    --btn-h: 42px;
+  }
+  body.dark {
+    --primary: #4c82f7; --primary-dark: #93c5fd; --primary-light: #1e293b;
+    --bg-grad-start: #090d16; --bg-grad-end: #111827;
+    --panel-bg: #161f30; --surface-bg: #1e293b; --surface-alt: #263349; --surface-prog: #1e293b;
+    --border-color: #2e3c54; --border-input: #334155; --border-tab: #334155;
+    --text-main: #f1f5f9; --text-muted: #94a3b8; --text-subtle: #64748b; --text-body: #cbd5e1;
+    --tag-bg: #1e3a5f; --tag-text: #7dd3fc;
+    --success-bg: #112e21; --success-text: #4ade80; --success-border: #166534;
+    --error-bg: #331619; --error-text: #f87171; --error-border: #7f1d1d;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100dvh; margin: 0; padding: 0; overflow: hidden; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, system-ui, sans-serif;
+    background: linear-gradient(135deg, var(--bg-grad-start) 0%, var(--bg-grad-end) 100%);
+    padding: 6px; display: flex; flex-direction: column; align-items: center; color: var(--text-main);
+  }
+  .wrap { max-width: 540px; width: 100%; height: 100%; display: flex; flex-direction: column; gap: 5px; }
+  .panel { background: var(--panel-bg); border-radius: 18px; box-shadow: 0 10px 32px rgba(0,0,0,0.22); padding: 12px 14px; width: 100%; }
+  .panel-top { flex-shrink: 0; padding-bottom: 10px; }
+  .panel-main { flex: 1; display: flex; flex-direction: column; overflow-y: auto; }
+
+  .icon { width: 15px; height: 15px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+  .icon-md { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+  .icon-lg { width: 30px; height: 30px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 4px; }
+
+  .section-head { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 6px; }
+  .link-btn { background: none; border: none; color: var(--primary); font-size: 11.5px; font-weight: 600; cursor: pointer; text-decoration: underline; padding: 0; height: auto; }
+
+  .lessons-grid { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; margin-bottom: 8px; }
+  .chip { height: 34px; display: flex; align-items: center; justify-content: center; border-radius: 9px; font-size: 13px; font-weight: 700; background: var(--surface-alt); color: var(--text-muted); cursor: pointer; user-select: none; }
+  .chip.active { background: var(--primary); color: #fff; }
+
+  .global-progress { display: flex; justify-content: space-between; align-items: center; background: var(--surface-prog); padding: 6px 10px; border-radius: 9px; font-size: 12px; color: var(--text-body); margin-bottom: 8px; }
+
+  .controls-stack { display: flex; flex-direction: column; gap: 6px; margin-bottom: 0; }
+  .modes-row, .settings-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .tab-btn, .mini-btn { height: var(--btn-h); border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 0 4px; }
+  .tab-btn { border: 1.5px solid var(--border-tab); background: var(--surface-alt); color: var(--primary); }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .mini-btn { border: 1.5px solid var(--primary); background: var(--panel-bg); color: var(--primary); }
+  .mini-btn.muted { border-color: var(--border-input); color: var(--text-subtle); background: var(--surface-bg); }
+
+  .progress { display: none; height: 5px; background: var(--primary-light); border-radius: 4px; overflow: hidden; margin-bottom: 6px; flex-shrink: 0; }
+  .progress-bar { height: 100%; background: linear-gradient(90deg, var(--primary), #4a7fd4); width: 0%; transition: width 0.35s ease; }
+
+  .header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; min-height: 30px; gap: 6px; }
+  .tag { font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 5px 10px; border-radius: 20px; background: var(--tag-bg); color: var(--tag-text); white-space: nowrap; }
+  .btn-speak { height: 34px; width: 40px; display: inline-flex; align-items: center; justify-content: center; background: var(--panel-bg); border: 1.5px solid var(--primary); color: var(--primary); padding: 0; border-radius: 9px; cursor: pointer; }
+  .btn-speak:disabled { opacity: 0.55; cursor: default; }
+
+  .umlauts { display: flex; gap: 6px; }
+  .umlaut-btn { height: 34px; width: 38px; font-size: 15px; font-weight: 700; background: var(--primary-light); color: var(--primary-dark); border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; }
+
+  .word-box { text-align: center; padding: 11px 10px; background: var(--surface-bg); border-radius: 14px; border: 1px solid var(--border-color); margin-bottom: 7px; display: flex; flex-direction: column; justify-content: flex-start; min-height: 48px; }
+  .word-box.fixed-card { height: 100px; }
+  .word-box.fixed-card .word-main { min-height: 30px; }
+  .word-main { font-size: 21px; font-weight: 700; color: var(--primary-dark); margin: 0; line-height: 1.3; }
+  .word-trans { font-size: 18px; font-weight: 500; color: var(--text-main); margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border-input); line-height: 1.3; }
+
+  button { font-family: inherit; border: none; cursor: pointer; }
+  .buttons { display: flex; gap: 8px; margin-top: 8px; }
+  .btn-primary, .btn-success, .btn-wrong, .btn-secondary { height: var(--btn-h); flex: 1; border-radius: 11px; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-align: center; gap: 6px; padding: 0 8px; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-success { background: var(--success-text); color: #fff; }
+  .btn-wrong { background: var(--error-text); color: #fff; }
+  .btn-secondary { background: var(--primary-light); color: var(--primary); }
+
+  .options-grid { display: flex; flex-direction: column; gap: 6px; }
+  .opt-btn { min-height: var(--btn-h); width: 100%; padding: 8px 14px; font-size: 13.5px; font-weight: 600; text-align: left; background: var(--panel-bg); border: 2px solid var(--border-input); color: var(--text-main); border-radius: 11px; }
+  .opt-btn.correct { background: var(--success-bg); color: var(--success-text); border-color: var(--success-border); }
+  .opt-btn.wrong { background: var(--error-bg); color: var(--error-text); border-color: var(--error-border); }
+
+  .answer-input { height: 36px; width: 100%; padding: 0 12px; font-size: 16px; border: 2px solid var(--border-input); background: var(--panel-bg); color: var(--text-main); border-radius: 11px; outline: none; text-align: center; }
+  .feedback-box { margin-top: 8px; padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; text-align: center; }
+  .feedback-box.correct { background: var(--success-bg); color: var(--success-text); border: 1.5px solid var(--success-border); }
+  .feedback-box.wrong { background: var(--error-bg); color: var(--error-text); border: 1.5px solid var(--error-border); }
+  .fb-row { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+
+  .mistakes-list { text-align: left; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border-input); font-size: 12.5px; }
+  .mistakes-list div { padding: 2px 0; color: var(--text-body); }
+  .mistakes-list b { color: var(--error-text); }
+
+  .stats { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border-color); font-size: 12px; color: var(--text-muted); display: flex; justify-content: space-between; font-weight: 600; }
+  .err-stat { color: var(--error-text); }
+  .footer-bar { margin-top: auto; padding-top: 10px; display: flex; justify-content: space-between; align-items: center; color: var(--text-subtle); font-size: 11.5px; }
+
+  .help-modal { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); display: none; align-items: center; justify-content: center; padding: 12px; z-index: 999; }
+  .help-modal.open { display: flex; }
+  .help-box { background: var(--panel-bg); border-radius: 18px; padding: 14px 14px 12px; width: 100%; max-width: 440px; max-height: 88dvh; display: flex; flex-direction: column; box-shadow: 0 20px 50px rgba(0,0,0,0.3); font-size: 12.5px; line-height: 1.4; color: var(--text-body); }
+  .help-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .help-head h2 { margin: 0; font-size: 16px; color: var(--primary-dark); }
+  .help-close { background: var(--surface-alt); color: var(--primary); width: 30px; height: 30px; border-radius: 8px; font-size: 18px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .help-body { overflow-y: auto; padding-right: 4px; margin-bottom: 10px; }
+  .help-box ul { margin: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 6px; }
+  .help-box b { color: var(--primary-dark); }
+   #gameArea { display: flex; flex-direction: column; flex: none; }
+  .stats, .footer-bar { flex-shrink: 0; }
+  @media (min-width: 640px) {
+    .wrap { max-width: 960px; flex-direction: row; align-items: stretch; }
+    .panel-top { width: 45%; overflow-y: auto; }
+    .panel-main { width: 55%; overflow-y: auto; padding: 10px 12px; }
+    .panel-main .header-row { margin-bottom: 4px; min-height: 28px; }
+    .panel-main .word-box { padding: 8px 10px; margin-bottom: 5px; }
+    .panel-main .word-box.fixed-card { height: 88px; }
+    .panel-main .word-main { font-size: 19px; }
+    .panel-main .word-trans { font-size: 16px; margin-top: 6px; padding-top: 6px; }
+    .panel-main .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; }
+    .panel-main .opt-btn { min-height: 36px; padding: 6px 10px; font-size: 13px; text-align: center; }
+    .panel-main .answer-input { height: 34px; }
+    .panel-main .feedback-box { margin-top: 5px; padding: 6px 10px; font-size: 12.5px; }
+    .panel-main .buttons { margin-top: 6px; }
+    .panel-main .btn-primary, .panel-main .btn-success, .panel-main .btn-wrong, .panel-main .btn-secondary { height: 36px; }
+    .panel-main .stats { margin-top: 6px; padding-top: 5px; }
+    .panel-main .footer-bar { padding-top: 6px; }
+  }
+
+
+
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <div class="panel panel-top">
+    <div class="section-head">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <a href="index.html" class="link-btn" style="text-decoration:none; font-size:12px;">← Меню</a>
+        <span style="opacity:0.4;">|</span>
+        <span>Темы:</span>
+      </div>
+      <div>
+        <button class="link-btn" onclick="selectAll(true)">Все</button> ·
+        <button class="link-btn" onclick="selectAll(false)">Сброс</button>
+      </div>
+    </div>
+
+    <div class="lessons-grid" id="lessonsContainer"></div>
+    <div class="global-progress">
+      <span id="globalStatText">Освоено: 0 из 0</span>
+      <button class="link-btn" style="color:var(--error-text)" onclick="clearProgress()">Сбросить прогресс</button>
+    </div>
+    <div class="controls-stack">
+      <div class="modes-row" id="modesBar"></div>
+      <div class="settings-row">
+        <button class="mini-btn" id="dirBtn" onclick="toggleDirection()">Fi → Ru</button>
+        <button class="mini-btn" id="muteBtn" onclick="toggleMute()"></button>
+        <button class="mini-btn" id="sizeBtn" onclick="toggleRoundSize()">10 слов</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel panel-main">
+    <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+    <div id="gameArea"></div>
+    <div class="stats">
+      <span id="progressText"></span>
+      <span id="errorsText" class="err-stat"></span>
+      <span id="learnedText"></span>
+    </div>
+        <div class="footer-bar">
+      <span>Словарь финского языка · A1</span>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <button type="button" class="link-btn" id="themeBtn" onclick="toggleTheme()">Тёмная тема</button>
+        <span>·</span>
+        <button type="button" class="link-btn" onclick="toggleHelp(true)">Справка</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<div class="help-modal" id="helpModal" onclick="if(event.target===this)toggleHelp(false)">
+  <div class="help-box">
+    <div class="help-head">
+      <h2>Как работать с тренажером</h2>
+      <button type="button" class="help-close" onclick="toggleHelp(false)">×</button>
+    </div>
+       <div class="help-body">
+      <ul>
+        <li><b>Темы (1–9):</b> нажимайте на цифры, чтобы выбрать один или несколько разделов. В режимах «Тест» и «Ввод» в раунд попадают только невыученные слова.</li>
+        <li><b>Режимы:</b><br>
+          — <b>Карточки</b>: знакомство со словами без учета в общем прогрессе;<br>
+          — <b>Тест</b>: выбор из 4 похожих вариантов;<br>
+          — <b>Ввод</b>: тренировка правописания (подсказка откроет первую, последнюю букву и длину слова).
+        </li>
+        <li><b>Управление:</b><br>
+          — <b>Fi ↔ Ru</b>: смена направления перевода;<br>
+          — <b>Звук</b>: включение и отключение автоозвучки (кнопка с облачком всегда озвучит слово вручную);<br>
+          — <b>10 слов</b>: выбор количества слов в раунде.
+        </li>
+        <li><b>Прогресс:</b> слова, угаданные с первой попытки в режимах «Тест» и «Ввод», сохраняются в памяти браузера и больше не повторяются, пока вы не нажмете «Сбросить прогресс».</li>
+      </ul>
+    </div>
+
+    <button type="button" class="btn-primary" style="width:100%; flex:none;" onclick="toggleHelp(false)">Понятно</button>
+  </div>
+</div>
+
+
+
+
+
+<script>
+const dictionary = [
+  { k: 1, fi: "Hei!", ru: "Привет! / Здравствуйте!" },
+  { k: 1, fi: "ja", ru: "и" },
+  { k: 1, fi: "Tervetuloa!", ru: "Добро пожаловать!" },
+  { k: 1, fi: "Anteeksi!", ru: "Извините!" },
+  { k: 1, fi: "täällä", ru: "здесь" },
+  { k: 1, fi: "suomen kurssi", ru: "курс финского языка" },
+  { k: 1, fi: "joo", ru: "да" },
+  { k: 1, fi: "olla", ru: "быть" },
+  { k: 1, fi: "tämä", ru: "этот, эта, это" },
+  { k: 1, fi: "paikka", ru: "место" },
+  { k: 1, fi: "vapaa", ru: "свободный" },
+  { k: 1, fi: "kiva", ru: "здорово" },
+  { k: 1, fi: "minä", ru: "я" },
+  { k: 1, fi: "kuka", ru: "кто" },
+  { k: 1, fi: "sinä", ru: "ты" },
+  { k: 1, fi: "Hauska tutustua!", ru: "Приятно познакомиться!" },
+  { k: 1, fi: "Kiitos samoin!", ru: "И мне тоже!" },
+  { k: 1, fi: "Moi!", ru: "Привет!" },
+  { k: 1, fi: "Mitä kuuluu?", ru: "Как дела?" },
+  { k: 1, fi: "Terve!", ru: "Здравствуй!" },
+  { k: 1, fi: "Kiitos!", ru: "Спасибо!" },
+  { k: 1, fi: "Minulle kuuluu hyvää.", ru: "У меня все хорошо." },
+  { k: 1, fi: "Entä sinulle?", ru: "А у тебя?" },
+  { k: 1, fi: "Ihan hyvää, kiitos.", ru: "Очень хорошо, спасибо." },
+  { k: 1, fi: "tässä", ru: "это, здесь" },
+  { k: 1, fi: "minun", ru: "мой, моя, мое" },
+  { k: 1, fi: "nimi", ru: "имя" },
+  { k: 1, fi: "opettaja", ru: "учитель, преподаватель" },
+  { k: 1, fi: "Miten se kirjoitetaan?", ru: "Как это пишется?" },
+  { k: 1, fi: "etunimi", ru: "имя" },
+  { k: 1, fi: "sukunimi", ru: "фамилия" },
+  { k: 1, fi: "okei", ru: "хорошо" },
+  { k: 1, fi: "kurssipäivä", ru: "день занятий" },
+  { k: 1, fi: "kello", ru: "часы (время)" },
+  { k: 1, fi: "Hyvää huomenta!", ru: "Доброе утро!" },
+  { k: 1, fi: "Hyvää päivää!", ru: "Добрый день!" },
+  { k: 1, fi: "Hyvää iltaa!", ru: "Добрый вечер!" },
+  { k: 1, fi: "Hyvää yötä!", ru: "Спокойной ночи!" },
+  { k: 1, fi: "Nuku hyvin!", ru: "Приятных снов!" },
+  { k: 1, fi: "Nähdään!", ru: "Увидимся!" },
+  { k: 1, fi: "Nähdään huomenna!", ru: "Увидимся завтра!" },
+  { k: 1, fi: "Näkemiin!", ru: "До свидания!" },
+  { k: 1, fi: "Ei.", ru: "Нет." },
+  { k: 1, fi: "Ole hyvä!", ru: "Пожалуйста!" },
+  { k: 1, fi: "Ei kestä!", ru: "Не за что!" },
+  { k: 1, fi: "Ei se mitään!", ru: "Ничего страшного!" },
+  { k: 1, fi: "Hyvää ruokahalua!", ru: "Приятного аппетита!" },
+  { k: 1, fi: "Kiitos ruoasta!", ru: "Спасибо за угощение!" },
+  { k: 1, fi: "maanantai", ru: "понедельник" },
+  { k: 1, fi: "tiistai", ru: "вторник" },
+  { k: 1, fi: "keskiviikko", ru: "среда" },
+  { k: 1, fi: "torstai", ru: "четверг" },
+  { k: 1, fi: "perjantai", ru: "пятница" },
+  { k: 1, fi: "lauantai", ru: "суббота" },
+  { k: 1, fi: "sunnuntai", ru: "воскресенье" },
+  { k: 1, fi: "viikonloppu", ru: "выходные" },
+  { k: 1, fi: "eilen", ru: "вчера" },
+  { k: 1, fi: "tänään", ru: "сегодня" },
+  { k: 1, fi: "huomenna", ru: "завтра" },
+  { k: 1, fi: "nolla", ru: "ноль" },
+  { k: 1, fi: "yksi", ru: "один" },
+  { k: 1, fi: "kaksi", ru: "два" },
+  { k: 1, fi: "kolme", ru: "три" },
+  { k: 1, fi: "neljä", ru: "четыре" },
+  { k: 1, fi: "viisi", ru: "пять" },
+  { k: 1, fi: "kuusi", ru: "шесть" },
+  { k: 1, fi: "seitsemän", ru: "семь" },
+  { k: 1, fi: "kahdeksan", ru: "восемь" },
+  { k: 1, fi: "yhdeksän", ru: "девять" },
+  { k: 1, fi: "kymmenen", ru: "десять" },
+    // KAPPALE 2
+  { k: 2, fi: "minkämaalainen", ru: "какой национальности / из какой страны" },
+  { k: 2, fi: "loppua", ru: "заканчиваться" },
+  { k: 2, fi: "muu", ru: "другой" },
+  { k: 2, fi: "opiskelija", ru: "студент, ученик" },
+  { k: 2, fi: "mennä", ru: "идти" },
+  { k: 2, fi: "koti", ru: "дом" },
+  { k: 2, fi: "mutta", ru: "но" },
+  { k: 2, fi: "kioski", ru: "киоск" },
+  { k: 2, fi: "ostaa", ru: "покупать" },
+  { k: 2, fi: "jäätelö", ru: "мороженое" },
+  { k: 2, fi: "maksaa", ru: "платить / стоить" },
+  { k: 2, fi: "euro", ru: "евро" },
+  { k: 2, fi: "ei", ru: "не" },
+  { k: 2, fi: "koska", ru: "потому что" },
+  { k: 2, fi: "säästää", ru: "экономить" },
+  { k: 2, fi: "raha", ru: "деньги" },
+  { k: 2, fi: "sitten", ru: "затем, потом" },
+  { k: 2, fi: "istua", ru: "сидеть" },
+  { k: 2, fi: "puisto", ru: "парк" },
+  { k: 2, fi: "puhua", ru: "говорить, беседовать" },
+  { k: 2, fi: "nauraa", ru: "смеяться" },
+  { k: 2, fi: "brasilialainen", ru: "бразилец, бразильянка" },
+  { k: 2, fi: "venäläinen", ru: "русский, русская" },
+  { k: 2, fi: "mistä", ru: "откуда" },
+  { k: 2, fi: "kotoisin", ru: "родом" },
+  { k: 2, fi: "Ai jaa!", ru: "Вот как!" },
+  { k: 2, fi: "kieli", ru: "язык" },
+  { k: 2, fi: "äidinkieli", ru: "родной язык" },
+  { k: 2, fi: "englanti", ru: "английский" },
+  { k: 2, fi: "myös", ru: "также, тоже" },
+  { k: 2, fi: "vähän", ru: "мало, немного" },
+  { k: 2, fi: "espanja", ru: "испанский" },
+  { k: 2, fi: "en puhu", ru: "не говорю" },
+  { k: 2, fi: "Brasilia", ru: "Бразилия" },
+  { k: 2, fi: "portugali", ru: "португальский" },
+  { k: 2, fi: "Ai niin!", ru: "Ах, точно!" },
+  { k: 2, fi: "totta", ru: "правда, действительно" },
+  { k: 2, fi: "ajaa", ru: "ехать" },
+  { k: 2, fi: "auto", ru: "автомобиль" },
+  { k: 2, fi: "bussipysäkki", ru: "автобусная остановка" },
+  { k: 2, fi: "missä", ru: "где" },
+  { k: 2, fi: "asua", ru: "жить" },
+  { k: 2, fi: "bussi", ru: "автобус" },
+  { k: 2, fi: "ei ... vaan", ru: "не ..., а" },
+  { k: 2, fi: "ensin", ru: "сначала" },
+  { k: 2, fi: "metro", ru: "метро" },
+  { k: 2, fi: "nyt", ru: "сейчас" },
+  { k: 2, fi: "tulla", ru: "приходить, приезжать" },
+  { k: 2, fi: "maailma", ru: "мир" },
+  { k: 2, fi: "naapurimaa", ru: "соседняя страна" },
+  { k: 2, fi: "pohjoinen", ru: "север" },
+  { k: 2, fi: "itä", ru: "восток" },
+  { k: 2, fi: "etelä", ru: "юг" },
+  { k: 2, fi: "länsi", ru: "запад" },
+  { k: 2, fi: "pallo", ru: "шарик" },
+  { k: 2, fi: "ottaa", ru: "взять" },
+  { k: 2, fi: "suklaa", ru: "шоколад" },
+  { k: 2, fi: "vanilja", ru: "ваниль" },
+  { k: 2, fi: "mansikka", ru: "клубника" },
+  { k: 2, fi: "selvä", ru: "понятно, ясно" },
+  { k: 2, fi: "kortti", ru: "карта" },
+  { k: 2, fi: "kuitti", ru: "чек" },
+  { k: 2, fi: "hinta", ru: "цена" },
+  { k: 2, fi: "Mitä tämä maksaa?", ru: "Сколько это стоит?" },
+  { k: 2, fi: "halpa", ru: "дешевый" },
+  { k: 2, fi: "kallis", ru: "дорогой" },
+  { k: 2, fi: "sentti", ru: "цент" },
+  { k: 2, fi: "käteinen", ru: "наличные" },
+  { k: 2, fi: "seteli", ru: "купюра" },
+  { k: 2, fi: "kolikko", ru: "монета" },
+  { k: 2, fi: "Käteisellä vai kortilla?", ru: "Наличными или картой?" },
+  { k: 2, fi: "milloin", ru: "когда" },
+  { k: 2, fi: "mihin", ru: "куда" },
+  { k: 2, fi: "miksi", ru: "почему" },
+  { k: 2, fi: "kuinka", ru: "как" },
+    // KAPPALE 3
+  { k: 3, fi: "soittaa", ru: "звонить" },
+  { k: 3, fi: "ystävä", ru: "друг" },
+  { k: 3, fi: "videopuhelu", ru: "видеозвонок" },
+  { k: 3, fi: "olla töissä", ru: "быть на работе" },
+  { k: 3, fi: "jo", ru: "уже" },
+  { k: 3, fi: "ei vielä", ru: "еще нет" },
+  { k: 3, fi: "vasta", ru: "только, лишь" },
+  { k: 3, fi: "puoli", ru: "пол-, половина" },
+  { k: 3, fi: "Ai niin, totta!", ru: "Ах да, точно!" },
+  { k: 3, fi: "sää", ru: "погода" },
+  { k: 3, fi: "aika", ru: "время" },
+  { k: 3, fi: "huono", ru: "плохой" },
+  { k: 3, fi: "On tuulista.", ru: "Ветрено." },
+  { k: 3, fi: "Aijaa!", ru: "Ясно!" },
+  { k: 3, fi: "Aurinko paistaa.", ru: "Светит солнце." },
+  { k: 3, fi: "tosi", ru: "очень, по-настоящему" },
+  { k: 3, fi: "lämmin", ru: "теплый" },
+  { k: 3, fi: "aste", ru: "градус" },
+  { k: 3, fi: "yö", ru: "ночь" },
+  { k: 3, fi: "niin", ru: "так" },
+  { k: 3, fi: "valoisa", ru: "светлый" },
+  { k: 3, fi: "että", ru: "что" },
+  { k: 3, fi: "vaikea", ru: "тяжелый, трудный" },
+  { k: 3, fi: "nukkua", ru: "спать" },
+  { k: 3, fi: "kesä", ru: "лето" },
+  { k: 3, fi: "nauttia", ru: "наслаждаться" },
+  { k: 3, fi: "marraskuu", ru: "ноябрь" },
+  { k: 3, fi: "pimeä", ru: "темный" },
+  { k: 3, fi: "työpaikka", ru: "работа, место работы" },
+  { k: 3, fi: "etsiä töitä", ru: "искать работу" },
+  { k: 3, fi: "helppo", ru: "легкий, простой" },
+  { k: 3, fi: "Hieno juttu!", ru: "Отлично!" },
+  { k: 3, fi: "millainen", ru: "какой" },
+  { k: 3, fi: "mukava", ru: "приятный" },
+  { k: 3, fi: "sama", ru: "тот же, такой же" },
+  { k: 3, fi: "kerta", ru: "раз" },
+  { k: 3, fi: "vielä", ru: "еще" },
+  { k: 3, fi: "muuttaa", ru: "переехать, переезжать" },
+  { k: 3, fi: "meidän", ru: "наш" },
+  { k: 3, fi: "uusi", ru: "новый" },
+  { k: 3, fi: "Kuulostaa hyvältä!", ru: "Звучит отлично!" },
+  { k: 3, fi: "minun täytyy", ru: "мне нужно" },
+  { k: 3, fi: "lähteä töihin", ru: "отправляться на работу" },
+  { k: 3, fi: "kertoa", ru: "рассказывать, рассказать" },
+  { k: 3, fi: "kohta", ru: "скоро" },
+  { k: 3, fi: "hyvä", ru: "хороший" },
+  { k: 3, fi: "kuuma", ru: "горячий" },
+  { k: 3, fi: "kylmä", ru: "холодный" },
+  { k: 3, fi: "pieni", ru: "маленький" },
+  { k: 3, fi: "iso", ru: "большой" },
+  { k: 3, fi: "vanha", ru: "старый" },
+  { k: 3, fi: "kaunis", ru: "красивый" },
+  { k: 3, fi: "ruma", ru: "уродливый" },
+  { k: 3, fi: "viileä", ru: "прохладный" },
+  { k: 3, fi: "lyhyt", ru: "короткий" },
+  { k: 3, fi: "pitkä", ru: "длинный" },
+  { k: 3, fi: "paljon", ru: "много" },
+  { k: 3, fi: "ilma", ru: "погода, воздух" },
+  { k: 3, fi: "helle", ru: "жара" },
+  { k: 3, fi: "On pakkasta.", ru: "Мороз." },
+  { k: 3, fi: "On aurinkoista.", ru: "Солнечно." },
+  { k: 3, fi: "On pilvistä.", ru: "Облачно." },
+  { k: 3, fi: "On sumuista.", ru: "Туманно." },
+  { k: 3, fi: "Sataa.", ru: "Идет дождь." },
+  { k: 3, fi: "Sataa lunta.", ru: "Идет снег." },
+  { k: 3, fi: "Tuulee.", ru: "Дует ветер." },
+  { k: 3, fi: "On myrsky.", ru: "Шторм." },
+  { k: 3, fi: "On ukkonen.", ru: "Гроза." },
+  { k: 3, fi: "vuodenaika", ru: "время года" },
+  { k: 3, fi: "talvi", ru: "зима" },
+  { k: 3, fi: "kevät", ru: "весна" },
+  { k: 3, fi: "syksy", ru: "осень" },
+  { k: 3, fi: "kuukausi", ru: "месяц" },
+  { k: 3, fi: "tammikuu", ru: "январь" },
+  { k: 3, fi: "helmikuu", ru: "февраль" },
+  { k: 3, fi: "maaliskuu", ru: "март" },
+  { k: 3, fi: "huhtikuu", ru: "апрель" },
+  { k: 3, fi: "toukokuu", ru: "май" },
+  { k: 3, fi: "kesäkuu", ru: "июнь" },
+  { k: 3, fi: "heinäkuu", ru: "июль" },
+  { k: 3, fi: "elokuu", ru: "август" },
+  { k: 3, fi: "syyskuu", ru: "сентябрь" },
+  { k: 3, fi: "lokakuu", ru: "октябрь" },
+  { k: 3, fi: "joulukuu", ru: "декабрь" },
+  { k: 3, fi: "vuorokausi", ru: "сутки" },
+  { k: 3, fi: "aamu", ru: "утро" },
+  { k: 3, fi: "aamupäivä", ru: "первая половина дня" },
+  { k: 3, fi: "päivä", ru: "день" },
+  { k: 3, fi: "iltapäivä", ru: "вторая половина дня" },
+  { k: 3, fi: "ilta", ru: "вечер" },
+  { k: 3, fi: "aamuyö", ru: "время после полуночи" },
+  { k: 3, fi: "ilmoittautua", ru: "записаться, зарегистрироваться" },
+  { k: 3, fi: "haluta", ru: "хотеть" },
+  { k: 3, fi: "toimisto", ru: "офис" },
+  { k: 3, fi: "taso", ru: "уровень" },
+  { k: 3, fi: "seuraava", ru: "следующий" },
+  { k: 3, fi: "alkaa", ru: "начаться, начинаться" },
+  { k: 3, fi: "toinen", ru: "второй, другой" },
+  { k: 3, fi: "hetkinen", ru: "минута, минуточку" },
+  { k: 3, fi: "tarkistaa", ru: "проверить, проверять" },
+  { k: 3, fi: "siellä", ru: "там" },
+  { k: 3, fi: "pari", ru: "пара, несколько" },
+  { k: 3, fi: "saada", ru: "получить, получать" },
+  { k: 3, fi: "henkilötiedot", ru: "личные данные" },
+  { k: 3, fi: "lomake", ru: "анкета" },
+  { k: 3, fi: "voida", ru: "мочь, быть в состоянии" },
+  { k: 3, fi: "auttaa", ru: "помочь, помогать" },
+  { k: 3, fi: "tarkoittaa", ru: "значить, означать" },
+  { k: 3, fi: "kaupunki", ru: "город" },
+  { k: 3, fi: "valmis", ru: "готовый" },
+  { k: 3, fi: "Kiitos avusta!", ru: "Спасибо за помощь!" },
+  { k: 3, fi: "lasku", ru: "счет" },
+  { k: 3, fi: "osoite", ru: "адрес" },
+  { k: 3, fi: "postinumero", ru: "почтовый индекс" },
+  { k: 3, fi: "puhelin", ru: "телефон" },
+  { k: 3, fi: "työ", ru: "работа" },
+  { k: 3, fi: "sähköpostiosoite", ru: "адрес электронной почты" },
+  { k: 3, fi: "kansalaisuus", ru: "гражданство" },
+  { k: 3, fi: "syntymäaika", ru: "дата рождения" },
+  { k: 3, fi: "syntymäpaikka", ru: "место рождения" },
+  { k: 3, fi: "päiväys", ru: "дата" },
+  { k: 3, fi: "allekirjoitus", ru: "подпись" },
+  { k: 3, fi: "En tiedä.", ru: "Я не знаю." },
+  { k: 3, fi: "Anteeksi, en ymmärrä.", ru: "Извините, я не понимаю." },
+    // KAPPALE 4
+  { k: 4, fi: "naimisissa", ru: "в браке, замужем, женатый" },
+  { k: 4, fi: "rakastaa", ru: "любить (кого-либо)" },
+  { k: 4, fi: "meillä on", ru: "у нас (есть)" },
+  { k: 4, fi: "lapsi", ru: "ребенок" },
+  { k: 4, fi: "söpö", ru: "милый, хорошенький" },
+  { k: 4, fi: "tyttö", ru: "девочка" },
+  { k: 4, fi: "bussikuski", ru: "водитель автобуса" },
+  { k: 4, fi: "minulla ei ole", ru: "у меня нет" },
+  { k: 4, fi: "etsiä", ru: "искать" },
+  { k: 4, fi: "hoikka", ru: "стройный, худой" },
+  { k: 4, fi: "pitää", ru: "любить (что-либо)" },
+  { k: 4, fi: "urheilu", ru: "спорт" },
+  { k: 4, fi: "rauhallinen", ru: "спокойный" },
+  { k: 4, fi: "ehkä", ru: "возможно, может быть" },
+  { k: 4, fi: "ujo", ru: "нерешительный, стеснительный" },
+  { k: 4, fi: "eronnut", ru: "разведенный" },
+  { k: 4, fi: "sinkku", ru: "холостой, одинокий" },
+  { k: 4, fi: "perhe", ru: "семья" },
+  { k: 4, fi: "suku", ru: "род, родственники" },
+  { k: 4, fi: "pikkusisko", ru: "младшая сестра" },
+  { k: 4, fi: "isoveli", ru: "старший брат" },
+  { k: 4, fi: "täti", ru: "тетя" },
+  { k: 4, fi: "setä", ru: "дядя (брат отца)" },
+  { k: 4, fi: "eno", ru: "дядя (брат матери)" },
+  { k: 4, fi: "serkku", ru: "двоюродный брат или сестра" },
+  { k: 4, fi: "talo", ru: "дом" },
+  { k: 4, fi: "kerros", ru: "этаж" },
+  { k: 4, fi: "huone", ru: "комната" },
+  { k: 4, fi: "keittiö", ru: "кухня" },
+  { k: 4, fi: "puhelias", ru: "разговорчивый, болтливый" },
+  { k: 4, fi: "iloinen", ru: "веселый, радостный" },
+  { k: 4, fi: "musta", ru: "черный" },
+  { k: 4, fi: "kihara", ru: "кудрявый" },
+  { k: 4, fi: "tumma", ru: "темный" },
+  { k: 4, fi: "tyttöystävä", ru: "любимая девушка" },
+  { k: 4, fi: "poikaystävä", ru: "любимый парень" },
+  { k: 4, fi: "kauppa", ru: "магазин" },
+  { k: 4, fi: "pyörä", ru: "велосипед" },
+  { k: 4, fi: "onnellinen", ru: "счастливый" },
+  { k: 4, fi: "surullinen", ru: "печальный, грустный" },
+  { k: 4, fi: "hiljainen", ru: "тихий, спокойный" },
+  { k: 4, fi: "ystävällinen", ru: "дружелюбный, приветливый" },
+  { k: 4, fi: "epäystävällinen", ru: "недружелюбный" },
+  { k: 4, fi: "nuori", ru: "молодой" },
+  { k: 4, fi: "vihainen", ru: "злой, сердитый" },
+  { k: 4, fi: "vaalea", ru: "светлый" },
+  { k: 4, fi: "suora", ru: "прямой" },
+  { k: 4, fi: "tukka", ru: "волосы" },
+  { k: 4, fi: "silmät", ru: "глаза" },
+  { k: 4, fi: "silmälasit", ru: "очки" },
+  { k: 4, fi: "nätti", ru: "симпатичный, хорошенький" },
+  { k: 4, fi: "hyvännäköinen", ru: "привлекательный" },
+  { k: 4, fi: "kalju", ru: "лысый" },
+  { k: 4, fi: "parta", ru: "борода" },
+  { k: 4, fi: "viikset", ru: "усы" },
+  { k: 4, fi: "komea", ru: "красивый, видный" },
+  { k: 4, fi: "tukeva", ru: "крепкий, коренастый" },
+  { k: 4, fi: "väri", ru: "цвет" },
+  { k: 4, fi: "valkoinen", ru: "белый" },
+  { k: 4, fi: "punainen", ru: "красный" },
+  { k: 4, fi: "sininen", ru: "синий" },
+  { k: 4, fi: "keltainen", ru: "желтый" },
+  { k: 4, fi: "ruskea", ru: "коричневый" },
+  { k: 4, fi: "harmaa", ru: "серый" },
+  { k: 4, fi: "vihreä", ru: "зеленый" },
+  { k: 4, fi: "oranssi", ru: "оранжевый" },
+  { k: 4, fi: "pinkki", ru: "розовый" },
+  { k: 4, fi: "liila", ru: "фиолетовый" },
+  { k: 4, fi: "beige", ru: "бежевый" },
+  { k: 4, fi: "vaaleansininen", ru: "голубой" },
+  { k: 4, fi: "isovanhemmat", ru: "дедушка и бабушка" },
+  { k: 4, fi: "isoäiti", ru: "бабушка" },
+  { k: 4, fi: "isoisä", ru: "дедушка" },
+  { k: 4, fi: "vaimo", ru: "жена" },
+  { k: 4, fi: "mies", ru: "муж" },
+  { k: 4, fi: "äiti", ru: "мать" },
+  { k: 4, fi: "vanhemmat", ru: "родители" },
+  { k: 4, fi: "isä", ru: "отец" },
+  { k: 4, fi: "sisko", ru: "сестра" },
+  { k: 4, fi: "veli", ru: "брат" },
+  { k: 4, fi: "tytär", ru: "дочь" },
+  { k: 4, fi: "poika", ru: "сын" },
+  { k: 4, fi: "vauva", ru: "младенец" },
+  { k: 4, fi: "kihloissa", ru: "помолвленный, обрученный" },
+  { k: 4, fi: "leski", ru: "вдова, вдовец" },
+  { k: 4, fi: "lemmikki", ru: "домашний питомец" },
+  { k: 4, fi: "työtön", ru: "безработный" },
+  { k: 4, fi: "eläkkeellä", ru: "на пенсии" },
+  { k: 4, fi: "vaatekauppa", ru: "магазин одежды" },
+  { k: 4, fi: "Voinko auttaa?", ru: "Я могу вам чем-нибудь помочь?" },
+  { k: 4, fi: "katsella", ru: "смотреть" },
+  { k: 4, fi: "koko", ru: "размер" },
+  { k: 4, fi: "valitettavasti", ru: "к сожалению" },
+  { k: 4, fi: "sovituskoppi", ru: "примерочная" },
+  { k: 4, fi: "alennus", ru: "скидка" },
+  { k: 4, fi: "muovipussi", ru: "пластиковый пакет" },
+  { k: 4, fi: "kassi", ru: "сумка, пакет" },
+  { k: 4, fi: "asiakas", ru: "клиент" },
+  { k: 4, fi: "myyjä", ru: "продавец" },
+  { k: 4, fi: "vaate", ru: "одежда, предмет одежды" },
+  { k: 4, fi: "paita", ru: "рубашка, сорочка" },
+  { k: 4, fi: "villapusero", ru: "свитер" },
+  { k: 4, fi: "takki", ru: "куртка, пиджак" },
+  { k: 4, fi: "housut", ru: "брюки" },
+  { k: 4, fi: "farkut", ru: "джинсы" },
+  { k: 4, fi: "hame", ru: "юбка" },
+  { k: 4, fi: "mekko", ru: "платье" },
+  { k: 4, fi: "puku", ru: "костюм" },
+  { k: 4, fi: "uimapuku", ru: "купальник" },
+  { k: 4, fi: "sukat", ru: "носки" },
+  { k: 4, fi: "shortsit", ru: "шорты" },
+  { k: 4, fi: "kengät", ru: "ботинки" },
+  { k: 4, fi: "saappaat", ru: "сапоги" },
+  { k: 4, fi: "lenkkarit", ru: "кроссовки" },
+  { k: 4, fi: "alusvaatteet", ru: "нижнее белье" },
+  { k: 4, fi: "huivi", ru: "платок" },
+  { k: 4, fi: "pipo", ru: "шапка" },
+  { k: 4, fi: "käsineet", ru: "перчатки" },
+  { k: 4, fi: "solmio", ru: "галстук" },
+  { k: 4, fi: "vyö", ru: "ремень, пояс" },
+  { k: 4, fi: "kaulaliina", ru: "шарф, шаль" },
+  { k: 4, fi: "sateenvarjo", ru: "зонт" },
+  { k: 4, fi: "raidallinen", ru: "полосатый" },
+  { k: 4, fi: "ruudullinen", ru: "в клетку" },
+    // KAPPALE 5
+  { k: 5, fi: "herätä", ru: "просыпаться" },
+  { k: 5, fi: "herätyskello", ru: "будильник" },
+  { k: 5, fi: "soida", ru: "звонить" },
+  { k: 5, fi: "käydä suihkussa", ru: "принимать душ" },
+  { k: 5, fi: "pukea päälle", ru: "одеваться" },
+  { k: 5, fi: "sen jälkeen", ru: "затем, после" },
+  { k: 5, fi: "tehdä", ru: "делать" },
+  { k: 5, fi: "aamupala", ru: "завтрак" },
+  { k: 5, fi: "lukea", ru: "читать" },
+  { k: 5, fi: "lehti", ru: "газета" },
+  { k: 5, fi: "yhdessä", ru: "вместе" },
+  { k: 5, fi: "syödä", ru: "есть, принимать пищу" },
+  { k: 5, fi: "yleensä", ru: "обычно, как правило" },
+  { k: 5, fi: "leipä", ru: "хлеб" },
+  { k: 5, fi: "ei mitään", ru: "ничего" },
+  { k: 5, fi: "juoda", ru: "пить" },
+  { k: 5, fi: "vain", ru: "только" },
+  { k: 5, fi: "kahvi", ru: "кофе" },
+  { k: 5, fi: "lounasravintola", ru: "бистро, обеденный ресторан" },
+  { k: 5, fi: "kokki", ru: "повар" },
+  { k: 5, fi: "tehdä ruokaa", ru: "готовить еду" },
+  { k: 5, fi: "työkaveri", ru: "коллега" },
+  { k: 5, fi: "kävellä", ru: "ходить, идти пешком" },
+  { k: 5, fi: "päiväkoti", ru: "детский сад" },
+  { k: 5, fi: "apteekki", ru: "аптека" },
+  { k: 5, fi: "koulu", ru: "школа" },
+  { k: 5, fi: "kaveri", ru: "друг, приятель, товарищ" },
+  { k: 5, fi: "pelata", ru: "играть" },
+  { k: 5, fi: "jalkapallo", ru: "футбол" },
+  { k: 5, fi: "iltaisin", ru: "по вечерам" },
+  { k: 5, fi: "usein", ru: "часто" },
+  { k: 5, fi: "jotain", ru: "что-нибудь, что-то" },
+  { k: 5, fi: "uimahalli", ru: "плавательный бассейн" },
+  { k: 5, fi: "uida", ru: "плавать" },
+  { k: 5, fi: "tunti", ru: "час" },
+  { k: 5, fi: "kenkä", ru: "обувь" },
+  { k: 5, fi: "tarvita", ru: "нуждаться" },
+  { k: 5, fi: "valita", ru: "выбирать, выбрать" },
+  { k: 5, fi: "sandaalit", ru: "сандалии, босоножки" },
+  { k: 5, fi: "katsoa", ru: "смотреть" },
+  { k: 5, fi: "väsynyt", ru: "усталый" },
+  { k: 5, fi: "kirja", ru: "книга" },
+  { k: 5, fi: "pestä hampaat", ru: "чистить зубы" },
+  { k: 5, fi: "sanoa", ru: "сказать, говорить" },
+  { k: 5, fi: "mennä nukkumaan", ru: "ложиться спать" },
+  { k: 5, fi: "kun", ru: "когда" },
+  { k: 5, fi: "antaa", ru: "давать" },
+  { k: 5, fi: "avata", ru: "открывать, открыть" },
+  { k: 5, fi: "hiihtää", ru: "кататься на лыжах" },
+  { k: 5, fi: "hymyillä", ru: "улыбаться" },
+  { k: 5, fi: "häiritä", ru: "мешать, беспокоить" },
+  { k: 5, fi: "imuroida", ru: "пылесосить" },
+  { k: 5, fi: "itkeä", ru: "плакать" },
+  { k: 5, fi: "juhlia", ru: "праздновать" },
+  { k: 5, fi: "juosta", ru: "бегать, бежать" },
+  { k: 5, fi: "keskustella", ru: "разговаривать, беседовать" },
+  { k: 5, fi: "kirjoittaa", ru: "писать, написать" },
+  { k: 5, fi: "korjata", ru: "ремонтировать, чинить" },
+  { k: 5, fi: "laulaa", ru: "петь" },
+  { k: 5, fi: "lentää", ru: "летать, лететь" },
+  { k: 5, fi: "luistella", ru: "кататься на коньках" },
+  { k: 5, fi: "lähteä", ru: "отправляться, уходить" },
+  { k: 5, fi: "matkustaa", ru: "путешествовать" },
+  { k: 5, fi: "myydä", ru: "продавать" },
+  { k: 5, fi: "nousta", ru: "вставать, подниматься" },
+  { k: 5, fi: "opiskella", ru: "учиться" },
+  { k: 5, fi: "pestä", ru: "мыть" },
+  { k: 5, fi: "piirtää", ru: "рисовать" },
+  { k: 5, fi: "polttaa tupakkaa", ru: "курить" },
+  { k: 5, fi: "pyöräillä", ru: "кататься на велосипеде" },
+  { k: 5, fi: "saunoa", ru: "ходить в сауну" },
+  { k: 5, fi: "seisoa", ru: "стоять" },
+  { k: 5, fi: "siivota", ru: "убирать, чистить" },
+  { k: 5, fi: "tanssia", ru: "танцевать" },
+  { k: 5, fi: "tilata", ru: "заказывать" },
+  { k: 5, fi: "tiskata", ru: "мыть посуду" },
+  { k: 5, fi: "Mitä kello on?", ru: "Сколько времени?" },
+  { k: 5, fi: "yli", ru: "после (в обозначении времени)" },
+  { k: 5, fi: "vaille", ru: "без (в обозначении времени)" },
+  { k: 5, fi: "sekunti", ru: "секунда" },
+  { k: 5, fi: "minuutti", ru: "минута" },
+  { k: 5, fi: "vartti", ru: "четверть часа" },
+  { k: 5, fi: "Mihin aikaan?", ru: "В какое время? Во сколько?" },
+  { k: 5, fi: "pöytä", ru: "стол" },
+  { k: 5, fi: "Nukuitko hyvin?", ru: "Ты хорошо спал(-а)?" },
+  { k: 5, fi: "mennä ostoksille", ru: "отправиться за покупками" },
+  { k: 5, fi: "sopia", ru: "быть подходящим" },
+  { k: 5, fi: "esimerkiksi", ru: "например" },
+  { k: 5, fi: "suoraan", ru: "прямо" },
+  { k: 5, fi: "ehtiä", ru: "успеть, успевать" },
+  { k: 5, fi: "nähdä", ru: "видеть, увидеть" },
+  { k: 5, fi: "mennä kahville", ru: "пойти выпить кофе" },
+  { k: 5, fi: "mennä elokuviin", ru: "пойти в кино" },
+  { k: 5, fi: "mennä lenkille", ru: "пойти на пробежку" },
+  { k: 5, fi: "mennä kuntosalille", ru: "пойти в тренажерный зал" },
+  { k: 5, fi: "Se sopii.", ru: "Подойдет / подходит." },
+  { k: 5, fi: "Ei, se ei sovi.", ru: "Нет, это не подходит." },
+    // KAPPALE 6
+  { k: 6, fi: "asuntoilmoitus", ru: "объявление об аренде квартиры" },
+  { k: 6, fi: "vuokra", ru: "аренда" },
+  { k: 6, fi: "neliömetri", ru: "квадратный метр" },
+  { k: 6, fi: "vesimaksu", ru: "плата за воду" },
+  { k: 6, fi: "hyväkuntoinen", ru: "в хорошем состоянии" },
+  { k: 6, fi: "huonokuntoinen", ru: "в плохом состоянии" },
+  { k: 6, fi: "kaksio", ru: "двухкомнатная квартира" },
+  { k: 6, fi: "kolmio", ru: "трехкомнатная квартира" },
+  { k: 6, fi: "yksiö", ru: "однокомнатная квартира" },
+  { k: 6, fi: "kerrostalo", ru: "многоквартирный дом" },
+  { k: 6, fi: "rivitalo", ru: "таунхаус" },
+  { k: 6, fi: "omakotitalo", ru: "собственный дом, коттедж" },
+  { k: 6, fi: "sijainti", ru: "расположение" },
+  { k: 6, fi: "viihtyisä", ru: "уютный, комфортный, приятный" },
+  { k: 6, fi: "kodikas", ru: "уютный" },
+  { k: 6, fi: "alue", ru: "район, территория" },
+  { k: 6, fi: "hissi", ru: "лифт" },
+  { k: 6, fi: "parveke", ru: "балкон" },
+  { k: 6, fi: "tila", ru: "место, пространство" },
+  { k: 6, fi: "sauna", ru: "сауна" },
+  { k: 6, fi: "pesutupa", ru: "прачечная" },
+  { k: 6, fi: "kellari", ru: "подвал" },
+  { k: 6, fi: "parkkipaikka", ru: "парковка, автостоянка" },
+  { k: 6, fi: "vuokratakuu", ru: "залог (при аренде)" },
+  { k: 6, fi: "vuokranantaja", ru: "арендодатель, хозяин" },
+  { k: 6, fi: "vuokralainen", ru: "арендатор, съемщик" },
+  { k: 6, fi: "vuokrasopimus", ru: "договор аренды" },
+  { k: 6, fi: "odottaa", ru: "ждать" },
+  { k: 6, fi: "juna", ru: "поезд" },
+  { k: 6, fi: "keskusta", ru: "центр" },
+  { k: 6, fi: "näyttö", ru: "осмотр, демонстрация (квартиры)" },
+  { k: 6, fi: "muutto", ru: "переезд" },
+  { k: 6, fi: "lounas", ru: "обед" },
+  { k: 6, fi: "ulos", ru: "наружу, снаружи, на улице" },
+  { k: 6, fi: "sisään", ru: "внутрь" },
+  { k: 6, fi: "ylös", ru: "наверх" },
+  { k: 6, fi: "alas", ru: "вниз" },
+  { k: 6, fi: "auki", ru: "открытый" },
+  { k: 6, fi: "kiinni", ru: "закрытый" },
+  { k: 6, fi: "ikkuna", ru: "окно" },
+  { k: 6, fi: "ovi", ru: "дверь" },
+  { k: 6, fi: "piha", ru: "двор" },
+  { k: 6, fi: "pakettiauto", ru: "фургон" },
+  { k: 6, fi: "nostaa", ru: "поднимать, снимать, вынимать" },
+  { k: 6, fi: "laatikko", ru: "ящик, коробка" },
+  { k: 6, fi: "katu", ru: "улица" },
+  { k: 6, fi: "nainen", ru: "женщина" },
+  { k: 6, fi: "kantaa", ru: "нести, носить" },
+  { k: 6, fi: "naapuri", ru: "сосед" },
+  { k: 6, fi: "apu", ru: "помощь" },
+  { k: 6, fi: "viedä", ru: "уносить, вести" },
+  { k: 6, fi: "silti", ru: "но, все-таки, все же" },
+  { k: 6, fi: "korkea", ru: "высокий" },
+  { k: 6, fi: "matala", ru: "низкий" },
+  { k: 6, fi: "leveä", ru: "широкий" },
+  { k: 6, fi: "kapea", ru: "узкий" },
+  { k: 6, fi: "pehmeä", ru: "мягкий" },
+  { k: 6, fi: "kova", ru: "твердый" },
+  { k: 6, fi: "siisti", ru: "опрятный, чистый" },
+  { k: 6, fi: "sotkuinen", ru: "неопрятный, грязный, неряшливый" },
+  { k: 6, fi: "likainen", ru: "грязный" },
+  { k: 6, fi: "puhdas", ru: "чистый" },
+  { k: 6, fi: "vintti", ru: "чердак, мансарда" },
+  { k: 6, fi: "työhuone", ru: "кабинет" },
+  { k: 6, fi: "makuuhuone", ru: "спальня" },
+  { k: 6, fi: "lastenhuone", ru: "детская" },
+  { k: 6, fi: "olohuone", ru: "гостиная" },
+  { k: 6, fi: "vessa", ru: "туалет" },
+  { k: 6, fi: "kylpyhuone", ru: "ванная" },
+  { k: 6, fi: "eteinen", ru: "прихожая" },
+  { k: 6, fi: "lattia", ru: "пол" },
+  { k: 6, fi: "katto", ru: "крыша, потолок" },
+  { k: 6, fi: "seinä", ru: "стена" },
+  { k: 6, fi: "portaat", ru: "лестница" },
+  { k: 6, fi: "tuoli", ru: "стул" },
+  { k: 6, fi: "astianpesukone", ru: "посудомоечная машина" },
+  { k: 6, fi: "jääkaappi", ru: "холодильник" },
+  { k: 6, fi: "pakastin", ru: "морозильная камера" },
+  { k: 6, fi: "hella", ru: "плита" },
+  { k: 6, fi: "uuni", ru: "духовой шкаф" },
+  { k: 6, fi: "mikroaaltouuni", ru: "микроволновая печь" },
+  { k: 6, fi: "kahvinkeitin", ru: "кофеварка" },
+  { k: 6, fi: "vedenkeitin", ru: "электрический чайник" },
+  { k: 6, fi: "leivänpaahdin", ru: "тостер" },
+  { k: 6, fi: "sohva", ru: "диван" },
+  { k: 6, fi: "nojatuoli", ru: "кресло" },
+  { k: 6, fi: "televisio", ru: "телевизор" },
+  { k: 6, fi: "kaukosäädin", ru: "пульт дистанционного управления" },
+  { k: 6, fi: "taulu", ru: "картина" },
+  { k: 6, fi: "kirjahylly", ru: "книжная полка" },
+  { k: 6, fi: "tietokone", ru: "компьютер" },
+  { k: 6, fi: "verhot", ru: "занавески, шторы" },
+  { k: 6, fi: "sänky", ru: "кровать" },
+  { k: 6, fi: "yöpöytä", ru: "тумбочка" },
+  { k: 6, fi: "kaappi", ru: "шкаф" },
+  { k: 6, fi: "lamppu", ru: "лампа" },
+  { k: 6, fi: "suihku", ru: "душ" },
+  { k: 6, fi: "kylpyamme", ru: "ванна" },
+  { k: 6, fi: "pesuallas", ru: "раковина" },
+  { k: 6, fi: "peili", ru: "зеркало" },
+  { k: 6, fi: "pesukone", ru: "стиральная машина" },
+  { k: 6, fi: "naulakko", ru: "вешалка" },
+  { k: 6, fi: "matto", ru: "ковер" },
+  { k: 6, fi: "asunto", ru: "квартира" },
+  { k: 6, fi: "asukas", ru: "жилец, житель" },
+  { k: 6, fi: "autotalli", ru: "гараж" },
+  { k: 6, fi: "varata", ru: "забронировать" },
+  { k: 6, fi: "varattu", ru: "занято, забронировано" },
+  { k: 6, fi: "posti", ru: "почта" },
+    // KAPPALE 7
+  { k: 7, fi: "käydä kylässä", ru: "навещать, ходить в гости" },
+  { k: 7, fi: "pitkästä aikaa", ru: "давно не виделись, после долгой разлуки" },
+  { k: 7, fi: "tuliainen", ru: "подарок, гостинец" },
+  { k: 7, fi: "tuore", ru: "свежий" },
+  { k: 7, fi: "pulla", ru: "булочка" },
+  { k: 7, fi: "mielellämme", ru: "с удовольствием" },
+  { k: 7, fi: "matka", ru: "поездка, путешествие" },
+  { k: 7, fi: "melkein", ru: "почти" },
+  { k: 7, fi: "olla myöhässä", ru: "опоздать, опаздывать" },
+  { k: 7, fi: "aikoa", ru: "собираться, намереваться" },
+  { k: 7, fi: "näyttää", ru: "показать" },
+  { k: 7, fi: "kaikki", ru: "все" },
+  { k: 7, fi: "tärkeä", ru: "важный" },
+  { k: 7, fi: "ensimmäinen", ru: "первый" },
+  { k: 7, fi: "ainakin", ru: "хотя бы, по крайней мере" },
+  { k: 7, fi: "kauppahalli", ru: "крытый рынок" },
+  { k: 7, fi: "näkötorni", ru: "смотровая башня" },
+  { k: 7, fi: "sieltä", ru: "оттуда" },
+  { k: 7, fi: "upea", ru: "шикарный, роскошный" },
+  { k: 7, fi: "näköala", ru: "вид" },
+  { k: 7, fi: "kahvila", ru: "кафе" },
+  { k: 7, fi: "herkullinen", ru: "вкусный" },
+  { k: 7, fi: "munkki", ru: "пончик" },
+  { k: 7, fi: "jos", ru: "если" },
+  { k: 7, fi: "jaksaa", ru: "мочь, быть в состоянии" },
+  { k: 7, fi: "huvipuisto", ru: "парк аттракционов" },
+  { k: 7, fi: "maistaa", ru: "пробовать, попробовать" },
+  { k: 7, fi: "erikoisuus", ru: "особенность, диковинка, фирменное блюдо" },
+  { k: 7, fi: "muuten", ru: "кстати" },
+  { k: 7, fi: "yöpyä", ru: "ночевать" },
+  { k: 7, fi: "hotelli", ru: "отель, гостиница" },
+  { k: 7, fi: "tarjous", ru: "предложение, расценка" },
+  { k: 7, fi: "mökki", ru: "дача" },
+  { k: 7, fi: "saari", ru: "остров" },
+  { k: 7, fi: "sinne", ru: "туда" },
+  { k: 7, fi: "vene", ru: "лодка" },
+  { k: 7, fi: "tykätä", ru: "любить" },
+  { k: 7, fi: "järvi", ru: "озеро" },
+  { k: 7, fi: "tavata", ru: "встречать, встречаться" },
+  { k: 7, fi: "kirkko", ru: "церковь" },
+  { k: 7, fi: "linna", ru: "замок" },
+  { k: 7, fi: "museo", ru: "музей" },
+  { k: 7, fi: "kirjasto", ru: "библиотека" },
+  { k: 7, fi: "tori", ru: "площадь, рынок" },
+  { k: 7, fi: "kauppakeskus", ru: "торговый центр" },
+  { k: 7, fi: "tavaratalo", ru: "универмаг" },
+  { k: 7, fi: "uimaranta", ru: "пляж" },
+  { k: 7, fi: "stadion", ru: "стадион" },
+  { k: 7, fi: "eläintarha", ru: "зоопарк" },
+  { k: 7, fi: "teatteri", ru: "театр" },
+  { k: 7, fi: "elokuvateatteri", ru: "кинотеатр" },
+  { k: 7, fi: "ooppera", ru: "опера" },
+  { k: 7, fi: "ravintola", ru: "ресторан" },
+  { k: 7, fi: "baari", ru: "бар" },
+  { k: 7, fi: "sairaala", ru: "больница" },
+  { k: 7, fi: "terveysasema", ru: "поликлиника" },
+  { k: 7, fi: "yliopisto", ru: "университет" },
+  { k: 7, fi: "leikkipuisto", ru: "детская площадка" },
+  { k: 7, fi: "linja-autoasema", ru: "автовокзал" },
+  { k: 7, fi: "rautatieasema", ru: "железнодорожный вокзал" },
+  { k: 7, fi: "metroasema", ru: "станция метро" },
+  { k: 7, fi: "lentoasema", ru: "аэропорт" },
+  { k: 7, fi: "satama", ru: "порт" },
+  { k: 7, fi: "pysäköinti", ru: "стоянка" },
+  { k: 7, fi: "matkailu", ru: "туризм" },
+  { k: 7, fi: "lippu", ru: "билет" },
+  { k: 7, fi: "pääsymaksu", ru: "входная плата" },
+  { k: 7, fi: "ilmainen", ru: "бесплатный" },
+  { k: 7, fi: "aukioloajat", ru: "время работы" },
+  { k: 7, fi: "avoinna", ru: "открыто" },
+  { k: 7, fi: "suljettu", ru: "закрыто" },
+  { k: 7, fi: "kulkuväline", ru: "вид транспорта, транспорт" },
+  { k: 7, fi: "taksi", ru: "такси" },
+  { k: 7, fi: "rekka-auto", ru: "грузовик" },
+  { k: 7, fi: "moottoripyörä", ru: "мотоцикл" },
+  { k: 7, fi: "raitiovaunu", ru: "трамвай" },
+  { k: 7, fi: "helikopteri", ru: "вертолет" },
+  { k: 7, fi: "lentokone", ru: "самолет" },
+  { k: 7, fi: "laiva", ru: "корабль" },
+  { k: 7, fi: "saapua", ru: "прибыть, прибывать" },
+  { k: 7, fi: "vastaanotto", ru: "стойка регистрации" },
+  { k: 7, fi: "varaus", ru: "бронирование" },
+  { k: 7, fi: "tietysti", ru: "конечно" },
+  { k: 7, fi: "yhteensä", ru: "всего" },
+  { k: 7, fi: "avainkortti", ru: "карточка-ключ" },
+  { k: 7, fi: "aamiainen", ru: "завтрак" },
+  { k: 7, fi: "täytyy", ru: "необходимо" },
+  { k: 7, fi: "luovuttaa", ru: "сдавать, передавать" },
+  { k: 7, fi: "lisävuode", ru: "дополнительная кровать" },
+  { k: 7, fi: "vahvistus", ru: "подтверждение" },
+  { k: 7, fi: "viipyä", ru: "оставаться, задерживаться" },
+    // KAPPALE 8
+  { k: 8, fi: "onni", ru: "счастье" },
+  { k: 8, fi: "tupaantuliaiset", ru: "новоселье" },
+  { k: 8, fi: "ostoslista", ru: "список покупок" },
+  { k: 8, fi: "lihapulla", ru: "фрикаделька" },
+  { k: 8, fi: "leipoa", ru: "печь, испечь" },
+  { k: 8, fi: "ihana", ru: "прекрасный" },
+  { k: 8, fi: "juotava", ru: "напитки" },
+  { k: 8, fi: "vieras", ru: "гость" },
+  { k: 8, fi: "avara", ru: "просторный, обширный" },
+  { k: 8, fi: "aina", ru: "всегда" },
+  { k: 8, fi: "kotitehtävä", ru: "домашняя работа, домашнее задание" },
+  { k: 8, fi: "läppäri", ru: "ноутбук" },
+  { k: 8, fi: "salaatti", ru: "салат" },
+  { k: 8, fi: "valkosipuli", ru: "чеснок" },
+  { k: 8, fi: "chili", ru: "перец чили" },
+  { k: 8, fi: "öljy", ru: "масло растительное" },
+  { k: 8, fi: "siksi", ru: "поэтому" },
+  { k: 8, fi: "maistua", ru: "иметь вкус" },
+  { k: 8, fi: "tulinen", ru: "жгучий, острый" },
+  { k: 8, fi: "kai", ru: "наверное, пожалуй" },
+  { k: 8, fi: "liian", ru: "слишком" },
+  { k: 8, fi: "juuri", ru: "как раз, в самый раз" },
+  { k: 8, fi: "sopiva", ru: "подходящий" },
+  { k: 8, fi: "toivottavasti", ru: "будем надеяться, надеюсь" },
+  { k: 8, fi: "kakku", ru: "торт, кекс" },
+  { k: 8, fi: "pasta", ru: "паста, макароны" },
+  { k: 8, fi: "kana", ru: "курица, курятина" },
+  { k: 8, fi: "maissi", ru: "кукуруза" },
+  { k: 8, fi: "oliivi", ru: "оливка, маслина" },
+  { k: 8, fi: "jauho", ru: "мука" },
+  { k: 8, fi: "sokeri", ru: "сахар" },
+  { k: 8, fi: "sitruuna", ru: "лимон" },
+  { k: 8, fi: "luomu", ru: "натуральный" },
+  { k: 8, fi: "muna", ru: "яйцо" },
+  { k: 8, fi: "voi", ru: "масло сливочное" },
+  { k: 8, fi: "olut", ru: "пиво" },
+  { k: 8, fi: "vissy", ru: "содовая, газировка" },
+  { k: 8, fi: "juhla", ru: "праздник" },
+  { k: 8, fi: "toivotus", ru: "пожелание" },
+  { k: 8, fi: "syntymäpäivä", ru: "день рождения" },
+  { k: 8, fi: "Paljon onnea!", ru: "Поздравляю! / Всего самого лучшего!" },
+  { k: 8, fi: "nimipäivä", ru: "именины" },
+  { k: 8, fi: "ristiäiset", ru: "крестины" },
+  { k: 8, fi: "häät", ru: "свадьба" },
+  { k: 8, fi: "hautajaiset", ru: "похороны" },
+  { k: 8, fi: "valmistujaiset", ru: "выпускной" },
+  { k: 8, fi: "ananas", ru: "ананас" },
+  { k: 8, fi: "appelsiini", ru: "апельсин" },
+  { k: 8, fi: "banaani", ru: "банан" },
+  { k: 8, fi: "hedelmä", ru: "фрукт" },
+  { k: 8, fi: "luumu", ru: "слива" },
+  { k: 8, fi: "meloni", ru: "дыня" },
+  { k: 8, fi: "omena", ru: "яблоко" },
+  { k: 8, fi: "persikka", ru: "персик" },
+  { k: 8, fi: "päärynä", ru: "груша" },
+  { k: 8, fi: "viinirypäle", ru: "виноград" },
+  { k: 8, fi: "herne", ru: "горох" },
+  { k: 8, fi: "kaali", ru: "капуста" },
+  { k: 8, fi: "kesäkurpitsa", ru: "кабачок" },
+  { k: 8, fi: "kukkakaali", ru: "цветная капуста" },
+  { k: 8, fi: "kurkku", ru: "огурец" },
+  { k: 8, fi: "munakoiso", ru: "баклажан" },
+  { k: 8, fi: "paprika", ru: "паприка" },
+  { k: 8, fi: "papu", ru: "фасоль, боб" },
+  { k: 8, fi: "peruna", ru: "картофель" },
+  { k: 8, fi: "porkkana", ru: "морковь" },
+  { k: 8, fi: "sieni", ru: "гриб" },
+  { k: 8, fi: "sipuli", ru: "лук" },
+  { k: 8, fi: "tomaatti", ru: "помидор" },
+  { k: 8, fi: "vihannes", ru: "овощ" },
+  { k: 8, fi: "kirsikka", ru: "вишня" },
+  { k: 8, fi: "lakka", ru: "морошка" },
+  { k: 8, fi: "marja", ru: "ягода" },
+  { k: 8, fi: "mustikka", ru: "черника" },
+  { k: 8, fi: "puolukka", ru: "брусника" },
+  { k: 8, fi: "vadelma", ru: "малина" },
+  { k: 8, fi: "viinimarja", ru: "смородина" },
+  { k: 8, fi: "kala", ru: "рыба" },
+  { k: 8, fi: "katkarapu", ru: "креветка" },
+  { k: 8, fi: "liha", ru: "мясо" },
+  { k: 8, fi: "lohi", ru: "лосось, семга" },
+  { k: 8, fi: "makkara", ru: "колбаса" },
+  { k: 8, fi: "nakki", ru: "сосиска" },
+  { k: 8, fi: "naudanliha", ru: "говядина" },
+  { k: 8, fi: "porsaanliha", ru: "свинина" },
+  { k: 8, fi: "hampurilainen", ru: "гамбургер" },
+  { k: 8, fi: "kastike", ru: "соус" },
+  { k: 8, fi: "keitto", ru: "суп" },
+  { k: 8, fi: "pihvi", ru: "стейк, бифштекс" },
+  { k: 8, fi: "pizza", ru: "пицца" },
+  { k: 8, fi: "riisi", ru: "рис" },
+  { k: 8, fi: "ruoka", ru: "еда, пища" },
+  { k: 8, fi: "jälkiruoka", ru: "десерт" },
+  { k: 8, fi: "karkki", ru: "конфета, леденец, сладость" },
+  { k: 8, fi: "keksi", ru: "печенье, кекс" },
+  { k: 8, fi: "korvapuusti", ru: "плюшка с корицей" },
+  { k: 8, fi: "piirakka", ru: "пирог" },
+  { k: 8, fi: "etikka", ru: "уксус" },
+  { k: 8, fi: "ketsuppi", ru: "кетчуп" },
+  { k: 8, fi: "mauste", ru: "приправа, специя" },
+  { k: 8, fi: "pippuri", ru: "перец" },
+  { k: 8, fi: "sinappi", ru: "горчица" },
+  { k: 8, fi: "soija", ru: "соевый соус" },
+  { k: 8, fi: "suola", ru: "соль" },
+  { k: 8, fi: "astia", ru: "посуда" },
+  { k: 8, fi: "haarukka", ru: "вилка" },
+  { k: 8, fi: "kannu", ru: "кувшин, графин" },
+  { k: 8, fi: "kattila", ru: "кастрюля" },
+  { k: 8, fi: "kulho", ru: "миска" },
+  { k: 8, fi: "kuppi", ru: "чашка, кружка" },
+  { k: 8, fi: "lasi", ru: "стакан" },
+  { k: 8, fi: "lautanen", ru: "тарелка" },
+  { k: 8, fi: "lautasliina", ru: "салфетка" },
+  { k: 8, fi: "lusikka", ru: "ложка" },
+  { k: 8, fi: "paistinpannu", ru: "сковорода" },
+  { k: 8, fi: "pullo", ru: "бутылка" },
+  { k: 8, fi: "tarjotin", ru: "поднос" },
+  { k: 8, fi: "veitsi", ru: "нож" },
+  { k: 8, fi: "juoma", ru: "напиток" },
+  { k: 8, fi: "kaakao", ru: "какао" },
+  { k: 8, fi: "limu", ru: "лимонад" },
+  { k: 8, fi: "maito", ru: "молоко" },
+  { k: 8, fi: "mehu", ru: "сок" },
+  { k: 8, fi: "piimä", ru: "простокваша" },
+  { k: 8, fi: "siideri", ru: "сидр" },
+  { k: 8, fi: "tee", ru: "чай" },
+  { k: 8, fi: "vesi", ru: "вода" },
+  { k: 8, fi: "viini", ru: "вино" },
+  { k: 8, fi: "hillo", ru: "варенье, джем" },
+  { k: 8, fi: "hunaja", ru: "мед" },
+  { k: 8, fi: "jogurtti", ru: "йогурт" },
+  { k: 8, fi: "juusto", ru: "сыр" },
+  { k: 8, fi: "kinkku", ru: "ветчина" },
+  { k: 8, fi: "puuro", ru: "каша" },
+  { k: 8, fi: "sämpylä", ru: "булочка" },
+  { k: 8, fi: "ateria", ru: "еда, трапеза, прием пищи" },
+  { k: 8, fi: "välipala", ru: "перекус, легкая закуска" },
+  { k: 8, fi: "päivällinen", ru: "ужин" },
+  { k: 8, fi: "iltapala", ru: "вечерний перекус" },
+  { k: 8, fi: "paha", ru: "плохой, невкусный" },
+  { k: 8, fi: "makea", ru: "сладкий" },
+  { k: 8, fi: "hapan", ru: "кислый" },
+  { k: 8, fi: "kypsä", ru: "спелый, зрелый, прожаренный" },
+  { k: 8, fi: "raaka", ru: "сырой, незрелый" },
+  { k: 8, fi: "suolainen", ru: "соленый" },
+  { k: 8, fi: "suolaton", ru: "несоленый, пресный" },
+  { k: 8, fi: "rasvainen", ru: "жирный" },
+  { k: 8, fi: "rasvaton", ru: "обезжиренный" },
+  { k: 8, fi: "mieto", ru: "слабый, умеренный" },
+  { k: 8, fi: "terveellinen", ru: "здоровый, полезный" },
+  { k: 8, fi: "epäterveellinen", ru: "вредный, нездоровый" },
+  { k: 8, fi: "edullinen", ru: "выгодный, недорогой" },
+  { k: 8, fi: "löytää", ru: "найти, находить" },
+  { k: 8, fi: "suunta", ru: "направление" },
+  { k: 8, fi: "kääntyä", ru: "поворачивать, сворачивать" },
+  { k: 8, fi: "risteys", ru: "перекресток" },
+  { k: 8, fi: "oikealle", ru: "направо" },
+  { k: 8, fi: "vasemmalle", ru: "налево" },
+  { k: 8, fi: "jatkaa", ru: "продолжить, продолжать" },
+  { k: 8, fi: "eteenpäin", ru: "вперед" },
+  { k: 8, fi: "lähellä", ru: "рядом, близко" },
+  { k: 8, fi: "kaukana", ru: "далеко" },
+  { k: 8, fi: "liikennevalot", ru: "светофор" },
+  { k: 8, fi: "liikenneympyrä", ru: "кольцевая развязка" },
+  { k: 8, fi: "suojatie", ru: "пешеходный переход" },
+  { k: 8, fi: "edessä", ru: "перед" },
+  { k: 8, fi: "takana", ru: "за, сзади" },
+  { k: 8, fi: "vieressä", ru: "рядом" },
+  { k: 8, fi: "välissä", ru: "между" },
+  { k: 8, fi: "keskellä", ru: "в центре, посередине" },
+  { k: 8, fi: "ympärillä", ru: "вокруг" },
+  { k: 8, fi: "päällä", ru: "на, над" },
+  { k: 8, fi: "alla", ru: "под, снизу" },
+    // KAPPALE 9
+  { k: 9, fi: "työpäivä", ru: "рабочий день" },
+  { k: 9, fi: "hermostunut", ru: "нервный, взволнованный" },
+  { k: 9, fi: "pomo", ru: "начальник, босс" },
+  { k: 9, fi: "yritys", ru: "предприятие, компания" },
+  { k: 9, fi: "ongelma", ru: "проблема" },
+  { k: 9, fi: "pääovi", ru: "главный вход" },
+  { k: 9, fi: "kulkukortti", ru: "пропуск" },
+  { k: 9, fi: "työpiste", ru: "рабочее место" },
+  { k: 9, fi: "laittaa", ru: "положить, поставить" },
+  { k: 9, fi: "tavara", ru: "вещь, вещи" },
+  { k: 9, fi: "avain", ru: "ключ" },
+  { k: 9, fi: "koodilukko", ru: "кодовый замок" },
+  { k: 9, fi: "esitellä", ru: "представлять, показывать, знакомить" },
+  { k: 9, fi: "tiimi", ru: "команда" },
+  { k: 9, fi: "työntekijä", ru: "работник, сотрудник" },
+  { k: 9, fi: "henkilö", ru: "человек, лицо" },
+  { k: 9, fi: "kuulua", ru: "относиться, принадлежать" },
+  { k: 9, fi: "paitsi", ru: "кроме" },
+  { k: 9, fi: "palaveri", ru: "встреча, собрание" },
+  { k: 9, fi: "kokous", ru: "собрание" },
+  { k: 9, fi: "projekti", ru: "проект" },
+  { k: 9, fi: "käyttäjätunnus", ru: "логин, имя пользователя" },
+  { k: 9, fi: "salasana", ru: "пароль" },
+  { k: 9, fi: "käytävä", ru: "коридор" },
+  { k: 9, fi: "neuvotteluhuone", ru: "переговорная, конференц-зал" },
+  { k: 9, fi: "kahviautomaatti", ru: "кофейный автомат" },
+  { k: 9, fi: "eväät", ru: "еда, принесенная с собой" },
+  { k: 9, fi: "hakea", ru: "забрать" },
+  { k: 9, fi: "nopeasti", ru: "быстро" },
+  { k: 9, fi: "neuvottelu", ru: "переговоры" },
+  { k: 9, fi: "neuvotella", ru: "вести переговоры" },
+  { k: 9, fi: "hiiri", ru: "компьютерная мышь" },
+  { k: 9, fi: "sähköposti", ru: "электронная почта" },
+  { k: 9, fi: "tulostin", ru: "принтер" },
+  { k: 9, fi: "tulostaa", ru: "печатать на принтере" },
+  { k: 9, fi: "kopiokone", ru: "копировальный аппарат" },
+  { k: 9, fi: "kopioida", ru: "копировать" },
+  { k: 9, fi: "skannata", ru: "сканировать" },
+  { k: 9, fi: "kännykkä", ru: "мобильный телефон" },
+  { k: 9, fi: "älypuhelin", ru: "смартфон" },
+  { k: 9, fi: "työaika", ru: "рабочее время" },
+  { k: 9, fi: "työvuoro", ru: "рабочая смена" },
+  { k: 9, fi: "ylityö", ru: "сверхурочная работа" },
+  { k: 9, fi: "etätyö", ru: "дистанционная работа" },
+  { k: 9, fi: "osa-aikatyö", ru: "работа на неполный рабочий день" },
+  { k: 9, fi: "loma", ru: "отпуск" },
+  { k: 9, fi: "työsopimus", ru: "трудовой договор" },
+  { k: 9, fi: "palkka", ru: "зарплата" },
+  { k: 9, fi: "verokortti", ru: "налоговая карта" },
+  { k: 9, fi: "sairausloma", ru: "отпуск по болезни" },
+  { k: 9, fi: "työnantaja", ru: "работодатель" },
+  { k: 9, fi: "esimies", ru: "руководитель, начальник" },
+  { k: 9, fi: "sopimus", ru: "договор" },
+  { k: 9, fi: "aikataulu", ru: "график, расписание" },
+  { k: 9, fi: "kiire", ru: "спешка" },
+  { k: 9, fi: "stressi", ru: "стресс" },
+  { k: 9, fi: "lounastauko", ru: "обеденный перерыв" },
+  { k: 9, fi: "kahvitauko", ru: "перерыв на кофе" },
+  { k: 9, fi: "ruokala", ru: "столовая" },
+  { k: 9, fi: "siivooja", ru: "уборщик" },
+  { k: 9, fi: "lääkäri", ru: "врач" },
+  { k: 9, fi: "sairaanhoitaja", ru: "медсестра" },
+  { k: 9, fi: "hammaslääkäri", ru: "стоматолог" },
+  { k: 9, fi: "taksikuski", ru: "водитель такси" },
+  { k: 9, fi: "automekaanikko", ru: "автомеханик" },
+  { k: 9, fi: "maanviljelijä", ru: "фермер" },
+  { k: 9, fi: "laulaja", ru: "певец" },
+  { k: 9, fi: "kirjailija", ru: "писатель" },
+  { k: 9, fi: "näyttelijä", ru: "артист" },
+  { k: 9, fi: "urheilija", ru: "спортсмен" },
+  { k: 9, fi: "poliisi", ru: "полицейский" },
+  { k: 9, fi: "palomies", ru: "пожарный" },
+  { k: 9, fi: "pappi", ru: "священник" },
+  { k: 9, fi: "yrittäjä", ru: "предприниматель" },
+  { k: 9, fi: "arkkitehti", ru: "архитектор" },
+  { k: 9, fi: "insinööri", ru: "инженер" },
+  { k: 9, fi: "rakennusmies", ru: "строитель" },
+  { k: 9, fi: "putkimies", ru: "сантехник, водопроводчик" },
+  { k: 9, fi: "sähkömies", ru: "электрик, электромонтер" },
+  { k: 9, fi: "maalari", ru: "маляр" },
+  { k: 9, fi: "postinjakaja", ru: "почтальон" },
+  { k: 9, fi: "vartija", ru: "охранник, сторож" },
+  { k: 9, fi: "toimitusjohtaja", ru: "директор, руководитель" },
+  { k: 9, fi: "sihteeri", ru: "секретарь, ассистент" },
+  { k: 9, fi: "kirjanpitäjä", ru: "бухгалтер" },
+  { k: 9, fi: "toimittaja", ru: "журналист" },
+  { k: 9, fi: "valokuvaaja", ru: "фотограф" },
+  { k: 9, fi: "kampaaja", ru: "парикмахер (женский)" },
+  { k: 9, fi: "parturi", ru: "парикмахер (мужской)" },
+  { k: 9, fi: "kosmetologi", ru: "косметолог" },
+  { k: 9, fi: "tarjoilija", ru: "официант" },
+  { k: 9, fi: "lastenhoitaja", ru: "няня" },
+  { k: 9, fi: "tutkija", ru: "исследователь" },
+  { k: 9, fi: "kotiäiti", ru: "домохозяйка" },
+  { k: 9, fi: "ompelija", ru: "швея" },
+  { k: 9, fi: "tulkki", ru: "переводчик (устный)" },
+  { k: 9, fi: "poliitikko", ru: "политик" },
+  { k: 9, fi: "annos", ru: "порция, блюдо" },
+  { k: 9, fi: "kurpitsa", ru: "тыква" },
+  { k: 9, fi: "savulohi", ru: "копченый лосось" },
+  { k: 9, fi: "ruokalista", ru: "меню" },
+  { k: 9, fi: "alkuruoka", ru: "закуска, аппетайзер" },
+  { k: 9, fi: "pääruoka", ru: "основное блюдо" },
+  { k: 9, fi: "juomaraha", ru: "чаевые" }
+
+
+
+
+
+
+
+
+];
+</script>
+
+<script>
+const $ = id => document.getElementById(id);
+const STORAGE_KEY = 'sm1_learned_v1', MUTE_KEY = 'sm1_muted_v1', THEME_KEY = 'sm1_theme_v1';
+let isDark = false;
+
+const svg = (p, c = 'icon') => `<svg class="${c}" viewBox="0 0 24 24">${p}</svg>`;
+const ICONS = {
+  cards: svg('<rect x="3" y="5" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/>'),
+  quiz: svg('<polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>'),
+  type: svg('<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 16h10M6 8h.01M10 8h.01M14 8h.01M18 8h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01"/>'),
+  volOn: svg('<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>'),
+  volOff: svg('<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>'),
+  speak: svg('<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/>', 'icon-md'),
+  check: svg('<polyline points="20 6 9 17 4 12"/>'),
+  x: svg('<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>'),
+  trophy: svg('<circle cx="12" cy="8" r="6"/><path d="M8.21 13.89L7 23l5-3 5 3-1.21-9.12"/>', 'icon-lg')
+};
+
+let learnedWords = new Set(), isMuted = false, selectedLessons = new Set();
+let currentMode = 'flashcards', direction = 'fi-ru', roundLimit = 10;
+let pool = [], totalInRound = 0, learnedCount = 0, errorCount = 0, isFlipped = false;
+let sessionMistakes = new Map(), isSpeaking = false, currentAudio = null;
+
+
+
+function loadStorage() {
+  try {
+    learnedWords = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+    isMuted = localStorage.getItem(MUTE_KEY) === '1';
+    isDark = localStorage.getItem(THEME_KEY) === 'dark';
+  } catch (e) {}
+}
+
+function saveStorage() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([...learnedWords]));
+    localStorage.setItem(MUTE_KEY, isMuted ? '1' : '0');
+    localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+  } catch (e) {}
+}
+
+function applyTheme() {
+  document.body.classList.toggle('dark', isDark);
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.setAttribute('content', isDark ? '#090d16' : '#1e3c72');
+  const btn = $("themeBtn");
+  if (btn) btn.textContent = isDark ? 'Светлая тема' : 'Тёмная тема';
+}
+
+function toggleTheme() {
+  isDark = !isDark;
+  saveStorage();
+  applyTheme();
+}
+
+function clearProgress() {
+  if (!confirm('Сбросить прогресс выученных слов для выбранных тем?')) return;
+  dictionary.filter(w => selectedLessons.has(w.k)).forEach(w => learnedWords.delete(w.fi));
+  saveStorage();
+  resetSession();
+}
+function init() {
+  if (typeof dictionary === 'undefined' || !dictionary.length) {
+    $("gameArea").innerHTML = '<div class="word-box">Словарь не найден.</div>';
+    return;
+  }
+  loadStorage();
+  $("modesBar").innerHTML =
+    `<button class="tab-btn active" onclick="setMode('flashcards', this)">${ICONS.cards} Карточки</button>` +
+    `<button class="tab-btn" onclick="setMode('quiz', this)">${ICONS.quiz} Тест</button>` +
+    `<button class="tab-btn" onclick="setMode('typing', this)">${ICONS.type} Ввод</button>`;
+  updateMuteBtn();
+  const lessons = [...new Set(dictionary.map(w => w.k))].sort((a, b) => a - b);
+  selectedLessons.add(lessons.at(0));
+  renderChips(lessons);
+  resetSession();
+    loadStorage();
+  applyTheme();
+
+  setMode('flashcards', document.querySelector('.tab-btn'));
+}
+function toggleMute() { isMuted = !isMuted; saveStorage(); updateMuteBtn(); }
+function updateMuteBtn() {
+  const b = $("muteBtn");
+  b.innerHTML = isMuted ? `${ICONS.volOff} Звук` : `${ICONS.volOn} Звук`;
+  b.classList.toggle('muted', isMuted);
+}
+function renderChips(l) {
+  $("lessonsContainer").innerHTML = l.map(k =>
+    `<div class="chip ${selectedLessons.has(k) ? 'active' : ''}" onclick="toggleLesson(${k})">${k}</div>`
+  ).join('');
+}
+function toggleLesson(k) {
+  const l = [...new Set(dictionary.map(w => w.k))].sort((a, b) => a - b);
+  if (selectedLessons.has(k)) { if (selectedLessons.size > 1) selectedLessons.delete(k); }
+  else selectedLessons.add(k);
+  renderChips(l);
+  resetSession();
+}
+function selectAll(all) {
+  const l = [...new Set(dictionary.map(w => w.k))].sort((a, b) => a - b);
+  selectedLessons = all ? new Set(l) : new Set([l.at(0)]);
+  renderChips(l);
+  resetSession();
+}
+function toggleRoundSize() {
+  roundLimit = roundLimit === 10 ? 20 : roundLimit === 20 ? 0 : 10;
+  $("sizeBtn").textContent = roundLimit ? `${roundLimit} слов` : 'Все слова';
+  resetSession();
+}
+function toggleDirection() {
+  direction = direction === 'fi-ru' ? 'ru-fi' : 'fi-ru';
+  $("dirBtn").textContent = direction === 'fi-ru' ? 'Fi → Ru' : 'Ru → Fi';
+  resetSession();
+}
+function setMode(m, btn) {
+  currentMode = m;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const isCards = m === 'flashcards';
+  $("sizeBtn").disabled = isCards;
+  $("sizeBtn").style.opacity = isCards ? '0.45' : '1';
+  $("sizeBtn").style.cursor = isCards ? 'default' : 'pointer';
+  resetSession();
+}
+
+
+const TOPICS = [
+  ['понедельник','вторник','среда','четверг','пятница','суббота','воскресенье'],
+  ['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь','зима','весна','лето','осень'],
+  ['ноль','один','два','три','четыре','пять','шесть','семь','восемь','девять','десять'],
+  ['белый','черный','красный','синий','желтый','коричневый','серый','зеленый','оранжевый','розовый','фиолетовый','бежевый','голубой'],
+  ['мать','отец','сестра','брат','дочь','сын','бабушка','дедушка','жена','муж','тетя','дядя','ребенок','семья'],
+  ['кофе','чай','вода','молоко','сок','вино','пиво','хлеб','сыр','суп','мясо','рыба','яблоко','картофель','морковь','помидор','огурец']
+];
+function getCategory(item) {
+  const r = item.ru.toLowerCase();
+  for (let i = 0; i < TOPICS.length; i++) {
+    if (TOPICS[i].some(k => r.includes(k))) return 't' + i;
+  }
+  if (/(ть|ться)$/.test(r.split(/[,/]/).at(0).trim())) return 'verb';
+  if (item.fi.endsWith('nen')) return 'adj_nen';
+  return 'lesson_' + item.k;
+}
+function getSmartOptions(target) {
+  const cat = getCategory(target);
+  const normRu = s => s.toLowerCase().replace(/\([^)]*\)/g, '').split(/[,/]/).at(0).trim();
+  const targetRu = normRu(target.ru);
+
+  const others = dictionary.filter(x => x.fi !== target.fi && normRu(x.ru) !== targetRu);
+  const sameCat = others.filter(x => getCategory(x) === cat).sort(() => Math.random() - 0.5);
+  const diffCat = others.filter(x => getCategory(x) !== cat).sort(() => Math.random() - 0.5);
+
+  const picked = [];
+  const usedRu = new Set([targetRu]);
+
+  for (const item of [...sameCat.slice(0, 1), ...diffCat, ...sameCat.slice(1)]) {
+    const r = normRu(item.ru);
+    if (!usedRu.has(r)) {
+      picked.push(item);
+      usedRu.add(r);
+      if (picked.length === 3) break;
+    }
+  }
+  return [target, ...picked].sort(() => Math.random() - 0.5);
+}
+
+function resetSession(onlyM = false, all = false) {
+  if (onlyM && sessionMistakes.size > 0) {
+    pool = [...sessionMistakes.values()].sort(() => Math.random() - 0.5);
+  } else {
+    const inL = dictionary.filter(w => selectedLessons.has(w.k));
+    const un = all ? inL : inL.filter(w => !learnedWords.has(w.fi));
+    const sh = un.sort(() => Math.random() - 0.5);
+    const limit = currentMode === 'flashcards' ? 0 : roundLimit;
+    pool = limit ? sh.slice(0, limit) : sh;
+
+  }
+  totalInRound = pool.length; learnedCount = 0; errorCount = 0; sessionMistakes.clear(); isFlipped = false;
+  renderCard();
+}
+let iosAudioUnlocked = false;
+document.addEventListener('touchstart', () => {
+  if (!iosAudioUnlocked && 'speechSynthesis' in window) {
+    window.speechSynthesis.getVoices();
+    iosAudioUnlocked = true;
+  }
+}, { once: true });
+
+if ('speechSynthesis' in window) {
+  window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+}
+
+function speak(text, lang = 'fi', manual = false) {
+  if ((isMuted && !manual) || isSpeaking) return;
+  const btn = $("speakBtn");
+  let fallbackCalled = false;
+
+  const reset = () => {
+    isSpeaking = false;
+    if (btn) { btn.disabled = false; btn.innerHTML = ICONS.speak; }
+  };
+
+  isSpeaking = true;
+  if (btn) { btn.disabled = true; btn.innerHTML = ICONS.speak; }
+
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  if (currentAudio) {
+    currentAudio.onended = null;
+    currentAudio.onerror = null;
+    currentAudio.pause();
+    currentAudio = null;
+  }
+  if (!isIOS && 'speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+  }
+
+  const clean = text.replace(/\([^)]*\)/g, '').split('/').at(0).split(',').at(0).trim();
+  const locale = lang === 'ru' ? 'ru-RU' : 'fi-FI';
+
+  const runFallback = () => {
+    if (fallbackCalled) return;
+    fallbackCalled = true;
+    currentAudio = null;
+    if (!('speechSynthesis' in window)) { reset(); return; }
+
+    window.speechSynthesis.resume();
+    const u = new SpeechSynthesisUtterance(clean);
+    const voices = window.speechSynthesis.getVoices();
+    const langVoices = voices.filter(v => v.lang.toLowerCase().startsWith(lang));
+    const best = langVoices.find(v => /natural|online|satu|milena|enhanced|premium/i.test(v.name)) || langVoices.at(0);
+
+    if (best) {
+      u.voice = best;
+      u.lang = best.lang;
+    } else {
+      u.lang = locale;
+    }
+
+    u.rate = 0.92;
+    u.onend = reset;
+    u.onerror = reset;
+    window.speechSynthesis.speak(u);
+  };
+
+  if (!isIOS && location.protocol.startsWith('http')) {
+    const base = 'https://' + '://google.com';
+const ttsUrl = base + '?ie=UTF-8&tl=' + lang + '&client=tw-ob&q=' + encodeURIComponent(clean);
+
+    const a = new Audio(ttsUrl);
+    currentAudio = a;
+    a.onended = reset;
+    a.onerror = runFallback;
+    a.play().catch(runFallback);
+  } else {
+    runFallback();
+  }
+
+  setTimeout(() => { if (isSpeaking) reset(); }, 3500);
+}
+
+
+function clearHint() {
+  const fb = $("typeFeedback");
+  if (fb && !fb.querySelector('.wrong')) fb.innerHTML = '';
+}
+
+function renderCard() {
+  const inL = dictionary.filter(w => selectedLessons.has(w.k));
+  const done = inL.filter(w => learnedWords.has(w.fi)).length;
+  $("globalStatText").innerHTML = `Освоено в темах: <b>${done}</b> из <b>${inL.length}</b>`;
+  const statsBar = document.querySelector('.stats');
+  if (currentMode === 'flashcards') {
+    statsBar.style.display = 'none';
+  } else {
+    statsBar.style.display = 'flex';
+    $("progressText").textContent = pool.length ? `Осталось: ${pool.length}` : 'Готово!';
+    $("errorsText").textContent = `Ошибок: ${errorCount}`;
+    $("learnedText").textContent = `В раунде: ${learnedCount} / ${totalInRound}`;
+  }
+
+  $("progressBar").style.width = totalInRound ? `${(learnedCount / totalInRound) * 100}%` : '100%';
+  const area = $("gameArea");
+  if (!pool.length) {
+    if (totalInRound === 0) {
+      area.innerHTML =
+        `<div class="word-box"><div style="color:var(--success-text)">${ICONS.trophy}</div>` +
+        `<div class="word-main" style="color:var(--success-text)">Все слова выучены!</div>` +
+        `<div class="word-trans" style="border:none">Неизученных слов не осталось.</div></div>` +
+        `<div class="buttons"><button class="btn-secondary" onclick="resetSession(false, true)">Повторить вразброс</button>` +
+        `<button class="btn-wrong" onclick="clearProgress()">Сбросить прогресс</button></div>`;
+      return;
+    }
+    const mArr = [...sessionMistakes.values()];
+    const mHTML = mArr.length
+      ? `<div class="mistakes-list"><div style="font-weight:700;margin-bottom:4px;">Ошибки (${mArr.length}):</div>` +
+        mArr.map(m => `<div><b>${m.fi}</b> — ${m.ru}</div>`).join('') + `</div>`
+      : '';
+    area.innerHTML =
+      `<div class="word-box"><div style="color:var(--success-text)">${ICONS.trophy}</div>` +
+      `<div class="word-main" style="color:var(--success-text)">Hyvää työtä!</div>` +
+      `<div class="word-trans" style="border:none">Раунд завершен!${currentMode === 'flashcards' ? '' : ` Ошибок: <b>${errorCount}</b>`}${mHTML}</div></div>` +
+      `<div class="buttons">${mArr.length ? `<button class="btn-wrong" onclick="resetSession(true)">Повторить ошибки</button>` : ''}` +
+      `<button class="btn-primary" onclick="resetSession(false)">Следующие слова →</button></div>`;
+    return;
+  }
+    const w = pool.at(0), isFi = direction === 'fi-ru';
+  const boxWord = isFi ? w.fi : w.ru;
+  const safeFi = w.fi.replace(/'/g, "\\'");
+  const speakBtnHTML = `<button type="button" class="btn-speak" id="speakBtn" onclick="speak('${safeFi}', 'fi', true)" title="Произнести">${ICONS.speak}</button>`;
+ const umlautHTML = (!isFi && currentMode === 'typing')
+    ? `<div class="umlauts"><button type="button" class="umlaut-btn" onclick="addChar('ä')">ä</button><button type="button" class="umlaut-btn" onclick="addChar('ö')">ö</button><button type="button" class="umlaut-btn" onclick="addChar('å')">å</button></div>`
+    : '';
+  const hdr = `<div class="header-row"><span class="tag">Тема ${w.k}</span>${umlautHTML}${speakBtnHTML}</div>`;
+
+  if (currentMode === 'flashcards') {
+    const f = isFi ? w.fi : w.ru, b = isFi ? w.ru : w.fi;
+    area.innerHTML = hdr +
+      '<div class="word-box fixed-card">' +
+      '<div class="word-main">' + f + '</div>' +
+      '<div class="word-trans">' + (isFlipped ? b : '') + '</div>' +
+      '</div><div class="buttons">' +
+      (!isFlipped
+        ? '<button class="btn-primary" onclick="isFlipped=true;renderCard()">Показать перевод</button>'
+        : '<button class="btn-primary" onclick="nextCard(false, true)">Следующее слово</button>') +
+      '</div>';
+    if ((isFi && !isFlipped) || (!isFi && isFlipped)) speak(w.fi, 'fi', false);
+  } else if (currentMode === 'quiz') {
+    const opts = getSmartOptions(w);
+    area.innerHTML = hdr +
+      '<div class="word-box"><div class="word-main">' + boxWord + '</div></div>' +
+      '<div class="options-grid">' +
+      opts.map(o => '<button class="opt-btn" onclick="checkQuiz(this, ' + (o.fi === w.fi) + ')">' + (isFi ? o.ru : o.fi) + '</button>').join('') +
+      '</div><div id="typeFeedback"></div>' +
+      '<div class="buttons" id="typeBtns" style="display:none;"></div>';
+  } else if (currentMode === 'typing') {
+    const ph = isFi ? 'Напишите по-русски...' : 'Напишите по-фински...';
+    area.innerHTML = hdr +
+      '<div class="word-box"><div class="word-main">' + boxWord + '</div></div>' +
+      '<input type="text" id="typeInput" name="q_field_' + Date.now() + '" class="answer-input" placeholder="' + ph + '" ' +
+      'autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" inputmode="text" ' +
+      'onfocus="clearHint()" oninput="clearHint()" ' +
+      'onkeydown="if(event.key===\'Enter\')checkTyping()">' +
+      '<div id="typeFeedback"></div><div class="buttons" id="typeBtns">' +
+      '<button class="btn-secondary" onclick="showAns()">Подсказка</button>' +
+      '<button class="btn-primary" onclick="checkTyping()">Проверить</button></div>';
+   
+  }
+}
+
+function nextCard(k, studyOnly = false) {
+  const c = pool.shift();
+  if (studyOnly) {
+    learnedCount++;
+  } else if (k) {
+    learnedCount++;
+    learnedWords.add(c.fi);
+    saveStorage();
+  } else {
+    errorCount++;
+    sessionMistakes.set(c.fi, c);
+    pool.push(c);
+  }
+  isFlipped = false;
+  renderCard();
+}
+
+function checkQuiz(btn, ok) {
+  document.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
+  const w = pool.at(0);
+  const btns = $("typeBtns");
+  speak(w.fi, 'fi', false);
+  const exp = direction === 'fi-ru' ? w.ru : w.fi;
+
+  if (ok) {
+    btn.classList.add('correct');
+    btns.innerHTML = '<button class="btn-success" onclick="nextCard(true)">Дальше</button>';
+  } else {
+    btn.classList.add('wrong');
+    document.querySelectorAll('.opt-btn').forEach(b => {
+      if (b.textContent === exp) b.classList.add('correct');
+    });
+    btns.innerHTML = '<button class="btn-wrong" onclick="nextCard(false)">Дальше</button>';
+  }
+  btns.style.display = 'flex';
+}
+
+function addChar(c) {
+  const i = $("typeInput");
+  i.value += c;
+  i.focus();
+}
+
+function showAns() {
+  const w = pool.at(0), isFi = direction === 'fi-ru';
+  const target = isFi ? w.ru.split('/').at(0).split(',').at(0).trim() : w.fi;
+  const clean = target.replace(/[!?.]/g, '').trim();
+  const masked = clean.split(/\s+/).filter(Boolean).map(wd => {
+    if (wd.length <= 2) return wd;
+    return [wd.at(0), ...Array(wd.length - 2).fill('_'), wd.at(-1)].join(' ');
+  }).join(' &nbsp;&nbsp; ');
+
+  $("typeFeedback").innerHTML =
+    '<div class="feedback-box correct" style="letter-spacing:1px"><b>' + masked + '</b></div>';
+}
+
+function checkTyping() {
+  const inp = $("typeInput");
+  if (!inp || inp.disabled) return;
+  const val = inp.value.trim().toLowerCase().replace(/[!?.]/g, '');
+  inp.blur();
+  inp.disabled = true;
+
+  const w = pool.at(0), isFi = direction === 'fi-ru';
+  let ok = false, rightText = w.fi;
+
+  if (isFi) {
+    const cleanRu = w.ru.toLowerCase().replace(/\([^)]*\)/g, '');
+    const variants = cleanRu.split(/[,/]/).map(s => s.replace(/[!?.]/g, '').trim()).filter(Boolean);
+    ok = variants.includes(val);
+    rightText = w.ru;
+  } else {
+    ok = val === w.fi.trim().toLowerCase().replace(/[!?.]/g, '');
+  }
+
+  if (ok) {
+    $("typeFeedback").innerHTML =
+      '<div class="feedback-box correct"><span class="fb-row">' + ICONS.check + ' Верно! ' + rightText + '</span></div>';
+    speak(w.fi, 'fi', false);
+    $("typeBtns").innerHTML = '<button class="btn-success" onclick="nextCard(true)">Дальше</button>';
+  
+  } else {
+    $("typeFeedback").innerHTML =
+      '<div class="feedback-box wrong"><span class="fb-row">' + ICONS.x + ' Ошибка. Правильно: <b>' + rightText + '</b></span></div>';
+    speak(w.fi, 'fi', false);
+    $("typeBtns").innerHTML = '<button class="btn-wrong" onclick="nextCard(false)">Дальше</button>';
+  }
+}
+
+function toggleHelp(show) {
+  $("helpModal").classList.toggle("open", show);
+}
+
+init();
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
