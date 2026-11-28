@@ -8,6 +8,8 @@
 <meta name="theme-color" content="#1e3c72">
 <title>Suomen verbit · Типы 1–5</title>
 <style>
+    input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+
   :root {
     --primary: #2a5298; --primary-dark: #1e3c72; --primary-light: #e8eef7;
     --bg-grad-start: #1e3c72; --bg-grad-end: #2a5298;
@@ -668,7 +670,11 @@ function renderCard() {
   } else {
     const ph = direction === 'inf-to-form' ? 'Введите форму глагола...' : 'Введите инфинитив...';
     area.innerHTML = hdr + `<div class="word-box"><div class="word-main">${sentenceHTML}</div></div>` +
-      `<input type="text" id="typeInput" class="answer-input" placeholder="${ph}" autocomplete="new-password" autocapitalize="none" spellcheck="false" onkeydown="if(event.key==='Enter')checkTyping()">` +
+     '<input type="search" id="typeInput" class="answer-input" placeholder="' + ph + '" ' +
+'autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" ' +
+'onfocus="clearHint()" oninput="clearHint()" ' +
+'onkeydown="if(event.key===\'Enter\')(answered?nextItem(false):checkTyping())">' +
+
       `<div id="typeFeedback"></div><div class="buttons" id="typeBtns">` +
       `<button class="btn-secondary" onclick="showAns()">Подсказка</button><button class="btn-primary" onclick="checkTyping()">Проверить</button></div>`;
   }
