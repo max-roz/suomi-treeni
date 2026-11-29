@@ -62,10 +62,13 @@
   .app-title { font-size: 18px; font-weight: 800; color: var(--primary-dark); margin: 0; line-height: 1.2; }
   .app-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
   .section-head { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.3px; }
-     .module-btn { display: flex; align-items: flex-start; gap: 12px; background: var(--surface-bg); border: 1.5px solid var(--border-tab); border-radius: 14px; padding: 12px 14px; text-decoration: none; color: var(--text-main); transition: border-color 0.15s ease, background 0.15s ease; }
-   .module-btn:hover, .module-btn:active {
-    border-color: var(--primary); background: var(--surface-alt);
-  }
+.module-btn {
+  display: flex; align-items: center; gap: 12px; min-height: 82px;
+  background: var(--surface-bg); border: 1.5px solid var(--border-tab);
+  border-radius: 14px; padding: 12px 14px; text-decoration: none;
+  color: var(--text-main); transition: border-color 0.15s ease, background 0.15s ease;
+}
+
  .mod-icon { width: 42px; height: 42px; border-radius: 11px; background: var(--primary-light); color: var(--primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
   .mod-icon svg { width: 21px; height: 21px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
   .mod-info { flex: 1; min-width: 0; }
@@ -101,13 +104,13 @@
       <div class="brand">
         <div class="fi-flag" aria-hidden="true"></div>
         <div>
-          <h1 class="app-title">Suomi Treneri</h1>
+          <h1 class="app-title">Suomi treeni</h1>
           <div class="app-sub">Тренажер финского языка</div>
         </div>
       </div>
     </div>
 
-    <div class="section-head">Выберите раздел тренировки:</div>
+    <!-- <div class="section-head">Выберите раздел тренировки:</div> -->
 
     <div class="menu-list">
       <a href="sanasto.html" class="module-btn">
@@ -120,7 +123,7 @@
             <span class="mod-title">Лексика</span>
             
           </div>
-          <div class="mod-desc">Базовая лексика уровня A1 (Suomen mestari 1)</div>
+          <div class="mod-desc">Базовая лексика уровня A1 <br>(Suomen mestari 1)</div>
           
         </div>
        
@@ -206,14 +209,9 @@ function toggleTheme() {
 function loadStats() {
   try {
     isDark = localStorage.getItem(THEME_KEY) === 'dark';
-    const w = JSON.parse(localStorage.getItem('sm1_learned_v1') || '[]').length;
-    const v = JSON.parse(localStorage.getItem('sm_verbs_v1') || '[]').length;
-    const c = JSON.parse(localStorage.getItem('sm1_cases_learned_v1') || '[]').length;
-    if (w > 0) document.getElementById('progSanasto').textContent = `Освоено слов: ${w}`;
-    if (v > 0) document.getElementById('progVerbit').textContent = `Освоено форм: ${v}`;
-    if (c > 0) document.getElementById('progCases').textContent = `Освоено фраз: ${c}`;
   } catch (e) {}
 }
+
 
 function toggleHelp(show) {
   document.getElementById('helpModal').classList.toggle('open', show);
