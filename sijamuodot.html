@@ -95,10 +95,10 @@
   .btn-success { background: var(--success-text); color: #fff; }
   .btn-wrong { background: var(--error-text); color: #fff; }
   .btn-secondary { background: var(--primary-light); color: var(--primary); }
-  .feedback-box { margin-top: 7px; padding: 8px 10px; border-radius: 10px; font-size: 13px; line-height: 1.35; text-align: center; }
-  .feedback-box.correct { background: var(--success-bg); color: var(--success-text); border: 1.5px solid var(--success-border); }
+  .feedback-box { margin-top: 8px; padding: 9px 12px; border-radius: 10px; font-size: 14px; line-height: 1.35; text-align: center; }
+ .feedback-box.correct { background: var(--success-bg); color: var(--success-text); border: 1.5px solid var(--success-border); }
   .feedback-box.wrong { background: var(--error-bg); color: var(--error-text); border: 1.5px solid var(--error-border); }
-  .fb-trans { font-style: italic; color: var(--text-trans); font-size: 12px; margin-top: 3px; display: block; }
+  .fb-trans { font-style: italic; color: var(--text-trans); font-size: 13.5px; margin-top: 4px; display: block; }
   .stats { margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--border-color); font-size: 11.5px; color: var(--text-muted); display: flex; justify-content: space-between; font-weight: 600; }
   .err-stat { color: var(--error-text); }
   .footer-bar { margin-top: auto; padding-top: 8px; display: flex; justify-content: space-between; align-items: center; color: var(--text-subtle); font-size: 11px; }
@@ -144,7 +144,7 @@
     .panel-main .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; }
     .panel-main .opt-btn { min-height: 34px; padding: 5px 10px; font-size: 13.5px; text-align: center; }
     .panel-main .answer-input { height: 34px; }
-    .panel-main .feedback-box { margin-top: 5px; padding: 5px 10px; font-size: 12.5px; }
+    .panel-main .feedback-box { margin-top: 5px; padding: 5px 10px; font-size: 14px; }
     .panel-main .buttons { margin-top: 5px; }
     .panel-main .btn-primary, .panel-main .btn-success, .panel-main .btn-wrong, .panel-main .btn-secondary { height: 34px; }
     .panel-main .stats { margin-top: 6px; padding-top: 4px; }
@@ -830,18 +830,16 @@ function checkTyping() {
   const q = pool.at(0);
   const ok = raw.toLowerCase() === q.answer.toLowerCase();
   speak(q.fullSentence, false);
+  const html = '' + q.fullSentence + '<span class="fb-trans">' + q.translation + '</span>';
   if (ok) {
-    $("typeFeedback").innerHTML =
-      '<div class="feedback-box correct"><b>✅ Верно!</b> ' + q.fullSentence +
-      '<span class="fb-trans">' + q.translation + '</span></div>';
+    $("typeFeedback").innerHTML = '<div class="feedback-box correct">' + html + '</div>';
     $("typeBtns").innerHTML = '<button class="btn-success" onclick="nextItem(true)">Дальше</button>';
   } else {
-    $("typeFeedback").innerHTML =
-      '<div class="feedback-box wrong"><b>❌ Правильно: ' + q.answer + '</b><br>' + q.fullSentence +
-      '<span class="fb-trans">' + q.translation + '</span></div>';
+    $("typeFeedback").innerHTML = '<div class="feedback-box wrong">' + html + '</div>';
     $("typeBtns").innerHTML = '<button class="btn-wrong" onclick="nextItem(false)">Дальше</button>';
   }
 }
+
 function checkQuiz(btn, chosen) {
   if (answered) return;
   answered = true;
