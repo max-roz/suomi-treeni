@@ -446,7 +446,17 @@ function clearProgress() {
   saveStorage();
   resetSession();
 }
-function toggleModal(id, show) { $(id).classList.toggle('open', show); }
+function toggleModal(id, show) {
+  $(id).classList.toggle('open', show);
+  if (show && id === 'rulesModal' && pool.length > 0) {
+    const type = pool[0].type; // 'gen' или 'part'
+    const tabId = type === 'part' ? 'tab-part' : 'tab-gen';
+    const btns = document.querySelectorAll('#rulesContainer .tab-btn');
+    const targetBtn = type === 'part' ? btns[1] : btns[0];
+    if (targetBtn) switchTab(tabId, targetBtn);
+  }
+}
+
 function switchTab(tabId, btn) {
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
   document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
