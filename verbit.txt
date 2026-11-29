@@ -63,7 +63,7 @@
   .tab-btn, .mini-btn { height: var(--btn-h); border-radius: 10px; font-family: inherit; font-weight: 700; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 0 4px; }
   .tab-btn { border: 1.5px solid var(--border-tab); background: var(--surface-alt); color: var(--primary); }
   .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-  .mini-btn { border: 1.5px solid var(--primary); background: var(--panel-bg); color: var(--primary); }
+  .mini-btn { border: 1.5px solid var(--primary); background: var(--panel-bg); color: var(--primary); padding: 0 6px; }
   .mini-btn.muted { border-color: var(--border-input); color: var(--text-subtle); background: var(--surface-bg); }
   .progress { display: none; height: 5px; background: var(--primary-light); border-radius: 4px; overflow: hidden; margin-bottom: 6px; flex-shrink: 0; }
   .progress-bar { height: 100%; background: linear-gradient(90deg, var(--primary), #4a7fd4); width: 0%; transition: width 0.35s ease; }
@@ -119,9 +119,11 @@
   .help-body h3 { font-size: 13px; color: var(--primary-dark); margin: 10px 0 4px; }
   .help-body h3:first-child { margin-top: 0; }
   .rule-card { background: var(--surface-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 8px 10px; margin-bottom: 6px; }
-  .rule-table { width: 100%; border-collapse: collapse; font-size: 12px; margin: 6px 0; }
-  .rule-table th, .rule-table td { border: 1px solid var(--border-input); padding: 4px 6px; text-align: left; }
-  .rule-table th { background: var(--surface-alt); color: var(--primary-dark); }
+  .rule-table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 11.5px; margin-bottom: 10px; }
+  .rule-table th, .rule-table td { border: 1px solid var(--border-color); padding: 5px 6px; text-align: left; vertical-align: middle; }
+  .rule-table th { background: var(--surface-alt); color: var(--primary-dark); font-weight: 700; }
+  .rule-table td { color: var(--text-body); }
+
   #gameArea { display: flex; flex-direction: column; flex: none; }
   .stats, .footer-bar { flex-shrink: 0; }
   @media (min-width: 640px) and (max-height: 500px) {
@@ -157,7 +159,7 @@
     <div class="controls-stack">
       <div class="modes-row" id="modesBar"></div>
       <div class="settings-row">
-        <button class="mini-btn" id="dirBtn" onclick="toggleDirection()">Инфинитив <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg> Форма</button>
+       <button class="mini-btn" id="dirBtn" style="padding: 0 3px; gap: 2px;" onclick="toggleDirection()">Инф.<svg width="10" height="11" viewBox="7 4 10 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>Форма</button>
 
         <button class="mini-btn" id="polBtn" onclick="togglePolarity()">+ / −</button>
         <button class="mini-btn" id="muteBtn" onclick="toggleMute()"></button>
@@ -194,30 +196,43 @@
     </div>
     <div class="help-body">
       <h3>Личные окончания (утверждение и отрицание)</h3>
-      <table class="rule-table">
-        <tr><th>Лицо</th><th>Утверждение</th><th>Пример (puhua)</th><th>Отрицание</th></tr>
-        <tr><td>minä (я)</td><td>основа + <b>-n</b></td><td>puhu<b>n</b></td><td><b>en</b> puhu</td></tr>
-        <tr><td>sinä (ты)</td><td>основа + <b>-t</b></td><td>puhu<b>t</b></td><td><b>et</b> puhu</td></tr>
-        <tr><td>hän / se (он/а)</td><td><b>удвоение гласной*</b></td><td>puhu<b>u</b></td><td><b>ei</b> puhu</td></tr>
-        <tr><td>me (мы)</td><td>основа + <b>-mme</b></td><td>puhu<b>mme</b></td><td><b>emme</b> puhu</td></tr>
-        <tr><td>te (вы)</td><td>основа + <b>-tte</b></td><td>puhu<b>tte</b></td><td><b>ette</b> puhu</td></tr>
-        <tr><td>he / ne (они)</td><td>основа + <b>-vat / -vät</b></td><td>puhu<b>vat</b></td><td><b>eivät</b> puhu</td></tr>
+    <table class="rule-table">
+  <colgroup>
+    <col style="width: 26%;">
+    <col style="width: 33%;">
+    <col style="width: 33%;">
+    
+  </colgroup>
+<tr><th>Лицо</th><th>Утверждение</th><th>Отрицание</th></tr>
+
+        <tr><td><b>minä</b> </td></td><td>puhu<b>n</b></td><td><b>en</b> puhu</td></tr>
+        <tr><td><b>sinä</b> </td></td><td>puhu<b>t</b></td><td><b>et</b> puhu</td></tr>
+        <tr><td><b>hän / se</b></td><td>puhu<b>u</b></td><td><b>ei</b> puhu</td></tr>
+        <tr><td><b>me</b> </td><td>puhu<b>mme</b></td><td><b>emme</b> puhu</td></tr>
+        <tr><td><b>te</b> </td><td>puhu<b>tte</b></td><td><b>ette</b> puhu</td></tr>
+        <tr><td><b>he / ne</b></td></td><td>puhu<b>vat/(vät)</b></td><td><b>eivät</b> puhu</td></tr>
       </table>
-      <p style="margin:4px 0 8px;">*В 3-м лице ед. числа (<b>hän</b>) конечная гласная удваивается, если до этого она была одна. В отрицании для всех лиц используется основа 1-го лица без окончания <b>-n</b>.</p>
+      <p style="margin:4px 0 8px;"><b>hän</b> -  конечная гласная удваивается, если до этого она была одна. <br> В отрицании для всех лиц используется основа 1 лица без окончания <b>n</b>.</p>
 
       <h3>Как определить тип глагола и найти основу</h3>
-      <div class="rule-card"><b>Тип 1 (-aa, -ää, -oa, -öä, -ua, -yä, -ea, -eä):</b><br>Убираем последнюю гласную: <i>puhu<s>a</s> → puhu-</i>.<br>• Прямое чередование K-P-T: в 1-м и 2-м лице (minä, sinä, me, te) и в отрицании основа <b>слабая</b>, в 3-м лице (hän, he) — <b>сильная</b>: <i>lukea → minä luen, hän lukee, en lue</i>.</div>
-      <div class="rule-card"><b>Тип 2 (-da / -dä):</b><br>Убираем <i>-da/-dä</i>: <i>syö<s>dä</s> → syö-</i>. В форме <i>hän</i> гласная <b>не удваивается</b>: <i>hän syö, hän juo</i>.<br>• Исключения: <i>tehdä → teen, tekee</i>; <i>nähdä → näen, näkee</i>.</div>
-      <div class="rule-card"><b>Тип 3 (-lla/-llä, -nna/-nnä, -rra/-rrä, -sta/-stä):</b><br>Убираем 2 последние буквы и добавляем <b>-e-</b>: <i>tul<s>la</s> → tule-</i>, <i>nous<s>ta</s> → nouse-</i>.<br>• Обратное чередование K-P-T (в инфинитиве слабая, в спряжении сильная во всех лицах): <i>ajatella → ajattelen, ajattelee</i>.</div>
-      <div class="rule-card"><b>Тип 4 (-ata/-ätä, -ota/-ötä, -uta/-ytä):</b><br>Убираем <b>-t-</b> (остается гласная + <i>-a/-ä</i>): <i>halu<s>t</s>a → halua-</i>. В форме <i>hän</i> на конце две гласные: <i>hän haluaa</i> (но <i>pelata → hän pelaa</i>, т.к. уже две <i>a</i>).<br>• Обратное чередование K-P-T (в инфинитиве слабая, в спряжении сильная): <i>tavata → tapaan, tapaa</i>.</div>
-      <div class="rule-card"><b>Тип 5 (-ita / -itä):</b><br>Убираем <b>-ta/-tä</b> и добавляем <b>-tse-</b> ко всем лицам: <i>tarvi<s>ta</s> → tarvitse-</i>.<br>• Формы: <i>tarvitsen, tarvitset, tarvitsee, tarvitsemme, tarvitsette, tarvitsevat</i>. Отрицание: <i>en tarvitse</i>.</div>
+      <div class="rule-card"><b>Тип 1 (a/ä):</b><br>отбрасываем -a/-ä → основа<br>Чередование K-P-T: <br>слабая ступень - minä, sinä, me, te и в отрицании,<br> сильная ступень — в hän, he.</div>
+      <div class="rule-card"><b>Тип 2 (da/dä):</b><br>Убираем <i>-da/-dä</i>: <i>syö<s>dä</s> → syö-</i>. В форме <i>hän</i> гласная <b>не удваивается</b>: <i>hän syö, hän juo</i>.<br>• Исключения: <i>tehdä → teen, tekee</i>; <i>nähdä → näen, näkee</i>.</div>
+      <div class="rule-card"><b>Тип 3 (nna/nnä, rra/rrä, sta/stä, lla/llä):</b><br>Убираем 2 последние буквы и добавляем <b>-e-</b>: <i>tul<s>la</s> → tule-</i>, <i>nous<s>ta</s> → nouse-</i>.<br>• Обратное чередование K-P-T (в Инф.е слабая, в спряжении сильная во всех лицах): <i>ajatella → ajattelen, ajattelee</i>.</div>
+      <div class="rule-card"><b>Тип 4 (гласная + ta/tä):</b><br>Убираем <b>-t-</b> (остается гласная + <i>-a/-ä</i>): <i>halu<s>t</s>a → halua-</i>. В форме <i>hän</i> на конце две гласные: <i>hän haluaa</i> (но <i>pelata → hän pelaa</i>, т.к. уже две <i>a</i>).<br>• Обратное чередование K-P-T (в Инф.е слабая, в спряжении сильная): <i>tavata → tapaan, tapaa</i>.</div>
+      <div class="rule-card"><b>Тип 5 (ita/itä):</b><br>Убираем <b>ta/tä</b> и добавляем <b>-tse-</b> ко всем лицам: <i>tarvi<s>ta</s> → tarvitse-</i>.<br>• Формы: <i>tarvitsen, tarvitset, tarvitsee, tarvitsemme, tarvitsette, tarvitsevat</i>. Отрицание: <i>en tarvitse</i>.</div>
 
-      <h3>Основные чередования согласных (K-P-T)</h3>
+            <h3>Основные чередования согласных (K-P-T)</h3>
       <table class="rule-table">
+        <colgroup>
+          <col style="width: 26%;">
+          <col style="width: 26%;">
+          <col style="width: 48%;">
+        </colgroup>
         <tr><th>Сильная основа</th><th>Слабая основа</th><th>Пример</th></tr>
-        <tr><td><b>kk / pp / tt</b></td><td><b>k / p / t</b></td><td>nu<b>kk</b>ua → nu<b>k</b>un; o<b>tt</b>aa → o<b>t</b>an</td></tr>
-        <tr><td><b>k</b></td><td><b>—</b> (выпадает)</td><td>lu<b>k</b>ea → luen; te<b>h</b>dä → teen</td></tr>
-        <tr><td><b>p</b></td><td><b>v</b></td><td>ta<b>v</b>ata (слаб.) → ta<b>p</b>aan (сильн.)</td></tr>
+
+        <tr><td><b>kk / pp / tt</b></td><td><b>k / p / t</b></td><td>nu<b>kk</b>ua → nu<b>k</b>un;<br> o<b>tt</b>aa → o<b>t</b>an</td></tr>
+        <tr><td><b>k</b></td><td><b>—</b> (выпадает)</td><td>lu<b>k</b>ea → luen;<br> te<b>h</b>dä → teen</td></tr>
+        <tr><td><b>p</b></td><td><b>v</b></td><td>ta<b>v</b>ata (слаб.) →<br> ta<b>p</b>aan (сильн.)</td></tr>
         <tr><td><b>t</b></td><td><b>d</b></td><td>tie<b>t</b>ää → tie<b>d</b>än</td></tr>
         <tr><td><b>nt / lt / rt</b></td><td><b>nn / ll / rr</b></td><td>a<b>nt</b>aa → a<b>nn</b>an; ymmä<b>rt</b>ää → ymmä<b>rr</b>än</td></tr>
       </table>
@@ -241,7 +256,7 @@
           — <b>Ввод</b>: ручной ввод глагола с клавиатуры (для отрицания вводите только сам глагол после <i>en/et/ei...</i>, например <i>puhu</i>).
         </li>
         <li><b>Настройки:</b><br>
-          — <b>Инфинитив → Форма</b> / <b>Форма → Инфинитив</b>: поставить глагол из скобок в нужную форму или угадать инфинитив по готовому предложению;<br>
+          — <b>Инф. → Форма</b> / <b>Форма → Инф.</b>: поставить глагол из скобок в нужную форму или угадать Инф. по готовому предложению;<br>
           — <b>+ / −</b>: переключает утверждение (<b>+</b>), отрицание (<b>−</b>) или оба варианта вместе (<b>+ / −</b>).
         </li>
       </ul>
@@ -473,8 +488,8 @@ function toggleRoundSize() {
 
 function toggleDirection() {
   direction = direction === 'inf-to-form' ? 'form-to-inf' : 'inf-to-form';
-  const chev = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>';
-  $("dirBtn").innerHTML = direction === 'inf-to-form' ? `Инфинитив ${chev} Форма` : `Форма ${chev} Инфинитив`;
+  const chev = '<svg width="14" height="14" viewBox="7 4 10 16", width="14" на width="10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>';
+  $("dirBtn").innerHTML = direction === 'inf-to-form'?`Инф.${chev}Форма`:`Форма${chev}Инф.`;
   resetSession();
 }
 
@@ -660,7 +675,7 @@ function renderCard() {
   const prefix = task.isNeg ? `${task.p.pron} ${task.p.neg}` : task.p.pron;
     const sentenceHTML = direction === 'inf-to-form'
     ? `${prefix} <span class="blank-wrap"><span class="blank-hint">(${v.inf})</span><span class="blank-slot"></span></span> ${v.obj}.`
-    : `${prefix} <span style="color:var(--primary);text-decoration:underline">${task.form}</span> ${v.obj}.<div class="word-sub">Назовите инфинитив глагола</div>`;
+    : `${prefix} <span style="color:var(--primary);text-decoration:underline">${task.form}</span> ${v.obj}.<div class="word-sub">Назовите Инф. глагола</div>`;
 
   if (currentMode === 'quiz') {
     const opts = getQuizOptions(task);
@@ -668,7 +683,7 @@ function renderCard() {
       `<div class="options-grid">${opts.map(o => `<button class="opt-btn" onclick="checkQuiz(this, '${o}')">${o}</button>`).join('')}</div>` +
       `<div id="typeFeedback"></div><div class="buttons" id="typeBtns" style="display:none;"></div>`;
   } else {
-    const ph = direction === 'inf-to-form' ? 'Введите форму глагола...' : 'Введите инфинитив...';
+    const ph = direction === 'inf-to-form' ? 'Введите форму глагола...' : 'Введите Инф....';
     area.innerHTML = hdr + `<div class="word-box"><div class="word-main">${sentenceHTML}</div></div>` +
     
         

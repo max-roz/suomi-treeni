@@ -195,7 +195,7 @@
       <button type="button" class="help-close" onclick="toggleModal('rulesModal',false)">×</button>
     </div>
     <div class="help-body">
-      <h3>Личные окончания (утверждение и отрицание)</h3>
+ <!--     <h3>Личные окончания (утверждение и отрицание)</h3> -->
     <table class="rule-table">
   <colgroup>
     <col style="width: 26%;">
@@ -214,12 +214,37 @@
       </table>
       <p style="margin:4px 0 8px;"><b>hän</b> -  конечная гласная удваивается, если до этого она была одна. <br> В отрицании для всех лиц используется основа 1 лица без окончания <b>n</b>.</p>
 
-      <h3>Как определить тип глагола и найти основу</h3>
-      <div class="rule-card"><b>Тип 1 (a/ä):</b><br>отбрасываем -a/-ä → основа<br>Чередование K-P-T: <br>слабая ступень - minä, sinä, me, te и в отрицании,<br> сильная ступень — в hän, he.</div>
-      <div class="rule-card"><b>Тип 2 (da/dä):</b><br>Убираем <i>-da/-dä</i>: <i>syö<s>dä</s> → syö-</i>. В форме <i>hän</i> гласная <b>не удваивается</b>: <i>hän syö, hän juo</i>.<br>• Исключения: <i>tehdä → teen, tekee</i>; <i>nähdä → näen, näkee</i>.</div>
-      <div class="rule-card"><b>Тип 3 (nna/nnä, rra/rrä, sta/stä, lla/llä):</b><br>Убираем 2 последние буквы и добавляем <b>-e-</b>: <i>tul<s>la</s> → tule-</i>, <i>nous<s>ta</s> → nouse-</i>.<br>• Обратное чередование K-P-T (в Инф.е слабая, в спряжении сильная во всех лицах): <i>ajatella → ajattelen, ajattelee</i>.</div>
-      <div class="rule-card"><b>Тип 4 (гласная + ta/tä):</b><br>Убираем <b>-t-</b> (остается гласная + <i>-a/-ä</i>): <i>halu<s>t</s>a → halua-</i>. В форме <i>hän</i> на конце две гласные: <i>hän haluaa</i> (но <i>pelata → hän pelaa</i>, т.к. уже две <i>a</i>).<br>• Обратное чередование K-P-T (в Инф.е слабая, в спряжении сильная): <i>tavata → tapaan, tapaa</i>.</div>
-      <div class="rule-card"><b>Тип 5 (ita/itä):</b><br>Убираем <b>ta/tä</b> и добавляем <b>-tse-</b> ко всем лицам: <i>tarvi<s>ta</s> → tarvitse-</i>.<br>• Формы: <i>tarvitsen, tarvitset, tarvitsee, tarvitsemme, tarvitsette, tarvitsevat</i>. Отрицание: <i>en tarvitse</i>.</div>
+           <h3>Как определить тип глагола и найти основу</h3>
+
+      <div class="rule-card">
+        <b>Тип 1 · Две гласные (…a / -ä)</b><br>
+        • <b>Основа:</b> убрать последнюю <b>-a / -ä</b> (<i>puhu<s>a</s> → puhu-</i>).<br>
+        • <b>Чередование K-P-T:</b> <b>да (прямое)</b>. Слабая ступень в <i>minä, sinä, me, te</i> и в отрицании; сильная — в <i>hän, he</i> (<i>lukea → luen, en lue / hän lukee</i>).
+      </div>
+
+      <div class="rule-card">
+        <b>Тип 2 · Окончание -da / -dä</b><br>
+        • <b>Основа:</b> убрать <b>-da / -dä</b> (<i>syö<s>dä</s> → syö-</i>). В форме <i>hän</i> гласная не удваивается (<i>hän syö</i>).<br>
+        • <b>Чередование K-P-T:</b> <b>обычно нет</b>, основа уже готова (исключения: <i>tehdä → teen, tekee</i>; <i>nähdä → näen, näkee</i>).
+      </div>
+
+      <div class="rule-card">
+        <b>Тип 3 · Окончания -lla/-llä, -nna/-nnä, -sta/-stä, -rra/-rrä</b><br>
+        • <b>Основа:</b> убрать 2 последние буквы + добавить <b>-e-</b> (<i>tul<s>la</s> → tule-</i>, <i>nous<s>ta</s> → nouse-</i>).<br>
+        • <b>Чередование K-P-T:</b> <b>да, «обратное»</b>. Слабая ступень в инфинитиве → сильная во всех личных формах (<i>ajatella → ajattelen, ajattelee</i>).
+      </div>
+
+      <div class="rule-card">
+        <b>Тип 4 · Окончание -ta / -tä (перед ним гласная, кроме i)</b><br>
+        • <b>Основа:</b> убрать <b>-ta / -tä</b> + добавить <b>-a / -ä</b> (<i>halu<s>ta</s> → halua-</i>; в <i>hän</i> на конце две гласные: <i>haluaa</i>, <i>pelaa</i>).<br>
+        • <b>Чередование K-P-T:</b> <b>да, «обратное»</b>. Слабая ступень в инфинитиве → сильная во всех личных формах (<i>tavata → tapaan, tapaa</i>).
+      </div>
+
+      <div class="rule-card">
+        <b>Тип 5 · Окончание -ita / -itä</b><br>
+        • <b>Основа:</b> убрать <b>-ta / -tä</b> + добавить <b>-tse-</b> (<i>tarvi<s>ta</s> → tarvitse-</i>; <i>tarvitsen, tarvitsee</i>).<br>
+        • <b>Чередование K-P-T:</b> <b>нет</b>. Основа стабильна во всех формах.
+      </div>
 
             <h3>Основные чередования согласных (K-P-T)</h3>
       <table class="rule-table">
@@ -228,7 +253,7 @@
           <col style="width: 26%;">
           <col style="width: 48%;">
         </colgroup>
-        <tr><th>Сильная основа</th><th>Слабая основа</th><th>Пример</th></tr>
+        <tr><th>Сильная ступень</th><th>Слабая </th><th>Пример</th></tr>
 
         <tr><td><b>kk / pp / tt</b></td><td><b>k / p / t</b></td><td>nu<b>kk</b>ua → nu<b>k</b>un;<br> o<b>tt</b>aa → o<b>t</b>an</td></tr>
         <tr><td><b>k</b></td><td><b>—</b> (выпадает)</td><td>lu<b>k</b>ea → luen;<br> te<b>h</b>dä → teen</td></tr>
@@ -488,8 +513,8 @@ function toggleRoundSize() {
 
 function toggleDirection() {
   direction = direction === 'inf-to-form' ? 'form-to-inf' : 'inf-to-form';
-  const chev = '<svg width="14" height="14" viewBox="7 4 10 16", width="14" на width="10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>';
-  $("dirBtn").innerHTML = direction === 'inf-to-form'?`Инф.${chev}Форма`:`Форма${chev}Инф.`;
+  const chev = '<svg width="10" height="11" viewBox="7 4 10 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>';
+ $("dirBtn").innerHTML = direction === 'inf-to-form'?`Инф.${chev}Форма`:`Форма${chev}Инф.`;
   resetSession();
 }
 
