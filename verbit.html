@@ -67,6 +67,8 @@
   .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
   .mini-btn { border: 1.5px solid var(--primary); background: var(--panel-bg); color: var(--primary); padding: 0 6px; }
   .mini-btn.muted { border-color: var(--border-input); color: var(--text-subtle); background: var(--surface-bg); }
+     #polBtn { font-size: 16px; font-weight: 800; letter-spacing: 0.5px; line-height: 1; padding-bottom: 0зч; }
+
   .progress { display: none; height: 5px; background: var(--primary-light); border-radius: 4px; overflow: hidden; margin-bottom: 6px; flex-shrink: 0; }
   .progress-bar { height: 100%; background: linear-gradient(90deg, var(--primary), #4a7fd4); width: 0%; transition: width 0.35s ease; }
   .header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; min-height: 30px; gap: 6px; }
@@ -165,8 +167,8 @@
       <div class="settings-row">
        <button class="mini-btn" id="dirBtn" style="padding: 0 3px; gap: 2px;" onclick="toggleDirection()">Инф.<svg width="10" height="11" viewBox="7 4 10 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>Форма</button>
 
-        <button class="mini-btn" id="polBtn" onclick="togglePolarity()">+ / −</button>
-        <button class="mini-btn" id="muteBtn" onclick="toggleMute()"></button>
+       <button class="mini-btn" id="polBtn" onclick="togglePolarity()"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><svg width="8" height="12" viewBox="0 0 16 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="4" y2="19"/></svg><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+  <button class="mini-btn" id="muteBtn" onclick="toggleMute()"></button>
         <button class="mini-btn" id="sizeBtn" onclick="toggleRoundSize()">10 форм</button>
       </div>
     </div>
@@ -525,9 +527,14 @@ function toggleDirection() {
 
 function togglePolarity() {
   polarity = polarity === 'both' ? 'pos' : polarity === 'pos' ? 'neg' : 'both';
-  $("polBtn").textContent = polarity === 'both' ? '+ / −' : polarity === 'pos' ? 'Только +' : 'Только −';
+  const plus = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>';
+  const slash = '<svg width="8" height="12" viewBox="0 0 16 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="4" y2="19"/></svg>';
+  const minus = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>';
+  $("polBtn").innerHTML = polarity === 'both' ? `${plus}${slash}${minus}` : polarity === 'pos' ? plus : minus;
   resetSession();
 }
+
+
 
 function setMode(m, btn) {
   currentMode = m;
