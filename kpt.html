@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1e3c72">
+<title>K-P-T-vaihtelu — Чередование согласных</title>
+<style>
+  input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+  :root {
+    --primary: #2a5298; --primary-dark: #1e3c72; --primary-light: #e8eef7;
+    --bg-grad-start: #1e3c72; --bg-grad-end: #2a5298;
+    --panel-bg: #ffffff; --surface-bg: #f7f9fc; --surface-alt: #f0f4fa;
+    --surface-prog: #f4f7fc; --surface-note: #f8fafc; --surface-th: #edf2fa;
+    --border-color: #eef2f7; --border-input: #d0dbe8; --border-tab: #dbe5f4;
+    --text-main: #222222; --text-muted: #666666; --text-subtle: #888888;
+    --text-body: #334155; --text-trans: #475569;
+    --tag-bg: #e3f0ff; --tag-text: #1e5aa8;
+    --success-bg: #e6f7ec; --success-text: #1a7f3c; --success-border: #7ed3a0;
+    --error-bg: #fdecec; --error-text: #b32d2d; --error-border: #f5a3a3;
+    --btn-h: 42px;
+  }
+  body.dark {
+    --primary: #4c82f7; --primary-dark: #93c5fd; --primary-light: #1e293b;
+    --bg-grad-start: #090d16; --bg-grad-end: #111827;
+    --panel-bg: #161f30; --surface-bg: #1e293b; --surface-alt: #263349;
+    --surface-prog: #1e293b; --surface-note: #1e293b; --surface-th: #263349;
+    --border-color: #2e3c54; --border-input: #334155; --border-tab: #334155;
+    --text-main: #f1f5f9; --text-muted: #94a3b8; --text-subtle: #64748b;
+    --text-body: #cbd5e1; --text-trans: #94a3b8;
+    --tag-bg: #1e3a5f; --tag-text: #7dd3fc;
+    --success-bg: #112e21; --success-text: #4ade80; --success-border: #166534;
+    --error-bg: #331619; --error-text: #f87171; --error-border: #7f1d1d;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; margin: 0; padding: 0; overflow: hidden; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, system-ui, sans-serif;
+    background: linear-gradient(135deg, var(--bg-grad-start) 0%, var(--bg-grad-end) 100%);
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+    display: flex; flex-direction: column; align-items: center; color: var(--text-main);
+  }
+  .wrap { max-width: 540px; width: 100%; height: 100%; display: flex; flex-direction: column; gap: 5px; }
+  .panel { background: var(--panel-bg); border-radius: 18px; box-shadow: 0 10px 32px rgba(0,0,0,0.22); padding: 12px 14px; width: 100%; }
+  .panel-top { flex-shrink: 0; height: 214px; display: flex; flex-direction: column; justify-content: space-between; padding-bottom: 10px; }
+  .panel-main { flex: 1; display: flex; flex-direction: column; overflow-y: auto; }
+  .icon { width: 15px; height: 15px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+  .icon-md { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+  .icon-lg { width: 28px; height: 28px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 4px; }
+  .section-head { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 6px; min-height: 15px; }
+  .link-btn { background: none; border: none; color: var(--primary); font-size: 11.5px; font-weight: 600; cursor: pointer; text-decoration: underline; padding: 0; }
+    .topic-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-bottom: 8px; }
+  .chip { height: 34px; display: flex; align-items: center; justify-content: center; border-radius: 9px; font-size: 11px; font-weight: 700; background: var(--surface-alt); color: var(--text-muted); cursor: pointer; user-select: none; border: none; padding: 0 2px; text-align: center; }
+
+  .chip.active { background: var(--primary); color: #fff; }
+  .global-progress { display: flex; justify-content: space-between; align-items: center; background: var(--surface-prog); padding: 6px 10px; border-radius: 9px; font-size: 12px; color: var(--text-body); margin-bottom: 8px; }
+  .controls-stack { display: flex; flex-direction: column; gap: 6px; }
+  .modes-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .settings-row { display: grid; grid-template-columns: 1.45fr 0.85fr 1fr; gap: 6px; }
+  .mode-btn, .mini-btn { height: var(--btn-h); border-radius: 10px; font-family: inherit; font-weight: 700; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 0 4px; }
+  .mode-btn { border: 1.5px solid var(--border-tab); background: var(--surface-alt); color: var(--primary); }
+  .mode-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .mini-btn { border: 1.5px solid var(--primary); background: var(--panel-bg); color: var(--primary); }
+  .mini-btn.muted { border-color: var(--border-input); color: var(--text-subtle); background: var(--surface-bg); }
+  .header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; min-height: 30px; gap: 6px; }
+  .tag { font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 4px 10px; border-radius: 20px; background: var(--tag-bg); color: var(--tag-text); white-space: nowrap; }
+  .umlauts { display: flex; gap: 5px; }
+  .umlaut-btn { height: 34px; width: 34px; font-size: 15px; font-weight: 700; background: var(--primary-light); color: var(--primary-dark); border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; border: none; cursor: pointer; }
+  .btn-speak { height: 34px; width: 40px; display: inline-flex; align-items: center; justify-content: center; background: var(--panel-bg); border: 1.5px solid var(--primary); color: var(--primary); padding: 0; border-radius: 9px; cursor: pointer; }
+  .btn-speak:disabled, #muteBtn:disabled { opacity: 0.45; cursor: default; pointer-events: none; }
+  .word-box { text-align: center; padding: 14px 10px; background: var(--surface-bg); border-radius: 13px; border: 1px solid var(--border-color); margin-bottom: 7px; }
+  .word-main { font-size: 22px; font-weight: 700; color: var(--primary-dark); line-height: 1.3; }
+  .word-sub { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+  .suffix-badge { color: var(--primary); }
+  .answer-input { height: 38px; width: 100%; padding: 0 12px; font-size: 16px; border: 2px solid var(--border-input); background: var(--panel-bg); color: var(--text-main); border-radius: 10px; outline: none; text-align: center; }
+  .answer-input:focus { border-color: var(--primary); }
+  .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .opt-btn { min-height: 40px; width: 100%; padding: 7px 10px; font-size: 14px; font-weight: 600; text-align: center; background: var(--panel-bg); border: 2px solid var(--border-input); color: var(--text-main); border-radius: 10px; cursor: pointer; }
+  .opt-btn.correct { background: var(--success-bg); color: var(--success-text); border-color: var(--success-border); }
+  .opt-btn.wrong { background: var(--error-bg); color: var(--error-text); border-color: var(--error-border); }
+  button { font-family: inherit; border: none; cursor: pointer; }
+  .buttons { display: flex; gap: 6px; margin-top: 7px; }
+  .btn-primary, .btn-success, .btn-wrong, .btn-secondary { height: var(--btn-h); flex: 1; border-radius: 10px; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 5px; padding: 0 8px; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-success { background: var(--success-text); color: #fff; }
+  .btn-wrong { background: var(--error-text); color: #fff; }
+  .btn-secondary { background: var(--primary-light); color: var(--primary); }
+  .feedback-box { margin-top: 8px; padding: 9px 12px; border-radius: 10px; font-size: 14px; line-height: 1.35; text-align: center; }
+  .feedback-box.correct { background: var(--success-bg); color: var(--success-text); border: 1.5px solid var(--success-border); }
+  .feedback-box.wrong { background: var(--error-bg); color: var(--error-text); border: 1.5px solid var(--error-border); }
+  .fb-trans { font-style: italic; color: var(--text-trans); font-size: 14px; margin-top: 4px; display: block; }
+  .mistakes-list { text-align: left; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border-input); font-size: 12.5px; }
+  .mistakes-list div { padding: 2px 0; color: var(--text-body); }
+  .mistakes-list b { color: var(--error-text); }
+  .stats { margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--border-color); font-size: 12px; color: var(--text-muted); display: flex; justify-content: space-between; font-weight: 600; }
+  .footer-bar { margin-top: auto; padding-top: 8px; display: flex; justify-content: space-between; align-items: center; color: var(--text-subtle); font-size: 11px; }
+  #gameArea { display: flex; flex-direction: column; flex: none; }
+  .stats, .footer-bar { flex-shrink: 0; }
+  .modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); display: none; align-items: center; justify-content: center; padding: 10px; z-index: 999; }
+  .modal-overlay.open { display: flex; }
+  .modal-box { background: var(--panel-bg); border-radius: 18px; padding: 14px; width: 100%; max-width: 480px; max-height: 88dvh; display: flex; flex-direction: column; box-shadow: 0 20px 50px rgba(0,0,0,0.3); font-size: 12.5px; line-height: 1.4; color: var(--text-body); }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .modal-head h2 { margin: 0; font-size: 16px; color: var(--primary-dark); }
+  .modal-close { background: var(--surface-alt); color: var(--primary); width: 30px; height: 30px; border-radius: 8px; font-size: 18px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .modal-body { overflow-y: auto; padding-right: 4px; margin-bottom: 10px; }
+  .modal-body ul { margin: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 6px; }
+  .rules-title { font-size: 13px; font-weight: 700; color: var(--primary-dark); margin: 8px 0 4px; }
+  .rules-title:first-child { margin-top: 0; }
+  .rules-note { background: var(--surface-note); padding: 8px 10px; border-radius: 8px; border-left: 3px solid var(--primary); margin-bottom: 8px; }
+  .rules-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 8px; }
+  .rules-table th { text-align: left; padding: 5px 8px; background: var(--surface-th); color: var(--primary-dark); }
+  .rules-table td { padding: 4px 8px; border-bottom: 1px solid var(--border-color); }
+  @media (min-width: 640px) and (max-height: 550px) {
+    .wrap { max-width: 960px; flex-direction: row; align-items: stretch; }
+    .panel-top { width: 45%; height: auto; overflow-y: auto; flex-shrink: 0; padding-bottom: 10px; }
+    .panel-main { width: 55%; overflow-y: auto; padding: 8px 12px; }
+    .panel-main .word-box { padding: 8px 10px; margin-bottom: 5px; }
+    .panel-main .word-main { font-size: 18px; }
+    .panel-main .opt-btn { min-height: 34px; padding: 5px 8px; }
+    .panel-main .answer-input { height: 34px; }
+    .panel-main .feedback-box { margin-top: 5px; padding: 6px 10px; font-size: 15px; }
+    .panel-main .buttons { margin-top: 5px; }
+    .panel-main .btn-primary, .panel-main .btn-success, .panel-main .btn-wrong, .panel-main .btn-secondary { height: 34px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="panel panel-top">
+    <div class="section-head">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <a href="index.html" class="link-btn" style="text-decoration:none; font-size:12px; display:inline-flex; align-items:center; gap:3px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg> Меню</a>
+        <span style="opacity:0.4;">|</span>
+        <span>Группы K-P-T:</span>
+      </div>
+      <div>
+        <button class="link-btn" onclick="selectAllTopic(true)">Все</button> ·
+        <button class="link-btn" onclick="selectAllTopic(false)">Сброс</button>
+      </div>
+    </div>
+
+        <div class="topic-grid" id="topicBar">
+      <div class="chip active" onclick="toggleTopic('double', this)">kk pp tt</div>
+      <div class="chip active" onclick="toggleTopic('single', this)">k  p  t</div>
+      <div class="chip active" onclick="toggleTopic('son', this)">nk nt mp</div>
+      <div class="chip active" onclick="toggleTopic('liq', this)">lt  rt</div>
+      <div class="chip active" onclick="toggleTopic('none', this)">Без KPT</div>
+    </div>
+
+
+    <div class="global-progress">
+      <span id="globalStatText">Освоено: 0 из 0</span>
+      <button class="link-btn" style="color:var(--error-text)" onclick="clearProgress()">Сбросить прогресс</button>
+    </div>
+    <div class="controls-stack">
+      <div class="modes-row" id="modesBar"></div>
+      <div class="settings-row">
+        <button class="mini-btn" id="dirBtn" style="padding:0 3px; gap:2px;" onclick="toggleDirection()">Сильн.<svg width="10" height="11" viewBox="7 4 10 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>Слаб.</button>
+        <button class="mini-btn" id="muteBtn" onclick="toggleMute()"></button>
+        <button class="mini-btn" id="sizeBtn" onclick="toggleRoundSize()">10 слов</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel panel-main">
+    <div id="gameArea"></div>
+    <div class="stats">
+      <span id="progressText"></span>
+      <span id="errorsText"></span>
+      <span id="learnedText"></span>
+    </div>
+    <div class="footer-bar">
+      <span>Чередование K-P-T</span>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <button type="button" class="link-btn" onclick="toggleModal('rulesModal', true)">Правила</button>
+        <span>·</span>
+        <button type="button" class="link-btn" id="themeBtn" onclick="toggleTheme()">Тёмная тема</button>
+        <span>·</span>
+        <button type="button" class="link-btn" onclick="toggleModal('helpModal', true)">Справка</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="rulesModal" onclick="if(event.target===this)toggleModal('rulesModal',false)">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2>K-P-T-vaihtelu (Чередование согласных)</h2>
+      <button type="button" class="modal-close" onclick="toggleModal('rulesModal',false)">×</button>
+    </div>
+        <div class="modal-body">
+      <div class="rules-title">1. Сильная (vahva) → Слабая ступень (heikko)</div>
+      <table class="rules-table">
+        <colgroup>
+          <col style="width: 22%;">
+          <col style="width: 22%;">
+          <col style="width: 56%;">
+        </colgroup>
+        <tr><th>Сильная</th><th>Слабая</th><th>Пример</th></tr>
+        <tr><td><b>kk</b></td><td><b>k</b></td><td><span style="display:inline-block;width:38px;">ku<b>kk</b>a</span> <span style="display:inline-block;width:15px;">→</span> ku<b>k</b>an (цветок)</td></tr>
+        <tr><td><b>pp</b></td><td><b>p</b></td><td><span style="display:inline-block;width:38px;">li<b>pp</b>u</span> <span style="display:inline-block;width:15px;">→</span> li<b>p</b>un (билет)</td></tr>
+        <tr><td><b>tt</b></td><td><b>t</b></td><td><span style="display:inline-block;width:38px;">ma<b>tt</b>o</span> <span style="display:inline-block;width:15px;">→</span> ma<b>t</b>olla (ковёр)</td></tr>
+        <tr><td><b>k</b></td><td><b>—</b></td><td><span style="display:inline-block;width:38px;">jal<b>k</b>a</span> <span style="display:inline-block;width:15px;">→</span> jalan (нога)</td></tr>
+        <tr><td><b>p</b></td><td><b>v</b></td><td><span style="display:inline-block;width:38px;">kyl<b>p</b>y</span> <span style="display:inline-block;width:15px;">→</span> kyl<b>v</b>yssä (ванна)</td></tr>
+        <tr><td><b>t</b></td><td><b>d</b></td><td><span style="display:inline-block;width:38px;">ko<b>t</b>i</span> <span style="display:inline-block;width:15px;">→</span> ko<b>d</b>issa (дом)</td></tr>
+        <tr><td><b>nk</b></td><td><b>ng</b></td><td><span style="display:inline-block;width:38px;">sä<b>nk</b>y</span> <span style="display:inline-block;width:15px;">→</span> sä<b>ng</b>yssä (кровать)</td></tr>
+        <tr><td><b>nt</b></td><td><b>nn</b></td><td><span style="display:inline-block;width:38px;">ra<b>nt</b>a</span> <span style="display:inline-block;width:15px;">→</span> ra<b>nn</b>alla (берег)</td></tr>
+        <tr><td><b>mp</b></td><td><b>mm</b></td><td><span style="display:inline-block;width:38px;">ka<b>mp</b>a</span> <span style="display:inline-block;width:15px;">→</span> ka<b>mm</b>alla (расчёска)</td></tr>
+        <tr><td><b>lt</b></td><td><b>ll</b></td><td><span style="display:inline-block;width:38px;">si<b>lt</b>a</span> <span style="display:inline-block;width:15px;">→</span> si<b>ll</b>alla (мост)</td></tr>
+        <tr><td><b>rt</b></td><td><b>rr</b></td><td><span style="display:inline-block;width:38px;">ke<b>rt</b>a</span> <span style="display:inline-block;width:15px;">→</span> ke<b>rr</b>alla (раз)</td></tr>
+      </table>
+
+      <div class="rules-title">2. Когда чередования НЕТ (Ei k-p-t-vaihtelua)</div>
+      <div class="rules-note">
+        • <b>Сочетания согласных (hk, sk, st, tk):</b>
+        <div style="padding-left:12px;">
+          <i><span style="display:inline-block;width:46px;">tasku</span> → taskussa</i><br>
+          <i><span style="display:inline-block;width:46px;">puisto</span> → puistossa</i><br>
+          <i><span style="display:inline-block;width:46px;">hetki</span> → hetkellä</i>
+        </div>
+        <div style="margin-top:4px;">• <b>Две гласные в основе / на конце:</b></div>
+        <div style="padding-left:12px;">
+          <i><span style="display:inline-block;width:46px;">huone</span> → huoneessa</i><br>
+          <i><span style="display:inline-block;width:46px;">perhe</span> → perheellä</i>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="btn-primary" style="width:100%; flex:none;" onclick="toggleModal('rulesModal',false)">Закрыть</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="helpModal" onclick="if(event.target===this)toggleModal('helpModal',false)">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2>Как работать с тренажером</h2>
+      <button type="button" class="modal-close" onclick="toggleModal('helpModal',false)">×</button>
+    </div>
+    <div class="modal-body">
+      <ul>
+        <li><b>Группы K-P-T:</b> выберите конкретный тип чередования или <b>Без KPT</b> (слова-исключения, где согласные не меняются).</li>
+        <li><b>Направление:</b><br>
+          — <b>Сильн. → Слаб.</b>: прибавьте указанное окончание (<i>kauppa + t → kaupat</i>, <i>Turku + ssa → Turussa</i>);<br>
+          — <b>Слаб. → Сильн.</b>: восстановите исходную словарную форму (<i>kaupat → kauppa</i>, <i>sekunnit → sekunti</i>).
+        </li>
+        <li><b>Режимы:</b> <b>Тест</b> (выбор из 4 вариантов с типичными ошибками) и <b>Ввод</b> с клавиатуры.</li>
+      </ul>
+    </div>
+    <button type="button" class="btn-primary" style="width:100%; flex:none;" onclick="toggleModal('helpModal',false)">Понятно</button>
+  </div>
+</div>
+<script>
+const kptDB = [
+  // === 1. double: kk → k, pp → p, tt → t (20 слов) ===
+  { g: "double", rule: "kk → k", base: "kukka", suf: "n", form: "kukan", ru: "цветок (цветка)" },
+  { g: "double", rule: "kk → k", base: "takki", suf: "ssa", form: "takissa", ru: "куртка (в куртке)" },
+  { g: "double", rule: "kk → k", base: "pankki", suf: "in", form: "pankkiin", ru: "банк (в банк — сильная в illatiivi)" },
+  { g: "double", rule: "kk → k", base: "pankki", suf: "ssa", form: "pankissa", ru: "банк (в банке)" },
+  { g: "double", rule: "kk → k", base: "luokka", suf: "ssa", form: "luokassa", ru: "класс (в классе)" },
+  { g: "double", rule: "kk → k", base: "sukki", suf: "a", form: "sukkia", ru: "носки (партитив — сильная)" },
+  { g: "double", rule: "kk → k", base: "sukka", suf: "t", form: "sukat", ru: "носок (носки)" },
+  { g: "double", rule: "pp → p", base: "lippu", suf: "n", form: "lipun", ru: "билет (билета)" },
+  { g: "double", rule: "pp → p", base: "kappale", suf: "en", form: "kappaleen", ru: "глава / песня (главы)" },
+  { g: "double", rule: "pp → p", base: "reppu", suf: "ssa", form: "repussa", ru: "рюкзак (в рюкзаке)" },
+  { g: "double", rule: "pp → p", base: "pappi", suf: "lla", form: "papilla", ru: "священник (у священника)" },
+  { g: "double", rule: "pp → p", base: "nappi", suf: "t", form: "napit", ru: "пуговица (пуговицы)" },
+  { g: "double", rule: "pp → p", base: "soppa", suf: "a", form: "soppaa", ru: "суп (партитив — сильная)" },
+  { g: "double", rule: "tt → t", base: "matto", suf: "lla", form: "matolla", ru: "ковёр (на ковре)" },
+  { g: "double", rule: "tt → t", base: "katto", suf: "lla", form: "katolla", ru: "крыша (на крыше)" },
+  { g: "double", rule: "tt → t", base: "kartta", suf: "lla", form: "kartalla", ru: "карта (на карте)" },
+  { g: "double", rule: "tt → t", base: "mitta", suf: "n", form: "mitan", ru: "мера / размер (меры)" },
+  { g: "double", rule: "tt → t", base: "rotta", suf: "t", form: "rotat", ru: "крыса (крысы)" },
+  { g: "double", rule: "tt → t", base: "tontti", suf: "lla", form: "tontilla", ru: "участок (на участке)" },
+  { g: "double", rule: "kk → k", base: "mökki", suf: "llä", form: "mökillä", ru: "дача (на даче)" },
+
+  // === 2. single: k → —, p → v, t → d (20 слов) ===
+  { g: "single", rule: "k → —", base: "poika", suf: "n", form: "pojan", ru: "мальчик / сын (мальчика)" },
+  { g: "single", rule: "k → —", base: "aika", suf: "na", form: "aikana", ru: "время (во время — эссив, сильная)" },
+  { g: "single", rule: "k → —", base: "aika", suf: "n", form: "ajan", ru: "время (времени)" },
+  { g: "single", rule: "k → —", base: "luku", suf: "n", form: "luvun", ru: "число / глава (числа)" },
+  { g: "single", rule: "k → —", base: "puku", suf: "ssa", form: "puvussa", ru: "костюм (в костюме)" },
+  { g: "single", rule: "k → —", base: "joki", suf: "lla", form: "joella", ru: "река (на реке)" },
+  { g: "single", rule: "k → —", base: "mäki", suf: "llä", form: "mäellä", ru: "холм / гора (на холме)" },
+  { g: "single", rule: "p → v", base: "lupa", suf: "n", form: "luvan", ru: "разрешение (разрешения)" },
+  { g: "single", rule: "p → v", base: "siipi", suf: "t", form: "siivet", ru: "крыло (крылья)" },
+  { g: "single", rule: "p → v", base: "järvi", suf: "llä", form: "järvellä", ru: "озеро (на озере — без KPT)" },
+  { g: "single", rule: "p → v", base: "sopiva", suf: "n", form: "sopivan", ru: "подходящий (подходящего)" },
+  { g: "single", rule: "p → v", base: "kipu", suf: "a", form: "kipua", ru: "боль (партитив — сильная)" },
+  { g: "single", rule: "p → v", base: "kipu", suf: "n", form: "kivun", ru: "боль (боли)" },
+  { g: "single", rule: "t → d", base: "sota", suf: "ssa", form: "sodassa", ru: "война (на войне)" },
+  { g: "single", rule: "t → d", base: "pata", suf: "ssa", form: "padassa", ru: "горшок / казан (в горшке)" },
+  { g: "single", rule: "t → d", base: "veto", suf: "n", form: "vedon", ru: "тяга / пари (пари)" },
+  { g: "single", rule: "t → d", base: "tieto", suf: "n", form: "tiedon", ru: "знание / сведение (сведения)" },
+  { g: "single", rule: "t → d", base: "muoto", suf: "n", form: "muodon", ru: "форма (формы)" },
+  { g: "single", rule: "t → d", base: "täti", suf: "llä", form: "tädillä", ru: "тётя (у тёти)" },
+  { g: "single", rule: "t → d", base: "setä", suf: "llä", form: "sedällä", ru: "дядя (у дяди)" },
+
+  // === 3. son: nk → ng, nt → nn, mp → mm (первая десятка из 20) ===
+  { g: "son", rule: "nk → ng", base: "lanka", suf: "n", form: "langan", ru: "нить / пряжа (нити)" },
+  { g: "son", rule: "nk → ng", base: "hanki", suf: "lla", form: "hangella", ru: "сугроб (на сугробе)" },
+  { g: "son", rule: "nk → ng", base: "vinkki", suf: "n", form: "vinkin", ru: "совет / подсказка (совета)" },
+  { g: "son", rule: "nk → ng", base: "runko", suf: "n", form: "rungon", ru: "ствол / корпус (ствола)" },
+  { g: "son", rule: "nt → nn", base: "kunto", suf: "ssa", form: "kunnossa", ru: "состояние / форма (в порядке)" },
+  { g: "son", rule: "nt → nn", base: "hinta", suf: "n", form: "hinnan", ru: "цена (цены)" },
+  { g: "son", rule: "nt → nn", base: "kanta", suf: "n", form: "kannan", ru: "позиция / пятка (позиции)" },
+  { g: "son", rule: "nt → nn", base: "lento", suf: "lla", form: "lennolla", ru: "рейс / полёт (на рейсе)" },
+  { g: "son", rule: "mp → mm", base: "lampi", suf: "lla", form: "lammella", ru: "пруд (на пруду)" },
+  { g: "son", rule: "mp → mm", base: "kumpi", suf: "n", form: "kumman", ru: "который из двух (которого)" },
+  // === 3. son: nk → ng, nt → nn, mp → mm (вторая десятка из 20) ===
+  { g: "son", rule: "nk → ng", base: "kenkä", suf: "t", form: "kengät", ru: "ботинок (ботинки)" },
+  { g: "son", rule: "nk → ng", base: "henki", suf: "n", form: "hengen", ru: "дух / жизнь (духа)" },
+  { g: "son", rule: "nk → ng", base: "onki", suf: "lla", form: "ongella", ru: "удочка (с удочкой)" },
+  { g: "son", rule: "nt → nn", base: "luonto", suf: "ssa", form: "luonnossa", ru: "природа (на природе)" },
+  { g: "son", rule: "nt → nn", base: "asunto", suf: "ssa", form: "asunnossa", ru: "квартира (в квартире)" },
+  { g: "son", rule: "nt → nn", base: "mänty", suf: "ssä", form: "männyssä", ru: "сосна (в сосне)" },
+  { g: "son", rule: "nt → nn", base: "synty", suf: "n", form: "synnyn", ru: "рождение (рождения)" },
+  { g: "son", rule: "mp → mm", base: "lämpö", suf: "ssä", form: "lämmössä", ru: "тепло (в тепле)" },
+  { g: "son", rule: "mp → mm", base: "kumpu", suf: "lla", form: "kummulla", ru: "холм / бугор (на холме)" },
+  { g: "son", rule: "mp → mm", base: "parempi", suf: "n", form: "paremman", ru: "лучший (лучшего)" },
+
+  // === 4. liq: lt → ll, rt → rr (20 слов) ===
+  { g: "liq", rule: "lt → ll", base: "ilta", suf: "na", form: "iltana", ru: "вечер (вечером — эссив, сильная)" },
+  { g: "liq", rule: "lt → ll", base: "ilta", suf: "n", form: "illan", ru: "вечер (вечера)" },
+  { g: "liq", rule: "lt → ll", base: "pelto", suf: "lla", form: "pellolla", ru: "поле (на поле)" },
+  { g: "liq", rule: "lt → ll", base: "valta", suf: "n", form: "vallan", ru: "власть (власти)" },
+   { g: "liq", rule: "lt → ll", base: "silta", suf: "lla", form: "sillalla", ru: "мост (на мосту)" },
+  { g: "liq", rule: "lt → ll", base: "kulta", suf: "ssa", form: "kullassa", ru: "золото (в золоте)" },
+    { g: "liq", rule: "lt → ll", base: "suolta", suf: "a", form: "suoltaa", ru: "выдавать потоком" },
+  { g: "liq", rule: "lt → ll", base: "kulta", suf: "n", form: "kullan", ru: "золото" },
+  { g: "liq", rule: "lt → ll", base: "kielto", suf: "n", form: "kiellon", ru: "запрет (запрета)" },
+  { g: "liq", rule: "lt → ll", base: "huolto", suf: "ssa", form: "huollossa", ru: "обслуживание (на техобслуживании)" },
+  { g: "liq", rule: "rt → rr", base: "parta", suf: "ssa", form: "parrassa", ru: "борода (в бороде)" },
+  { g: "liq", rule: "rt → rr", base: "kerta", suf: "n", form: "kerran", ru: "раз (один раз)" },
+  { g: "liq", rule: "rt → rr", base: "kerto", suf: "n", form: "kerron", ru: "рассказ / я рассказываю" },
+  { g: "liq", rule: "rt → rr", base: "sorto", suf: "n", form: "sorron", ru: "угнетение (угнетения)" },
+  { g: "liq", rule: "rt → rr", base: "piirto", suf: "n", form: "piirron", ru: "черта / штрих (штриха)" },
+  { g: "liq", rule: "rt → rr", base: "siirto", suf: "n", form: "siirron", ru: "перенос / перевод (перевода)" },
+  { g: "liq", rule: "rt → rr", base: "murto", suf: "n", form: "murron", ru: "взлом / дробь (взлома)" },
+  { g: "liq", rule: "rt → rr", base: "kierto", suf: "ssa", form: "kierrossa", ru: "оборот / круг (в обороте)" },
+  { g: "liq", rule: "rt → rr", base: "porras", suf: "t", form: "portaat", ru: "ступенька (лестница / ступени)" },
+  { g: "liq", rule: "rt → rr", base: "varras", suf: "t", form: "vartaat", ru: "вертел / спица (вертелы)" },
+
+  // === 5. none: Без KPT — hk, sk, st, tk, 2 гласные (20 слов) ===
+  { g: "none", rule: "sk — без KPT", base: "lasku", suf: "n", form: "laskun", ru: "счёт (счёта)" },
+  { g: "none", rule: "sk — без KPT", base: "roska", suf: "t", form: "roskat", ru: "мусор (мусор мн.ч.)" },
+  { g: "none", rule: "sk — без KPT", base: "poski", suf: "lla", form: "poskella", ru: "щека (на щеке)" },
+  { g: "none", rule: "sk — без KPT", base: "puska", suf: "ssa", form: "puskassa", ru: "куст (в кустах)" },
+  { g: "none", rule: "st — без KPT", base: "lista", suf: "lla", form: "listalla", ru: "список (в списке)" },
+  { g: "none", rule: "st — без KPT", base: "musta", suf: "n", form: "mustan", ru: "чёрный (чёрного)" },
+  { g: "none", rule: "st — без KPT", base: "keskustelu", suf: "ssa", form: "keskustelussa", ru: "беседа (в беседе)" },
+ { g: "none", rule: "st — без KPT", base: "este", suf: "en", form: "esteen", ru: "препятствие (препятствия)" },
+  { g: "none", rule: "st — без KPT", base: "kaste", suf: "en", form: "kasteen", ru: "роса / крещение (росы)" },
+  { g: "none", rule: "tk — без KPT", base: "retki", suf: "llä", form: "retkellä", ru: "поход / экскурсия (в походе)" },
+  { g: "none", rule: "tk — без KPT", base: "jatko", suf: "ssa", form: "jatkossa", ru: "продолжение (в дальнейшем)" },
+  { g: "none", rule: "tk — без KPT", base: "putki", suf: "ssa", form: "putkessa", ru: "труба (в трубе)" },
+  { g: "none", rule: "tk — без KPT", base: "katko", suf: "n", form: "katkon", ru: "перерыв / сбой (сбоя)" },
+  { g: "none", rule: "hk — без KPT", base: "vihko", suf: "ssa", form: "vihkossa", ru: "тетрадь (в тетради)" },
+  { g: "none", rule: "hk — без KPT", base: "tuhka", suf: "ssa", form: "tuhkassa", ru: "пепел (в пепле)" },
+  { g: "none", rule: "2 гласные", base: "perhe", suf: "en", form: "perheen", ru: "семья (семьи)" },
+  { g: "none", rule: "2 гласные", base: "kone", suf: "ella", form: "koneella", ru: "машина / компьютер (на компьютере)" },
+  { g: "none", rule: "2 гласные", base: "kirje", suf: "en", form: "kirjeen", ru: "письмо (письма)" },
+  { g: "none", rule: "2 гласные", base: "vene", suf: "ellä", form: "veneellä", ru: "лодка (на лодке)" },
+  { g: "none", rule: "2 гласные", base: "tila", suf: "ssa", form: "tilassa", ru: "помещение / состояние (в помещении)" }
+];
+
+
+
+
+
+
+
+
+const $ = id => document.getElementById(id);
+const isAndroid = /Android/i.test(navigator.userAgent);
+const STORAGE_KEY = 'sm1_kpt_learned_v1', MUTE_KEY = 'sm1_kpt_muted_v1', THEME_KEY = 'sm1_theme_v1';
+let isDark = false, learnedSet = new Set(), isMuted = false;
+let selectedTopics = new Set(['double', 'single', 'son','liq', 'none']);
+let currentMode = 'typing', direction = 'strong-to-weak', roundLimit = 10;
+let pool = [], totalInRound = 0, learnedCount = 0, errorCount = 0, answered = false;
+let sessionMistakes = new Map(), isSpeaking = false, currentAudio = null;
+
+const svg = (p, c = 'icon') => '<svg class="' + c + '" viewBox="0 0 24 24">' + p + '</svg>';
+const ICONS = {
+  quiz: svg('<polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>'),
+  type: svg('<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 16h10M6 8h.01M10 8h.01M14 8h.01M18 8h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01"/>'),
+  volOn: svg('<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>'),
+  volOff: svg('<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>'),
+  speak: svg('<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/>', 'icon-md'),
+  trophy: svg('<circle cx="12" cy="8" r="6"/><path d="M8.21 13.89L7 23l5-3 5 3-1.21-9.12"/>', 'icon-lg')
+};
+
+function loadStorage() {
+  try {
+    learnedSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+    isMuted = localStorage.getItem(MUTE_KEY) === '1';
+    isDark = localStorage.getItem(THEME_KEY) === 'dark';
+  } catch (e) {}
+}
+function saveStorage() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([...learnedSet]));
+    localStorage.setItem(MUTE_KEY, isMuted ? '1' : '0');
+    localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+  } catch (e) {}
+}
+function applyTheme() {
+  document.body.classList.toggle('dark', isDark);
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.setAttribute('content', isDark ? '#090d16' : '#1e3c72');
+  const btn = $("themeBtn");
+  if (btn) btn.textContent = isDark ? 'Светлая тема' : 'Тёмная тема';
+}
+function toggleTheme() { isDark = !isDark; saveStorage(); applyTheme(); }
+function toggleModal(id, show) { $(id).classList.toggle('open', show); }
+
+function getTaskKey(item) { return item.base + '_' + item.suf + '_' + direction; }
+
+function clearProgress() {
+  if (!confirm('Сбросить прогресс для выбранных групп K-P-T?')) return;
+  kptDB.filter(x => selectedTopics.has(x.g)).forEach(x => learnedSet.delete(getTaskKey(x)));
+  saveStorage();
+  resetSession();
+}
+
+function toggleTopic(g, el) {
+  if (selectedTopics.has(g)) {
+    if (selectedTopics.size > 1) { selectedTopics.delete(g); el.classList.remove('active'); }
+  } else {
+    selectedTopics.add(g); el.classList.add('active');
+  }
+  resetSession();
+}
+
+function selectAllTopic(all) {
+  const chips = document.querySelectorAll('#topicBar .chip');
+  if (all) {
+    selectedTopics = new Set(['double', 'single', 'son', 'liq', 'none']);
+    chips.forEach(c => c.classList.add('active'));
+  } else {
+    selectedTopics = new Set(['double']);
+    chips.forEach((c, i) => c.classList.toggle('active', i === 0));
+  }
+  resetSession();
+}
+
+function toggleMute() { isMuted = !isMuted; saveStorage(); updateMuteBtn(); }
+function updateMuteBtn() {
+  const b = $("muteBtn");
+  b.innerHTML = (isMuted ? ICONS.volOff : ICONS.volOn) + ' Звук';
+  b.classList.toggle('muted', isMuted);
+  if (!isAndroid) { b.disabled = true; b.classList.remove('muted'); }
+}
+
+function renderModesBar() {
+  $("modesBar").innerHTML =
+    '<button class="mode-btn" id="btnQuiz" onclick="setMode(\'quiz\')">' + ICONS.quiz + ' Тест</button>' +
+    '<button class="mode-btn active" id="btnTyping" onclick="setMode(\'typing\')">' + ICONS.type + ' Ввод</button>';
+}
+function setMode(m) {
+  currentMode = m;
+  $("btnQuiz").classList.toggle('active', m === 'quiz');
+  $("btnTyping").classList.toggle('active', m === 'typing');
+  resetSession();
+}
+
+function toggleDirection() {
+  direction = direction === 'strong-to-weak' ? 'weak-to-strong' : 'strong-to-weak';
+  const chev = '<svg width="10" height="11" viewBox="7 4 10 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>';
+  $("dirBtn").innerHTML = direction === 'strong-to-weak' ? 'Сильн.' + chev + 'Слаб.' : 'Слаб.' + chev + 'Сильн.';
+  resetSession();
+}
+
+function toggleRoundSize() {
+  roundLimit = roundLimit === 10 ? 20 : roundLimit === 20 ? 0 : 10;
+  $("sizeBtn").textContent = roundLimit ? roundLimit + ' слов' : 'Все слова';
+  resetSession();
+}
+
+function resetSession(onlyM = false, all = false) {
+  if (onlyM && sessionMistakes.size > 0) {
+    pool = [...sessionMistakes.values()].sort(() => Math.random() - 0.5);
+  } else {
+    const inT = kptDB.filter(x => selectedTopics.has(x.g));
+    const un = all ? inT : inT.filter(x => !learnedSet.has(getTaskKey(x)));
+    const sh = un.sort(() => Math.random() - 0.5);
+    pool = roundLimit ? sh.slice(0, roundLimit) : sh;
+  }
+  totalInRound = pool.length;
+  learnedCount = 0;
+  errorCount = 0;
+  sessionMistakes.clear();
+  answered = false;
+  renderCard();
+}
+
+function speak(text, manual = false) {
+  if (!isAndroid) return;
+  if ((isMuted && !manual) || isSpeaking) return;
+  const btn = $("speakBtn");
+  const reset = () => { isSpeaking = false; if (btn) { btn.disabled = false; btn.innerHTML = ICONS.speak; } };
+  isSpeaking = true;
+  if (btn) btn.disabled = true;
+  if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    const voices = window.speechSynthesis.getVoices();
+    const fi = voices.find(v => v.lang.toLowerCase().startsWith('fi'));
+    if (fi) { u.voice = fi; u.lang = fi.lang; } else { u.lang = 'fi-FI'; }
+    u.rate = 0.9;
+    u.onend = reset; u.onerror = reset;
+    window.speechSynthesis.speak(u);
+  } else { reset(); }
+  setTimeout(() => { if (isSpeaking) reset(); }, 3500);
+}
+
+function getQuizOptions(item) {
+  const ans = direction === 'strong-to-weak' ? item.form : item.base;
+  const fakes = new Set();
+
+  if (direction === 'strong-to-weak') {
+    const b = item.base;
+    const s = item.suf;
+    const noChange = b + s;
+    const iToE = b.endsWith('i') ? b.slice(0, -1) + 'e' + s : noChange;
+    const doubleIt = item.form.replace(/([kpt])([aeiouyäö])/, '$1$1$2');
+    const soften = b
+      .replace(/kk/g, 'k').replace(/pp/g, 'p').replace(/tt/g, 't')
+      .replace(/nk/g, 'ng').replace(/nt/g, 'nn').replace(/mp/g, 'mm').replace(/lt/g, 'll').replace(/rt/g, 'rr')
+      .replace(/p([aeiouyäö])$/, 'v$1').replace(/t([aeiouyäö])$/, 'd$1').replace(/k([aeiouyäö])$/, '$1') + s;
+    const wrongVow = item.form.slice(0, -1) + (item.form.endsWith('a') ? 'ä' : item.form.endsWith('ä') ? 'a' : item.form.endsWith('n') ? 't' : 'n');
+    const singleVow = item.form.replace(/([aeiouyäö])\1/, '$1');
+
+    [noChange, iToE, doubleIt, soften, wrongVow, singleVow].forEach(w => {
+      if (w && w.toLowerCase() !== ans.toLowerCase() && w.length > 2) fakes.add(w);
+    });
+  } else {
+    const stem = ans.slice(0, -1);
+    const last = ans.slice(-1);
+    const rawStem = item.form.replace(/(ssa|ssä|sta|stä|lla|llä|lta|ltä|lle|en|n|t)$/, '');
+    const harden = stem
+      .replace(/ng/g, 'nk').replace(/nn/g, 'nt').replace(/mm/g, 'mp').replace(/ll/g, 'lt').replace(/rr/g, 'rt')
+      .replace(/v/g, 'p').replace(/d/g, 't')
+      .replace(/([aeiouyäö])([kpt])([aeiouyäö]?)$/, '$1$2$2$3') + last;
+    const singleC = stem.replace(/kk/g, 'k').replace(/pp/g, 'p').replace(/tt/g, 't') + last;
+
+    [
+      rawStem + last,
+      rawStem + 'i',
+      rawStem + 'e',
+      harden,
+      singleC,
+      stem + (last === 'a' ? 'ä' : last === 'i' ? 'e' : 'i')
+    ].forEach(w => {
+      if (w && w.toLowerCase() !== ans.toLowerCase() && w.length > 2) fakes.add(w);
+    });
+  }
+
+  const list = [...fakes].slice(0, 3);
+  while (list.length < 3) {
+    const extra = ans.slice(0, -1) + ['n', 't', 'a', 'e', 'i'][list.length];
+    if (extra.toLowerCase() !== ans.toLowerCase() && !list.includes(extra)) list.push(extra);
+  }
+  return [ans, ...list].sort(() => Math.random() - 0.5);
+}
+
+const GROUP_LABELS = {
+  double: 'kk / pp / tt',
+  single: 'k / p / t',
+  son: 'nk / nt / mp',
+  liq: 'lt / rt',
+  none: 'Без KPT'
+};
+
+
+function renderCard() {
+  const inT = kptDB.filter(x => selectedTopics.has(x.g));
+  const done = inT.filter(x => learnedSet.has(getTaskKey(x))).length;
+  $("globalStatText").innerHTML = 'Освоено: <b>' + done + '</b> из <b>' + inT.length + '</b>';
+  $("progressText").textContent = pool.length ? 'Осталось: ' + pool.length : 'Готово!';
+  $("errorsText").textContent = '';
+  $("learnedText").innerHTML = 'Ответы: <span style="color:var(--success-text)">' + learnedCount + '</span> / <span style="color:var(--error-text)">' + errorCount + '</span>';
+  const area = $("gameArea");
+
+  if (!pool.length) {
+    if (totalInRound === 0) {
+      area.innerHTML =
+        '<div class="word-box"><div style="color:var(--success-text)">' + ICONS.trophy + '</div>' +
+        '<div class="word-main" style="color:var(--success-text)">Все слова пройдены!</div></div>' +
+        '<div class="buttons">' +
+        '<button class="btn-secondary" onclick="resetSession(false,true)">Повторить вразброс</button>' +
+        '<button class="btn-wrong" onclick="clearProgress()">Сбросить прогресс</button></div>';
+      return;
+    }
+    const mArr = [...sessionMistakes.values()];
+    const mHTML = mArr.length
+      ? '<div class="mistakes-list"><div style="font-weight:700;margin-bottom:4px;">Ошибки (' + mArr.length + '):</div>' +
+        mArr.map(m => '<div><b>' + m.base + ' + ' + m.suf + ' → ' + m.form + '</b> (' + m.ru + ')</div>').join('') + '</div>'
+      : '';
+    area.innerHTML =
+      '<div class="word-box"><div style="color:var(--success-text)">' + ICONS.trophy + '</div>' +
+      '<div class="word-main" style="color:var(--success-text)">Hyvää työtä!</div>' +
+      '<div style="font-size:13px;color:var(--text-muted);margin-top:6px;">Раунд завершён!' + mHTML + '</div></div>' +
+      '<div class="buttons">' +
+      (mArr.length ? '<button class="btn-wrong" onclick="resetSession(true)">Повторить ошибки</button>' : '') +
+      '<button class="btn-primary" onclick="resetSession(false)">Следующий раунд →</button></div>';
+    return;
+  }
+
+  const item = pool.at(0);
+  const speakWord = direction === 'strong-to-weak' ? item.form : item.base;
+  const umlauts = currentMode === 'typing'
+    ? '<div class="umlauts">' +
+      '<button type="button" class="umlaut-btn" onclick="addChar(\'ä\')">ä</button>' +
+      '<button type="button" class="umlaut-btn" onclick="addChar(\'ö\')">ö</button></div>'
+    : '';
+ const hdr =
+  '<div class="header-row"><span class="tag">' + GROUP_LABELS[item.g] + '</span>' + umlauts +
+   '<button type="button" class="btn-speak" id="speakBtn" onclick="speak(\'' + speakWord.replace(/'/g, "\\'") + '\',true)" title="Произнести">' +
+    ICONS.speak + '</button></div>';
+  if (!isAndroid) { setTimeout(() => { const sb = $("speakBtn"); if (sb) sb.disabled = true; }, 0); }
+
+  const promptHTML = direction === 'strong-to-weak'
+    ? item.base + ' <span class="suffix-badge">+ ' + item.suf + '</span>'
+    : item.form + '<div class="word-sub">Напишите начальную (сильную) форму</div>';
+
+  if (currentMode === 'typing') {
+    const ph = direction === 'strong-to-weak' ? 'Введите слово с окончанием...' : 'Введите начальную форму...';
+    area.innerHTML = hdr +
+      '<div class="word-box"><div class="word-main">' + promptHTML + '</div></div>' +
+      '<input type="search" id="typeInput" class="answer-input" placeholder="' + ph + '" readonly ' +
+      'autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" ' +
+      'onfocus="this.removeAttribute(\'readonly\');clearHintOnEdit()" oninput="clearHintOnEdit()" ' +
+      'onkeydown="if(event.key===\'Enter\')(answered?nextItem(false):checkTyping())">' +
+      '<div id="typeFeedback"></div>' +
+      '<div class="buttons" id="typeBtns">' +
+      '<button class="btn-secondary" onclick="showHint()">Подсказка</button>' +
+      '<button class="btn-primary" onclick="checkTyping()">Проверить</button></div>';
+  } else {
+    const opts = getQuizOptions(item);
+    area.innerHTML = hdr +
+      '<div class="word-box"><div class="word-main">' + promptHTML + '</div></div>' +
+      '<div class="options-grid">' +
+      opts.map(o => '<button class="opt-btn" onclick="checkQuiz(this,\'' + o.replace(/'/g, "\\'") + '\')">' + o + '</button>').join('') +
+      '</div><div id="typeFeedback"></div>' +
+      '<div class="buttons" id="typeBtns" style="display:none;"></div>';
+  }
+}
+
+function clearHintOnEdit() {
+  const fb = $("typeFeedback");
+  if (fb && !fb.querySelector('.wrong')) fb.innerHTML = '';
+}
+function addChar(c) {
+  const i = $("typeInput");
+  if (i && !i.disabled) { i.value += c; i.focus(); }
+}
+function showHint() {
+  const item = pool.at(0);
+  const ans = direction === 'strong-to-weak' ? item.form : item.base;
+  const masked = ans.length <= 2 ? ans : [ans.at(0), ...Array(ans.length - 2).fill('_'), ans.at(-1)].join(' ');
+  $("typeFeedback").innerHTML = '<div class="feedback-box correct" style="letter-spacing:1px;">' + masked + ' (' + item.rule + ')</div>';
+}
+
+function checkTyping() {
+  if (answered) return;
+  const inp = $("typeInput"), raw = inp.value.trim();
+  if (!raw) { inp.focus(); return; }
+  inp.blur();
+  answered = true;
+  inp.disabled = true;
+  const item = pool.at(0);
+  const expected = direction === 'strong-to-weak' ? item.form : item.base;
+  const ok = raw.toLowerCase() === expected.toLowerCase();
+  speak(expected, false);
+  const pairText = item.base + ' + ' + item.suf + ' → ' + item.form;
+  const html = pairText + '<span class="fb-trans">' + item.ru + '</span>';
+  if (ok) {
+    $("typeFeedback").innerHTML = '<div class="feedback-box correct">' + html + '</div>';
+    $("typeBtns").innerHTML = '<button class="btn-success" onclick="nextItem(true)">Дальше</button>';
+  } else {
+    $("typeFeedback").innerHTML = '<div class="feedback-box wrong">' + html + '</div>';
+    $("typeBtns").innerHTML = '<button class="btn-wrong" onclick="nextItem(false)">Дальше</button>';
+  }
+}
+
+function checkQuiz(btn, chosen) {
+  if (answered) return;
+  answered = true;
+  document.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
+  const item = pool.at(0);
+  const expected = direction === 'strong-to-weak' ? item.form : item.base;
+  const ok = chosen.toLowerCase() === expected.toLowerCase();
+  const btns = $("typeBtns");
+  speak(expected, false);
+  const pairText = item.base + ' + ' + item.suf + ' → ' + item.form;
+  const html = pairText + '<span class="fb-trans">' + item.ru + '</span>';
+
+  if (ok) {
+    btn.classList.add('correct');
+    $("typeFeedback").innerHTML = '<div class="feedback-box correct">' + html + '</div>';
+    btns.innerHTML = '<button class="btn-success" onclick="nextItem(true)">Дальше</button>';
+  } else {
+    btn.classList.add('wrong');
+    document.querySelectorAll('.opt-btn').forEach(b => {
+      if (b.textContent.toLowerCase() === expected.toLowerCase()) b.classList.add('correct');
+    });
+    $("typeFeedback").innerHTML = '<div class="feedback-box wrong">' + html + '</div>';
+    btns.innerHTML = '<button class="btn-wrong" onclick="nextItem(false)">Дальше</button>';
+  }
+  btns.style.display = 'flex';
+}
+
+function nextItem(ok) {
+  const c = pool.shift();
+  if (ok) { learnedCount++; learnedSet.add(getTaskKey(c)); saveStorage(); }
+  else { errorCount++; sessionMistakes.set(getTaskKey(c), c); }
+  answered = false;
+  renderCard();
+}
+
+renderModesBar();
+loadStorage();
+applyTheme();
+updateMuteBtn();
+resetSession();
+</script>
+</body>
+</html>
