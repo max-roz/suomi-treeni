@@ -726,9 +726,9 @@ function renderCard() {
   const inT = questions.filter(q => selectedTopics.has(q.type));
   const done = inT.filter(q => learnedSet.has(q.sentence)).length;
   $("globalStatText").innerHTML = 'Освоено: <b>' + done + '</b> из <b>' + inT.length + '</b>';
-  $("progressText").textContent = pool.length ? 'Осталось: ' + pool.length : 'Готово!';
-  $("errorsText").textContent = 'Ошибок: ' + errorCount;
-  $("learnedText").textContent = 'В раунде: ' + learnedCount + ' / ' + totalInRound;
+   $("progressText").textContent = pool.length ? 'Осталось: ' + pool.length : 'Готово!';
+  $("errorsText").textContent = '';
+  $("learnedText").innerHTML = 'Ответы: <span style="color:var(--success-text)">' + learnedCount + '</span> / <span style="color:var(--error-text)">' + errorCount + '</span>';
   const area = $("gameArea");
 
   const statsBar = document.querySelector('.stats');
@@ -869,11 +869,18 @@ function checkQuiz(btn, chosen) {
 
 function nextItem(ok) {
   const c = pool.shift();
-  if (ok) { learnedCount++; learnedSet.add(c.sentence); saveStorage(); }
-  else { errorCount++; sessionMistakes.set(c.sentence, c); pool.push(c); }
+  if (ok) {
+    learnedCount++;
+    learnedSet.add(c.sentence);
+    saveStorage();
+  } else {
+    errorCount++;
+    sessionMistakes.set(c.sentence, c);
+  }
   answered = false;
   renderCard();
 }
+
 $("rulesContainer").innerHTML = RULES_HTML;
 renderModesBar();
 loadStorage();

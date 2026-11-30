@@ -647,9 +647,9 @@ function renderCard() {
     statsBar.style.display = 'none';
   } else {
     statsBar.style.display = 'flex';
-    $("progressText").textContent = pool.length ? `Осталось: ${pool.length}` : 'Готово!';
-    $("errorsText").textContent = `Ошибок: ${errorCount}`;
-    $("learnedText").textContent = `В раунде: ${learnedCount} / ${totalInRound}`;
+       $("progressText").textContent = pool.length ? `Осталось: ${pool.length}` : 'Готово!';
+    $("errorsText").textContent = '';
+    $("learnedText").innerHTML = `Ответы: <span style="color:var(--success-text)">${learnedCount}</span> / <span style="color:var(--error-text)">${errorCount}</span>`;
   }
 
   $("progressBar").style.width = totalInRound ? `${(learnedCount / totalInRound) * 100}%` : '100%';
@@ -728,14 +728,24 @@ function renderCard() {
   }
 }
 
+
+
 function nextCard(ok, studyOnly = false) {
   const c = pool.shift();
-  if (studyOnly) learnedCount++;
-  else if (ok) { learnedCount++; learnedTasks.add(c.key); saveStorage(); }
-  else { errorCount++; sessionMistakes.set(c.key, c); pool.push(c); }
+  if (studyOnly) {
+    learnedCount++;
+  } else if (ok) {
+    learnedCount++;
+    learnedTasks.add(c.key);
+    saveStorage();
+  } else {
+    errorCount++;
+    sessionMistakes.set(c.key, c);
+  }
   isFlipped = false;
   renderCard();
 }
+
 
 const PRON_RU = {
   'minä': { pos: 'Я', neg: 'Я не' },
