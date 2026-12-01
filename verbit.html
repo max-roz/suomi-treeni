@@ -448,9 +448,12 @@ function resetSession(onlyM = false, all = false) {
 function speak(text, manual = false) {
   if (!isAndroid) return;
   if ((isMuted && !manual) || isSpeaking) return;
-      const base = 'https://' + 'translate.' + '://google.com';
-    const ttsUrl = base + '?ie=UTF-8&tl=fi&client=tw-ob&q=' + encodeURIComponent(clean);
- isSpeaking = true;
+  const btn = $("speakBtn");
+  const reset = () => {
+    isSpeaking = false;
+    if (btn) btn.disabled = false;
+  };
+  isSpeaking = true;
   if (btn) btn.disabled = true;
 
   if (currentAudio) { currentAudio.pause(); currentAudio = null; }
@@ -461,13 +464,15 @@ function speak(text, manual = false) {
     const fiVoice = voices.find(v => v.lang.toLowerCase().startsWith('fi'));
     if (fiVoice) { u.voice = fiVoice; u.lang = fiVoice.lang; } else { u.lang = 'fi-FI'; }
     u.rate = 0.9;
-    u.onend = reset; u.onerror = reset;
+    u.onend = reset;
+    u.onerror = reset;
     window.speechSynthesis.speak(u);
   } else {
     reset();
   }
   setTimeout(() => { if (isSpeaking) reset(); }, 3500);
 }
+
 
 function clearHint() {
   const fb = $("typeFeedback");
@@ -561,9 +566,10 @@ function renderCard() {
         'onkeydown="if(event.key===\'Enter\')checkTyping()">' +
 
 
-      `<div id="typeFeedback"></div><div class="buttons" id="typeBtns">` +
-      `<button class="btn-secondary" onclick="showAns()">Подсказка</button><button class="btn-primary" onclick="checkTyping()">Проверить</button></div>`;
-  }
+            `<div id="typeFeedback"></div><div class="buttons" id="typeBtns">` +
+      `<button type="button" class="btn-secondary" onpointerdown="event.preventDefault()" onclick="showAns()">Подсказка</button>` +
+      `<button type="button" class="btn-primary" onpointerdown="event.preventDefault()" onclick="checkTyping()">Проверить</button></div>`;
+ }
 }
 
 
@@ -709,7 +715,8 @@ function getFullTranslation(t) {
   if (entry) {
     return `${pr} ${entry.f[idx]} ${entry.o}.`;
   }
-  return `${pr} ${t.v.ru.split('/').split('(').trim()}.`;
+  return `${pr} ${t.v.ru.split('/').at(0).split('(').at(0).trim()}.`;
+
 }
 
 
@@ -742,19 +749,21 @@ function checkTyping() {
   const inp = $("typeInput");
   if (!inp || inp.disabled || !inp.value.trim()) return;
   const val = inp.value.trim().toLowerCase();
+  inp.blur();
   inp.disabled = true;
+
   const t = pool.at(0);
   speak(t.fullSentence, false);
   const fullNeg = t.isNeg ? `${t.p.neg} ${t.answer}` : t.answer;
   const ok = (val === t.answer.toLowerCase()) || (direction === 'inf-to-form' && t.isNeg && val === fullNeg.toLowerCase());
   const html = `${t.fullSentence}<span class="fb-trans">${getFullTranslation(t)}</span>`;
 
-  if (ok) {
+ if (ok) {
     $("typeFeedback").innerHTML = `<div class="feedback-box correct">${html}</div>`;
     $("typeBtns").innerHTML = `<button class="btn-success" onclick="nextCard(true)">Дальше</button>`;
-   } else {
-    $("typeFeedback").innerHTML = '<div class="feedback-box wrong">' + html + '</div>';
-    $("typeBtns").innerHTML = '<button class="btn-primary" onclick="nextItem(false)">Дальше</button>';
+  } else {
+    $("typeFeedback").innerHTML = `<div class="feedback-box wrong">${html}</div>`;
+    $("typeBtns").innerHTML = `<button class="btn-primary" onclick="nextCard(false)">Дальше</button>`;
   }
 
 }

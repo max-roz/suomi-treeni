@@ -8,7 +8,7 @@
   "display": "standalone",
   "orientation": "any",
   "background_color": "#111317",
-"theme_color": "#111317",
+  "theme_color": "#111317",
   "icons": [
     {
       "src": "/suomi-treeni/icon-512.png",
