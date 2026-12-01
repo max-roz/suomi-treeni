@@ -1,4 +1,4 @@
-const CACHE_NAME = 'suomi-treeni-v16';
+const CACHE_NAME = 'suomi-treeni-v17';
 const ASSETS = [
   './',
   './index.html',
@@ -6,6 +6,7 @@ const ASSETS = [
   './verbit.html',
   './sijamuodot.html',
   './kpt.html',
+  './style.css',
   './manifest.json',
   './icon-512.png'
 ];

@@ -4,211 +4,79 @@
 <meta charset="UTF-8">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-
-<meta name="theme-color" content="#1e3c72">
-
+<meta name="theme-color" content="#111317">
+<title>Suomi Treeni — Финский язык A1</title>
 <link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/png" href="icon-512.png">
-
-<title>Suomi-treeni — Тренажеры финского языка (уровень A1)</title>
-<meta name="description" content="Бесплатное веб-приложение с тренажерами финского языка (A1): лексика по 9 темам учебника Suomen mestari 1, спряжение 100 глаголов 1–5 типов, падежи Partitiivi и Genetiivi.">
-<meta name="keywords" content="финский язык, учить финский, тренажер финского языка, suomen mestari 1, финские глаголы, партитив, генитив, финская лексика A1">
-
-<meta name="google-site-verification" content="7MM3w0KyGGVHLyAfGfCNoOEjm8QwUAACarw7zm0gvJQ" />
-<meta name="yandex-verification" content="02d5fe3678ce8cce" />
-	
-<link rel="canonical" href="https://max-roz.github.io/suomi-treeni/">  
-<style>
-  :root {
-    --primary: #2a5298; --primary-dark: #1e3c72; --primary-light: #e8eef7;
-    --bg-grad-start: #1e3c72; --bg-grad-end: #2a5298;
-    --panel-bg: #ffffff; --surface-bg: #f7f9fc; --surface-alt: #f0f4fa;
-    --border-color: #eef2f7; --border-tab: #dbe5f4;
-    --text-main: #222222; --text-muted: #666666; --text-subtle: #888888; --text-body: #334155;
-    --tag-bg: #e3f0ff; --tag-text: #1e5aa8;
-  }
-  body.dark {
-    --primary: #4c82f7; --primary-dark: #93c5fd; --primary-light: #1e293b;
-    --bg-grad-start: #090d16; --bg-grad-end: #111827;
-    --panel-bg: #161f30; --surface-bg: #1e293b; --surface-alt: #263349;
-    --border-color: #2e3c54; --border-tab: #334155;
-    --text-main: #f1f5f9; --text-muted: #94a3b8; --text-subtle: #64748b; --text-body: #cbd5e1;
-    --tag-bg: #1e3a5f; --tag-text: #7dd3fc;
-  }
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { height: 100%; margin: 0; padding: 0; overflow: hidden; }
-  body {
-    font-family: -apple-system, 'Segoe UI', Roboto, system-ui, sans-serif;
-    background: linear-gradient(135deg, var(--bg-grad-start) 0%, var(--bg-grad-end) 100%);
-    padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
-    display: flex; flex-direction: column; align-items: center; color: var(--text-main);
-  }
-
-  .wrap { max-width: 540px; width: 100%; height: 100%; display: flex; flex-direction: column; }
-    .panel {
-    background: var(--panel-bg); border-radius: 18px;
-    box-shadow: 0 10px 32px rgba(0,0,0,0.22);
-    padding: 14px 14px 12px; width: 100%; flex: 1;
-    display: flex; flex-direction: column; overflow-y: auto;
-  }
-
-  .menu-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
-
- .app-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border-color); }
-    .brand { display: flex; align-items: flex-start; gap: 10px; }
-  .fi-flag { width: 28px; height: 20px; margin-top: 2px; background: #fff; border: 1px solid #cbd5e1; border-radius: 4px; position: relative; overflow: hidden; flex-shrink: 0; }
-  .fi-flag::before { content: ""; position: absolute; left: 7px; top: 0; bottom: 0; width: 4px; background: #003580; }
-  .fi-flag::after { content: ""; position: absolute; top: 7px; left: 0; right: 0; height: 4px; background: #003580; }
-  .app-title { font-size: 18px; font-weight: 800; color: var(--primary-dark); margin: 0; line-height: 1.2; }
-  .app-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
-  .section-head { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.3px; }
-.module-btn {
-  display: flex; align-items: center; gap: 12px; min-height: 74px;
-  background: var(--surface-bg); border: 1.5px solid var(--border-tab);
-  border-radius: 14px; padding: 10px 14px; text-decoration: none;
-  color: var(--text-main); transition: border-color 0.15s ease, background 0.15s ease;
-}
-
- .mod-icon { width: 42px; height: 42px; border-radius: 11px; background: var(--primary-light); color: var(--primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .mod-icon svg { width: 21px; height: 21px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-  .mod-info { flex: 1; min-width: 0; }
-  .mod-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 3px; }
-  .mod-title { font-size: 15px; font-weight: 700; color: var(--primary-dark); }
-  .mod-badge { font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 20px; background: var(--tag-bg); color: var(--tag-text); white-space: nowrap; }
-  .mod-desc { font-size: 12.5px; color: var(--text-muted); line-height: 1.35; }
-  .mod-prog { font-size: 11px; font-weight: 600; color: var(--primary); margin-top: 4px; }
-  .mod-arrow { color: var(--primary); font-size: 18px; font-weight: 700; flex-shrink: 0; }
-    .footer-bar {
-    margin-top: auto; padding-top: 10px;
-    display: flex; justify-content: space-between; align-items: center;
-    color: var(--text-subtle); font-size: 11.5px;
-  }
-   .link-btn {
-    background: none; border: none; color: var(--primary);
-    font-family: inherit; font-size: 11.5px; font-weight: 600;
-    cursor: pointer; text-decoration: underline; padding: 0;
-  }
- .help-modal { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); display: none; align-items: center; justify-content: center; padding: 12px; z-index: 999; }
-  .help-modal.open { display: flex; }
-  .help-box { background: var(--panel-bg); border-radius: 18px; padding: 14px; width: 100%; max-width: 440px; box-shadow: 0 20px 50px rgba(0,0,0,0.3); font-size: 12.5px; line-height: 1.45; color: var(--text-body); }
-  .help-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-  .help-head h2 { margin: 0; font-size: 16px; color: var(--primary-dark); }
-  .help-close { background: var(--surface-alt); color: var(--primary); width: 30px; height: 30px; border-radius: 8px; font-size: 18px; font-weight: 700; border: none; cursor: pointer; }
-  .btn-primary { height: 40px; width: 100%; border-radius: 11px; font-size: 13px; font-weight: 700; background: var(--primary); color: #fff; border: none; cursor: pointer; margin-top: 10px; }
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap
+">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="wrap">
-  <div class="panel">
-    <div class="app-header">
-      <div class="brand">
-        <div class="fi-flag" aria-hidden="true"></div>
-        <div>
-          <h1 class="app-title">Suomi treeni</h1>
-          <div class="app-sub">Тренажер финского языка</div>
-        </div>
+  <div class="menu-header">
+    <h1>Suomi Treeni</h1>
+    <p>Интерактивные тренажёры по финскому языку (A1)</p>
+  </div>
+
+  <div class="menu-list">
+    <a href="sanasto.html" class="module-btn">
+      <div class="mod-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
       </div>
-    </div>
-
-    <!-- <div class="section-head">Выберите раздел тренировки:</div> -->
-
-    <div class="menu-list">
-      <a href="sanasto.html" class="module-btn">
-               <div class="mod-icon">
-          <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-        </div>
-
-        <div class="mod-info">
-          <div class="mod-top">
-            <span class="mod-title">Лексика</span>
-            
-          </div>
-          <div class="mod-desc">Базовая лексика уровня A1 <br>(Suomen mestari 1)</div>
-          
-        </div>
-       
-      </a>
-
-      <a href="verbit.html" class="module-btn">
-                <div class="mod-icon">
-          <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
-        </div>
-
-        <div class="mod-info">
-          <div class="mod-top">
-            <span class="mod-title">Глаголы</span>
-            
-          </div>
-          <div class="mod-desc">Спряжение 100 частых глаголов в настоящем времени</div>
-          
-        </div>
-        
-      </a>
-
-      <a href="sijamuodot.html" class="module-btn">
-                <div class="mod-icon">
-          <svg viewBox="0 0 24 24"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.24c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.24c-.464.18-.894.527-.967 1.02Z"/></svg>
-        </div>
-
-        <div class="mod-info">
-          <div class="mod-top">
-            <span class="mod-title">Падежи</span>
-            
-          </div>
-          <div class="mod-desc">Partitiivi и Genetiivi</div>
-         
-        </div>
-      
-      </a>
-
-      <a href="kpt.html" class="module-btn">
-  <div class="mod-icon">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
-  </div>
-  <div class="mod-info">
-    <div class="mod-title">Чередование K-P-T</div>
-    <div class="mod-desc">Сильная и слабая ступень согласных (k-p-t-vaihtelu)</div>
-  </div>
-</a>
-
-    </div>
-
-    <div class="footer-bar">
-      <span></span>
-      <div style="display:flex; align-items:center; gap:8px;">
-        <button type="button" class="link-btn" id="themeBtn" onclick="toggleTheme()">Тёмная тема</button>
-        <span>·</span>
-        <button type="button" class="link-btn" onclick="toggleHelp(true)">Справка</button>
+      <div class="mod-info">
+        <div class="mod-title">Лексика (Sanasto)</div>
+        <div class="mod-desc">Базовые слова и фразы по темам курса</div>
       </div>
-    </div>
+    </a>
+
+    <a href="verbit.html" class="module-btn">
+      <div class="mod-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      </div>
+      <div class="mod-info">
+        <div class="mod-title">Глаголы (Verbit)</div>
+        <div class="mod-desc">Спряжение 5 типов глаголов (утверждение и отрицание)</div>
+      </div>
+    </a>
+
+    <a href="sijamuodot.html" class="module-btn">
+      <div class="mod-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      </div>
+      <div class="mod-info">
+        <div class="mod-title">Падежи (Sijamuodot)</div>
+        <div class="mod-desc">Genetiivi и Partitiivi в живых предложениях</div>
+      </div>
+    </a>
+
+    <a href="kpt.html" class="module-btn">
+      <div class="mod-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+      </div>
+      <div class="mod-info">
+        <div class="mod-title">Чередование K-P-T</div>
+        <div class="mod-desc">Сильная и слабая ступень согласных (k-p-t-vaihtelu)</div>
+      </div>
+    </a>
   </div>
-</div>
-<div class="help-modal" id="helpModal" onclick="if(event.target===this)toggleHelp(false)">
-  <div class="help-box">
-    <div class="help-head">
-      <h2>О тренажере Suomi treeni</h2>
-      <button type="button" class="help-close" onclick="toggleHelp(false)">×</button>
-    </div>
-    <p style="margin:0 0 8px;">Бесплатный комплекс для отработки базовой лексики и грамматики финского языка (уровень A1).</p>
-    <ul style="margin:0; padding-left:16px; display:flex; flex-direction:column; gap:5px;">
-      <li>Весь прогресс сохраняется автоматически в памяти вашего устройства.</li>
-      <li>Доступны режимы тестирования, ручного ввода с финской раскладкой (<b>ä, ö, å</b>) и озвучивание фраз (только на Android).</li>
-      <li>Работает как в онлайн, так и в автономном режиме.</li>
-	  <li>В каждом разделе доступна справка по функциям.</li>
-    </ul>
-    <button type="button" class="btn-primary" onclick="toggleHelp(false)">Понятно</button>
+
+  <div class="footer-bar">
+    <span>© 2026 max-roz</span>
+    <span>·</span>
+    <button type="button" class="link-btn" id="themeBtn" onclick="toggleTheme()">Светлая тема</button>
   </div>
 </div>
 
 <script>
-const THEME_KEY = 'sm1_theme_v1';
-let isDark = false;
+const THEME_KEY = 'sm1_new_theme_v1';
+let isDark = localStorage.getItem(THEME_KEY) !== 'light';
 
 function applyTheme() {
-  document.body.classList.toggle('dark', isDark);
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', isDark ? '#090d16' : '#1e3c72');
-  document.getElementById('themeBtn').textContent = isDark ? 'Светлая тема' : 'Тёмная тема';
+  document.body.classList.toggle('light', !isDark);
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.setAttribute('content', isDark ? '#111317' : '#EFEFEF');
+  const btn = document.getElementById('themeBtn');
+  if (btn) btn.textContent = isDark ? 'Светлая тема' : 'Тёмная тема';
 }
 
 function toggleTheme() {
@@ -217,21 +85,10 @@ function toggleTheme() {
   applyTheme();
 }
 
-function loadStats() {
-  try {
-    isDark = localStorage.getItem(THEME_KEY) === 'dark';
-  } catch (e) {}
-}
-
-
-function toggleHelp(show) {
-  document.getElementById('helpModal').classList.toggle('open', show);
-}
-
-loadStats();
 applyTheme();
+
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js').catch(() => {});
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
 }
 </script>
 </body>

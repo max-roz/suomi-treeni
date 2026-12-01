@@ -4,216 +4,74 @@
 <meta charset="UTF-8">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-
-<meta name="theme-color" content="#1e3c72">
+<meta name="theme-color" content="#111317">
 <title>Suomen sanasto A1</title>
-<style>
- input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
-
-     :root {
-    --primary: #2a5298; --primary-dark: #1e3c72; --primary-light: #e8eef7;
-    --bg-grad-start: #1e3c72; --bg-grad-end: #2a5298;
-    --panel-bg: #ffffff; --surface-bg: #f7f9fc; --surface-alt: #f0f4fa; --surface-prog: #f4f7fc;
-    --border-color: #eef2f7; --border-input: #d0dbe8; --border-tab: #dbe5f4;
-    --text-main: #222222; --text-muted: #666666; --text-subtle: #888888; --text-body: #334155;
-    --tag-bg: #e3f0ff; --tag-text: #1e5aa8;
-    --success-bg: #e6f7ec; --success-text: #1a7f3c; --success-border: #7ed3a0;
-    --error-bg: #fdecec; --error-text: #b32d2d; --error-border: #f5a3a3;
-    --btn-h: 42px;
-  }
-  body.dark {
-    --primary: #4c82f7; --primary-dark: #93c5fd; --primary-light: #1e293b;
-    --bg-grad-start: #090d16; --bg-grad-end: #111827;
-    --panel-bg: #161f30; --surface-bg: #1e293b; --surface-alt: #263349; --surface-prog: #1e293b;
-    --border-color: #2e3c54; --border-input: #334155; --border-tab: #334155;
-    --text-main: #f1f5f9; --text-muted: #94a3b8; --text-subtle: #64748b; --text-body: #cbd5e1;
-    --tag-bg: #1e3a5f; --tag-text: #7dd3fc;
-    --success-bg: #112e21; --success-text: #4ade80; --success-border: #166534;
-    --error-bg: #331619; --error-text: #f87171; --error-border: #7f1d1d;
-  }
-
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { height: 100%; margin: 0; padding: 0; overflow: hidden; }
- body {
-  font-family: -apple-system, 'Segoe UI', Roboto, system-ui, sans-serif;
-  background: linear-gradient(135deg, var(--bg-grad-start) 0%, var(--bg-grad-end) 100%);
-  padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
-  display: flex; flex-direction: column; align-items: center; color: var(--text-main);
-}
-
-  .wrap { max-width: 540px; width: 100%; height: 100%; display: flex; flex-direction: column; gap: 5px; }
-  .panel { background: var(--panel-bg); border-radius: 18px; box-shadow: 0 10px 32px rgba(0,0,0,0.22); padding: 12px 14px; width: 100%; }
-.panel-top { flex-shrink: 0; height: 214px; display: flex; flex-direction: column; justify-content: space-between; padding-bottom: 10px; }
-  
-  .panel-main { flex: 1; display: flex; flex-direction: column; overflow-y: auto; }
-
-  .icon { width: 15px; height: 15px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
-  .icon-md { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
-  .icon-lg { width: 30px; height: 30px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 4px; }
-
-  .section-head { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 6px; }
-  .link-btn { background: none; border: none; color: var(--primary); font-size: 11.5px; font-weight: 600; cursor: pointer; text-decoration: underline; padding: 0; height: auto; }
-
-  .lessons-grid { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; margin-bottom: 8px; }
-  .chip { height: 34px; display: flex; align-items: center; justify-content: center; border-radius: 9px; font-size: 13px; font-weight: 700; background: var(--surface-alt); color: var(--text-muted); cursor: pointer; user-select: none; }
-  .chip.active { background: var(--primary); color: #fff; }
-
-  .global-progress { display: flex; justify-content: space-between; align-items: center; background: var(--surface-prog); padding: 6px 10px; border-radius: 9px; font-size: 12px; color: var(--text-body); margin-bottom: 8px; }
-
-  .controls-stack { display: flex; flex-direction: column; gap: 6px; margin-bottom: 0; }
-  .modes-row, .settings-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-  .tab-btn, .mini-btn { height: var(--btn-h); border-radius: 10px; font-family: inherit; font-weight: 700; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 0 4px; }
- .tab-btn { border: 1.5px solid var(--border-tab); background: var(--surface-alt); color: var(--primary); }
-  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-  .mini-btn { border: 1.5px solid var(--primary); background: var(--panel-bg); color: var(--primary); }
-  .mini-btn.muted { border-color: var(--border-input); color: var(--text-subtle); background: var(--surface-bg); }
-
-  .progress { display: none; height: 5px; background: var(--primary-light); border-radius: 4px; overflow: hidden; margin-bottom: 6px; flex-shrink: 0; }
-  .progress-bar { height: 100%; background: linear-gradient(90deg, var(--primary), #4a7fd4); width: 0%; transition: width 0.35s ease; }
-
-  .header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; min-height: 30px; gap: 6px; }
-  .tag { font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 5px 10px; border-radius: 20px; background: var(--tag-bg); color: var(--tag-text); white-space: nowrap; }
-  .btn-speak { height: 34px; width: 40px; display: inline-flex; align-items: center; justify-content: center; background: var(--panel-bg); border: 1.5px solid var(--primary); color: var(--primary); padding: 0; border-radius: 9px; cursor: pointer; }
-  .btn-speak:disabled { opacity: 0.55; cursor: default; }
-
-  .umlauts { display: flex; gap: 6px; }
-  .umlaut-btn { height: 34px; width: 38px; font-size: 15px; font-weight: 700; background: var(--primary-light); color: var(--primary-dark); border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; }
-
-  .word-box { text-align: center; padding: 11px 10px; background: var(--surface-bg); border-radius: 14px; border: 1px solid var(--border-color); margin-bottom: 7px; display: flex; flex-direction: column; justify-content: flex-start; min-height: 48px; }
-  .word-box.fixed-card { height: 100px; }
-  .word-box.fixed-card .word-main { min-height: 30px; }
-  .word-main { font-size: 21px; font-weight: 700; color: var(--primary-dark); margin: 0; line-height: 1.3; }
-  .word-trans { font-size: 18px; font-weight: 500; color: var(--text-main); margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border-input); line-height: 1.3; }
-
-  button { font-family: inherit; border: none; cursor: pointer; }
-  .buttons { display: flex; gap: 8px; margin-top: 8px; }
-  .btn-primary, .btn-success, .btn-wrong, .btn-secondary { height: var(--btn-h); flex: 1; border-radius: 11px; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-align: center; gap: 6px; padding: 0 8px; }
-  .btn-primary { background: var(--primary); color: #fff; }
-  .btn-success { background: var(--success-text); color: #fff; }
-  .btn-wrong { background: var(--error-text); color: #fff; }
-  .btn-secondary { background: var(--primary-light); color: var(--primary); }
-
-  .options-grid { display: flex; flex-direction: column; gap: 6px; }
-  .opt-btn { min-height: var(--btn-h); width: 100%; padding: 8px 14px; font-size: 13.5px; font-weight: 600; text-align: left; background: var(--panel-bg); border: 2px solid var(--border-input); color: var(--text-main); border-radius: 11px; }
-  .opt-btn.correct { background: var(--success-bg); color: var(--success-text); border-color: var(--success-border); }
-  .opt-btn.wrong { background: var(--error-bg); color: var(--error-text); border-color: var(--error-border); }
-
-  .answer-input { height: 36px; width: 100%; padding: 0 12px; font-size: 16px; border: 2px solid var(--border-input); background: var(--panel-bg); color: var(--text-main); border-radius: 11px; outline: none; text-align: center; }
-  .feedback-box { margin-top: 8px; padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; text-align: center; }
-  .feedback-box.correct { background: var(--success-bg); color: var(--success-text); border: 1.5px solid var(--success-border); }
-  .feedback-box.wrong { background: var(--error-bg); color: var(--error-text); border: 1.5px solid var(--error-border); }
-  .fb-row { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
-
-  .mistakes-list { text-align: left; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border-input); font-size: 12.5px; }
-  .mistakes-list div { padding: 2px 0; color: var(--text-body); }
-  .mistakes-list b { color: var(--error-text); }
-
-  .stats { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border-color); font-size: 12px; color: var(--text-muted); display: flex; justify-content: space-between; font-weight: 600; }
-  .err-stat { color: var(--error-text); }
-  .footer-bar { margin-top: auto; padding-top: 10px; display: flex; justify-content: space-between; align-items: center; color: var(--text-subtle); font-size: 11.5px; }
-
-  .help-modal { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); display: none; align-items: center; justify-content: center; padding: 12px; z-index: 999; }
-  .help-modal.open { display: flex; }
-  .help-box { background: var(--panel-bg); border-radius: 18px; padding: 14px 14px 12px; width: 100%; max-width: 440px; max-height: 88dvh; display: flex; flex-direction: column; box-shadow: 0 20px 50px rgba(0,0,0,0.3); font-size: 12.5px; line-height: 1.4; color: var(--text-body); }
-  .help-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-  .help-head h2 { margin: 0; font-size: 16px; color: var(--primary-dark); }
-  .help-close { background: var(--surface-alt); color: var(--primary); width: 30px; height: 30px; border-radius: 8px; font-size: 18px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
-  .help-body { overflow-y: auto; padding-right: 4px; margin-bottom: 10px; }
-  .help-box ul { margin: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 6px; }
-  .help-box b { color: var(--primary-dark); }
-   #gameArea { display: flex; flex-direction: column; flex: none; }
-  .stats, .footer-bar { flex-shrink: 0; }
-     @media (min-width: 640px) and (max-height: 550px) {
-    .wrap { max-width: 960px; flex-direction: row; align-items: stretch; }
-    .panel-top { width: 45%; height: auto; overflow-y: auto; }
-    .panel-main { width: 55%; overflow-y: auto; padding: 10px 12px; }
-    .panel-main .header-row { margin-bottom: 4px; min-height: 28px; }
-    .panel-main .word-box { padding: 8px 10px; margin-bottom: 5px; }
-    .panel-main .word-box.fixed-card { height: 88px; }
-    .panel-main .word-main { font-size: 19px; }
-    .panel-main .word-trans { font-size: 16px; margin-top: 6px; padding-top: 6px; }
-    .panel-main .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; }
-    .panel-main .opt-btn { min-height: 36px; padding: 6px 10px; font-size: 13px; text-align: center; }
-    .panel-main .answer-input { height: 34px; }
-    .panel-main .feedback-box { margin-top: 5px; padding: 6px 10px; font-size: 14px; }
-    .panel-main .buttons { margin-top: 6px; }
-    .panel-main .btn-primary, .panel-main .btn-success, .panel-main .btn-wrong, .panel-main .btn-secondary { height: 36px; }
-    .panel-main .stats { margin-top: 6px; padding-top: 5px; }
-    .panel-main .footer-bar { padding-top: 6px; }
-  }
-
-    
-
-   #muteBtn:disabled,
-  .btn-speak:disabled {
-    opacity: 0.45;
-    cursor: default;
-    pointer-events: none;
-  }
-
-
-
-
-
-</style>
-
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap
+">
+<link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 <div class="wrap">
-  <div class="panel panel-top">
-       <div class="section-head">
-      <div style="display:flex; align-items:center; gap:8px;">
-        <a href="index.html" class="link-btn" style="text-decoration:none; font-size:12px; display:inline-flex; align-items:center; gap:3px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg> Меню</a>
-
-        <span style="opacity:0.4;">|</span>
-        <span>Темы:</span>
-      </div>
-      <div>
-        <button class="link-btn" onclick="selectAll(true)">Все</button> ·
-        <button class="link-btn" onclick="selectAll(false)">Сброс</button>
-      </div>
-    </div>
-
-    <div class="lessons-grid" id="lessonsContainer"></div>
-    <div class="global-progress">
-      <span id="globalStatText">Освоено: 0 из 0</span>
-      <button class="link-btn" style="color:var(--error-text)" onclick="clearProgress()">Сбросить прогресс</button>
-    </div>
-    <div class="controls-stack">
-      <div class="modes-row" id="modesBar"></div>
-      <div class="settings-row">
-       <button class="mini-btn" id="dirBtn" onclick="toggleDirection()" style="gap: 6px;">
-  <svg width="20" height="14" viewBox="0 0 18 11" style="border-radius:2px; box-shadow:0 0 0 1px rgba(0,0,0,0.12);"><rect width="18" height="11" fill="#fff"/><rect x="5" width="3" height="11" fill="#003580"/><rect y="4" width="18" height="3" fill="#003580"/></svg>
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-  <svg width="20" height="14" viewBox="0 0 18 12" style="border-radius:2px; box-shadow:0 0 0 1px rgba(0,0,0,0.12);"><rect width="18" height="4" fill="#fff"/><rect y="4" width="18" height="4" fill="#0039a6"/><rect y="8" width="18" height="4" fill="#d52b1e"/></svg>
-</button>
-
-        <button class="mini-btn" id="muteBtn" onclick="toggleMute()"></button>
-        <button class="mini-btn" id="sizeBtn" onclick="toggleRoundSize()">10 слов</button>
-      </div>
+  <div class="panel-top">
+  <div class="top-bar">
+    <a href="index.html" class="back-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      МЕНЮ
+    </a>
+    <span>ТЕМЫ:</span>
+    <div>
+      <button class="link-btn" onclick="selectAll(true)">Все</button> ·
+      <button class="link-btn" onclick="selectAll(false)">Сброс</button>
     </div>
   </div>
+  
 
-  <div class="panel panel-main">
-    <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
-    <div id="gameArea"></div>
-    <div class="stats">
-      <span id="progressText"></span>
-      <span id="errorsText" class="err-stat"></span>
-      <span id="learnedText"></span>
-    </div>
-        <div class="footer-bar">
-      <span>Лексика</span>
-      <div style="display:flex; align-items:center; gap:8px;">
-        <button type="button" class="link-btn" id="themeBtn" onclick="toggleTheme()">Тёмная тема</button>
-        <span>·</span>
-        <button type="button" class="link-btn" onclick="toggleHelp(true)">Справка</button>
-      </div>
-    </div>
+  <div class="lessons-grid" id="lessonsContainer"></div>
 
+  <div class="global-progress">
+    <span id="globalStatText">Освоено в темах: <b>0</b> из <b>0</b></span>
+    <button class="reset-link" onclick="clearProgress()">
+      Сбросить прогресс
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+    </button>
+  </div>
+
+  <div class="modes-row" id="modesBar"></div>
+
+  <div class="settings-row">
+    <button class="mini-btn" id="dirBtn" onclick="toggleDirection()">
+      <svg width="18" height="12" viewBox="0 0 18 11" style="border-radius:2px;"><rect width="18" height="11" fill="#fff"/><rect x="5" width="3" height="11" fill="#003580"/><rect y="4" width="18" height="3" fill="#003580"/></svg>
+      <span>Finnish → Russian</span>
+      <svg width="18" height="12" viewBox="0 0 18 12" style="border-radius:2px;"><rect width="18" height="4" fill="#fff"/><rect y="4" width="18" height="4" fill="#0039a6"/><rect y="8" width="18" height="4" fill="#d52b1e"/></svg>
+    </button>
+    <button class="mini-btn" id="muteBtn" onclick="toggleMute()"></button>
+
+    <button class="mini-btn" id="sizeBtn" onclick="toggleRoundSize()">10 слов</button>
   </div>
 </div>
 
+   <div class="panel-main">
+    <div id="gameArea"></div>
+    <div class="stats">
+      <span id="progressText"></span>
+      <span id="errorsText" style="display:none"></span>
+      <span id="learnedText"></span>
+    </div>
+    <div class="footer-bar footer-landscape">
+      <button type="button" class="link-btn" id="themeBtnLand" onclick="toggleTheme()">Светлая тема</button>
+      <span>·</span>
+      <button type="button" class="link-btn" onclick="toggleHelp(true)">Справка</button>
+    </div>
+  </div>
+
+ <div class="footer-bar">   
+    <button type="button" class="link-btn" id="themeBtn" onclick="toggleTheme()">Светлая тема</button>
+    <span>·</span>
+    <button type="button" class="link-btn" onclick="toggleHelp(true)">Справка</button>
+  </div>
+
+</div>
 
 <div class="help-modal" id="helpModal" onclick="if(event.target===this)toggleHelp(false)">
   <div class="help-box">
@@ -221,26 +79,17 @@
       <h2>Как работать с тренажером</h2>
       <button type="button" class="help-close" onclick="toggleHelp(false)">×</button>
     </div>
-       <div class="help-body">
+    <div class="help-body">
       <ul>
-        <li><b>Темы (1–9):</b> нажимайте на цифры, чтобы выбрать один или несколько разделов. В режимах «Тест» и «Ввод» в раунд попадают только невыученные слова.</li>
-        <li><b>Режимы:</b><br>
-          — <b>Карточки</b>: знакомство со словами без учета в общем прогрессе;<br>
-          — <b>Тест</b>: выбор из 4 похожих вариантов;<br>
-          — <b>Ввод</b>: тренировка правописания (подсказка откроет первую, последнюю букву и длину слова).
-        </li>
-        <li><b>Управление:</b><br>
-          — <b>Fi ↔ Ru</b>: смена направления перевода;<br>
-          — <b>Звук</b>: включение и отключение автоозвучки на финском языке (кнопка с облачком озвучивает слово вручную; функция доступна только на Android, на ПК и iOS отключена);<br>
-          — <b>10 слов</b>: выбор количества слов в раунде.
-        </li>
-        <li><b>Прогресс:</b> слова, угаданные с первой попытки в режимах «Тест» и «Ввод», сохраняются в памяти браузера и больше не повторяются, пока вы не нажмете «Сбросить прогресс».</li>
-      </ul>
+        <li><b>Темы (1–9):</b> нажимайте на цифры, чтобы выбрать один или несколько разделов.</li>
+        <li><b>Режимы:</b> <b>Карточки</b> (знакомство со словами), <b>Тест</b> (выбор из 4 вариантов) и <b>Ввод</b> с клавиатуры.</li>
+       <li><b>Озвучка:</b> доступна на Android (кнопка «Звук» включает/отключает автоозвучку, а иконка справа от темы озвучивает слово вручную).</li>
+  </ul>
     </div>
-
     <button type="button" class="btn-primary" style="width:100%; flex:none;" onclick="toggleHelp(false)">Понятно</button>
   </div>
 </div>
+
 
 
 
@@ -1237,7 +1086,7 @@ const dictionary = [
 <script>
 const isAndroid = /Android/i.test(navigator.userAgent);
 const $ = id => document.getElementById(id);
-const STORAGE_KEY = 'sm1_learned_v1', MUTE_KEY = 'sm1_muted_v1', THEME_KEY = 'sm1_theme_v1';
+const STORAGE_KEY = 'sm1_learned_v1', MUTE_KEY = 'sm1_muted_v1', THEME_KEY = 'sm1_new_theme_v1';
 let isDark = false;
 
 const svg = (p, c = 'icon') => `<svg class="${c}" viewBox="0 0 24 24">${p}</svg>`;
@@ -1258,16 +1107,13 @@ let currentMode = 'flashcards', direction = 'fi-ru', roundLimit = 10;
 let pool = [], totalInRound = 0, learnedCount = 0, errorCount = 0, isFlipped = false;
 let sessionMistakes = new Map(), isSpeaking = false, currentAudio = null;
 
-
-
 function loadStorage() {
   try {
     learnedWords = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
     isMuted = localStorage.getItem(MUTE_KEY) === '1';
-    isDark = localStorage.getItem(THEME_KEY) === 'dark';
+    isDark = localStorage.getItem('sm1_new_theme_v1') !== 'light';
   } catch (e) {}
 }
-
 function saveStorage() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify([...learnedWords]));
@@ -1275,22 +1121,25 @@ function saveStorage() {
     localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
   } catch (e) {}
 }
-
 function applyTheme() {
-  document.body.classList.toggle('dark', isDark);
+  document.body.classList.toggle('light', !isDark);
   const metaTheme = document.querySelector('meta[name="theme-color"]');
-  if (metaTheme) metaTheme.setAttribute('content', isDark ? '#090d16' : '#1e3c72');
+  if (metaTheme) metaTheme.setAttribute('content', isDark ? '#111317' : '#F3F4F6');
   const btn = $("themeBtn");
   if (btn) btn.textContent = isDark ? 'Светлая тема' : 'Тёмная тема';
 }
+function toggleTheme() { isDark = !isDark; saveStorage(); applyTheme(); }
 
-function toggleTheme() {
-  isDark = !isDark;
-  saveStorage();
-  applyTheme();
+function updateMuteBtn() {
+  const b = $("muteBtn");
+  b.innerHTML = (isMuted ? ICONS.volOff : ICONS.volOn) + ' Звук';
+  b.classList.toggle('muted', isMuted);
+  if (!isAndroid) { b.disabled = true; b.classList.remove('muted'); }
 }
 
+
 function clearProgress() {
+
   if (!confirm('Сбросить прогресс выученных слов для выбранных тем?')) return;
   dictionary.filter(w => selectedLessons.has(w.k)).forEach(w => learnedWords.delete(w.fi));
   saveStorage();
@@ -1301,6 +1150,12 @@ function init() {
     $("gameArea").innerHTML = '<div class="word-box">Словарь не найден.</div>';
     return;
   }
+    dictionary.forEach(w => {
+    w.fi = w.fi.replace(/!/g, '').replace(/\.$/, '').trim();
+    if (!w.fi.includes(' ') && w.fi !== 'Brasilia') w.fi = w.fi.toLowerCase();
+    w.ru = w.ru.replace(/!/g, '').replace(/\.$/, '').trim().toLowerCase();
+  });
+
   loadStorage();
   applyTheme();
   $("modesBar").innerHTML =
@@ -1314,13 +1169,9 @@ function init() {
   setMode('flashcards', document.querySelector('.tab-btn'));
 }
 
+
 function toggleMute() { isMuted = !isMuted; saveStorage(); updateMuteBtn(); }
-function updateMuteBtn() {
-  const b = $("muteBtn");
-  b.innerHTML = isMuted ? `${ICONS.volOff} Звук` : `${ICONS.volOn} Звук`;
-  b.classList.toggle('muted', isMuted);
-  if (!isAndroid) { b.disabled = true; b.classList.remove('muted'); }
-}
+
 
 function renderChips(l) {
   $("lessonsContainer").innerHTML = l.map(k =>
@@ -1347,12 +1198,14 @@ function toggleRoundSize() {
 }
 function toggleDirection() {
   direction = direction === 'fi-ru' ? 'ru-fi' : 'fi-ru';
-  const fiFlag = '<svg width="20" height="14" viewBox="0 0 18 11" style="border-radius:2px; box-shadow:0 0 0 1px rgba(0,0,0,0.12);"><rect width="18" height="11" fill="#fff"/><rect x="5" width="3" height="11" fill="#003580"/><rect y="4" width="18" height="3" fill="#003580"/></svg>';
-  const ruFlag = '<svg width="20" height="14" viewBox="0 0 18 12" style="border-radius:2px; box-shadow:0 0 0 1px rgba(0,0,0,0.12);"><rect width="18" height="4" fill="#fff"/><rect y="4" width="18" height="4" fill="#0039a6"/><rect y="8" width="18" height="4" fill="#d52b1e"/></svg>';
-  const chev = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>';
-  $("dirBtn").innerHTML = direction === 'fi-ru' ? `${fiFlag}${chev}${ruFlag}` : `${ruFlag}${chev}${fiFlag}`;
+  const fi = '<svg width="18" height="12" viewBox="0 0 18 11" style="border-radius:2px;"><rect width="18" height="11" fill="#fff"/><rect x="5" width="3" height="11" fill="#003580"/><rect y="4" width="18" height="3" fill="#003580"/></svg>';
+  const ru = '<svg width="18" height="12" viewBox="0 0 18 12" style="border-radius:2px;"><rect width="18" height="4" fill="#fff"/><rect y="4" width="18" height="4" fill="#0039a6"/><rect y="8" width="18" height="4" fill="#d52b1e"/></svg>';
+  $("dirBtn").innerHTML = direction === 'fi-ru'
+    ? `${fi}<span>Finnish → Russian</span>${ru}`
+    : `${ru}<span>Russian → Finnish</span>${fi}`;
   resetSession();
 }
+
 
 
 function setMode(m, btn) {
@@ -1510,6 +1363,9 @@ function clearHint() {
   if (fb && !fb.querySelector('.wrong')) fb.innerHTML = '';
 }
 let skipFirstAutoSpeak = true;
+
+
+
 function renderCard() {
   const inL = dictionary.filter(w => selectedLessons.has(w.k));
   const done = inL.filter(w => learnedWords.has(w.fi)).length;
@@ -1520,12 +1376,12 @@ function renderCard() {
   } else {
     statsBar.style.display = 'flex';
         $("progressText").textContent = pool.length ? `Осталось: ${pool.length}` : 'Готово!';
-    $("errorsText").textContent = '';
-    $("learnedText").innerHTML = `Ответы: <span style="color:var(--success-text)">${learnedCount}</span> / <span style="color:var(--error-text)">${errorCount}</span>`;
+$("errorsText").textContent = '';
+$("learnedText").innerHTML = `Ответы: <span style="color:var(--success-text)">${learnedCount}</span> / <span style="color:var(--error-text)">${errorCount}</span>`;
+
   }
 
-  $("progressBar").style.width = totalInRound ? `${(learnedCount / totalInRound) * 100}%` : '100%';
-  const area = $("gameArea");
+    const area = $("gameArea");
   if (!pool.length) {
     if (totalInRound === 0) {
       area.innerHTML =
@@ -1538,15 +1394,15 @@ function renderCard() {
     }
     const mArr = [...sessionMistakes.values()];
     const mHTML = mArr.length
-      ? `<div class="mistakes-list"><div style="font-weight:700;margin-bottom:4px;">Ошибки (${mArr.length}):</div>` +
+      ? `<div class="mistakes-list"><div style="font-weight:700;margin-bottom:4px;"></div>` +
         mArr.map(m => `<div><b>${m.fi}</b> — ${m.ru}</div>`).join('') + `</div>`
       : '';
     area.innerHTML =
       `<div class="word-box"><div style="color:var(--success-text)">${ICONS.trophy}</div>` +
       `<div class="word-main" style="color:var(--success-text)">Hyvää työtä!</div>` +
-      `<div class="word-trans" style="border:none">Раунд завершен!${currentMode === 'flashcards' ? '' : ` Ошибок: <b>${errorCount}</b>`}${mHTML}</div></div>` +
-      `<div class="buttons">${mArr.length ? `<button class="btn-wrong" onclick="resetSession(true)">Повторить ошибки</button>` : ''}` +
-      `<button class="btn-primary" onclick="resetSession(false)">Следующие слова →</button></div>`;
+      `<div class="word-trans" style="border:none">${currentMode === 'flashcards' ? '' : `<b>${errorCount}</b> ошибок `}${mHTML}</div></div>` +
+      `<div class="buttons">${mArr.length ? `<button class="btn-wrong" onclick="resetSession(true)">Исправить</button>` : ''}` +
+      `<button class="btn-primary" onclick="resetSession(false)">Дальше</button></div>`;
     return;
   }
     const w = pool.at(0), isFi = direction === 'fi-ru';
@@ -1630,19 +1486,28 @@ function checkQuiz(btn, ok) {
   const btns = $("typeBtns");
   speak(w.fi, 'fi', false);
   const exp = direction === 'fi-ru' ? w.ru : w.fi;
+    const okCircle = '<svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="var(--success-text)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg>';
+ const badCircle = '<svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="var(--error-text)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>';
+  const nextArrow = 'Дальше <svg class="arrow-r" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
 
   if (ok) {
     btn.classList.add('correct');
-    btns.innerHTML = '<button class="btn-success" onclick="nextCard(true)">Дальше</button>';
+    btn.insertAdjacentHTML('beforeend', okCircle);
+    btns.innerHTML = `<button class="btn-success" onclick="nextCard(true)">${nextArrow}</button>`;
   } else {
     btn.classList.add('wrong');
+    btn.insertAdjacentHTML('beforeend', badCircle);
     document.querySelectorAll('.opt-btn').forEach(b => {
-      if (b.textContent === exp) b.classList.add('correct');
+      if (b.textContent.trim() === exp) {
+        b.classList.add('correct');
+        b.insertAdjacentHTML('beforeend', okCircle);
+      }
     });
-    btns.innerHTML = '<button class="btn-wrong" onclick="nextCard(false)">Дальше</button>';
+    btns.innerHTML = `<button class="btn-success" onclick="nextCard(false)">${nextArrow}</button>`;
   }
   btns.style.display = 'flex';
 }
+
 
 function addChar(c) {
   const i = $("typeInput");
@@ -1691,7 +1556,7 @@ function checkTyping() {
   } else {
     $("typeFeedback").innerHTML =
       '<div class="feedback-box wrong">' + rightText + '</div>';
-    $("typeBtns").innerHTML = '<button class="btn-wrong" onclick="nextCard(false)">Дальше</button>';
+    $("typeBtns").innerHTML = '<button class="btn-primary" onclick="nextCard(false)">Дальше</button>';
   }
 }
 

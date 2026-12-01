@@ -17,6 +17,10 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://max-roz.github.io/suomi-treeni/kpt.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://github.io</loc>
     <priority>0.8</priority>
   </url>
