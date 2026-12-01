@@ -122,7 +122,8 @@ button { font-family: inherit; border: none; cursor: pointer; background: none; 
 .fb-trans { font-style: italic; color: var(--text-muted); font-size: 14.5px; margin-top: 4px; display: block; }
 
 /* Кнопки действий */
-.buttons { display: flex; gap: 8px; margin-top: auto; padding-top: 12px; }
+.buttons { display: flex; gap: 8px; margin-top: 14px; padding-top: 4px; }
+
 .btn-primary, .btn-success { flex: 1; height: 48px; border-radius: 14px; background: var(--btn-bg); color: var(--accent-text); font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; position: relative; padding: 0 10px; }
 .btn-wrong { flex: 1; height: 48px; border-radius: 14px; background: var(--error-bg); border: 1.5px solid var(--error-border); color: var(--error-text); font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; padding: 0 10px; }
 .btn-secondary { flex: 1; height: 48px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); color: var(--text-main); font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center; padding: 0 10px; }
@@ -163,6 +164,19 @@ button { font-family: inherit; border: none; cursor: pointer; background: none; 
 .mod-icon { width: 44px; height: 44px; border-radius: 12px; background: var(--accent-dim); color: var(--accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .mod-title { font-size: 16px; font-weight: 700; color: var(--text-main); }
 .mod-desc { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
+
+@media (max-height: 540px) and (max-width: 639px) {
+  .panel-top { gap: 5px; }
+  .chip, .tab-btn, .mode-btn, .mini-btn { height: 30px; font-size: 12px; }
+  .panel-main { padding: 10px 12px 8px; }
+  .word-box { padding: 4px 4px 8px; }
+  .word-main { font-size: 24px; }
+  .answer-input { height: 38px; font-size: 15px; }
+  .buttons { margin-top: 8px; }
+  .btn-primary, .btn-success, .btn-wrong, .btn-secondary { height: 38px; font-size: 13.5px; }
+  .stats, .footer-bar { display: none; }
+}
+
 
 /* Адаптив для горизонтального экрана */
 @media (min-width: 640px) and (max-height: 550px) {
