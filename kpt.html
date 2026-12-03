@@ -453,12 +453,14 @@ function getQuizOptions(item) {
     });
   }
 
-  const list = [...fakes].slice(0, 3);
-  while (list.length < 3) {
-    const extra = ans.slice(0, -1) + ['n', 't', 'a', 'e', 'i'][list.length];
+   const list = [...fakes].slice(0, 3);
+  for (const end of ['n', 't', 'a', 'ä', 'e', 'i', 'ssa', 'lla']) {
+    if (list.length >= 3) break;
+    const extra = ans.slice(0, -1) + end;
     if (extra.toLowerCase() !== ans.toLowerCase() && !list.includes(extra)) list.push(extra);
   }
   return [ans, ...list].sort(() => Math.random() - 0.5);
+
 }
 
 const GROUP_LABELS = {
