@@ -92,7 +92,7 @@
 <div class="modal-overlay" id="rulesModal" onclick="if(event.target===this)toggleModal('rulesModal',false)">
   <div class="modal-box">
     <div class="modal-head">
-      <h2>Правила: Genetiivi и Partitiivi</h2>
+      <h2>Правила применения</h2>
       <button type="button" class="modal-close" onclick="toggleModal('rulesModal',false)">×</button>
     </div>
     <div class="modal-body" id="rulesContainer"></div>
@@ -613,12 +613,12 @@ function renderCard() {
   const safeFull = q.fullSentence.replace(/'/g, "\\'");
   const tagClass = q.type === 'gen' ? 'tag gen' : 'tag part';
   const tagLabel = q.type === 'gen' ? 'Genetiivi · kenen?' : 'Partitiivi · mitä?';
-  const umlauts = currentMode === 'typing'
+    const umlauts = currentMode === 'typing'
     ? '<div class="umlauts">' +
       '<button type="button" class="umlaut-btn" onclick="addChar(\'ä\')">ä</button>' +
-      '<button type="button" class="umlaut-btn" onclick="addChar(\'ö\')">ö</button>' +
-      '<button type="button" class="umlaut-btn" onclick="addChar(\'å\')">å</button></div>'
+      '<button type="button" class="umlaut-btn" onclick="addChar(\'ö\')">ö</button></div>'
     : '';
+
   const hdr =
     '<div class="header-row"><span class="' + tagClass + '">' + tagLabel + '</span>' + umlauts +
     '<button type="button" class="btn-speak" id="speakBtn" onclick="speak(\'' + safeFull + '\',true)" title="Произнести">' +
@@ -626,8 +626,8 @@ function renderCard() {
   if (!isAndroid) {
     setTimeout(() => { const sb = $("speakBtn"); if (sb) sb.disabled = true; }, 0);
   }
-      const sentHtml = q.sentence.replace(/\[\.\.\.\]\s*\(([^)]+)\)\s*([.?!]?)/,
-    '<span class="blank-wrap"><span class="blank-hint">($1)</span><span class="blank-slot"></span></span>$2');
+      const sentHtml = q.sentence.replace(/\[\.\.\.\]\s*\(([^)]+)\)/,
+    '<span class="blank-wrap"><span class="blank-hint" style="color:var(--word-accent)">($1)</span><span class="blank-slot"></span></span>');
 
 
   if (currentMode === 'typing') {

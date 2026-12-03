@@ -577,8 +577,8 @@ function renderCard() {
 
   const prefix = task.isNeg ? `${task.p.pron} ${task.p.neg}` : task.p.pron;
     const sentenceHTML = direction === 'inf-to-form'
-    ? `${prefix} <span class="blank-wrap"><span class="blank-hint">(${v.inf})</span><span class="blank-slot"></span></span> ${v.obj}.`
-    : `${prefix} <span style="color:var(--primary);text-decoration:underline">${task.form}</span> ${v.obj}.<div class="word-sub">Назовите Инф. глагола</div>`;
+       ? `${prefix} <span class="blank-wrap"><span class="blank-hint" style="color:var(--word-accent)">(${v.inf})</span><span class="blank-slot"></span></span> ${v.obj}.`
+    : `${prefix} <span style="color:var(--word-accent)">(${task.form})</span> ${v.obj}.<div class="word-sub">Назовите Инф. глагола</div>`;
 
   if (currentMode === 'quiz') {
     const opts = getQuizOptions(task);
