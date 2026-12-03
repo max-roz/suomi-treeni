@@ -47,7 +47,8 @@ body.light {
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html, body { height: 100%; margin: 0; padding: 0; overflow: hidden; }
+html, body { height: 100vh; height: 100dvh; margin: 0; padding: 0; overflow: hidden; }
+
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   background: var(--bg); color: var(--text-main);
@@ -55,7 +56,8 @@ body {
   padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
 }
 
-.wrap { max-width: 460px; width: 100%; height: 100%; display: flex; flex-direction: column; gap: 9px; }
+.wrap { max-width: 460px; width: 100%; height: 100%; min-height: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 9px; }
+
 .panel-top { display: flex; flex-direction: column; gap: 9px; flex-shrink: 0; }
 .icon { width: 15px; height: 15px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 .icon-md { width: 17px; height: 17px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
@@ -136,7 +138,7 @@ button { font-family: inherit; border: none; cursor: pointer; background: none; 
 
 /* Статистика, футер и ошибки */
 .stats { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--text-muted); font-weight: 400; }
-.footer-bar { text-align: center; font-size: 12px; font-weight: 400; letter-spacing: 0.3px; color: var(--text-subtle); padding: 2px 0; display: flex; justify-content: center; align-items: center; gap: 8px; flex-shrink: 0; }
+.footer-bar { flex-shrink: 0; margin-top: auto; text-align: center; font-size: 12px; font-weight: 400; letter-spacing: 0.3px; color: var(--text-subtle); padding: 2px 0; display: flex; justify-content: center; align-items: center; gap: 8px; flex-shrink: 0; }
 .footer-landscape { display: none; }
 #gameArea { display: flex; flex-direction: column; flex: 1; }
 .mistakes-list { text-align: left; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); font-size: 13px; color: var(--text-muted); }
