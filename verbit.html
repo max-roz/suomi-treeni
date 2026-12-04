@@ -321,12 +321,14 @@ function saveStorage() {
 }
 function applyTheme() {
   document.body.classList.toggle('light', !isDark);
+  document.documentElement.style.backgroundColor = isDark ? '#111317' : '#EFEFEF';
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) metaTheme.setAttribute('content', isDark ? '#111317' : '#EFEFEF');
   const label = isDark ? 'Светлая тема' : 'Тёмная тема';
   if ($("themeBtn")) $("themeBtn").textContent = label;
   if ($("themeBtnLand")) $("themeBtnLand").textContent = label;
 }
+
 function toggleTheme() { isDark = !isDark; saveStorage(); applyTheme(); }
 
 function updateMuteBtn() {
@@ -580,7 +582,7 @@ function renderCard() {
       `<div class="buttons">${!isFlipped
         ? `<button class="btn-primary" onclick="isFlipped=true;renderCard()">Показать перевод и формы</button>`
         : `<button class="btn-primary" onclick="nextCard(false, true)">Следующий глагол</button>`}</div>`;
-    if (!isFirstRender) {
+    if (!isFirstRender && !isFlipped) {
   speak(v.inf, false);
 }
 isFirstRender = false;
