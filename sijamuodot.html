@@ -8,11 +8,12 @@
 <script>
 (function() {
   var isLight = localStorage.getItem('sm1_new_theme_v1') === 'light';
-  document.documentElement.style.backgroundColor = isLight ? '#EFEFEF' : '#111317';
+  document.documentElement.classList.toggle('light', isLight);
   var m = document.querySelector('meta[name="theme-color"]');
   if (m) m.setAttribute('content', isLight ? '#EFEFEF' : '#111317');
 })();
 </script>
+
 
 <title>Partitiivi ja Genetiivi — Грамматика A1</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap
@@ -333,13 +334,13 @@ function saveStorage() {
 function applyTheme() {
   document.documentElement.classList.toggle('light', !isDark);
   document.body.classList.toggle('light', !isDark);
-  document.documentElement.style.backgroundColor = isDark ? '#111317' : '#EFEFEF';
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) metaTheme.setAttribute('content', isDark ? '#111317' : '#EFEFEF');
   const label = isDark ? 'Светлая тема' : 'Тёмная тема';
   if ($("themeBtn")) $("themeBtn").textContent = label;
   if ($("themeBtnLand")) $("themeBtnLand").textContent = label;
 }
+
 
 
 function toggleTheme() { isDark = !isDark; saveStorage(); applyTheme(); }
