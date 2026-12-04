@@ -95,6 +95,18 @@ if ('serviceWorker' in navigator) {
 }
 </script>
 <script>window.addEventListener('pageshow', () => { window.scrollTo(0, 0); });</script>
+<script>
+window.addEventListener('pageshow', () => {
+  window.scrollTo(0, 0);
+  const dark = localStorage.getItem('sm1_new_theme_v1') !== 'light';
+  document.body.classList.toggle('light', !dark);
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', dark ? '#111317' : '#EFEFEF');
+  const lbl = dark ? 'Светлая тема' : 'Тёмная тема';
+  if (document.getElementById('themeBtn')) document.getElementById('themeBtn').textContent = lbl;
+  if (document.getElementById('themeBtnLand')) document.getElementById('themeBtnLand').textContent = lbl;
+});
+</script>
 
 </body>
 </html>
