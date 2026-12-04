@@ -47,14 +47,15 @@ body.light {
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html, body { height: 100vh; height: 100dvh; margin: 0; padding: 0; overflow: hidden; }
-
+html, body { height: 100%; margin: 0; padding: 0; overflow: hidden; }
 body {
+  position: fixed; inset: 0;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   background: var(--bg); color: var(--text-main);
   display: flex; flex-direction: column; align-items: center;
   padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
 }
+
 
 .wrap { max-width: 460px; width: 100%; height: 100%; min-height: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 9px; }
 

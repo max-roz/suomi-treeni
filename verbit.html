@@ -507,6 +507,7 @@ function clearHint() {
   const fb = $("typeFeedback");
   if (fb && !fb.querySelector('.wrong')) fb.innerHTML = '';
 }
+let isFirstRender = true;
 function renderCard() {
     const activeVerbs = verbsDB.filter(v => selectedTypes.has(v.t));
   const polModes = polarity === 'both' ? ['pos', 'neg'] : [polarity];
@@ -570,7 +571,10 @@ function renderCard() {
       `<div class="buttons">${!isFlipped
         ? `<button class="btn-primary" onclick="isFlipped=true;renderCard()">Показать перевод и формы</button>`
         : `<button class="btn-primary" onclick="nextCard(false, true)">Следующий глагол</button>`}</div>`;
-    if (!isFlipped) speak(v.inf, false);
+    if (!isFirstRender) {
+  speak(v.inf, false);
+}
+isFirstRender = false;
     return;
   }
 
