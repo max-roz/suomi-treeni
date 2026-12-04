@@ -88,7 +88,7 @@ button { font-family: inherit; border: none; cursor: pointer; background: none; 
 .tab-btn.active, .mode-btn.active { background: var(--accent-dim); border-color: var(--border-active); color: var(--accent); }
 
 /* Настройки (на 3 и на 4 кнопки) */
-.settings-row { display: grid; grid-template-columns: 1.95fr 0.8fr 0.9fr; gap: 6px; }
+.settings-row { display: grid; grid-template-columns: 1.25fr 0.85fr 0.9fr; gap: 6px; }
 .settings-row-4 { display: grid; grid-template-columns: 1.45fr 0.75fr 0.85fr 0.95fr; gap: 5px; }
 .mini-btn { height: 40px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; font-size: 12.5px; font-weight: 600; color: var(--text-main); display: flex; align-items: center; justify-content: center; gap: 5px; padding: 0 6px; white-space: nowrap; }
 .mini-btn.muted { color: var(--text-subtle); opacity: 0.65; }

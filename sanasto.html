@@ -52,7 +52,7 @@
   <div class="settings-row">
     <button class="mini-btn" id="dirBtn" onclick="toggleDirection()">
       <svg width="18" height="12" viewBox="0 0 18 11" style="border-radius:2px;"><rect width="18" height="11" fill="#fff"/><rect x="5" width="3" height="11" fill="#003580"/><rect y="4" width="18" height="3" fill="#003580"/></svg>
-      <span>Finnish → Russian</span>
+      <span>Фин. → Рус.</span>
       <svg width="18" height="12" viewBox="0 0 18 12" style="border-radius:2px;"><rect width="18" height="4" fill="#fff"/><rect y="4" width="18" height="4" fill="#0039a6"/><rect y="8" width="18" height="4" fill="#d52b1e"/></svg>
     </button>
     <button class="mini-btn" id="muteBtn" onclick="toggleMute()"></button>
@@ -1215,8 +1215,8 @@ function toggleDirection() {
   const fi = '<svg width="18" height="12" viewBox="0 0 18 11" style="border-radius:2px;"><rect width="18" height="11" fill="#fff"/><rect x="5" width="3" height="11" fill="#003580"/><rect y="4" width="18" height="3" fill="#003580"/></svg>';
   const ru = '<svg width="18" height="12" viewBox="0 0 18 12" style="border-radius:2px;"><rect width="18" height="4" fill="#fff"/><rect y="4" width="18" height="4" fill="#0039a6"/><rect y="8" width="18" height="4" fill="#d52b1e"/></svg>';
   $("dirBtn").innerHTML = direction === 'fi-ru'
-    ? `${fi}<span>Finnish → Russian</span>${ru}`
-    : `${ru}<span>Russian → Finnish</span>${fi}`;
+  ? `${fi}<span>Фин. → Рус.</span>${ru}`
+  : `${ru}<span>Рус. → Фин.</span>${fi}`;
   resetSession();
 }
 
