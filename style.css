@@ -47,7 +47,7 @@ body.light {
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html, body { height: 100%; margin: 0; padding: 0; overflow: hidden; }
+html { background: var(--bg); height: 100%; margin: 0; padding: 0; overflow: hidden; }
 body {
   position: fixed; inset: 0;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -167,8 +167,8 @@ button { font-family: inherit; border: none; cursor: pointer; background: none; 
 .menu-header h1 { margin: 0; font-size: 26px; font-weight: 700; color: var(--text-main); }
 .menu-header p { margin: 4px 0 0; font-size: 13px; color: var(--text-muted); }
 .menu-list { flex: 1; display: flex; flex-direction: column; gap: 10px; justify-content: center; }
-.module-btn { background: var(--card-bg); border: 1px solid var(--border); border-radius: 18px; padding: 14px 16px; display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--text-main); transition: 0.15s; }
-.module-btn:active { transform: scale(0.98); border-color: var(--border-active); }
+.module-btn { background: var(--card-bg); border: 1px solid var(--border); border-radius: 18px; padding: 14px 16px; display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--text-main); transition: transform 0.1s; }
+.module-btn:active { transform: scale(0.98); background: var(--surface-hover); }
 .mod-icon { width: 44px; height: 44px; border-radius: 12px; background: var(--accent-dim); color: var(--accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .mod-title { font-size: 16px; font-weight: 700; color: var(--text-main); }
 .mod-desc { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
