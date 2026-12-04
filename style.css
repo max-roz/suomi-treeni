@@ -23,7 +23,7 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; a
   --word-accent: #F5B841;
 }
 
-body.light {
+html.light, body.light {
   --bg: #EFEFEF;
   --card-bg: #FFFFFF;
   --surface: #ececec;

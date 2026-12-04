@@ -308,13 +308,16 @@ function saveStorage() {
   } catch (e) {}
 }
 function applyTheme() {
+  document.documentElement.classList.toggle('light', !isDark);
   document.body.classList.toggle('light', !isDark);
+  document.documentElement.style.backgroundColor = isDark ? '#111317' : '#EFEFEF';
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) metaTheme.setAttribute('content', isDark ? '#111317' : '#EFEFEF');
   const label = isDark ? 'Светлая тема' : 'Тёмная тема';
   if ($("themeBtn")) $("themeBtn").textContent = label;
   if ($("themeBtnLand")) $("themeBtnLand").textContent = label;
 }
+
 function toggleTheme() { isDark = !isDark; saveStorage(); applyTheme(); }
 
 function toggleModal(id, show) { $(id).classList.toggle('open', show); }
