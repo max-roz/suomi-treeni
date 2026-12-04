@@ -505,26 +505,26 @@ function playTone(ok) {
     osc.connect(gain);
     gain.connect(audioCtx.destination);
 
-       if (ok) {
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(523.25, now);
-      osc.frequency.setValueAtTime(659.25, now + 0.08);
-      gain.gain.setValueAtTime(0.35, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-      osc.start(now);
-      osc.stop(now + 0.22);
-    } else {
+    if (ok) {
       osc.type = 'triangle';
-      osc.frequency.setValueAtTime(220, now);
-      osc.frequency.linearRampToValueAtTime(175, now + 0.18);
-      gain.gain.setValueAtTime(0.4, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+      osc.frequency.setValueAtTime(523.25, now);        // До (C5)
+      osc.frequency.setValueAtTime(659.25, now + 0.11); // Ми (E5)
+      gain.gain.setValueAtTime(0.75, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.32);
       osc.start(now);
-      osc.stop(now + 0.2);
+      osc.stop(now + 0.32);
+    } else {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(220, now);           // Ля (A3)
+      osc.frequency.linearRampToValueAtTime(165, now + 0.26);
+      gain.gain.setValueAtTime(0.65, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+      osc.start(now);
+      osc.stop(now + 0.3);
     }
-
   } catch (e) {}
 }
+
 
 
 function speak(text, manual = false) {
@@ -829,7 +829,7 @@ function checkQuiz(btn, chosen) {
   const t = pool.at(0);
   const ok = chosen.toLowerCase() === t.answer.toLowerCase();
   playTone(ok);
-  setTimeout(() => speak(t.fullSentence, false), 220);
+  setTimeout(() => speak(t.fullSentence, false), 450);
 
   const btns = $("typeBtns");
 
@@ -864,7 +864,7 @@ function checkTyping() {
   const fullNeg = t.isNeg ? `${t.p.neg} ${t.answer}` : t.answer;
   const ok = (val === t.answer.toLowerCase()) || (direction === 'inf-to-form' && t.isNeg && val === fullNeg.toLowerCase());
   playTone(ok);
-  setTimeout(() => speak(t.fullSentence, false), 220);
+  setTimeout(() => speak(t.fullSentence, false), 450);
 
 
   const html = `${t.fullSentence}<span class="fb-trans">${getFullTranslation(t)}</span>`;
