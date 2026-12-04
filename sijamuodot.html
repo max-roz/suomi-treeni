@@ -501,15 +501,16 @@ function playTone(ok) {
 
 
 
-function speak(text, manual = false) {
-  if (!isAndroid) return;
-  if ((isMuted && !manual) || isSpeaking) return;
+function speak(text, manual = false, onDone = null) {
+  const finish = () => { if (onDone) { const cb = onDone; onDone = null; cb(); } };
+  if (!isAndroid || (isMuted && !manual) || isSpeaking) { finish(); return; }
   const btn = $("speakBtn");
   let fallbackCalled = false;
 
   const reset = () => {
     isSpeaking = false;
     if (btn) { btn.disabled = false; btn.innerHTML = ICONS.speak; }
+    finish();
   };
 
   isSpeaking = true;
@@ -555,9 +556,8 @@ function speak(text, manual = false) {
 
   if (!isIOS && location.protocol.startsWith('http')) {
     const base = 'https://' + 'translate.' + '://google.com';
-
     const url = base + '?ie=UTF-8&tl=fi&client=tw-ob&q=' + encodeURIComponent(text);
-   const a = new Audio(url);
+    const a = new Audio(url);
     currentAudio = a;
     a.onended = reset;
     a.onerror = runFallback;
@@ -743,18 +743,16 @@ function checkTyping() {
   inp.disabled = true;
   const q = pool.at(0);
   const ok = raw.toLowerCase() === q.answer.toLowerCase();
+  const html = q.fullSentence + '<span class="fb-trans">' + q.translation + '</span>';
+
+  $("typeFeedback").innerHTML = '<div class="feedback-box ' + (ok ? 'correct' : 'wrong') + '">' + html + '</div>';
+  $("typeBtns").innerHTML = '';
+
+  const showNext = () => {
+    $("typeBtns").innerHTML = '<button class="' + (ok ? 'btn-success' : 'btn-primary') + '" onclick="nextItem(' + ok + ')">Дальше</button>';
+  };
   playTone(ok);
-setTimeout(() => speak(q.fullSentence, false), 450);
-
-  const html = '' + q.fullSentence + '<span class="fb-trans">' + q.translation + '</span>';
-  if (ok) {
-    $("typeFeedback").innerHTML = '<div class="feedback-box correct">' + html + '</div>';
-    $("typeBtns").innerHTML = '<button class="btn-success" onclick="nextItem(true)">Дальше</button>';
-    } else {
-    $("typeFeedback").innerHTML = '<div class="feedback-box wrong">' + html + '</div>';
-    $("typeBtns").innerHTML = '<button class="btn-primary" onclick="nextItem(false)">Дальше</button>';
-  }
-
+  setTimeout(() => speak(q.fullSentence, false, showNext), isAndroid && !isMuted ? 450 : 0);
 }
 
 function checkQuiz(btn, chosen) {
@@ -763,20 +761,15 @@ function checkQuiz(btn, chosen) {
   document.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
   const q = pool.at(0), ok = chosen.toLowerCase() === q.answer.toLowerCase();
   const btns = $("typeBtns");
-  playTone(ok);
-  setTimeout(() => speak(q.fullSentence, false), 450);
-
 
   const okCircle = '<svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="var(--success-text)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg>';
   const badCircle = '<svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="var(--error-text)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>';
-  const nextArrow = 'Дальше ';
   const html = q.fullSentence + '<span class="fb-trans">' + q.translation + '</span>';
 
   if (ok) {
     btn.classList.add('correct');
     btn.insertAdjacentHTML('beforeend', okCircle);
     $("typeFeedback").innerHTML = '<div class="feedback-box correct">' + html + '</div>';
-    btns.innerHTML = '<button class="btn-success" onclick="nextItem(true)">' + nextArrow + '</button>';
   } else {
     btn.classList.add('wrong');
     btn.insertAdjacentHTML('beforeend', badCircle);
@@ -787,10 +780,16 @@ function checkQuiz(btn, chosen) {
       }
     });
     $("typeFeedback").innerHTML = '<div class="feedback-box wrong">' + html + '</div>';
-    btns.innerHTML = '<button class="btn-success" onclick="nextItem(false)">' + nextArrow + '</button>';
   }
-  btns.style.display = 'flex';
+
+  const showNext = () => {
+    btns.innerHTML = '<button class="btn-success" onclick="nextItem(' + ok + ')">Дальше</button>';
+    btns.style.display = 'flex';
+  };
+  playTone(ok);
+  setTimeout(() => speak(q.fullSentence, false, showNext), isAndroid && !isMuted ? 450 : 0);
 }
+
 
 
 

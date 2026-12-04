@@ -450,11 +450,11 @@ function playTone(ok) {
 }
 
 
-function speak(text, manual = false) {
-  if (!isAndroid) return;
-  if ((isMuted && !manual) || isSpeaking) return;
+function speak(text, manual = false, onDone = null) {
+  const finish = () => { if (onDone) { const cb = onDone; onDone = null; cb(); } };
+  if (!isAndroid || (isMuted && !manual) || isSpeaking) { finish(); return; }
   const btn = $("speakBtn");
-  const reset = () => { isSpeaking = false; if (btn) { btn.disabled = false; btn.innerHTML = ICONS.speak; } };
+  const reset = () => { isSpeaking = false; if (btn) { btn.disabled = false; btn.innerHTML = ICONS.speak; } finish(); };
   isSpeaking = true;
   if (btn) btn.disabled = true;
   if (currentAudio) { currentAudio.pause(); currentAudio = null; }
@@ -470,6 +470,9 @@ function speak(text, manual = false) {
   } else { reset(); }
   setTimeout(() => { if (isSpeaking) reset(); }, 3500);
 }
+
+
+
 
 function getQuizOptions(item) {
   const ans = direction === 'strong-to-weak' ? item.form : item.base;
@@ -631,18 +634,17 @@ function checkTyping() {
   const item = pool.at(0);
   const expected = direction === 'strong-to-weak' ? item.form : item.base;
   const ok = raw.toLowerCase() === expected.toLowerCase();
-  playTone(ok);
-setTimeout(() => speak(expected, false), 450);
-
   const pairText = item.base + ' + ' + item.suf + ' → ' + item.form;
   const html = pairText + '<span class="fb-trans">' + item.ru + '</span>';
-  if (ok) {
-    $("typeFeedback").innerHTML = '<div class="feedback-box correct">' + html + '</div>';
-    $("typeBtns").innerHTML = '<button class="btn-primary" onclick="nextItem(true)">Дальше</button>';
-  } else {
-    $("typeFeedback").innerHTML = '<div class="feedback-box wrong">' + html + '</div>';
-    $("typeBtns").innerHTML = '<button class="btn-primary" onclick="nextItem(false)">Дальше</button>';
-  }
+
+  $("typeFeedback").innerHTML = '<div class="feedback-box ' + (ok ? 'correct' : 'wrong') + '">' + html + '</div>';
+  $("typeBtns").innerHTML = '';
+
+  const showNext = () => {
+    $("typeBtns").innerHTML = '<button class="btn-primary" onclick="nextItem(' + ok + ')">Дальше</button>';
+  };
+  playTone(ok);
+  setTimeout(() => speak(expected, false, showNext), isAndroid && !isMuted ? 450 : 0);
 }
 
 function checkQuiz(btn, chosen) {
@@ -653,13 +655,9 @@ function checkQuiz(btn, chosen) {
   const expected = direction === 'strong-to-weak' ? item.form : item.base;
   const ok = chosen.toLowerCase() === expected.toLowerCase();
   const btns = $("typeBtns");
-  playTone(ok);
-setTimeout(() => speak(expected, false), 450);
-
 
   const okCircle = '<svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="var(--success-text)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg>';
   const badCircle = '<svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="var(--error-text)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>';
-  const nextArrow = 'Дальше';
   const pairText = item.base + ' + ' + item.suf + ' → ' + item.form;
   const html = pairText + '<span class="fb-trans">' + item.ru + '</span>';
 
@@ -667,7 +665,6 @@ setTimeout(() => speak(expected, false), 450);
     btn.classList.add('correct');
     btn.insertAdjacentHTML('beforeend', okCircle);
     $("typeFeedback").innerHTML = '<div class="feedback-box correct">' + html + '</div>';
-    btns.innerHTML = '<button class="btn-primary" onclick="nextItem(true)">' + nextArrow + '</button>';
   } else {
     btn.classList.add('wrong');
     btn.insertAdjacentHTML('beforeend', badCircle);
@@ -678,10 +675,16 @@ setTimeout(() => speak(expected, false), 450);
       }
     });
     $("typeFeedback").innerHTML = '<div class="feedback-box wrong">' + html + '</div>';
-    btns.innerHTML = '<button class="btn-primary" onclick="nextItem(false)">' + nextArrow + '</button>';
   }
-  btns.style.display = 'flex';
+
+  const showNext = () => {
+    btns.innerHTML = '<button class="btn-primary" onclick="nextItem(' + ok + ')">Дальше</button>';
+    btns.style.display = 'flex';
+  };
+  playTone(ok);
+  setTimeout(() => speak(expected, false, showNext), isAndroid && !isMuted ? 450 : 0);
 }
+
 
 
 function nextItem(ok) {
