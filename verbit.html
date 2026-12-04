@@ -489,6 +489,11 @@ function resetSession(onlyM = false, all = false) {
 }
 
 let audioCtx = null;
+document.addEventListener('touchstart', () => {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+}, { once: true });
+
 function playTone(ok) {
   if (typeof isMuted !== 'undefined' && isMuted) return;
   try {
