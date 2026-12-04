@@ -338,8 +338,8 @@ function updateMuteBtn() {
   const b = $("muteBtn");
   b.innerHTML = (isMuted ? ICONS.volOff : ICONS.volOn) + ' Звук';
   b.classList.toggle('muted', isMuted);
-  if (!isAndroid) { b.disabled = true; b.classList.remove('muted'); }
 }
+
 
 
 function clearProgress() {
@@ -490,9 +490,17 @@ function resetSession(onlyM = false, all = false) {
 
 let audioCtx = null;
 document.addEventListener('touchstart', () => {
-  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  if (audioCtx.state === 'suspended') audioCtx.resume();
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const buf = audioCtx.createBuffer(1, 1, 22050);
+    const src = audioCtx.createBufferSource();
+    src.buffer = buf;
+    src.connect(audioCtx.destination);
+    src.start(0);
+  } catch (e) {}
 }, { once: true });
+
 
 function playTone(ok) {
   if (typeof isMuted !== 'undefined' && isMuted) return;
@@ -507,15 +515,15 @@ function playTone(ok) {
 
     if (ok) {
       osc.type = 'triangle';
-      osc.frequency.setValueAtTime(523.25, now);        // До (C5)
-      osc.frequency.setValueAtTime(659.25, now + 0.11); // Ми (E5)
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.setValueAtTime(659.25, now + 0.11);
       gain.gain.setValueAtTime(0.75, now);
       gain.gain.exponentialRampToValueAtTime(0.01, now + 0.32);
       osc.start(now);
       osc.stop(now + 0.32);
     } else {
       osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(220, now);           // Ля (A3)
+      osc.frequency.setValueAtTime(220, now);
       osc.frequency.linearRampToValueAtTime(165, now + 0.26);
       gain.gain.setValueAtTime(0.65, now);
       gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
@@ -829,7 +837,7 @@ function checkQuiz(btn, chosen) {
   const t = pool.at(0);
   const ok = chosen.toLowerCase() === t.answer.toLowerCase();
   playTone(ok);
-  setTimeout(() => speak(t.fullSentence, false), 450);
+  setTimeout(() => speak(t.fullSentence, false), 500);
 
   const btns = $("typeBtns");
 
@@ -864,7 +872,7 @@ function checkTyping() {
   const fullNeg = t.isNeg ? `${t.p.neg} ${t.answer}` : t.answer;
   const ok = (val === t.answer.toLowerCase()) || (direction === 'inf-to-form' && t.isNeg && val === fullNeg.toLowerCase());
   playTone(ok);
-  setTimeout(() => speak(t.fullSentence, false), 450);
+  setTimeout(() => speak(t.fullSentence, false), 500);
 
 
   const html = `${t.fullSentence}<span class="fb-trans">${getFullTranslation(t)}</span>`;

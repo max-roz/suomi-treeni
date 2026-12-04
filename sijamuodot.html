@@ -350,8 +350,9 @@ function updateMuteBtn() {
   const b = $("muteBtn");
   b.innerHTML = (isMuted ? ICONS.volOff : ICONS.volOn) + ' Звук';
   b.classList.toggle('muted', isMuted);
-  if (!isAndroid) { b.disabled = true; b.classList.remove('muted'); }
 }
+
+
 
 function clearProgress() {
   if (!confirm('Сбросить прогресс для выбранного раздела?')) return;
@@ -449,6 +450,52 @@ document.addEventListener('touchstart', () => {
 if ('speechSynthesis' in window) {
   window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
 }
+let audioCtx = null;
+document.addEventListener('touchstart', () => {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const buf = audioCtx.createBuffer(1, 1, 22050);
+    const src = audioCtx.createBufferSource();
+    src.buffer = buf;
+    src.connect(audioCtx.destination);
+    src.start(0);
+  } catch (e) {}
+}, { once: true });
+
+
+function playTone(ok) {
+  if (typeof isMuted !== 'undefined' && isMuted) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    if (ok) {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.setValueAtTime(659.25, now + 0.11);
+      gain.gain.setValueAtTime(0.75, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.32);
+      osc.start(now);
+      osc.stop(now + 0.32);
+    } else {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.linearRampToValueAtTime(165, now + 0.26);
+      gain.gain.setValueAtTime(0.65, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+      osc.start(now);
+      osc.stop(now + 0.3);
+    }
+  } catch (e) {}
+}
+
+
 
 function speak(text, manual = false) {
   if (!isAndroid) return;
@@ -692,7 +739,9 @@ function checkTyping() {
   inp.disabled = true;
   const q = pool.at(0);
   const ok = raw.toLowerCase() === q.answer.toLowerCase();
-  speak(q.fullSentence, false);
+  playTone(ok);
+setTimeout(() => speak(q.fullSentence, false), 450);
+
   const html = '' + q.fullSentence + '<span class="fb-trans">' + q.translation + '</span>';
   if (ok) {
     $("typeFeedback").innerHTML = '<div class="feedback-box correct">' + html + '</div>';
@@ -710,7 +759,9 @@ function checkQuiz(btn, chosen) {
   document.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
   const q = pool.at(0), ok = chosen.toLowerCase() === q.answer.toLowerCase();
   const btns = $("typeBtns");
-  speak(q.fullSentence, false);
+  playTone(ok);
+  setTimeout(() => speak(q.fullSentence, false), 450);
+
 
   const okCircle = '<svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="var(--success-text)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg>';
   const badCircle = '<svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="var(--error-text)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>';
