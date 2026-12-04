@@ -5,10 +5,14 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#111317">
+<style>
+  html, body { background-color: #111317; }
+  html.light, html.light body { background-color: #EFEFEF; }
+</style>
 <script>
 (function() {
   var isLight = localStorage.getItem('sm1_new_theme_v1') === 'light';
-  document.documentElement.classList.toggle('light', isLight);
+  if (isLight) document.documentElement.classList.add('light');
   var m = document.querySelector('meta[name="theme-color"]');
   if (m) m.setAttribute('content', isLight ? '#EFEFEF' : '#111317');
 })();
