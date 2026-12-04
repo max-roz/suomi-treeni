@@ -173,6 +173,12 @@ button { font-family: inherit; border: none; cursor: pointer; background: none; 
 .mod-title { font-size: 16px; font-weight: 700; color: var(--text-main); }
 .mod-desc { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
 
+.module-btn:focus, .module-btn:focus-visible { outline: none; }
+
+@media (hover: hover) {
+  .module-btn:hover { border-color: var(--border-active); background: var(--surface-hover); }
+}
+
 
 .rules-scroll { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
 .rules-scroll::-webkit-scrollbar { width: 5px; }

@@ -109,9 +109,11 @@ function toggleTheme() {
 syncTheme();
 
 window.addEventListener('pageshow', () => {
+  if (document.activeElement) document.activeElement.blur();
   window.scrollTo(0, 0);
   syncTheme();
 });
+
 window.addEventListener('focus', syncTheme);
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden) syncTheme();
