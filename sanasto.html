@@ -1472,14 +1472,14 @@ $("learnedText").innerHTML = `Ответы: <span style="color:var(--success-tex
     const w = pool.at(0), isFi = direction === 'fi-ru';
   const boxWord = isFi ? w.fi : w.ru;
   const safeFi = w.fi.replace(/'/g, "\\'");
-  const speakBtnHTML = `<button type="button" class="btn-speak" id="speakBtn" onclick="speak('${safeFi}', 'fi', true)" title="Произнести">${ICONS.speak}</button>`;
- const umlautHTML = (!isFi && currentMode === 'typing')
+    const speakBtnHTML = isAndroid
+    ? `<button type="button" class="btn-speak" id="speakBtn" onclick="speak('${safeFi}', 'fi', true)" title="Произнести">${ICONS.speak}</button>`
+    : '';
+  const umlautHTML = (!isFi && currentMode === 'typing')
     ? `<div class="umlauts"><button type="button" class="umlaut-btn" onclick="addChar('ä')">ä</button><button type="button" class="umlaut-btn" onclick="addChar('ö')">ö</button><button type="button" class="umlaut-btn" onclick="addChar('å')">å</button></div>`
     : '';
   const hdr = `<div class="header-row"><span class="tag">Тема ${w.k}</span>${umlautHTML}${speakBtnHTML}</div>`;
-if (!isAndroid) {
-  setTimeout(() => { const sb = $("speakBtn"); if (sb) sb.disabled = true; }, 0);
-}
+
 
     if (currentMode === 'flashcards') {
     const f = isFi ? w.fi : w.ru, b = isFi ? w.ru : w.fi;

@@ -684,13 +684,11 @@ function renderCard() {
       '<button type="button" class="umlaut-btn" onclick="addChar(\'ö\')">ö</button></div>'
     : '';
 
-  const hdr =
-    '<div class="header-row"><span class="' + tagClass + '">' + tagLabel + '</span>' + umlauts +
-    '<button type="button" class="btn-speak" id="speakBtn" onclick="speak(\'' + safeFull + '\',true)" title="Произнести">' +
-    ICONS.speak + '</button></div>';
-  if (!isAndroid) {
-    setTimeout(() => { const sb = $("speakBtn"); if (sb) sb.disabled = true; }, 0);
-  }
+    const speakBtn = isAndroid
+    ? '<button type="button" class="btn-speak" id="speakBtn" onclick="speak(\'' + safeFull + '\',true)" title="Произнести">' + ICONS.speak + '</button>'
+    : '';
+  const hdr = '<div class="header-row"><span class="' + tagClass + '">' + tagLabel + '</span>' + umlauts + speakBtn + '</div>';
+
       const sentHtml = q.sentence.replace(/\[\.\.\.\]\s*\(([^)]+)\)/,
     '<span class="blank-wrap"><span class="blank-hint" style="color:var(--word-accent)">($1)</span><span class="blank-slot"></span></span>');
 

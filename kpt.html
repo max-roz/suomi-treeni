@@ -576,11 +576,10 @@ function renderCard() {
       '<button type="button" class="umlaut-btn" onclick="addChar(\'ä\')">ä</button>' +
       '<button type="button" class="umlaut-btn" onclick="addChar(\'ö\')">ö</button></div>'
     : '';
- const hdr =
-  '<div class="header-row"><span class="tag">' + GROUP_LABELS[item.g] + '</span>' + umlauts +
-   '<button type="button" class="btn-speak" id="speakBtn" onclick="speak(\'' + speakWord.replace(/'/g, "\\'") + '\',true)" title="Произнести">' +
-    ICONS.speak + '</button></div>';
-  if (!isAndroid) { setTimeout(() => { const sb = $("speakBtn"); if (sb) sb.disabled = true; }, 0); }
+   const speakBtn = isAndroid
+    ? '<button type="button" class="btn-speak" id="speakBtn" onclick="speak(\'' + speakWord.replace(/'/g, "\\'") + '\',true)" title="Произнести">' + ICONS.speak + '</button>'
+    : '';
+  const hdr = '<div class="header-row"><span class="tag">' + GROUP_LABELS[item.g] + '</span>' + umlauts + speakBtn + '</div>';
 
   const promptHTML = direction === 'strong-to-weak'
     ? item.base + ' <span class="suffix-badge">+ ' + item.suf + '</span>'

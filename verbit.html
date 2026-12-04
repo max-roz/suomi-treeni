@@ -622,13 +622,15 @@ function renderCard() {
 
   const task = pool.at(0), v = task.v;
   const speakText = currentMode === 'flashcards' ? v.inf : task.fullSentence;
-  const speakBtn = `<button type="button" class="btn-speak" id="speakBtn" onclick="speak('${speakText.replace(/'/g, "\\'")}', true)">${ICONS.speak}</button>`;
+  const speakBtn = isAndroid
+    ? `<button type="button" class="btn-speak" id="speakBtn" onclick="speak('${speakText.replace(/'/g, "\\'")}', true)">${ICONS.speak}</button>`
+    : '';
   const umlauts = (currentMode === 'typing')
     ? `<div class="umlauts"><button type="button" class="umlaut-btn" onclick="addChar('ä')">ä</button><button type="button" class="umlaut-btn" onclick="addChar('ö')">ö</button></div>`
     : '';
   const negTag = (currentMode !== 'flashcards' && task.isNeg) ? `<span class="tag tag-neg"> · Отрицание</span>` : '';
   const hdr = `<div class="header-row"><div class="tag-group"><span class="tag">Тип ${v.t}</span>${negTag}</div>${umlauts}${speakBtn}</div>`;
-  if (!isAndroid) { setTimeout(() => { const sb = $("speakBtn"); if (sb) sb.disabled = true; }, 0); }
+
 
     if (currentMode === 'flashcards') {
     area.innerHTML = hdr +
