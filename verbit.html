@@ -488,6 +488,39 @@ function resetSession(onlyM = false, all = false) {
   renderCard();
 }
 
+let audioCtx = null;
+function playTone(ok) {
+  if (typeof isMuted !== 'undefined' && isMuted) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    if (ok) {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(523.25, now);        // До (C5)
+      osc.frequency.setValueAtTime(659.25, now + 0.08); // Ми (E5)
+      gain.gain.setValueAtTime(0.12, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+      osc.start(now);
+      osc.stop(now + 0.22);
+    } else {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(220, now);           // Ля (A3)
+      osc.frequency.linearRampToValueAtTime(175, now + 0.18);
+      gain.gain.setValueAtTime(0.14, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+      osc.start(now);
+      osc.stop(now + 0.2);
+    }
+  } catch (e) {}
+}
+
+
 function speak(text, manual = false) {
   if (!isAndroid) return;
   if ((isMuted && !manual) || isSpeaking) return;
@@ -789,6 +822,9 @@ function checkQuiz(btn, chosen) {
   document.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
   const t = pool.at(0);
   const ok = chosen.toLowerCase() === t.answer.toLowerCase();
+  playTone(ok);
+setTimeout(() => speak(t.fullSentence, false), 200);
+
   const btns = $("typeBtns");
   speak(t.fullSentence, false);
   const okCircle = '<svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="var(--success-text)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg>';
@@ -821,6 +857,9 @@ function checkTyping() {
   speak(t.fullSentence, false);
   const fullNeg = t.isNeg ? `${t.p.neg} ${t.answer}` : t.answer;
   const ok = (val === t.answer.toLowerCase()) || (direction === 'inf-to-form' && t.isNeg && val === fullNeg.toLowerCase());
+  playTone(ok);
+setTimeout(() => speak(t.fullSentence, false), 200);
+
   const html = `${t.fullSentence}<span class="fb-trans">${getFullTranslation(t)}</span>`;
 
  if (ok) {
