@@ -275,7 +275,7 @@ const kptDB = [
 
 const $ = id => document.getElementById(id);
 const isAndroid = /Android/i.test(navigator.userAgent);
-const STORAGE_KEY = 'sm1_kpt_learned_v1', MUTE_KEY = 'sm1_kpt_muted_v1', THEME_KEY = 'sm1_theme_v1';
+const STORAGE_KEY = 'sm1_kpt_learned_v1', MUTE_KEY = 'sm1_global_mute_v1', THEME_KEY = 'sm1_new_theme_v1';
 let isDark = false, learnedSet = new Set(), isMuted = false;
 let selectedTopics = new Set(['double', 'single', 'son','liq', 'none']);
 let currentMode = 'typing', direction = 'strong-to-weak', roundLimit = 10;

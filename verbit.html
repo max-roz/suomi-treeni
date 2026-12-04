@@ -278,7 +278,7 @@ const verbsDB = [
 ];
 const isAndroid = /Android/i.test(navigator.userAgent);
 const $ = id => document.getElementById(id);
-const STORAGE_KEY = 'sm_verbs_v1', MUTE_KEY = 'sm_verbs_mute_v1', THEME_KEY = 'sm1_theme_v1';
+const STORAGE_KEY = 'sm_verbs_v1', MUTE_KEY = 'sm1_global_mute_v1', THEME_KEY = 'sm1_new_theme_v1';
 let isDark = false, learnedTasks = new Set(), isMuted = false, selectedTypes = new Set();
 let currentMode = 'flashcards', direction = 'inf-to-form', polarity = 'both', roundLimit = 10;
 let pool = [], totalInRound = 0, learnedCount = 0, errorCount = 0, isFlipped = false;
