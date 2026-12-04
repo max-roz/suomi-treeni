@@ -92,13 +92,14 @@
   </div>
 </div>
 <div class="modal-overlay" id="rulesModal" onclick="if(event.target===this)toggleModal('rulesModal',false)">
+
   <div class="modal-box">
     <div class="modal-head">
       <h2>Спряжение глаголов (5 типов)</h2>
       <button type="button" class="modal-close" onclick="toggleModal('rulesModal',false)">×</button>
     </div>
     <div class="modal-body">
-      <div class="rules-title">1. Личные окончания (кроме hän и he)</div>
+      <div class="rules-title">1. Личные окончания</div>
       <table class="rules-table">
         <tr><th>Лицо</th><th>Окончание</th><th>Отрицание</th><th>Пример (puhua)</th></tr>
         <tr><td><b>minä</b></td><td><b>-n</b></td><td><b>en</b> + основа</td><td>puhu<b>n</b> / en puhu</td></tr>
@@ -112,23 +113,103 @@
 
       
       <div class="rules-title">2. Как найти основу глагола по типам</div>
-      <div class="rules-note">
-        • <b>Тип 1 (-a/-ä после гласной):</b> убираем <b>-a/-ä</b>, слабая ступень в <i>minä, sinä, me, te, neg</i> (<i>puhua → puhu-, ottaa → ota-</i>).<br>
-        • <b>Тип 2 (-da/-dä):</b> убираем <b>-da/-dä</b>, в <i>hän</i> окончание не добавляется (<i>syödä → syö-, hän syö</i>).<br>
-        • <b>Тип 3 (-lla/-llä, -nna, -rra, -sta):</b> убираем 2 буквы и добавляем <b>-e-</b> (<i>tulla → tule-, pestä → pese-</i>).<br>
-        • <b>Тип 4 (-ata/-ätä, -ota, -uta):</b> убираем <b>-t-</b>, добавляем <b>-a/-ä</b>, сильная ступень (<i>haluta → halua-, tavata → tapaa-</i>).<br>
-        • <b>Тип 5 (-ita/-itä):</b> убираем <b>-ta/-tä</b> и добавляем <b>-tse-</b> (<i>tarvita → tarvitse-</i>).
-      </div>
+<div class="rules-note">
+  • <b>Тип 1 (-a/-ä после гласной):</b>
+  <div style="padding-left:14px; margin-bottom:8px;">
+    - убираем <b>-a/-ä</b>
+    <div style="padding-left:10px;">(<i>puhua → puhu-, ottaa → ota-</i>)</div>
+    - <strong style="color:var(--text-soft); font-weight:600;">слабая ступень</strong> в <i>minä, sinä, me, te</i> и в отрицательных предложениях<br>
+    - <strong style="color:var(--text-soft); font-weight:600;">сильная ступень</strong> в <i>hän, he</i>
+  </div>
 
-         <div class="rules-title">3. Основные чередования согласных </div>
-      <table class="rules-table">
-        <tr><th>Сильная основа</th><th>Слабая основа</th><th>Пример</th></tr>
-        <tr><td><b>kk / pp / tt</b></td><td><b>k / p / t</b></td><td>nu<b>kk</b>ua → nu<b>k</b>un; <br> o<b>tt</b>aa → o<b>t</b>an</td></tr>
-        <tr><td><b>k</b></td><td><b>—</b> (выпадает)</td><td>lu<b>k</b>ea → luen; <br> te<b>h</b>dä → teen</td></tr>
-        <tr><td><b>p</b></td><td><b>v</b></td><td>ta<b>v</b>ata (слаб.) → <br>ta<b>p</b>aan (сильн.)</td></tr>
-        <tr><td><b>t</b></td><td><b>d</b></td><td>tie<b>t</b>ää → tie<b>d</b>än</td></tr>
-        <tr><td><b>nt / lt / rt</b></td><td><b>nn / ll / rr</b></td><td>a<b>nt</b>aa → a<b>nn</b>an; <br>ymmä<b>rt</b>ää → ymmä<b>rr</b>än</td></tr>
-   		</table>
+  • <b>Тип 2 (-da/-dä):</b>
+  <div style="padding-left:14px; margin-bottom:8px;">
+    - убираем <b>-da/-dä</b>
+    <div style="padding-left:10px;">(<i>syödä → syö-, juoda → juo-</i>)</div>
+    - в <i>hän</i> окончание не добавляется
+    <div style="padding-left:10px;">(<i>hän syö</i>)</div>
+    - <strong style="color:var(--text-soft); font-weight:600;">чередования согласных нет</strong>
+    <div style="padding-left:10px;">(кроме <i>tehdä → teen, nähdä → näen</i>)</div>
+  </div>
+
+  • <b>Тип 3 (-lla/-llä, -nna/-nnä, -rra/-rrä, -sta/-stä):</b>
+  <div style="padding-left:14px; margin-bottom:8px;">
+    - убираем 2 последние буквы и добавляем <b>-e-</b>
+    <div style="padding-left:10px;">(<i>tulla → tule-, pestä → pese-</i>)</div>
+    - <strong style="color:var(--text-soft); font-weight:600;">сильная ступень</strong> во всех лицах и в отрицании
+    <div style="padding-left:10px;">(<i>ajatella → ajattelen, en ajattele</i>)</div>
+  </div>
+
+  • <b>Тип 4 (-ata/-ätä, -ota/-ötä, -uta/-ytä):</b>
+  <div style="padding-left:14px; margin-bottom:8px;">
+    - убираем <b>-t-</b> и добавляем <b>-a/-ä</b>
+    <div style="padding-left:10px;">(<i>haluta → halua-, tavata → tapaa-</i>)</div>
+    - <strong style="color:var(--text-soft); font-weight:600;">сильная ступень</strong> во всех лицах и в отрицании
+    <div style="padding-left:10px;">(<i>tavata → tapaan, en tapaa</i>)</div>
+  </div>
+
+  • <b>Тип 5 (-ita/-itä):</b>
+  <div style="padding-left:14px;">
+    - убираем <b>-ta/-tä</b> и добавляем <b>-tse-</b>
+    <div style="padding-left:10px;">(<i>tarvita → tarvitse-, valita → valitse-</i>)</div>
+    - <strong style="color:var(--text-soft); font-weight:600;">чередования согласных нет</strong>
+    <div style="padding-left:10px;">(<i>tarvita → tarvitsen, en tarvitse</i>)</div>
+  </div>
+</div>
+
+
+
+
+
+        <div class="rules-title">3. Основные чередования согласных</div>
+<table class="rules-table">
+  <colgroup>
+    <col style="width: 28%;">
+    <col style="width: 22%;">
+    <col style="width: 50%;">
+  </colgroup>
+  <tr><th>Сильная</th><th>Слабая</th><th>Пример</th></tr>
+  <tr>
+    <td><b>kk / pp / tt</b></td>
+    <td><b>k / p / t</b></td>
+    <td>
+      <span style="white-space:nowrap">nu<b>kk</b>ua → nu<b>k</b>un</span><br>
+      <span style="white-space:nowrap">o<b>tt</b>aa → o<b>t</b>an</span>
+    </td>
+  </tr>
+  <tr>
+    <td><b>k</b></td>
+    <td><b>—</b></td>
+    <td>
+      <span style="white-space:nowrap">lu<b>k</b>ea → luen</span><br>
+      <span style="white-space:nowrap">te<b>h</b>dä → teen</span>
+    </td>
+  </tr>
+  <tr>
+    <td><b>p</b></td>
+    <td><b>v</b></td>
+    <td>
+      <span style="white-space:nowrap">ta<b>p</b>aan → ta<b>v</b>ata</span>
+    </td>
+  </tr>
+  <tr>
+    <td><b>t</b></td>
+    <td><b>d</b></td>
+    <td>
+      <span style="white-space:nowrap">tie<b>t</b>ää → tie<b>d</b>än</span>
+    </td>
+  </tr>
+  <tr>
+    <td><b>nt / lt / rt</b></td>
+    <td><b>nn / ll / rr</b></td>
+    <td>
+      <span style="white-space:nowrap">a<b>nt</b>aa → a<b>nn</b>an</span><br>
+      <span style="white-space:nowrap">ymmä<b>rt</b>ää → ymmä<b>rr</b>än</span>
+    </td>
+  </tr>
+</table>
+
+
 
       
     </div>
