@@ -343,15 +343,18 @@ function playTone(ok) {
       gain.gain.exponentialRampToValueAtTime(0.01, now + 0.32);
       osc.start(now);
       osc.stop(now + 0.32);
-    } else {
-      osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(220, now);
-      osc.frequency.linearRampToValueAtTime(165, now + 0.26);
-      gain.gain.setValueAtTime(0.65, now);
-      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+        } else {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(165, now);
+      osc.frequency.setValueAtTime(145, now + 0.11);
+      gain.gain.setValueAtTime(0.55, now);
+      gain.gain.exponentialRampToValueAtTime(0.08, now + 0.09);
+      gain.gain.setValueAtTime(0.5, now + 0.11);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.24);
       osc.start(now);
-      osc.stop(now + 0.3);
+      osc.stop(now + 0.24);
     }
+
   } catch (e) {}
 }
 
