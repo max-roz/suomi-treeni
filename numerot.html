@@ -313,8 +313,8 @@ function renderAnalogClock(h, m) {
     const isMain = i % 3 === 0;
     ticks += `<line x1="50" y1="${isMain ? 7 : 8}" x2="50" y2="${isMain ? 14 : 12}" stroke="var(--text-muted)" stroke-width="${isMain ? 2.2 : 1.3}" stroke-linecap="round" transform="rotate(${a} 50 50)"/>`;
   }
-  return `
-    <svg width="86" height="86" viewBox="0 0 100 100" style="display:block; margin:0 auto 4px;">
+    return `
+    <svg width="72" height="72" viewBox="0 0 100 100" style="display:block; flex-shrink:0;">
       <circle cx="50" cy="50" r="46" fill="var(--surface)" stroke="var(--border)" stroke-width="3"/>
       ${ticks}
       <line x1="50" y1="50" x2="50" y2="25" stroke="var(--text-main)" stroke-width="3.6" stroke-linecap="round" transform="rotate(${hDeg} 50 50)"/>
@@ -550,21 +550,25 @@ function renderCard() {
     : '';
   const hdr = '<div class="header-row"><span class="tag">' + item.tag + '</span>' + umlauts + speakBtn + '</div>';
 
-  const clockHTML = (item.g === 'time' && direction === 'to-fi') ? renderAnalogClock(item.h, item.m) : '';
+    const isClock = item.g === 'time' && direction === 'to-fi';
   const mainText = direction === 'to-fi' ? item.prompt : item.fi;
   const subText = direction === 'to-fi' ? item.sub : 'Напишите значение / цифры';
+  const wordBoxHTML = isClock
+    ? '<div class="word-box" style="flex-direction:row; align-items:center; justify-content:center; gap:16px; padding:6px 4px 10px;">' +
+        renderAnalogClock(item.h, item.m) +
+        '<div style="text-align:left;"><div class="word-main" style="font-size:30px;">' + mainText + '</div><div class="word-sub">' + subText + '</div></div>' +
+      '</div>'
+    : '<div class="word-box"><div class="word-main" style="' + (direction === 'from-fi' ? 'font-size:24px;' : '') + '">' + mainText + '</div><div class="word-sub">' + subText + '</div></div>';
 
   if (currentMode === 'quiz') {
     const opts = getQuizOptions(item);
-    area.innerHTML = hdr +
-      '<div class="word-box">' + clockHTML + '<div class="word-main" style="' + (direction === 'from-fi' ? 'font-size:24px;' : '') + '">' + mainText + '</div><div class="word-sub">' + subText + '</div></div>' +
+    area.innerHTML = hdr + wordBoxHTML +
       '<div class="options-grid">' +
       opts.map(o => '<button class="opt-btn" onclick="checkQuiz(this,\'' + o.replace(/'/g, "\\'") + '\')">' + o + '</button>').join('') +
       '</div><div id="typeFeedback"></div><div class="buttons" id="typeBtns" style="display:none;"></div>';
   } else {
     const ph = direction === 'to-fi' ? 'Напишите по-фински...' : 'Введите цифрами или по-русски...';
-    area.innerHTML = hdr +
-      '<div class="word-box">' + clockHTML + '<div class="word-main" style="' + (direction === 'from-fi' ? 'font-size:24px;' : '') + '">' + mainText + '</div><div class="word-sub">' + subText + '</div></div>' +
+    area.innerHTML = hdr + wordBoxHTML +
       '<input type="search" id="typeInput" class="answer-input" placeholder="' + ph + '" readonly ' +
       'autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" ' +
       'onfocus="this.removeAttribute(\'readonly\');clearHint()" oninput="clearHint()" ' +
@@ -573,6 +577,7 @@ function renderCard() {
       '<button class="btn-secondary" onclick="showHint()">Подсказка</button>' +
       '<button class="btn-primary" onclick="checkTyping()">Проверить</button></div>';
   }
+
 }
 function clearHint() {
   const fb = $("typeFeedback");
