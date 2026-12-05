@@ -1554,12 +1554,14 @@ $("learnedText").innerHTML = `Ответы: <span style="color:var(--success-tex
   } else if (currentMode === 'quiz') {
 
     const opts = getSmartOptions(w);
+    const optLang = isFi ? 'ru' : 'fi';
     area.innerHTML = hdr +
       '<div class="word-box"><div class="word-main">' + boxWord + '</div></div>' +
       '<div class="options-grid">' +
-      opts.map(o => '<button class="opt-btn" onclick="checkQuiz(this, ' + (o.fi === w.fi) + ')">' + (isFi ? o.ru : o.fi) + '</button>').join('') +
+      opts.map(o => '<button class="opt-btn" lang="' + optLang + '" onclick="checkQuiz(this, ' + (o.fi === w.fi) + ')">' + (isFi ? o.ru : o.fi) + '</button>').join('') +
       '</div><div id="typeFeedback"></div>' +
       '<div class="buttons" id="typeBtns" style="display:none;"></div>';
+
   } else if (currentMode === 'typing') {
     const ph = isFi ? 'Напишите по-русски...' : 'Напишите по-фински...';
     area.innerHTML = hdr +
@@ -1622,12 +1624,12 @@ function checkQuiz(btn, ok) {
     });
   }
 
-  const showNext = () => {
-    btns.innerHTML = `<button class="btn-success" onclick="nextCard(${ok})">${nextArrow}</button>`;
-    btns.style.display = 'flex';
-  };
+  btns.innerHTML = '<button class="btn-primary" onclick="nextCard(' + ok + ')">Дальше</button>';
+  btns.style.display = 'flex';
   playTone(ok);
-  setTimeout(() => speak(w.fi, 'fi', false, showNext), isAndroid && !isMuted ? 450 : 0);
+  setTimeout(() => speak(w.fi, 'fi', false), isAndroid && !isMuted ? 120 : 0);
+
+
 }
 
 function checkTyping() {
@@ -1653,11 +1655,11 @@ function checkTyping() {
   inp.classList.add(ok ? 'correct' : 'wrong');
   $("typeBtns").innerHTML = '';
 
-  const showNext = () => {
-    $("typeBtns").innerHTML = '<button class="' + (ok ? 'btn-success' : 'btn-primary') + '" onclick="nextCard(' + ok + ')">Дальше</button>';
-  };
+  $("typeBtns").innerHTML = '<button class="btn-primary" onclick="nextCard(' + ok + ')">Дальше</button>';
   playTone(ok);
-  setTimeout(() => speak(w.fi, 'fi', false, showNext), isAndroid && !isMuted ? 450 : 0);
+  setTimeout(() => speak(w.fi, 'fi', false), isAndroid && !isMuted ? 120 : 0);
+
+
 }
 
 

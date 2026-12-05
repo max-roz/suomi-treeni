@@ -626,12 +626,12 @@ function checkQuiz(btn, chosen) {
     $("typeFeedback").innerHTML = '<div class="feedback-box wrong">' + html + '</div>';
   }
 
-  const showNext = () => {
-    btns.innerHTML = '<button class="btn-success" onclick="nextItem(' + ok + ')">Дальше</button>';
-    btns.style.display = 'flex';
-  };
+  btns.innerHTML = '<button class="btn-primary" onclick="nextItem(' + ok + ')">Дальше</button>';
+  btns.style.display = 'flex';
   playTone(ok);
-  setTimeout(() => speak(item.fi, false, showNext), isAndroid && !isMuted ? 450 : 0);
+  setTimeout(() => speak(item.fi, false), isAndroid && !isMuted ? 120 : 0);
+
+
 }
 
 function checkTyping() {
@@ -648,13 +648,11 @@ function checkTyping() {
 
   $("typeFeedback").innerHTML = '<div class="feedback-box ' + (ok ? 'correct' : 'wrong') + '">' + html + '</div>';
   inp.classList.add(ok ? 'correct' : 'wrong');
-  $("typeBtns").innerHTML = '';
-
-  const showNext = () => {
-    $("typeBtns").innerHTML = '<button class="' + (ok ? 'btn-success' : 'btn-primary') + '" onclick="nextItem(' + ok + ')">Дальше</button>';
-  };
+  $("typeBtns").innerHTML = '<button class="btn-primary" onclick="nextItem(' + ok + ')">Дальше</button>';
   playTone(ok);
-  setTimeout(() => speak(item.fi, false, showNext), isAndroid && !isMuted ? 450 : 0);
+  setTimeout(() => speak(item.fi, false), isAndroid && !isMuted ? 120 : 0);
+
+
 }
 
 function nextItem(ok) {
