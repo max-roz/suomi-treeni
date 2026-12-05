@@ -279,13 +279,27 @@ button { font-family: inherit; border: none; cursor: pointer; background: none; 
 /* Адаптив для горизонтального экрана */
 @media (min-width: 640px) and (max-height: 550px) {
   .wrap { max-width: 960px; flex-direction: row; align-items: stretch; gap: 12px; }
-  .panel-top { width: 45%; background: var(--card-bg); border: 1px solid var(--border); border-radius: 22px; padding: 14px; justify-content: flex-start; gap: 10px; overflow-y: auto; }
+  .panel-top {
+    width: 45%;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 10px 12px;
+    justify-content: space-between;
+    gap: 6px;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  .panel-top::-webkit-scrollbar { display: none; }
+  .panel-top .chip { height: 30px; }
+  .panel-top .tab-btn, .panel-top .mode-btn { height: 32px; }
+  .panel-top .mini-btn { height: 34px; }
   .panel-main { width: 55%; padding: 12px 14px 10px; }
   .panel-main .word-box { padding: 4px 4px 8px; }
   .panel-main .word-box.fixed-card { height: 110px; }
   .panel-main .word-main { font-size: 26px; }
   .panel-main .word-trans { font-size: 17px; margin-top: 6px; padding-top: 6px; }
-  .panel-main .opt-btn { min-height: 36px; padding: 6px 12px; font-size: 14px; }
+  .panel-main .opt-btn { min-height: 36px; padding: 6px 32px; font-size: 14px; }
   .panel-main .options-grid { gap: 6px; }
   .panel-main .answer-input { height: 38px; font-size: 15px; }
   .panel-main .buttons { margin-top: 8px; padding-top: 6px; }
@@ -293,6 +307,7 @@ button { font-family: inherit; border: none; cursor: pointer; background: none; 
   .footer-bar { display: none; }
   .footer-landscape { display: flex; margin-top: 6px; }
 }
+
 
 @media (max-height: 540px) and (max-width: 639px) {
   .panel-top { gap: 5px; }
