@@ -49,16 +49,27 @@ html.light, body.light {
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html, body { background-color: var(--bg); height: 100%; width: 100%; margin: 0; padding: 0; overflow: hidden; }
 html {
   background-color: #111317;
   color-scheme: dark;
+  min-height: 100dvh;
 }
 
 html.light {
   background-color: #EFEFEF;
   color-scheme: light;
 }
+
+html, body {
+  background-color: var(--bg);
+  height: 100dvh;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
 
 
 body {

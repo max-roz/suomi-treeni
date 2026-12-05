@@ -24,11 +24,12 @@
 <link rel="apple-touch-icon" href="./icon-192.png?v=7">
 <link rel="manifest" href="./manifest.json?v=7">
 
-<link rel="stylesheet" href="https://googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap
+">
+
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<script>document.body.classList.toggle('light', localStorage.getItem('sm1_new_theme_v1') === 'light');</script>
 <div class="wrap">
 
   <div class="menu-list">
@@ -156,8 +157,7 @@ function syncTheme() {
   } catch (e) {}
   document.documentElement.classList.toggle('light', !isDark);
   document.body.classList.toggle('light', !isDark);
-  document.documentElement.style.backgroundColor = isDark ? '#111317' : '#EFEFEF';
-  const metaTheme = document.querySelector('meta[name="theme-color"]');
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) metaTheme.setAttribute('content', isDark ? '#111317' : '#EFEFEF');
   const btn = document.getElementById('themeBtn');
   if (btn) {
