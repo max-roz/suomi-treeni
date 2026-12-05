@@ -31,6 +31,11 @@
 * **Стек:** чистый HTML5, CSS3 и Vanilla JavaScript без внешних фреймворков.
 
 ---
+<img width="250" height="470" alt="image" src="https://github.com/user-attachments/assets/377bdafe-6aa6-4088-944b-7722cd7b7855" />
+
+<img width="250" height="470" alt="image" src="https://github.com/user-attachments/assets/21b4eec9-9aa3-4468-8b1a-c6bdebd71e78" />
+
+
 
 ## 📄 Лицензия
 
