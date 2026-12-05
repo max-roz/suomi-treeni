@@ -1,5 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="110" fill="#ffffff"/>
-  <rect x="136" y="0" width="76" height="512" fill="#003580"/>
-  <rect x="0" y="218" width="512" height="76" fill="#003580"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" fill="#12151C"/>
+  <rect x="64" y="64" width="384" height="384" rx="112" ry="112" fill="#362D1E"/>
+  <g transform="translate(124, 124) scale(11)" fill="none" stroke="#F5BF45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+  </g>
+  <text x="268" y="275" fill="#F5BF45" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="700" font-size="68" text-anchor="middle" letter-spacing="-1">Fi</text>
 </svg>
