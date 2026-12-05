@@ -1,4 +1,4 @@
-const CACHE_NAME = 'suomi-treeni-v84';
+const CACHE_NAME = 'suomi-treeni-v85';
 const ASSETS = [
   './',
   './index.html',
@@ -13,8 +13,8 @@ const ASSETS = [
   './imperatiivi.html',
   './style.css',
   './manifest.json',
-  './icon-192.png',
-  './icon-512.png'
+  './icon-192-v2.png',
+  './icon-512-v2.png'
 ];
 
 self.addEventListener('install', (e) => {
