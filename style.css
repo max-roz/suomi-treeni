@@ -229,15 +229,16 @@ button { font-family: inherit; border: none; cursor: pointer; background: none; 
   .stats, .footer-bar { display: none; }
 }
 
+/* На главной странице (где есть .home-footer) футер идёт в конце списка карточек */
+.wrap:has(.home-footer) {
+  padding-bottom: 16px;
+}
+
 .home-footer {
   position: static !important;
   margin-top: 24px;
   padding: 16px 0 24px;
   background: transparent;
-}
-
-.wrap {
-  padding-bottom: 16px;
 }
 
 
