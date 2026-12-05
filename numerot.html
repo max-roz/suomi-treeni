@@ -338,20 +338,20 @@ function saveStorage() {
 const SUN_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
 const MOON_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
 
-function syncTheme() {
-  try {
-    isDark = localStorage.getItem(THEME_KEY) !== 'light';
-  } catch (e) {}
+function applyTheme() {
   document.documentElement.classList.toggle('light', !isDark);
   document.body.classList.toggle('light', !isDark);
-  document.documentElement.style.backgroundColor = isDark ? '#111317' : '#EFEFEF';
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) metaTheme.setAttribute('content', isDark ? '#111317' : '#EFEFEF');
-  document.querySelectorAll('#themeBtn, .theme-btn').forEach((btn) => {
-    btn.innerHTML = isDark ? SUN_ICON : MOON_ICON;
-    btn.title = isDark ? 'Включить светлую тему' : 'Включить тёмную тему';
+  const icon = isDark ? SUN_ICON : MOON_ICON;
+  const title = isDark ? 'Включить светлую тему' : 'Включить тёмную тему';
+  document.querySelectorAll('#themeBtn, #themeBtnLand').forEach((btn) => {
+    btn.innerHTML = icon;
+    btn.title = title;
   });
 }
+
+
 
 function toggleTheme() { isDark = !isDark; saveStorage(); applyTheme(); }
 function toggleModal(id, show) { $(id).classList.toggle('open', show); }
