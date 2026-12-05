@@ -144,6 +144,7 @@ function syncTheme() {
   try {
     isDark = localStorage.getItem(THEME_KEY) !== 'light';
   } catch (e) {}
+  document.documentElement.classList.toggle('light', !isDark);
   document.body.classList.toggle('light', !isDark);
   document.documentElement.style.backgroundColor = isDark ? '#111317' : '#EFEFEF';
   const metaTheme = document.querySelector('meta[name="theme-color"]');
@@ -151,6 +152,7 @@ function syncTheme() {
   const btn = document.getElementById('themeBtn');
   if (btn) btn.textContent = isDark ? 'Светлая тема' : 'Тёмная тема';
 }
+
 
 function toggleTheme() {
   isDark = !isDark;
