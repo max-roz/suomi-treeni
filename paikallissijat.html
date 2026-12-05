@@ -437,7 +437,9 @@ function renderCard() {
     : '';
   const hdr = '<div class="header-row"><span class="tag">' + item.tag + '</span>' + umlauts + speakBtn + '</div>';
 
-  const formattedSentence = item.sentence.replace('[...] ', '<span class="blank-wrap"><span class="blank-slot"></span></span> ');
+  const formattedSentence = item.sentence
+  .replace('[...] ', '<span class="blank-wrap"><span class="blank-slot"></span></span> ')
+  .replace(/\(([^)]+)\)/, '<span style="color:var(--word-accent)">($1)</span>');
 
   if (currentMode === 'quiz') {
     const opts = getQuizOptions(item);
