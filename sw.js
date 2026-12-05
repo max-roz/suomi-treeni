@@ -1,4 +1,4 @@
-const CACHE_NAME = 'suomi-treeni-v85';
+const CACHE_NAME = 'suomi-treeni-v86';
 const ASSETS = [
   './',
   './index.html',
@@ -15,6 +15,7 @@ const ASSETS = [
   './manifest.json',
   './icon-192-v2.png',
   './icon-512-v2.png'
+
 ];
 
 self.addEventListener('install', (e) => {
