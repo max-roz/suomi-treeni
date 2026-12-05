@@ -130,15 +130,24 @@
   </div>
 
   <div class="footer-bar home-footer">
-    <span>© 2026 max-roz</span>
-    <span>·</span>
-    <button type="button" class="link-btn" id="themeBtn" onclick="toggleTheme()">Светлая тема</button>
-  </div>
+  <!-- Слева: смена темы -->
+  <button type="button" class="link-btn footer-icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Сменить тему" title="Сменить тему"></button>
+
+  <!-- По центру: копирайт -->
+  <span>© 2026 max-roz</span>
+
+  <!-- Справа: невидимый балансир, чтобы копирайт стоял ровно по центру -->
+  <span style="width: 26px;"></span>
+</div>
+
 </div>
 
 <script>
 const THEME_KEY = 'sm1_new_theme_v1';
 let isDark = true;
+
+const SUN_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
+const MOON_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
 
 function syncTheme() {
   try {
@@ -150,8 +159,12 @@ function syncTheme() {
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) metaTheme.setAttribute('content', isDark ? '#111317' : '#EFEFEF');
   const btn = document.getElementById('themeBtn');
-  if (btn) btn.textContent = isDark ? 'Светлая тема' : 'Тёмная тема';
+  if (btn) {
+    btn.innerHTML = isDark ? SUN_ICON : MOON_ICON;
+    btn.title = isDark ? 'Включить светлую тему' : 'Включить тёмную тему';
+  }
 }
+
 
 
 function toggleTheme() {

@@ -141,7 +141,34 @@ button { font-family: inherit; border: none; cursor: pointer; background: none; 
 
 /* Статистика, футер и ошибки */
 .stats { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--text-muted); font-weight: 400; }
-.footer-bar { flex-shrink: 0; margin-top: auto; text-align: center; font-size: 12px; font-weight: 400; letter-spacing: 0.3px; color: var(--text-subtle); padding: 2px 0; display: flex; justify-content: center; align-items: center; gap: 8px; flex-shrink: 0; }
+.footer-bar {
+  flex-shrink: 0;
+  margin-top: auto;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+  color: var(--text-subtle);
+  padding: 2px 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer-rules-btn { display: inline-flex; align-items: center; gap: 5px; }
+
+
+
+.footer-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 22px;
+  color: var(--text-muted);
+}
+
+.footer-icon-btn:hover {
+  color: var(--accent);
+}
 .footer-landscape { display: none; }
 #gameArea { display: flex; flex-direction: column; flex: 1; }
 .mistakes-list { text-align: left; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); font-size: 13px; color: var(--text-muted); }
@@ -230,6 +257,7 @@ button { font-family: inherit; border: none; cursor: pointer; background: none; 
   .stats, .footer-bar { display: none; }
 }
 
+.theme-icon-btn { display: inline-flex; align-items: center; justify-content: center; padding: 2px; }
 
 
 

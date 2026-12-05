@@ -79,11 +79,24 @@
     </div>
   </div>
 
- <div class="footer-bar">   
-    <button type="button" class="link-btn" id="themeBtn" onclick="toggleTheme()">Светлая тема</button>
-    <span>·</span>
-    <button type="button" class="link-btn" onclick="toggleHelp(true)">Справка</button>
-  </div>
+
+
+<div class="footer-bar">
+  <!-- Слева: смена темы -->
+  <button type="button" class="link-btn footer-icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Сменить тему" title="Сменить тему"></button>
+
+  <!-- По центру: в словаре правил нет, оставляем пустой слот (а в других тренажёрах здесь <button class="link-btn" onclick="openRules()">Правила</button>) -->
+  <span></span>
+
+  <!-- Справа: Справка (?) через вашу функцию toggleHelp(true) -->
+  <button type="button" class="link-btn footer-icon-btn" onclick="toggleHelp(true)" aria-label="Справка" title="Справка">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+  </button>
+</div>
+
+
+
+
 
 </div>
 
@@ -1147,15 +1160,20 @@ function saveStorage() {
     localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
   } catch (e) {}
 }
+const SUN_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
+const MOON_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+
 function applyTheme() {
   document.documentElement.classList.toggle('light', !isDark);
   document.body.classList.toggle('light', !isDark);
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) metaTheme.setAttribute('content', isDark ? '#111317' : '#EFEFEF');
-  const label = isDark ? 'Светлая тема' : 'Тёмная тема';
-  if ($("themeBtn")) $("themeBtn").textContent = label;
-  if ($("themeBtnLand")) $("themeBtnLand").textContent = label;
+  const icon = isDark ? SUN_ICON : MOON_ICON;
+  const title = isDark ? 'Включить светлую тему' : 'Включить тёмную тему';
+  if ($("themeBtn")) { $("themeBtn").innerHTML = icon; $("themeBtn").title = title; }
+  if ($("themeBtnLand")) { $("themeBtnLand").innerHTML = icon; $("themeBtnLand").title = title; }
 }
+
 
 
 function toggleTheme() { isDark = !isDark; saveStorage(); applyTheme(); }
