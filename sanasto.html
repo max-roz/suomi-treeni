@@ -72,48 +72,49 @@
       <span id="errorsText" style="display:none"></span>
       <span id="learnedText"></span>
     </div>
-    <div class="footer-bar footer-landscape">
-      <button type="button" class="link-btn" id="themeBtnLand" onclick="toggleTheme()">Светлая тема</button>
-      <span>·</span>
-      <button type="button" class="link-btn" onclick="toggleHelp(true)">Справка</button>
+        <div class="footer-bar footer-landscape">
+      <button type="button" class="link-btn footer-icon-btn" id="themeBtnLand" onclick="toggleTheme()" aria-label="Сменить тему" title="Сменить тему">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      </button>
+      <button type="button" class="link-btn footer-rules-btn" onclick="toggleModal('rulesModal', true)">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <span>Темы</span>
+      </button>
+      <button type="button" class="link-btn footer-icon-btn" onclick="toggleModal('helpModal', true)" aria-label="Справка" title="Справка">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </button>
     </div>
+  </div>
+
+  <div class="footer-bar">
+    <button type="button" class="link-btn footer-icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Сменить тему" title="Сменить тему">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+    </button>
+    <button type="button" class="link-btn footer-rules-btn" onclick="toggleModal('rulesModal', true)">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      <span>Темы</span>
+    </button>
+    <button type="button" class="link-btn footer-icon-btn" onclick="toggleModal('helpModal', true)" aria-label="Справка" title="Справка">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    </button>
   </div>
 
 
 
-<div class="footer-bar">
-  <!-- Слева: смена темы -->
-  <button type="button" class="link-btn footer-icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Сменить тему" title="Сменить тему"></button>
-
-  <!-- По центру: в словаре правил нет, оставляем пустой слот (а в других тренажёрах здесь <button class="link-btn" onclick="openRules()">Правила</button>) -->
-  <span></span>
-
-  <!-- Справа: Справка (?) через вашу функцию toggleHelp(true) -->
-  <button type="button" class="link-btn footer-icon-btn" onclick="toggleHelp(true)" aria-label="Справка" title="Справка">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-  </button>
-</div>
-
-
 
 
 
 </div>
 
-<div class="help-modal" id="helpModal" onclick="if(event.target===this)toggleHelp(false)">
-  <div class="help-box">
-    <div class="help-head">
-      <h2>Как работать с тренажером</h2>
-      <button type="button" class="help-close" onclick="toggleHelp(false)">×</button>
-    </div>
-    <div class="help-body">
-      <ul>
-        <li><b>Темы (1–9):</b> нажимайте на цифры, чтобы выбрать один или несколько разделов.</li>
-        <li><b>Режимы:</b> <b>Карточки</b> (знакомство со словами), <b>Тест</b> (выбор из 4 вариантов) и <b>Ввод</b> с клавиатуры.</li>
-        <li><b>Озвучка:</b> доступна на Android (кнопка «Звук» включает/отключает автоозвучку, а иконка справа от темы озвучивает слово вручную).</li>
-      </ul>
-      <div class="rules-title" style="margin-top:10px;">Содержание разделов:</div>
-      <div class="rules-note" style="line-height:1.45;">
+<div class="modal-overlay" id="rulesModal" onclick="if(event.target===this)toggleModal('rulesModal',false)">
+  <div class="modal-box">
+    <div class="modal-head">
+  <h2>Темы словаря (уровень A1)</h2>
+  <button type="button" class="modal-close" onclick="toggleModal('rulesModal',false)">×</button>
+</div>
+
+    <div class="modal-body">
+      <div class="rules-note" style="line-height:1.55;">
         <b>1</b> — Знакомство, приветствия, дни недели, числа 0–10<br>
         <b>2</b> — Страны, языки, транспорт, покупки и деньги<br>
         <b>3</b> — Погода, времена года, месяцы, личные данные<br>
@@ -125,9 +126,27 @@
         <b>9</b> — Работа, офис, профессии и ресторан
       </div>
     </div>
-    <button type="button" class="btn-primary" style="width:100%; flex:none;" onclick="toggleHelp(false)">Понятно</button>
+    <button type="button" class="btn-primary" style="width:100%; flex:none;" onclick="toggleModal('rulesModal',false)">Закрыть</button>
   </div>
 </div>
+
+<div class="help-modal" id="helpModal" onclick="if(event.target===this)toggleModal('helpModal',false)">
+  <div class="help-box">
+    <div class="help-head">
+      <h2>Как работать с тренажером</h2>
+      <button type="button" class="help-close" onclick="toggleModal('helpModal',false)">×</button>
+    </div>
+    <div class="help-body">
+      <ul>
+        <li><b>Темы (1–9):</b> нажимайте на цифры, чтобы выбрать один или несколько разделов.</li>
+        <li><b>Режимы:</b> <b>Карточки</b> (знакомство со словами), <b>Тест</b> (выбор из 4 вариантов) и <b>Ввод</b> с клавиатуры.</li>
+        <li><b>Озвучка:</b> доступна на Android (кнопка «Звук» включает/отключает автоозвучку, а иконка справа озвучивает слово вручную).</li>
+      </ul>
+    </div>
+    <button type="button" class="btn-primary" style="width:100%; flex:none;" onclick="toggleModal('helpModal',false)">Понятно</button>
+  </div>
+</div>
+
 
 
 
@@ -1581,7 +1600,7 @@ function checkQuiz(btn, ok) {
   const exp = direction === 'fi-ru' ? w.ru : w.fi;
   const okCircle = '<svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="var(--success-text)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg>';
   const badCircle = '<svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="var(--error-text)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>';
-  const nextArrow = 'Дальше <svg class="arrow-r" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+  const nextArrow = 'Дальше';
 
   if (ok) {
     btn.classList.add('correct');
@@ -1656,9 +1675,10 @@ function showAns() {
 
 
 
-function toggleHelp(show) {
-  $("helpModal").classList.toggle("open", show);
+function toggleModal(id, show) {
+  $(id).classList.toggle("open", show);
 }
+
 
 init();
 </script>
