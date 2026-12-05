@@ -1,4 +1,4 @@
-const CACHE_NAME = 'suomi-treeni-v53';
+const CACHE_NAME = 'suomi-treeni-v55';
 const ASSETS = [
   './',
   './index.html',
@@ -6,10 +6,17 @@ const ASSETS = [
   './verbit.html',
   './sijamuodot.html',
   './kpt.html',
+  './numerot.html',
+  './paikallissijat.html',
+  './sanatyypit.html',
+  './rektiot.html',
+  './imperatiivi.html',
   './style.css',
   './manifest.json',
+  './icon-192.png',
   './icon-512.png'
 ];
+
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)));

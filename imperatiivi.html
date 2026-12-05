@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#111317">
+<style>
+  html, body { background-color: #111317; }
+  html.light, html.light body { background-color: #EFEFEF; }
+</style>
+<script>
+(function() {
+  var isLight = localStorage.getItem('sm1_new_theme_v1') === 'light';
+  if (isLight) document.documentElement.classList.add('light');
+  var m = document.querySelector('meta[name="theme-color"]');
+  if (m) m.setAttribute('content', isLight ? '#EFEFEF' : '#111317');
+})();
+</script>
+<title>Imperatiivi — Повелительное наклонение</title>
+<link rel="stylesheet" href="https://googleapis.com">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="wrap">
+  <div class="panel-top">
+    <div class="top-bar">
+      <a href="index.html" class="back-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        МЕНЮ
+      </a>
+      <span>ФОРМЫ:</span>
+      <div>
+        <button class="link-btn" onclick="selectAllTopic(true)">Все</button> ·
+        <button class="link-btn" onclick="selectAllTopic(false)">Сброс</button>
+      </div>
+    </div>
+
+    <div class="modes-row-2" id="topicBar" style="display:grid; grid-template-columns:repeat(2,1fr); background:none; border:none; padding:0; gap:6px;">
+      <div class="chip active" onclick="toggleTopic('pos', this)">Утвердительные (+)</div>
+      <div class="chip active" onclick="toggleTopic('neg', this)">Отрицательные (Älä...)</div>
+    </div>
+
+    <div class="global-progress">
+      <span id="globalStatText">Освоено: <b>0</b> из <b>0</b></span>
+      <button class="reset-link" onclick="clearProgress()">
+        Сбросить прогресс
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+      </button>
+    </div>
+
+    <div class="modes-row-2" id="modesBar"></div>
+
+    <div class="settings-row" style="grid-template-columns: 1fr 1fr;">
+      <button class="mini-btn" id="muteBtn" onclick="toggleMute()"></button>
+      <button class="mini-btn" id="sizeBtn" onclick="toggleRoundSize()">10 слов</button>
+    </div>
+  </div>
+
+  <div class="panel-main">
+    <div id="gameArea"></div>
+    <div class="stats">
+      <span id="progressText"></span>
+      <span id="errorsText" style="display:none"></span>
+      <span id="learnedText"></span>
+    </div>
+    <div class="footer-bar footer-landscape">
+      <button type="button" class="link-btn" onclick="toggleModal('rulesModal', true)">Правила</button>
+      <span>·</span>
+      <button type="button" class="link-btn" id="themeBtnLand" onclick="toggleTheme()">Светлая тема</button>
+      <span>·</span>
+      <button type="button" class="link-btn" onclick="toggleModal('helpModal', true)">Справка</button>
+    </div>
+  </div>
+
+  <div class="footer-bar">
+    <button type="button" class="link-btn" onclick="toggleModal('rulesModal', true)">Правила</button>
+    <span>·</span>
+    <button type="button" class="link-btn" id="themeBtn" onclick="toggleTheme()">Светлая тема</button>
+    <span>·</span>
+    <button type="button" class="link-btn" onclick="toggleModal('helpModal', true)">Справка</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="rulesModal" onclick="if(event.target===this)toggleModal('rulesModal',false)">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2>Повелительное наклонение (Imperatiivi)</h2>
+      <button type="button" class="modal-close" onclick="toggleModal('rulesModal',false)">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="rules-title">1. Как образовать форму на «ты» (sinä)</div>
+      <div class="rules-note">
+        • Берём форму <b>minä</b> и просто убираем окончание <b>-n</b>!<br>
+        • В отрицании ставим перед этой же формой слово <b>Älä</b> («Не...»):
+      </div>
+      <table class="rules-table">
+        <tr><th>Инфинитив</th><th>Утверждение (+)</th><th>Отрицание (−)</th></tr>
+        <tr><td><b>puhua</b> (Тип 1)</td><td><b>Puhu!</b> (Говори!)</td><td><b>Älä puhu!</b></td></tr>
+        <tr><td><b>lukea</b> (Тип 1)</td><td><b>Lue!</b> (Читай!)</td><td><b>Älä lue!</b></td></tr>
+        <tr><td><b>ottaa</b> (Тип 1)</td><td><b>Ota!</b> (Бери!)</td><td><b>Älä ota!</b></td></tr>
+        <tr><td><b>syödä</b> (Тип 2)</td><td><b>Syö!</b> (Ешь!)</td><td><b>Älä syö!</b></td></tr>
+        <tr><td><b>tulla</b> (Тип 3)</td><td><b>Tule!</b> (Приходи!)</td><td><b>Älä tule!</b></td></tr>
+        <tr><td><b>avata</b> (Тип 4)</td><td><b>Avaa!</b> (Открой!)</td><td><b>Älä avaa!</b></td></tr>
+        <tr><td><b>valita</b> (Тип 5)</td><td><b>Valitse!</b> (Выбирай!)</td><td><b>Älä valitse!</b></td></tr>
+      </table>
+      <div class="rules-note">
+        • <b>Важно про объект:</b> в утвердительном приказе (<i>Ota kahvi! Avaa ovi!</i>) исчисляемый объект ставится в <b>номинатив (без -n)</b>, а при отрицании (<i>Älä ota kahvia! Älä avaa ovea!</i>) — в <b>партитив</b>.
+      </div>
+    </div>
+    <button type="button" class="btn-primary" style="width:100%; flex:none;" onclick="toggleModal('rulesModal',false)">Закрыть</button>
+  </div>
+</div>
+
+<div class="help-modal" id="helpModal" onclick="if(event.target===this)toggleModal('helpModal',false)">
+  <div class="help-box">
+    <div class="help-head">
+      <h2>Как работать с тренажером</h2>
+      <button type="button" class="help-close" onclick="toggleModal('helpModal',false)">×</button>
+    </div>
+    <div class="help-body">
+      <ul>
+        <li><b>Формы:</b> тренируйте утвердительные приказы/просьбы (<b>+</b>) и запреты с <b>Älä</b> (<b>−</b>).</li>
+        <li><b>Задание:</b> поставьте глагол из скобок в форму повелительного наклонения (с заглавной буквы, если он в начале фразы).</li>
+        <li><b>Режимы:</b> <b>Тест</b> (4 варианта) и <b>Ввод</b> с клавиатуры.</li>
+      </ul>
+    </div>
+    <button type="button" class="btn-primary" style="width:100%; flex:none;" onclick="toggleModal('helpModal',false)">Понятно</button>
+  </div>
+</div>
+<script>
+const impDB = [
+  // === УТВЕРДИТЕЛЬНЫЕ (+) (18) ===
+  { g: "pos", tag: "Imperatiivi (+) · Тип 1", sentence: "[...] (puhua) suomea!", answer: "Puhu", full: "Puhu suomea!", ru: "Говори по-фински!", fakes: ["Puhua", "Puhun", "Puhuu"] },
+  { g: "pos", tag: "Imperatiivi (+) · Тип 1", sentence: "[...] (lukea) tämä kirja!", answer: "Lue", full: "Lue tämä kirja!", ru: "Прочитай эту книгу!", fakes: ["Luke", "Lukea", "Luen"] },
+  { g: "pos", tag: "Imperatiivi (+) · Тип 1", sentence: "[...] (ottaa) kahvia!", answer: "Ota", full: "Ota kahvia!", ru: "Возьми кофе!", fakes: ["Otta", "Ottaa", "Otan"] },
+  { g: "pos", tag: "Imperatiivi (+) · Тип 1", sentence: "[...] (antaa) minulle kynä!", answer: "Anna", full: "Anna minulle kynä!", ru: "Дай мне ручку!", fakes: ["Anta", "Antaa", "Annan"] },
+  { g: "pos", tag: "Imperatiivi (+) · Тип 1", sentence: "[...] (odottaa) hetki!", answer: "Odota", full: "Odota hetki!", ru: "Подожди минутку!", fakes: ["Odotta", "Odottaa", "Odotan"] },
+  { g: "pos", tag: "Imperatiivi (+) · Тип 1", sentence: "[...] (kirjoittaa) nimesi tähän!", answer: "Kirjoita", full: "Kirjoita nimesi tähän!", ru: "Напиши своё имя сюда!", fakes: ["Kirjoitta", "Kirjoittaa", "Kirjoitan"] },
+  { g: "pos", tag: "Imperatiivi (+) · Тип 1", sentence: "[...] (katsoa) tänne!", answer: "Katso", full: "Katso tänne!", ru: "Посмотри сюда!", fakes: ["Katsoa", "Katson", "Katsoo"] },
+  { g: "pos", tag: "Imperatiivi (+) · Тип 1", sentence: "[...] (soittaa) minulle illalla!", answer: "Soita", full: "Soita minulle illalla!", ru: "Позвони мне вечером!", fakes: ["Soitta", "Soittaa", "Soitan"] },
+  { g: "pos", tag: "Imperatiivi (+) · Тип 2", sentence: "[...] (syödä) aamupala!", answer: "Syö", full: "Syö aamupala!", ru: "Съешь завтрак!", fakes: ["Syödä", "Syön", "Syöd"] },
+  { g: "pos", tag: "Imperatiivi (+) · Тип 2", sentence: "[...] (juoda) vettä!", answer: "Juo", full: "Juo vettä!", ru: "Выпей воды!", fakes: ["Juoda", "Juon", "Juod"] },
+  { g: "pos", tag: "Imperatiivi (+) · Тип 2", sentence: "[...] (tehdä) ruokaa!", answer: "Tee", full: "Tee ruokaa!", ru: "Приготовь еду!", fakes: ["Tehdä", "Teke", "Teen"] },
+  { g: "pos", tag: "Imperatiivi (+) · Тип 3", sentence: "[...] (tulla) sisään!", answer: "Tule", full: "Tule sisään!", ru: "Входи!", fakes: ["Tulla", "Tul", "Tulen"] },
+  { g: "pos", tag: "Imperatiivi (+) · Тип 3", sentence: "[...] (mennä) kotiin!", answer: "Mene", full: "Mene kotiin!", ru: "Иди домой!", fakes: ["Mennä", "Men", "Menen"] },
+  { g: "pos", tag: "Imperatiivi (+) · Тип 3", sentence: "[...] (kuunnella) tarkasti!", answer: "Kuuntele", full: "Kuuntele tarkasti!", ru: "Слушай внимательно!", fakes: ["Kuunnella", "Kuuntel", "Kuuntelen"] },
+  { g: "pos", tag: "Imperatiivi (+) · Тип 3", sentence: "[...] (pestä) kädet!", answer: "Pese", full: "Pese kädet!", ru: "Помой руки!", fakes: ["Pestä", "Pes", "Pesen"] },
+  { g: "pos", tag: "Imperatiivi (+) · Тип 4", sentence: "[...] (avata) ovi!", answer: "Avaa", full: "Avaa ovi!", ru: "Открой дверь!", fakes: ["Avata", "Ava", "Avaan"] },
+  { g: "pos", tag: "Imperatiivi (+) · Тип 4", sentence: "[...] (vastata) puhelimeen!", answer: "Vastaa", full: "Vastaa puhelimeen!", ru: "Ответь на телефон!", fakes: ["Vastata", "Vasta", "Vastaan"] },
+  { g: "pos", tag: "Imperatiivi (+) · Тип 5", sentence: "[...] (valita) yksi kirja!", answer: "Valitse", full: "Valitse yksi kirja!", ru: "Выбери одну книгу!", fakes: ["Valita", "Valit", "Valitsen"] },
+
+  // === ОТРИЦАТЕЛЬНЫЕ (Älä... — 18) ===
+  { g: "neg", tag: "Imperatiivi (−) · Тип 1", sentence: "Älä [...] (puhua) niin kovaa!", answer: "puhu", full: "Älä puhu niin kovaa!", ru: "Не говори так громко!", fakes: ["puhua", "puhun", "puhuu"] },
+  { g: "neg", tag: "Imperatiivi (−) · Тип 1", sentence: "Älä [...] (ottaa) tätä!", answer: "ota", full: "Älä ota tätä!", ru: "Не бери это!", fakes: ["otta", "ottaa", "otan"] },
+  { g: "neg", tag: "Imperatiivi (−) · Тип 1", sentence: "Älä [...] (lukea) sitä viestiä!", answer: "lue", full: "Älä lue sitä viestiä!", ru: "Не читай то сообщение!", fakes: ["luke", "lukea", "luen"] },
+  { g: "neg", tag: "Imperatiivi (−) · Тип 1", sentence: "Älä [...] (unohtaa) avaimia!", answer: "unohda", full: "Älä unohda avaimia!", ru: "Не забудь ключи!", fakes: ["unohta", "unohtaa", "unohdan"] },
+  { g: "neg", tag: "Imperatiivi (−) · Тип 1", sentence: "Älä [...] (odottaa) minua!", answer: "odota", full: "Älä odota minua!", ru: "Не жди меня!", fakes: ["odotta", "odottaa", "odotan"] },
+  { g: "neg", tag: "Imperatiivi (−) · Тип 1", sentence: "Älä [...] (polttaa) täällä!", answer: "polta", full: "Älä polta täällä!", ru: "Не кури здесь!", fakes: ["poltta", "polttaa", "poltan"] },
+  { g: "neg", tag: "Imperatiivi (−) · Тип 1", sentence: "Älä [...] (ostaa) maitoa!", answer: "osta", full: "Älä osta maitoa!", ru: "Не покупай молоко!", fakes: ["ostaa", "ostan", "ostaa"] },
+  { g: "neg", tag: "Imperatiivi (−) · Тип 2", sentence: "Älä [...] (syödä) liikaa!", answer: "syö", full: "Älä syö liikaa!", ru: "Не ешь слишком много!", fakes: ["syödä", "syön", "syöd"] },
+  { g: "neg", tag: "Imperatiivi (−) · Тип 2", sentence: "Älä [...] (juoda) kylmää vettä!", answer: "juo", full: "Älä juo kylmää vettä!", ru: "Не пей холодную воду!", fakes: ["juoda", "juon", "juod"] },
+  { g: "neg", tag: "Imperatiivi (−) · Тип 2", sentence: "Älä [...] (viedä) kirjaa pois!", answer: "vie", full: "Älä vie kirjaa pois!", ru: "Не уноси книгу!", fakes: ["viedä", "vien", "vied"] },
+  { g: "neg", tag: "Imperatiivi (−) · Тип 2", sentence: "Älä [...] (tupakoida) sisällä!", answer: "tupakoi", full: "Älä tupakoi sisällä!", ru: "Не кури в помещении!", fakes: ["tupakoida", "tupakoin", "tupakoid"] },
+  { g: "neg", tag: "Imperatiivi (−) · Тип 3", sentence: "Älä [...] (mennä) sinne!", answer: "mene", full: "Älä mene sinne!", ru: "Не ходи туда!", fakes: ["mennä", "men", "menen"] },
+  { g: "neg", tag: "Imperatiivi (−) · Тип 3", sentence: "Älä [...] (tulla) myöhässä!", answer: "tule", full: "Älä tule myöhässä!", ru: "Не приходи с опозданием!", fakes: ["tulla", "tul", "tulen"] },
+  { g: "neg", tag: "Imperatiivi (−) · Тип 3", sentence: "Älä [...] (ole / olla) vihainen!", answer: "ole", full: "Älä ole vihainen!", ru: "Не злись (не будь сердитым)!", fakes: ["olla", "on", "olen"] },
+  { g: "neg", tag: "Imperatiivi (−) · Тип 3", sentence: "Älä [...] (juosta) tiellä!", answer: "juokse", full: "Älä juokse tiellä!", ru: "Не бегай по дороге!", fakes: ["juosta", "juoks", "juoksen"] },
+  { g: "neg", tag: "Imperatiivi (−) · Тип 4", sentence: "Älä [...] (avata) ikkunaa!", answer: "avaa", full: "Älä avaa ikkunaa!", ru: "Не открывай окно!", fakes: ["avata", "ava", "avaan"] },
+  { g: "neg", tag: "Imperatiivi (−) · Тип 4", sentence: "Älä [...] (pelätä) koiraa!", answer: "pelkää", full: "Älä pelkää koiraa!", ru: "Не бойся собаку!", fakes: ["pelätä", "pelää", "pelkään"] },
+  { g: "neg", tag: "Imperatiivi (−) · Тип 5", sentence: "Älä [...] (häiritä) häntä!", answer: "häiritse", full: "Älä häiritse häntä!", ru: "Не мешай ему/ей!", fakes: ["häiritä", "häirit", "häiritsen"] }
+];
+const $ = id => document.getElementById(id);
+const isAndroid = /Android/i.test(navigator.userAgent);
+const STORAGE_KEY = 'sm1_imp_learned_v1', MUTE_KEY = 'sm1_global_mute_v1', THEME_KEY = 'sm1_new_theme_v1';
+let isDark = false, learnedSet = new Set(), isMuted = false;
+let selectedTopics = new Set(['pos', 'neg']);
+let currentMode = 'quiz', roundLimit = 10;
+let pool = [], totalInRound = 0, learnedCount = 0, errorCount = 0, answered = false;
+let sessionMistakes = new Map(), isSpeaking = false;
+
+const svg = (p, c = 'icon') => '<svg class="' + c + '" viewBox="0 0 24 24">' + p + '</svg>';
+const ICONS = {
+  quiz: svg('<polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>'),
+  type: svg('<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 16h10M6 8h.01M10 8h.01M14 8h.01M18 8h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01"/>'),
+  volOn: svg('<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>'),
+  volOff: svg('<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>'),
+  speak: svg('<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/>', 'icon-md'),
+  trophy: svg('<circle cx="12" cy="8" r="6"/><path d="M8.21 13.89L7 23l5-3 5 3-1.21-9.12"/>', 'icon-lg')
+};
+
+function loadStorage() {
+  try {
+    learnedSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+    isMuted = localStorage.getItem(MUTE_KEY) === '1';
+    isDark = localStorage.getItem(THEME_KEY) !== 'light';
+  } catch (e) {}
+}
+function saveStorage() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([...learnedSet]));
+    localStorage.setItem(MUTE_KEY, isMuted ? '1' : '0');
+    localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+  } catch (e) {}
+}
+function applyTheme() {
+  document.documentElement.classList.toggle('light', !isDark);
+  document.body.classList.toggle('light', !isDark);
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.setAttribute('content', isDark ? '#111317' : '#EFEFEF');
+  const label = isDark ? 'Светлая тема' : 'Тёмная тема';
+  if ($("themeBtn")) $("themeBtn").textContent = label;
+  if ($("themeBtnLand")) $("themeBtnLand").textContent = label;
+}
+function toggleTheme() { isDark = !isDark; saveStorage(); applyTheme(); }
+function toggleModal(id, show) { $(id).classList.toggle('open', show); }
+function getTaskKey(item) { return item.g + '_' + item.full; }
+
+function clearProgress() {
+  if (!confirm('Сбросить прогресс для выбранных форм?')) return;
+  impDB.filter(x => selectedTopics.has(x.g)).forEach(x => learnedSet.delete(getTaskKey(x)));
+  saveStorage();
+  resetSession();
+}
+function toggleTopic(g, el) {
+  if (selectedTopics.has(g)) {
+    if (selectedTopics.size > 1) { selectedTopics.delete(g); el.classList.remove('active'); }
+  } else {
+    selectedTopics.add(g); el.classList.add('active');
+  }
+  resetSession();
+}
+function selectAllTopic(all) {
+  const chips = document.querySelectorAll('#topicBar .chip');
+  if (all) {
+    selectedTopics = new Set(['pos', 'neg']);
+    chips.forEach(c => c.classList.add('active'));
+  } else {
+    selectedTopics = new Set(['pos']);
+    chips.forEach((c, i) => c.classList.toggle('active', i === 0));
+  }
+  resetSession();
+}
+function toggleMute() { isMuted = !isMuted; saveStorage(); updateMuteBtn(); }
+function updateMuteBtn() {
+  const b = $("muteBtn");
+  b.innerHTML = (isMuted ? ICONS.volOff : ICONS.volOn) + ' Звук';
+  b.classList.toggle('muted', isMuted);
+}
+function renderModesBar() {
+  $("modesBar").innerHTML =
+    '<button class="mode-btn active" id="btnQuiz" onclick="setMode(\'quiz\')">' + ICONS.quiz + ' Тест</button>' +
+    '<button class="mode-btn" id="btnTyping" onclick="setMode(\'typing\')">' + ICONS.type + ' Ввод</button>';
+}
+function setMode(m) {
+  currentMode = m;
+  $("btnQuiz").classList.toggle('active', m === 'quiz');
+  $("btnTyping").classList.toggle('active', m === 'typing');
+  resetSession();
+}
+function toggleRoundSize() {
+  roundLimit = roundLimit === 10 ? 20 : roundLimit === 20 ? 0 : 10;
+  $("sizeBtn").textContent = roundLimit ? roundLimit + ' слов' : 'Все слова';
+  resetSession();
+}
+
+let audioCtx = null;
+document.addEventListener('touchstart', () => {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const buf = audioCtx.createBuffer(1, 1, 22050);
+    const src = audioCtx.createBufferSource();
+    src.buffer = buf;
+    src.connect(audioCtx.destination);
+    src.start(0);
+  } catch (e) {}
+}, { once: true });
+
+function playTone(ok) {
+  if (isMuted) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    if (ok) {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.setValueAtTime(659.25, now + 0.11);
+      gain.gain.setValueAtTime(0.75, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.32);
+      osc.start(now);
+      osc.stop(now + 0.32);
+    } else {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.linearRampToValueAtTime(165, now + 0.26);
+      gain.gain.setValueAtTime(0.65, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+      osc.start(now);
+      osc.stop(now + 0.3);
+    }
+  } catch (e) {}
+}
+
+function speak(text, manual = false, onDone = null) {
+  const finish = () => { if (onDone) { const cb = onDone; onDone = null; cb(); } };
+  if (!isAndroid || (isMuted && !manual) || isSpeaking) { finish(); return; }
+  const btn = $("speakBtn");
+  const reset = () => { isSpeaking = false; if (btn) { btn.disabled = false; btn.innerHTML = ICONS.speak; } finish(); };
+  isSpeaking = true;
+  if (btn) btn.disabled = true;
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    const voices = window.speechSynthesis.getVoices();
+    const fi = voices.find(v => v.lang.toLowerCase().startsWith('fi'));
+    if (fi) { u.voice = fi; u.lang = fi.lang; } else { u.lang = 'fi-FI'; }
+    u.rate = 0.9;
+    u.onend = reset; u.onerror = reset;
+    window.speechSynthesis.speak(u);
+  } else { reset(); }
+  setTimeout(() => { if (isSpeaking) reset(); }, 3500);
+}
+function getQuizOptions(item) {
+  const fakes = item.fakes.filter(f => f.toLowerCase() !== item.answer.toLowerCase()).slice(0, 3);
+  return [item.answer, ...fakes].sort(() => Math.random() - 0.5);
+}
+
+function resetSession(onlyM = false, all = false) {
+  if (onlyM && sessionMistakes.size > 0) {
+    pool = [...sessionMistakes.values()].sort(() => Math.random() - 0.5);
+  } else {
+    const inT = impDB.filter(x => selectedTopics.has(x.g));
+    const un = all ? inT : inT.filter(x => !learnedSet.has(getTaskKey(x)));
+    const sh = un.sort(() => Math.random() - 0.5);
+    pool = roundLimit ? sh.slice(0, roundLimit) : sh;
+  }
+  totalInRound = pool.length;
+  learnedCount = 0;
+  errorCount = 0;
+  sessionMistakes.clear();
+  answered = false;
+  renderCard();
+}
+
+function renderCard() {
+  const inT = impDB.filter(x => selectedTopics.has(x.g));
+  const done = inT.filter(x => learnedSet.has(getTaskKey(x))).length;
+  $("globalStatText").innerHTML = 'Освоено: <b>' + done + '</b> из <b>' + inT.length + '</b>';
+  $("progressText").textContent = pool.length ? 'Осталось: ' + pool.length : 'Готово!';
+  $("errorsText").textContent = '';
+  $("learnedText").innerHTML = 'Ответы: <span style="color:var(--success-text)">' + learnedCount + '</span> / <span style="color:var(--error-text)">' + errorCount + '</span>';
+  const area = $("gameArea");
+
+  if (!pool.length) {
+    if (totalInRound === 0) {
+      area.innerHTML =
+        '<div class="word-box"><div style="color:var(--success-text)">' + ICONS.trophy + '</div>' +
+        '<div class="word-main" style="color:var(--success-text)">Всё пройдено!</div></div>' +
+        '<div class="buttons">' +
+        '<button class="btn-secondary" onclick="resetSession(false,true)">Повторить вразброс</button>' +
+        '<button class="btn-wrong" onclick="clearProgress()">Сбросить прогресс</button></div>';
+      return;
+    }
+    const mArr = [...sessionMistakes.values()];
+    const mHTML = mArr.length
+      ? '<div class="mistakes-list"><div style="font-weight:700;margin-bottom:4px;">Ошибки (' + mArr.length + '):</div>' +
+        mArr.map(m => '<div><b>' + m.full + '</b> — ' + m.ru + '</div>').join('') + '</div>'
+      : '';
+    area.innerHTML =
+      '<div class="word-box"><div style="color:var(--success-text)">' + ICONS.trophy + '</div>' +
+      '<div class="word-main" style="color:var(--success-text)">Hyvää työtä!</div>' +
+      '<div style="font-size:13px;color:var(--text-muted);margin-top:6px;">Раунд завершён!' + mHTML + '</div></div>' +
+      '<div class="buttons">' +
+      (mArr.length ? '<button class="btn-wrong" onclick="resetSession(true)">Повторить ошибки</button>' : '') +
+      '<button class="btn-primary" onclick="resetSession(false)">Следующий раунд →</button></div>';
+    return;
+  }
+
+  const item = pool.at(0);
+  const speakBtn = isAndroid
+    ? '<button type="button" class="btn-speak" id="speakBtn" onclick="speak(\'' + item.full.replace(/'/g, "\\'") + '\',true)" title="Произнести">' + ICONS.speak + '</button>'
+    : '';
+  const umlauts = currentMode === 'typing'
+    ? '<div class="umlauts"><button type="button" class="umlaut-btn" onclick="addChar(\'ä\')">ä</button><button type="button" class="umlaut-btn" onclick="addChar(\'ö\')">ö</button></div>'
+    : '';
+  const hdr = '<div class="header-row"><span class="tag">' + item.tag + '</span>' + umlauts + speakBtn + '</div>';
+  const formattedSentence = item.sentence.replace('[...]', '<span class="blank-wrap"><span class="blank-slot"></span></span>');
+
+  if (currentMode === 'quiz') {
+    const opts = getQuizOptions(item);
+    area.innerHTML = hdr +
+      '<div class="word-box"><div class="word-main">' + formattedSentence + '</div><div class="word-sub">' + item.ru + '</div></div>' +
+      '<div class="options-grid">' +
+      opts.map(o => '<button class="opt-btn" onclick="checkQuiz(this,\'' + o.replace(/'/g, "\\'") + '\')">' + o + '</button>').join('') +
+      '</div><div id="typeFeedback"></div><div class="buttons" id="typeBtns" style="display:none;"></div>';
+  } else {
+    area.innerHTML = hdr +
+      '<div class="word-box"><div class="word-main">' + formattedSentence + '</div><div class="word-sub">' + item.ru + '</div></div>' +
+      '<input type="search" id="typeInput" class="answer-input" placeholder="Введите глагол в императиве..." readonly ' +
+      'autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" ' +
+      'onfocus="this.removeAttribute(\'readonly\');clearHint()" oninput="clearHint()" ' +
+      'onkeydown="if(event.key===\'Enter\')(answered?nextItem(false):checkTyping())">' +
+      '<div id="typeFeedback"></div><div class="buttons" id="typeBtns">' +
+      '<button class="btn-secondary" onclick="showHint()">Подсказка</button>' +
+      '<button class="btn-primary" onclick="checkTyping()">Проверить</button></div>';
+  }
+}
+
+function clearHint() {
+  const fb = $("typeFeedback");
+  if (fb && !fb.querySelector('.wrong')) fb.innerHTML = '';
+}
+function addChar(c) {
+  const i = $("typeInput");
+  if (i && !i.disabled) { i.value += c; i.focus(); }
+}
+function showHint() {
+  const ans = pool.at(0).answer;
+  const masked = ans.length <= 2 ? ans : [ans.at(0), ...Array(ans.length - 2).fill('_'), ans.at(-1)].join(' ');
+  $("typeFeedback").innerHTML = '<div class="feedback-box correct" style="letter-spacing:1px;"><b>' + masked + '</b></div>';
+}
+
+function checkQuiz(btn, chosen) {
+  if (answered) return;
+  answered = true;
+  document.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
+  const item = pool.at(0);
+  const ok = chosen.toLowerCase() === item.answer.toLowerCase();
+  const btns = $("typeBtns");
+  const okCircle = '<svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="var(--success-text)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg>';
+  const badCircle = '<svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="var(--error-text)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>';
+  const html = item.full + '<span class="fb-trans">' + item.ru + '</span>';
+
+  if (ok) {
+    btn.classList.add('correct');
+    btn.insertAdjacentHTML('beforeend', okCircle);
+    $("typeFeedback").innerHTML = '<div class="feedback-box correct">' + html + '</div>';
+  } else {
+    btn.classList.add('wrong');
+    btn.insertAdjacentHTML('beforeend', badCircle);
+    document.querySelectorAll('.opt-btn').forEach(b => {
+      if (b.textContent.toLowerCase() === item.answer.toLowerCase()) {
+        b.classList.add('correct');
+        b.insertAdjacentHTML('beforeend', okCircle);
+      }
+    });
+    $("typeFeedback").innerHTML = '<div class="feedback-box wrong">' + html + '</div>';
+  }
+
+  const showNext = () => {
+    btns.innerHTML = '<button class="btn-success" onclick="nextItem(' + ok + ')">Дальше</button>';
+    btns.style.display = 'flex';
+  };
+  playTone(ok);
+  setTimeout(() => speak(item.full, false, showNext), isAndroid && !isMuted ? 450 : 0);
+}
+
+function checkTyping() {
+  if (answered) return;
+  const inp = $("typeInput"), raw = inp.value.trim();
+  if (!raw) { inp.focus(); return; }
+  inp.blur();
+  answered = true;
+  inp.disabled = true;
+  const item = pool.at(0);
+  const ok = raw.toLowerCase() === item.answer.toLowerCase();
+  const html = item.full + '<span class="fb-trans">' + item.ru + '</span>';
+
+  $("typeFeedback").innerHTML = '<div class="feedback-box ' + (ok ? 'correct' : 'wrong') + '">' + html + '</div>';
+  $("typeBtns").innerHTML = '';
+
+  const showNext = () => {
+    $("typeBtns").innerHTML = '<button class="' + (ok ? 'btn-success' : 'btn-primary') + '" onclick="nextItem(' + ok + ')">Дальше</button>';
+  };
+  playTone(ok);
+  setTimeout(() => speak(item.full, false, showNext), isAndroid && !isMuted ? 450 : 0);
+}
+
+function nextItem(ok) {
+  const c = pool.shift();
+  if (ok) { learnedCount++; learnedSet.add(getTaskKey(c)); saveStorage(); }
+  else { errorCount++; sessionMistakes.set(getTaskKey(c), c); }
+  answered = false;
+  renderCard();
+}
+
+window.addEventListener('pageshow', () => { loadStorage(); applyTheme(); updateMuteBtn(); });
+renderModesBar();
+loadStorage();
+applyTheme();
+updateMuteBtn();
+resetSession();
+</script>
+</body>
+</html>

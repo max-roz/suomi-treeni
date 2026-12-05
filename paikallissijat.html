@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#111317">
+<style>
+  html, body { background-color: #111317; }
+  html.light, html.light body { background-color: #EFEFEF; }
+</style>
+<script>
+(function() {
+  var isLight = localStorage.getItem('sm1_new_theme_v1') === 'light';
+  if (isLight) document.documentElement.classList.add('light');
+  var m = document.querySelector('meta[name="theme-color"]');
+  if (m) m.setAttribute('content', isLight ? '#EFEFEF' : '#111317');
+})();
+</script>
+<title>Paikallissijat — Местные падежи</title>
+<link rel="stylesheet" href="https://googleapis.com">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="wrap">
+  <div class="panel-top">
+    <div class="top-bar">
+      <a href="index.html" class="back-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        МЕНЮ
+      </a>
+      <span>НАПРАВЛЕНИЕ:</span>
+      <div>
+        <button class="link-btn" onclick="selectAllTopic(true)">Все</button> ·
+        <button class="link-btn" onclick="selectAllTopic(false)">Сброс</button>
+      </div>
+    </div>
+
+    <div class="modes-row-2" id="topicBar" style="display:grid; grid-template-columns:repeat(3,1fr); background:none; border:none; padding:0; gap:6px;">
+      <div class="chip active" onclick="toggleTopic('missa', this)">Missä? (Где)</div>
+      <div class="chip active" onclick="toggleTopic('mista', this)">Mistä? (Откуда)</div>
+      <div class="chip active" onclick="toggleTopic('mihin', this)">Mihin? (Куда)</div>
+    </div>
+
+    <div class="global-progress">
+      <span id="globalStatText">Освоено: <b>0</b> из <b>0</b></span>
+      <button class="reset-link" onclick="clearProgress()">
+        Сбросить прогресс
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+      </button>
+    </div>
+
+    <div class="modes-row-2" id="modesBar"></div>
+
+    <div class="settings-row" style="grid-template-columns: 1fr 1fr;">
+      <button class="mini-btn" id="muteBtn" onclick="toggleMute()"></button>
+      <button class="mini-btn" id="sizeBtn" onclick="toggleRoundSize()">10 слов</button>
+    </div>
+  </div>
+
+  <div class="panel-main">
+    <div id="gameArea"></div>
+    <div class="stats">
+      <span id="progressText"></span>
+      <span id="errorsText" style="display:none"></span>
+      <span id="learnedText"></span>
+    </div>
+    <div class="footer-bar footer-landscape">
+      <button type="button" class="link-btn" onclick="toggleModal('rulesModal', true)">Правила</button>
+      <span>·</span>
+      <button type="button" class="link-btn" id="themeBtnLand" onclick="toggleTheme()">Светлая тема</button>
+      <span>·</span>
+      <button type="button" class="link-btn" onclick="toggleModal('helpModal', true)">Справка</button>
+    </div>
+  </div>
+
+  <div class="footer-bar">
+    <button type="button" class="link-btn" onclick="toggleModal('rulesModal', true)">Правила</button>
+    <span>·</span>
+    <button type="button" class="link-btn" id="themeBtn" onclick="toggleTheme()">Светлая тема</button>
+    <span>·</span>
+    <button type="button" class="link-btn" onclick="toggleModal('helpModal', true)">Справка</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="rulesModal" onclick="if(event.target===this)toggleModal('rulesModal',false)">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2>Местные падежи (Paikallissijat)</h2>
+      <button type="button" class="modal-close" onclick="toggleModal('rulesModal',false)">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="rules-title">1. Внутренние и внешние падежи</div>
+      <table class="rules-table">
+        <tr><th>Вопрос</th><th>Внутри (-s-)</th><th>На поверхности (-l-)</th></tr>
+        <tr><td><b>Missä?</b> (Где?)</td><td><b>-ssa / -ssä</b><br><i>talossa</i></td><td><b>-lla / -llä</b><br><i>asemalla</i></td></tr>
+        <tr><td><b>Mistä?</b> (Откуда?)</td><td><b>-sta / -stä</b><br><i>talosta</i></td><td><b>-lta / -ltä</b><br><i>asemalta</i></td></tr>
+        <tr><td><b>Mihin?</b> (Куда?)</td><td><b>-Vn / -hVn / -seen</b><br><i>taloon, maahan</i></td><td><b>-lle</b><br><i>asemalle</i></td></tr>
+      </table>
+
+      <div class="rules-title">2. Особые случаи и ступени чередования</div>
+      <div class="rules-note">
+        • <b>Слабая ступень:</b> в <i>Missä?</i>, <i>Mistä?</i> и <i>-lle</i> (<i>kauppa → kaupassa, kaupasta; pöytä → pöydällä</i>).<br>
+        • <b>Сильная ступень:</b> во внутреннем <i>Mihin?</i> (<i>kauppa → kauppaan, pankki → pankkiin</i>).<br>
+        • <b>Внешние падежи (-lla/-lta/-lle)</b> берут остановки, вокзалы, открытые места и некоторые города: <i>asemalla, torilla, kurssilla, lomalla, Tampereella, Vantaalla</i>.<br>
+        • <b>Исключение koti:</b> <i>kotona</i> (дома), <i>kotoa</i> (из дома), <i>kotiin</i> (домой).
+      </div>
+    </div>
+    <button type="button" class="btn-primary" style="width:100%; flex:none;" onclick="toggleModal('rulesModal',false)">Закрыть</button>
+  </div>
+</div>
+
+<div class="help-modal" id="helpModal" onclick="if(event.target===this)toggleModal('helpModal',false)">
+  <div class="help-box">
+    <div class="help-head">
+      <h2>Как работать с тренажером</h2>
+      <button type="button" class="help-close" onclick="toggleModal('helpModal',false)">×</button>
+    </div>
+    <div class="help-body">
+      <ul>
+        <li><b>Вопросы:</b> выберите один или несколько вопросов (<b>Missä?</b>, <b>Mistä?</b>, <b>Mihin?</b>).</li>
+        <li><b>Задание:</b> поставьте слово в скобках в нужный падеж с учётом внутреннего/внешнего значения и чередования согласных.</li>
+        <li><b>Режимы:</b> <b>Тест</b> (выбор из 4 форм) или <b>Ввод</b> с клавиатуры.</li>
+      </ul>
+    </div>
+    <button type="button" class="btn-primary" style="width:100%; flex:none;" onclick="toggleModal('helpModal',false)">Понятно</button>
+  </div>
+</div>
+<script>
+const placesDB = [
+  // === MISSÄ? (Где? — 20) ===
+  { g: "missa", tag: "Missä? · Внутри", sentence: "Asun [...] (Suomi).", answer: "Suomessa", full: "Asun Suomessa.", ru: "Я живу в Финляндии.", fakes: ["Suomesta", "Suomeen", "Suomella"] },
+  { g: "missa", tag: "Missä? · Внутри", sentence: "Olemme nyt [...] (kauppa).", answer: "kaupassa", full: "Olemme nyt kaupassa.", ru: "Мы сейчас в магазине.", fakes: ["kauppaan", "kaupasta", "kaupalla"] },
+  { g: "missa", tag: "Missä? · Внутри", sentence: "Hän opiskelee [...] (yliopisto).", answer: "yliopistossa", full: "Hän opiskelee yliopistossa.", ru: "Он/она учится в университете.", fakes: ["yliopistosta", "yliopistoon", "yliopistolla"] },
+  { g: "missa", tag: "Missä? · Внутри", sentence: "Rahat ovat [...] (pankki).", answer: "pankissa", full: "Rahat ovat pankissa.", ru: "Деньги находятся в банке.", fakes: ["pankkiin", "pankista", "pankilla"] },
+  { g: "missa", tag: "Missä? · Внутри", sentence: "Kirja on [...] (laukku).", answer: "laukussa", full: "Kirja on laukussa.", ru: "Книга лежит в сумке.", fakes: ["laukkuun", "laukusta", "laukulla"] },
+  { g: "missa", tag: "Missä? · Внутри", sentence: "Syömme lounasta [...] (ravintola).", answer: "ravintolassa", full: "Syömme lounasta ravintolassa.", ru: "Мы обедаем в ресторане.", fakes: ["ravintolaan", "ravintolasta", "ravintolalla"] },
+  { g: "missa", tag: "Missä? · Внутри", sentence: "Maito on [...] (jääkaappi).", answer: "jääkaapissa", full: "Maito on jääkaapissa.", ru: "Молоко в холодильнике.", fakes: ["jääkaappiin", "jääkaapista", "jääkaapilla"] },
+  { g: "missa", tag: "Missä? · Внутри", sentence: "Lapset leikkivät [...] (puisto).", answer: "puistossa", full: "Lapset leikkivät puistossa.", ru: "Дети играют в парке.", fakes: ["puistoon", "puistosta", "puistolla"] },
+  { g: "missa", tag: "Missä? · Внутри", sentence: "He asuvat [...] (Helsinki).", answer: "Helsingissä", full: "He asuvat Helsingissä.", ru: "Они живут в Хельсинки.", fakes: ["Helsinkiin", "Helsingistä", "Helsingillä"] },
+  { g: "missa", tag: "Missä? · Внутри", sentence: "Nukumme [...] (makuuhuone).", answer: "makuuhuoneessa", full: "Nukumme makuuhuoneessa.", ru: "Мы спим в спальне.", fakes: ["makuuhuoneeseen", "makuuhuoneesta", "makuuhuoneella"] },
+  { g: "missa", tag: "Missä? · Внешний", sentence: "Odotan sinua [...] (asema).", answer: "asemalla", full: "Odotan sinua asemalla.", ru: "Я жду тебя на вокзале.", fakes: ["asemassa", "asemalle", "asemalta"] },
+  { g: "missa", tag: "Missä? · Внешний", sentence: "Bussi seisoo [...] (pysäkki).", answer: "pysäkillä", full: "Bussi seisoo pysäkillä.", ru: "Автобус стоит на остановке.", fakes: ["pysäkissä", "pysäkille", "pysäkiltä"] },
+  { g: "missa", tag: "Missä? · Внешний", sentence: "Ostamme marjoja [...] (tori).", answer: "torilla", full: "Ostamme marjoja torilla.", ru: "Мы покупаем ягоды на рынке.", fakes: ["torissa", "torille", "torilta"] },
+  { g: "missa", tag: "Missä? · Внешний", sentence: "Kuppi on [...] (pöytä).", answer: "pöydällä", full: "Kuppi on pöydällä.", ru: "Чашка стоит на столе.", fakes: ["pöydässä", "pöydälle", "pöydältä"] },
+  { g: "missa", tag: "Missä? · Внешний", sentence: "Siskoni asuu [...] (Tampere).", answer: "Tampereella", full: "Siskoni asuu Tampereella.", ru: "Моя сестра живёт в Тампере.", fakes: ["Tampereessa", "Tampereelle", "Tampereelta"] },
+  { g: "missa", tag: "Missä? · Внешний", sentence: "Lentokenttä on [...] (Vantaa).", answer: "Vantaalla", full: "Lentokenttä on Vantaalla.", ru: "Аэропорт находится в Вантаа.", fakes: ["Vantaassa", "Vantaalle", "Vantaalta"] },
+  { g: "missa", tag: "Missä? · Внешний", sentence: "Olen tänään [...] (kurssi).", answer: "kurssilla", full: "Olen tänään kurssilla.", ru: "Я сегодня на курсах.", fakes: ["kurssissa", "kurssille", "kurssilta"] },
+  { g: "missa", tag: "Missä? · Внешний", sentence: "He ovat nyt [...] (loma).", answer: "lomalla", full: "He ovat nyt lomalla.", ru: "Они сейчас в отпуске.", fakes: ["lomassa", "lomalle", "lomalta"] },
+  { g: "missa", tag: "Missä? · Особое", sentence: "Illalla olen [...] (koti).", answer: "kotona", full: "Illalla olen kotona.", ru: "Вечером я дома.", fakes: ["kodissa", "kotiin", "kotoa"] },
+  { g: "missa", tag: "Missä? · Особое", sentence: "Isä on vielä [...] (työ).", answer: "töissä", full: "Isä on vielä töissä.", ru: "Папа ещё на работе.", fakes: ["työssä", "töihin", "töistä"] },
+
+  // === MISTÄ? (Откуда? — 20) ===
+  { g: "mista", tag: "Mistä? · Изнутри", sentence: "Tulen nyt [...] (kauppa).", answer: "kaupasta", full: "Tulen nyt kaupasta.", ru: "Я иду сейчас из магазина.", fakes: ["kaupassa", "kauppaan", "kaupalta"] },
+  { g: "mista", tag: "Mistä? · Изнутри", sentence: "Otan kirjan [...] (laukku).", answer: "laukusta", full: "Otan kirjan laukusta.", ru: "Я достаю книгу из сумки.", fakes: ["laukussa", "laukkuun", "laukulta"] },
+  { g: "mista", tag: "Mistä? · Изнутри", sentence: "Hän on kotoisin [...] (Venäjä).", answer: "Venäjältä", full: "Hän on kotoisin Venäjältä.", ru: "Он/она родом из России.", fakes: ["Venäjästä", "Venäjällä", "Venäjälle"] },
+  { g: "mista", tag: "Mistä? · Изнутри", sentence: "Juna lähtee [...] (Helsinki).", answer: "Helsingistä", full: "Juna lähtee Helsingistä.", ru: "Поезд отправляется из Хельсинки.", fakes: ["Helsingissä", "Helsinkiin", "Helsingiltä"] },
+  { g: "mista", tag: "Mistä? · Изнутри", sentence: "Tulemme ulos [...] (elokuvateatteri).", answer: "elokuvateatterista", full: "Tulemme ulos elokuvateatterista.", ru: "Мы выходим из кинотеатра.", fakes: ["elokuvateatterissa", "elokuvateatteriin", "elokuvateatterilta"] },
+  { g: "mista", tag: "Mistä? · Изнутри", sentence: "Otan maitoa [...] (jääkaappi).", answer: "jääkaapista", full: "Otan maitoa jääkaapista.", ru: "Я беру молоко из холодильника.", fakes: ["jääkaapissa", "jääkaappiin", "jääkaapilta"] },
+  { g: "mista", tag: "Mistä? · Изнутри", sentence: "Palaamme [...] (kirjasto).", answer: "kirjastosta", full: "Palaamme kirjastosta.", ru: "Мы возвращаемся из библиотеки.", fakes: ["kirjastossa", "kirjastoon", "kirjastolta"] },
+  { g: "mista", tag: "Mistä? · Изнутри", sentence: "Lapsi tulee [...] (koulu).", answer: "koulusta", full: "Lapsi tulee koulusta.", ru: "Ребёнок приходит из школы.", fakes: ["koulussa", "kouluun", "koululta"] },
+  { g: "mista", tag: "Mistä? · Изнутри", sentence: "Kävelemme pois [...] (metsä).", answer: "metsästä", full: "Kävelemme pois metsästä.", ru: "Мы выходим из леса.", fakes: ["metsässä", "metsään", "metsältä"] },
+  { g: "mista", tag: "Mistä? · Изнутри", sentence: "Hän muutti [...] (Turku).", answer: "Turusta", full: "Hän muutti Turusta.", ru: "Он/она переехал(а) из Турку.", fakes: ["Turussa", "Turkuun", "Turulta"] },
+  { g: "mista", tag: "Mistä? · С поверхности", sentence: "Bussi lähtee [...] (asema).", answer: "asemalta", full: "Bussi lähtee asemalta.", ru: "Автобус отправляется с вокзала.", fakes: ["asemasta", "asemalla", "asemalle"] },
+  { g: "mista", tag: "Mistä? · С поверхности", sentence: "Otan avaimet [...] (pöytä).", answer: "pöydältä", full: "Otan avaimet pöydältä.", ru: "Я беру ключи со стола.", fakes: ["pöydästä", "pöydällä", "pöydälle"] },
+  { g: "mista", tag: "Mistä? · С поверхности", sentence: "Tulemme [...] (tori).", answer: "torilta", full: "Tulemme torilta.", ru: "Мы идём с рынка.", fakes: ["torista", "torilla", "torille"] },
+  { g: "mista", tag: "Mistä? · С поверхности", sentence: "Hän palaa [...] (Tampere).", answer: "Tampereelta", full: "Hän palaa Tampereelta.", ru: "Он/она возвращается из Тампере.", fakes: ["Tampereesta", "Tampereella", "Tampereelle"] },
+  { g: "mista", tag: "Mistä? · С поверхности", sentence: "Tulimme eilen [...] (loma).", answer: "lomalta", full: "Tulimme eilen lomalta.", ru: "Мы вернулись вчера из отпуска.", fakes: ["lomasta", "lomalla", "lomalle"] },
+  { g: "mista", tag: "Mistä? · С поверхности", sentence: "Kissa hyppää alas [...] (tuoli).", answer: "tuolilta", full: "Kissa hyppää alas tuolilta.", ru: "Кошка спрыгивает со стула.", fakes: ["tuolista", "tuolilla", "tuolille"] },
+  { g: "mista", tag: "Mistä? · С поверхности", sentence: "Tulen suoraan [...] (kurssi).", answer: "kurssilta", full: "Tulen suoraan kurssilta.", ru: "Я иду прямо с курсов.", fakes: ["kurssista", "kurssilla", "kurssille"] },
+  { g: "mista", tag: "Mistä? · С поверхности", sentence: "Lentokone nousee [...] (kenttä).", answer: "kentältä", full: "Lentokone nousee kentältä.", ru: "Самолёт взлетает с поля (аэродрома).", fakes: ["kentästä", "kentällä", "kentälle"] },
+  { g: "mista", tag: "Mistä? · Особое", sentence: "Lähden aamulla [...] (koti).", answer: "kotoa", full: "Lähden aamulla kotoa.", ru: "Утром я выхожу из дома.", fakes: ["kodista", "kotona", "kotiin"] },
+  { g: "mista", tag: "Mistä? · Особое", sentence: "Äiti tulee [...] (työ).", answer: "töistä", full: "Äiti tulee töistä.", ru: "Мама приходит с работы.", fakes: ["työstä", "töissä", "töihin"] },
+
+  // === MIHIN? (Куда? — 20) ===
+  { g: "mihin", tag: "Mihin? · Внутрь", sentence: "Menen nyt [...] (kauppa).", answer: "kauppaan", full: "Menen nyt kauppaan.", ru: "Я иду сейчас в магазин.", fakes: ["kaupassa", "kaupasta", "kaupalle"] },
+  { g: "mihin", tag: "Mihin? · Внутрь", sentence: "Laitan puhelimen [...] (laukku).", answer: "laukkuun", full: "Laitan puhelimen laukkuun.", ru: "Я кладу телефон в сумку.", fakes: ["laukussa", "laukusta", "laukulle"] },
+  { g: "mihin", tag: "Mihin? · Внутрь", sentence: "Matkustamme kesällä [...] (Suomi).", answer: "Suomeen", full: "Matkustamme kesällä Suomeen.", ru: "Летом мы поедем в Финляндию.", fakes: ["Suomessa", "Suomesta", "Suomelle"] },
+  { g: "mihin", tag: "Mihin? · Внутрь", sentence: "Juna saapuu [...] (Helsinki).", answer: "Helsinkiin", full: "Juna saapuu Helsinkiin.", ru: "Поезд прибывает в Хельсинки.", fakes: ["Helsingissä", "Helsingistä", "Helsingille"] },
+  { g: "mihin", tag: "Mihin? · Внутрь", sentence: "Menemme syömään [...] (ravintola).", answer: "ravintolaan", full: "Menemme syömään ravintolaan.", ru: "Мы идём есть в ресторан.", fakes: ["ravintolassa", "ravintolasta", "ravintolalle"] },
+  { g: "mihin", tag: "Mihin? · Внутрь", sentence: "Laitan juuston [...] (jääkaappi).", answer: "jääkaappiin", full: "Laitan juuston jääkaappiin.", ru: "Я кладу сыр в холодильник.", fakes: ["jääkaapissa", "jääkaapista", "jääkaapille"] },
+  { g: "mihin", tag: "Mihin? · Внутрь", sentence: "Hän menee [...] (pankki).", answer: "pankkiin", full: "Hän menee pankkiin.", ru: "Он/она идёт в банк.", fakes: ["pankissa", "pankista", "pankille"] },
+  { g: "mihin", tag: "Mihin? · Внутрь", sentence: "Menemme illalla [...] (sauna).", answer: "saunaan", full: "Menemme illalla saunaan.", ru: "Вечером мы идём в сауну.", fakes: ["saunassa", "saunasta", "saunalle"] },
+  { g: "mihin", tag: "Mihin? · Внутрь", sentence: "Astun sisään [...] (huone).", answer: "huoneeseen", full: "Astun sisään huoneeseen.", ru: "Я вхожу в комнату.", fakes: ["huoneessa", "huoneesta", "huoneelle"] },
+  { g: "mihin", tag: "Mihin? · Внутрь", sentence: "Lapset juoksevat [...] (koulu).", answer: "kouluun", full: "Lapset juoksevat kouluun.", ru: "Дети бегут в школу.", fakes: ["koulussa", "koulusta", "koululle"] },
+  { g: "mihin", tag: "Mihin? · На поверхность", sentence: "Kävelen [...] (asema).", answer: "asemalle", full: "Kävelen asemalle.", ru: "Я иду на вокзал.", fakes: ["asemaan", "asemalla", "asemalta"] },
+  { g: "mihin", tag: "Mihin? · На поверхность", sentence: "Laitan kirjan [...] (pöytä).", answer: "pöydälle", full: "Laitan kirjan pöydälle.", ru: "Я кладу книгу на стол.", fakes: ["pöytään", "pöydällä", "pöydältä"] },
+  { g: "mihin", tag: "Mihin? · На поверхность", sentence: "Menemme aamulla [...] (tori).", answer: "torille", full: "Menemme aamulla torille.", ru: "Утром мы пойдём на рынок.", fakes: ["toriin", "torilla", "torilta"] },
+  { g: "mihin", tag: "Mihin? · На поверхность", sentence: "Matkustan huomenna [...] (Tampere).", answer: "Tampereelle", full: "Matkustan huomenna Tampereelle.", ru: "Завтра я еду в Тампере.", fakes: ["Tampereeseen", "Tampereella", "Tampereelta"] },
+  { g: "mihin", tag: "Mihin? · На поверхность", sentence: "Ajamme autolla [...] (Vantaa).", answer: "Vantaalle", full: "Ajamme autolla Vantaalle.", ru: "Мы едем на машине в Вантаа.", fakes: ["Vantaaseen", "Vantaalla", "Vantaalta"] },
+  { g: "mihin", tag: "Mihin? · На поверхность", sentence: "Menen [...] (pysäkki) odottamaan bussia.", answer: "pysäkille", full: "Menen pysäkille odottamaan bussia.", ru: "Я иду на остановку ждать автобус.", fakes: ["pysäkkiin", "pysäkillä", "pysäkiltä"] },
+  { g: "mihin", tag: "Mihin? · На поверхность", sentence: "Lähdemme ensi viikolla [...] (loma).", answer: "lomalle", full: "Lähdemme ensi viikolla lomalle.", ru: "На следующей неделе мы уезжаем в отпуск.", fakes: ["lomaan", "lomalla", "lomalta"] },
+  { g: "mihin", tag: "Mihin? · На поверхность", sentence: "Menen suomen [...] (kurssi).", answer: "kurssille", full: "Menen suomen kurssille.", ru: "Я иду на курсы финского.", fakes: ["kurssiin", "kurssilla", "kurssilta"] },
+  { g: "mihin", tag: "Mihin? · Особое", sentence: "Menen nyt [...] (koti).", answer: "kotiin", full: "Menen nyt kotiin.", ru: "Я иду сейчас домой.", fakes: ["kotona", "kotoa", "kodille"] },
+  { g: "mihin", tag: "Mihin? · Особое", sentence: "Hän menee aamulla [...] (työ).", answer: "töihin", full: "Hän menee aamulla töihin.", ru: "Утром он/она идёт на работу.", fakes: ["työhön", "töissä", "töistä"] }
+];
+const $ = id => document.getElementById(id);
+const isAndroid = /Android/i.test(navigator.userAgent);
+const STORAGE_KEY = 'sm1_places_learned_v1', MUTE_KEY = 'sm1_global_mute_v1', THEME_KEY = 'sm1_new_theme_v1';
+let isDark = false, learnedSet = new Set(), isMuted = false;
+let selectedTopics = new Set(['missa', 'mista', 'mihin']);
+let currentMode = 'quiz', roundLimit = 10;
+let pool = [], totalInRound = 0, learnedCount = 0, errorCount = 0, answered = false;
+let sessionMistakes = new Map(), isSpeaking = false;
+
+const svg = (p, c = 'icon') => '<svg class="' + c + '" viewBox="0 0 24 24">' + p + '</svg>';
+const ICONS = {
+  quiz: svg('<polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>'),
+  type: svg('<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 16h10M6 8h.01M10 8h.01M14 8h.01M18 8h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01"/>'),
+  volOn: svg('<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>'),
+  volOff: svg('<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>'),
+  speak: svg('<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/>', 'icon-md'),
+  trophy: svg('<circle cx="12" cy="8" r="6"/><path d="M8.21 13.89L7 23l5-3 5 3-1.21-9.12"/>', 'icon-lg')
+};
+
+function loadStorage() {
+  try {
+    learnedSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+    isMuted = localStorage.getItem(MUTE_KEY) === '1';
+    isDark = localStorage.getItem(THEME_KEY) !== 'light';
+  } catch (e) {}
+}
+function saveStorage() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([...learnedSet]));
+    localStorage.setItem(MUTE_KEY, isMuted ? '1' : '0');
+    localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+  } catch (e) {}
+}
+function applyTheme() {
+  document.documentElement.classList.toggle('light', !isDark);
+  document.body.classList.toggle('light', !isDark);
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.setAttribute('content', isDark ? '#111317' : '#EFEFEF');
+  const label = isDark ? 'Светлая тема' : 'Тёмная тема';
+  if ($("themeBtn")) $("themeBtn").textContent = label;
+  if ($("themeBtnLand")) $("themeBtnLand").textContent = label;
+}
+function toggleTheme() { isDark = !isDark; saveStorage(); applyTheme(); }
+function toggleModal(id, show) { $(id).classList.toggle('open', show); }
+function getTaskKey(item) { return item.g + '_' + item.answer; }
+
+function clearProgress() {
+  if (!confirm('Сбросить прогресс для выбранных вопросов?')) return;
+  placesDB.filter(x => selectedTopics.has(x.g)).forEach(x => learnedSet.delete(getTaskKey(x)));
+  saveStorage();
+  resetSession();
+}
+function toggleTopic(g, el) {
+  if (selectedTopics.has(g)) {
+    if (selectedTopics.size > 1) { selectedTopics.delete(g); el.classList.remove('active'); }
+  } else {
+    selectedTopics.add(g); el.classList.add('active');
+  }
+  resetSession();
+}
+function selectAllTopic(all) {
+  const chips = document.querySelectorAll('#topicBar .chip');
+  if (all) {
+    selectedTopics = new Set(['missa', 'mista', 'mihin']);
+    chips.forEach(c => c.classList.add('active'));
+  } else {
+    selectedTopics = new Set(['missa']);
+    chips.forEach((c, i) => c.classList.toggle('active', i === 0));
+  }
+  resetSession();
+}
+function toggleMute() { isMuted = !isMuted; saveStorage(); updateMuteBtn(); }
+function updateMuteBtn() {
+  const b = $("muteBtn");
+  b.innerHTML = (isMuted ? ICONS.volOff : ICONS.volOn) + ' Звук';
+  b.classList.toggle('muted', isMuted);
+}
+function renderModesBar() {
+  $("modesBar").innerHTML =
+    '<button class="mode-btn active" id="btnQuiz" onclick="setMode(\'quiz\')">' + ICONS.quiz + ' Тест</button>' +
+    '<button class="mode-btn" id="btnTyping" onclick="setMode(\'typing\')">' + ICONS.type + ' Ввод</button>';
+}
+function setMode(m) {
+  currentMode = m;
+  $("btnQuiz").classList.toggle('active', m === 'quiz');
+  $("btnTyping").classList.toggle('active', m === 'typing');
+  resetSession();
+}
+function toggleRoundSize() {
+  roundLimit = roundLimit === 10 ? 20 : roundLimit === 20 ? 0 : 10;
+  $("sizeBtn").textContent = roundLimit ? roundLimit + ' слов' : 'Все слова';
+  resetSession();
+}
+
+let audioCtx = null;
+document.addEventListener('touchstart', () => {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const buf = audioCtx.createBuffer(1, 1, 22050);
+    const src = audioCtx.createBufferSource();
+    src.buffer = buf;
+    src.connect(audioCtx.destination);
+    src.start(0);
+  } catch (e) {}
+}, { once: true });
+
+function playTone(ok) {
+  if (isMuted) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    if (ok) {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.setValueAtTime(659.25, now + 0.11);
+      gain.gain.setValueAtTime(0.75, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.32);
+      osc.start(now);
+      osc.stop(now + 0.32);
+    } else {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.linearRampToValueAtTime(165, now + 0.26);
+      gain.gain.setValueAtTime(0.65, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+      osc.start(now);
+      osc.stop(now + 0.3);
+    }
+  } catch (e) {}
+}
+
+function speak(text, manual = false, onDone = null) {
+  const finish = () => { if (onDone) { const cb = onDone; onDone = null; cb(); } };
+  if (!isAndroid || (isMuted && !manual) || isSpeaking) { finish(); return; }
+  const btn = $("speakBtn");
+  const reset = () => { isSpeaking = false; if (btn) { btn.disabled = false; btn.innerHTML = ICONS.speak; } finish(); };
+  isSpeaking = true;
+  if (btn) btn.disabled = true;
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    const voices = window.speechSynthesis.getVoices();
+    const fi = voices.find(v => v.lang.toLowerCase().startsWith('fi'));
+    if (fi) { u.voice = fi; u.lang = fi.lang; } else { u.lang = 'fi-FI'; }
+    u.rate = 0.9;
+    u.onend = reset; u.onerror = reset;
+    window.speechSynthesis.speak(u);
+  } else { reset(); }
+  setTimeout(() => { if (isSpeaking) reset(); }, 3500);
+}
+function getQuizOptions(item) {
+  const fakes = item.fakes.filter(f => f.toLowerCase() !== item.answer.toLowerCase()).slice(0, 3);
+  return [item.answer, ...fakes].sort(() => Math.random() - 0.5);
+}
+
+function resetSession(onlyM = false, all = false) {
+  if (onlyM && sessionMistakes.size > 0) {
+    pool = [...sessionMistakes.values()].sort(() => Math.random() - 0.5);
+  } else {
+    const inT = placesDB.filter(x => selectedTopics.has(x.g));
+    const un = all ? inT : inT.filter(x => !learnedSet.has(getTaskKey(x)));
+    const sh = un.sort(() => Math.random() - 0.5);
+    pool = roundLimit ? sh.slice(0, roundLimit) : sh;
+  }
+  totalInRound = pool.length;
+  learnedCount = 0;
+  errorCount = 0;
+  sessionMistakes.clear();
+  answered = false;
+  renderCard();
+}
+
+function renderCard() {
+  const inT = placesDB.filter(x => selectedTopics.has(x.g));
+  const done = inT.filter(x => learnedSet.has(getTaskKey(x))).length;
+  $("globalStatText").innerHTML = 'Освоено: <b>' + done + '</b> из <b>' + inT.length + '</b>';
+  $("progressText").textContent = pool.length ? 'Осталось: ' + pool.length : 'Готово!';
+  $("errorsText").textContent = '';
+  $("learnedText").innerHTML = 'Ответы: <span style="color:var(--success-text)">' + learnedCount + '</span> / <span style="color:var(--error-text)">' + errorCount + '</span>';
+  const area = $("gameArea");
+
+  if (!pool.length) {
+    if (totalInRound === 0) {
+      area.innerHTML =
+        '<div class="word-box"><div style="color:var(--success-text)">' + ICONS.trophy + '</div>' +
+        '<div class="word-main" style="color:var(--success-text)">Всё пройдено!</div></div>' +
+        '<div class="buttons">' +
+        '<button class="btn-secondary" onclick="resetSession(false,true)">Повторить вразброс</button>' +
+        '<button class="btn-wrong" onclick="clearProgress()">Сбросить прогресс</button></div>';
+      return;
+    }
+    const mArr = [...sessionMistakes.values()];
+    const mHTML = mArr.length
+      ? '<div class="mistakes-list"><div style="font-weight:700;margin-bottom:4px;">Ошибки (' + mArr.length + '):</div>' +
+        mArr.map(m => '<div><b>' + m.full + '</b> — ' + m.ru + '</div>').join('') + '</div>'
+      : '';
+    area.innerHTML =
+      '<div class="word-box"><div style="color:var(--success-text)">' + ICONS.trophy + '</div>' +
+      '<div class="word-main" style="color:var(--success-text)">Hyvää työtä!</div>' +
+      '<div style="font-size:13px;color:var(--text-muted);margin-top:6px;">Раунд завершён!' + mHTML + '</div></div>' +
+      '<div class="buttons">' +
+      (mArr.length ? '<button class="btn-wrong" onclick="resetSession(true)">Повторить ошибки</button>' : '') +
+      '<button class="btn-primary" onclick="resetSession(false)">Следующий раунд →</button></div>';
+    return;
+  }
+
+  const item = pool.at(0);
+  const speakBtn = isAndroid
+    ? '<button type="button" class="btn-speak" id="speakBtn" onclick="speak(\'' + item.full.replace(/'/g, "\\'") + '\',true)" title="Произнести">' + ICONS.speak + '</button>'
+    : '';
+  const umlauts = currentMode === 'typing'
+    ? '<div class="umlauts"><button type="button" class="umlaut-btn" onclick="addChar(\'ä\')">ä</button><button type="button" class="umlaut-btn" onclick="addChar(\'ö\')">ö</button></div>'
+    : '';
+  const hdr = '<div class="header-row"><span class="tag">' + item.tag + '</span>' + umlauts + speakBtn + '</div>';
+
+  const formattedSentence = item.sentence.replace('[...] ', '<span class="blank-wrap"><span class="blank-slot"></span></span> ');
+
+  if (currentMode === 'quiz') {
+    const opts = getQuizOptions(item);
+    area.innerHTML = hdr +
+      '<div class="word-box"><div class="word-main">' + formattedSentence + '</div><div class="word-sub">' + item.ru + '</div></div>' +
+      '<div class="options-grid">' +
+      opts.map(o => '<button class="opt-btn" onclick="checkQuiz(this,\'' + o.replace(/'/g, "\\'") + '\')">' + o + '</button>').join('') +
+      '</div><div id="typeFeedback"></div><div class="buttons" id="typeBtns" style="display:none;"></div>';
+  } else {
+    area.innerHTML = hdr +
+      '<div class="word-box"><div class="word-main">' + formattedSentence + '</div><div class="word-sub">' + item.ru + '</div></div>' +
+      '<input type="search" id="typeInput" class="answer-input" placeholder="Введите слово в нужном падеже..." readonly ' +
+      'autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" ' +
+      'onfocus="this.removeAttribute(\'readonly\');clearHint()" oninput="clearHint()" ' +
+      'onkeydown="if(event.key===\'Enter\')(answered?nextItem(false):checkTyping())">' +
+      '<div id="typeFeedback"></div><div class="buttons" id="typeBtns">' +
+      '<button class="btn-secondary" onclick="showHint()">Подсказка</button>' +
+      '<button class="btn-primary" onclick="checkTyping()">Проверить</button></div>';
+  }
+}
+
+function clearHint() {
+  const fb = $("typeFeedback");
+  if (fb && !fb.querySelector('.wrong')) fb.innerHTML = '';
+}
+function addChar(c) {
+  const i = $("typeInput");
+  if (i && !i.disabled) { i.value += c; i.focus(); }
+}
+function showHint() {
+  const ans = pool.at(0).answer;
+  const masked = ans.length <= 2 ? ans : [ans.at(0), ...Array(ans.length - 2).fill('_'), ans.at(-1)].join(' ');
+  $("typeFeedback").innerHTML = '<div class="feedback-box correct" style="letter-spacing:1px;"><b>' + masked + '</b></div>';
+}
+
+function checkQuiz(btn, chosen) {
+  if (answered) return;
+  answered = true;
+  document.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
+  const item = pool.at(0);
+  const ok = chosen.toLowerCase() === item.answer.toLowerCase();
+  const btns = $("typeBtns");
+  const okCircle = '<svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="var(--success-text)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg>';
+  const badCircle = '<svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="var(--error-text)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>';
+  const html = item.full + '<span class="fb-trans">' + item.ru + '</span>';
+
+  if (ok) {
+    btn.classList.add('correct');
+    btn.insertAdjacentHTML('beforeend', okCircle);
+    $("typeFeedback").innerHTML = '<div class="feedback-box correct">' + html + '</div>';
+  } else {
+    btn.classList.add('wrong');
+    btn.insertAdjacentHTML('beforeend', badCircle);
+    document.querySelectorAll('.opt-btn').forEach(b => {
+      if (b.textContent.toLowerCase() === item.answer.toLowerCase()) {
+        b.classList.add('correct');
+        b.insertAdjacentHTML('beforeend', okCircle);
+      }
+    });
+    $("typeFeedback").innerHTML = '<div class="feedback-box wrong">' + html + '</div>';
+  }
+
+  const showNext = () => {
+    btns.innerHTML = '<button class="btn-success" onclick="nextItem(' + ok + ')">Дальше</button>';
+    btns.style.display = 'flex';
+  };
+  playTone(ok);
+  setTimeout(() => speak(item.full, false, showNext), isAndroid && !isMuted ? 450 : 0);
+}
+
+function checkTyping() {
+  if (answered) return;
+  const inp = $("typeInput"), raw = inp.value.trim();
+  if (!raw) { inp.focus(); return; }
+  inp.blur();
+  answered = true;
+  inp.disabled = true;
+  const item = pool.at(0);
+  const ok = raw.toLowerCase() === item.answer.toLowerCase();
+  const html = item.full + '<span class="fb-trans">' + item.ru + '</span>';
+
+  $("typeFeedback").innerHTML = '<div class="feedback-box ' + (ok ? 'correct' : 'wrong') + '">' + html + '</div>';
+  $("typeBtns").innerHTML = '';
+
+  const showNext = () => {
+    $("typeBtns").innerHTML = '<button class="' + (ok ? 'btn-success' : 'btn-primary') + '" onclick="nextItem(' + ok + ')">Дальше</button>';
+  };
+  playTone(ok);
+  setTimeout(() => speak(item.full, false, showNext), isAndroid && !isMuted ? 450 : 0);
+}
+
+function nextItem(ok) {
+  const c = pool.shift();
+  if (ok) { learnedCount++; learnedSet.add(getTaskKey(c)); saveStorage(); }
+  else { errorCount++; sessionMistakes.set(getTaskKey(c), c); }
+  answered = false;
+  renderCard();
+}
+
+window.addEventListener('pageshow', () => { loadStorage(); applyTheme(); updateMuteBtn(); });
+renderModesBar();
+loadStorage();
+applyTheme();
+updateMuteBtn();
+resetSession();
+</script>
+</body>
+</html>

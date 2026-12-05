@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#111317">
+<style>
+  html, body { background-color: #111317; }
+  html.light, html.light body { background-color: #EFEFEF; }
+</style>
+<script>
+(function() {
+  var isLight = localStorage.getItem('sm1_new_theme_v1') === 'light';
+  if (isLight) document.documentElement.classList.add('light');
+  var m = document.querySelector('meta[name="theme-color"]');
+  if (m) m.setAttribute('content', isLight ? '#EFEFEF' : '#111317');
+})();
+</script>
+<title>Sanatyypit — Типы слов и основы</title>
+<link rel="stylesheet" href="https://googleapis.com">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="wrap">
+  <div class="panel-top">
+    <div class="top-bar">
+      <a href="index.html" class="back-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        МЕНЮ
+      </a>
+      <span>ТИПЫ СЛОВ:</span>
+      <div>
+        <button class="link-btn" onclick="selectAllTopic(true)">Все</button> ·
+        <button class="link-btn" onclick="selectAllTopic(false)">Сброс</button>
+      </div>
+    </div>
+
+    <div class="modes-row-2" id="topicBar" style="display:grid; grid-template-columns:repeat(4,1fr); background:none; border:none; padding:0; gap:5px;">
+      <div class="chip active" onclick="toggleTopic('nen', this)">-nen</div>
+      <div class="chip active" onclick="toggleTopic('e', this)">-e</div>
+      <div class="chip active" onclick="toggleTopic('inew', this)">-i (нов.)</div>
+      <div class="chip active" onclick="toggleTopic('iold', this)">-i (стар.)</div>
+    </div>
+
+    <div class="global-progress">
+      <span id="globalStatText">Освоено: <b>0</b> из <b>0</b></span>
+      <button class="reset-link" onclick="clearProgress()">
+        Сбросить прогресс
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+      </button>
+    </div>
+
+    <div class="modes-row-2" id="modesBar"></div>
+
+    <div class="settings-row" style="grid-template-columns: 1fr 1fr;">
+      <button class="mini-btn" id="muteBtn" onclick="toggleMute()"></button>
+      <button class="mini-btn" id="sizeBtn" onclick="toggleRoundSize()">10 слов</button>
+    </div>
+  </div>
+
+  <div class="panel-main">
+    <div id="gameArea"></div>
+    <div class="stats">
+      <span id="progressText"></span>
+      <span id="errorsText" style="display:none"></span>
+      <span id="learnedText"></span>
+    </div>
+    <div class="footer-bar footer-landscape">
+      <button type="button" class="link-btn" onclick="toggleModal('rulesModal', true)">Правила</button>
+      <span>·</span>
+      <button type="button" class="link-btn" id="themeBtnLand" onclick="toggleTheme()">Светлая тема</button>
+      <span>·</span>
+      <button type="button" class="link-btn" onclick="toggleModal('helpModal', true)">Справка</button>
+    </div>
+  </div>
+
+  <div class="footer-bar">
+    <button type="button" class="link-btn" onclick="toggleModal('rulesModal', true)">Правила</button>
+    <span>·</span>
+    <button type="button" class="link-btn" id="themeBtn" onclick="toggleTheme()">Светлая тема</button>
+    <span>·</span>
+    <button type="button" class="link-btn" onclick="toggleModal('helpModal', true)">Справка</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="rulesModal" onclick="if(event.target===this)toggleModal('rulesModal',false)">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2>Типы слов и основы (Sanatyypit)</h2>
+      <button type="button" class="modal-close" onclick="toggleModal('rulesModal',false)">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="rules-title">Как образуется основа перед окончанием</div>
+      <table class="rules-table">
+        <tr><th>Тип слова</th><th>Основа</th><th>Партитив (-a/-ta)</th></tr>
+        <tr><td><b>-nen</b><br><i>nainen</i></td><td><b>-se-</b><br><i>naise-n, naise-lla</i></td><td><b>-sta / -stä</b><br><i>nais-ta</i></td></tr>
+        <tr><td><b>-e</b><br><i>huone</i></td><td><b>-ee-</b><br><i>huonee-n, huonee-ssa</i></td><td><b>-etta / -että</b><br><i>huone-tta</i></td></tr>
+        <tr><td><b>-i (новые)</b><br><i>pankki, bussi</i></td><td><b>-i-</b> (не меняется)<br><i>panki-n, bussi-ssa</i></td><td><b>-a / -ä</b><br><i>pankki-a</i></td></tr>
+        <tr><td><b>-i (старые)</b><br><i>ovi, suomi</i><br><i>pieni, kieli</i><br><i>uusi, vesi</i></td><td><b>-e-</b><br><i>ove-n, suome-a</i><br><i>piene-ssä</i><br><i>uude-n, vede-ssä</i></td><td><b>-e-a / -ta</b><br><i>ove-a</i><br><i>pien-tä, kiel-tä</i><br><i>uut-ta, vet-tä</i></td></tr>
+      </table>
+      <div class="rules-note">
+        • <b>Подсказка:</b> у слов на <b>-e</b> в основе появляется сильная ступень согласных (<i>parveke → parvekkeella, osoite → osoitteessa</i>).<br>
+        • Слова на <b>-si</b> (<i>uusi, vesi, käsi, vuosi</i>) в основе меняют <b>-si → -de-</b> (<i>uudessa, vedestä, kädessä, vuoden</i>), а в партитиве имеют <b>-tta/-ttä</b> (<i>uutta, vettä, kättä, vuotta</i>).
+      </div>
+    </div>
+    <button type="button" class="btn-primary" style="width:100%; flex:none;" onclick="toggleModal('rulesModal',false)">Закрыть</button>
+  </div>
+</div>
+
+<div class="help-modal" id="helpModal" onclick="if(event.target===this)toggleModal('helpModal',false)">
+  <div class="help-box">
+    <div class="help-head">
+      <h2>Как работать с тренажером</h2>
+      <button type="button" class="help-close" onclick="toggleModal('helpModal',false)">×</button>
+    </div>
+    <div class="help-body">
+      <ul>
+        <li><b>Типы слов:</b> тренируйте основы слов на <b>-nen</b>, <b>-e</b>, новые заимствования на <b>-i</b> и исконные финские слова на <b>-i</b>.</li>
+        <li><b>Задание:</b> соедините начальную форму слова и падежное окончание (например, <i>huone + ssa → huoneessa</i>).</li>
+        <li><b>Режимы:</b> <b>Тест</b> (4 варианта) и <b>Ввод</b> с клавиатуры.</li>
+      </ul>
+    </div>
+    <button type="button" class="btn-primary" style="width:100%; flex:none;" onclick="toggleModal('helpModal',false)">Понятно</button>
+  </div>
+</div>
+<script>
+const typesDB = [
+  // === ТИП -NEN (12) ===
+  { g: "nen", tag: "Тип -nen (-se-)", base: "nainen", suf: "n", form: "naisen", ru: "женщина (генетив)", fakes: ["nainen", "naise", "naista"] },
+  { g: "nen", tag: "Тип -nen (-se-)", base: "nainen", suf: "lla", form: "naisella", ru: "женщина (у женщины)", fakes: ["nainenlla", "naissalla", "naistalla"] },
+  { g: "nen", tag: "Тип -nen (-se-)", base: "nainen", suf: "ta", form: "naista", ru: "женщина (партитив)", fakes: ["nainenta", "naisea", "naisetta"] },
+  { g: "nen", tag: "Тип -nen (-se-)", base: "suomalainen", suf: "n", form: "suomalaisen", ru: "финн / финский (генетив)", fakes: ["suomalainen", "suomalaista", "suomalaisella"] },
+  { g: "nen", tag: "Тип -nen (-se-)", base: "suomalainen", suf: "ta", form: "suomalaista", ru: "финн / финского (партитив)", fakes: ["suomalainenta", "suomalaisea", "suomalaisetta"] },
+  { g: "nen", tag: "Тип -nen (-se-)", base: "venäläinen", suf: "lle", form: "venäläiselle", ru: "русский (кому?)", fakes: ["venäläinenlle", "venäläisälle", "venäläiställe"] },
+  { g: "nen", tag: "Тип -nen (-se-)", base: "ihminen", suf: "n", form: "ihmisen", ru: "человек (генетив)", fakes: ["ihminen", "ihmistä", "ihmisellä"] },
+  { g: "nen", tag: "Тип -nen (-se-)", base: "ihminen", suf: "tä", form: "ihmistä", ru: "человек (партитив)", fakes: ["ihminentä", "ihmiseä", "ihmisettä"] },
+  { g: "nen", tag: "Тип -nen (-se-)", base: "iloinen", suf: "lla", form: "iloisella", ru: "радостный (на/у)", fakes: ["iloinenlla", "iloisalla", "iloistalla"] },
+  { g: "nen", tag: "Тип -nen (-se-)", base: "valkoinen", suf: "ssa", form: "valkoisessa", ru: "белый (в белом)", fakes: ["valkoinenssa", "valkoisassa", "valkoistassa"] },
+  { g: "nen", tag: "Тип -nen (-se-)", base: "punainen", suf: "ta", form: "punaista", ru: "красный (партитив)", fakes: ["punainenta", "punaisea", "punaisetta"] },
+  { g: "nen", tag: "Тип -nen (-se-)", base: "hevonen", suf: "n", form: "hevosen", ru: "лошадь (генетив)", fakes: ["hevonen", "hevosta", "hevosella"] },
+
+  // === ТИП -E (12) ===
+  { g: "e", tag: "Тип -e (-ee-)", base: "huone", suf: "ssa", form: "huoneessa", ru: "комната (в комнате)", fakes: ["huonessa", "huonetta", "huoneella"] },
+  { g: "e", tag: "Тип -e (-ee-)", base: "huone", suf: "tta", form: "huonetta", ru: "комната (партитив)", fakes: ["huoneta", "huoneea", "huonessa"] },
+  { g: "e", tag: "Тип -e (-ee-)", base: "perhe", suf: "n", form: "perheen", ru: "семья (генетив)", fakes: ["perhen", "perhettä", "perheellä"] },
+  { g: "e", tag: "Тип -e (-ee-)", base: "perhe", suf: "ttä", form: "perhettä", ru: "семья (партитив)", fakes: ["perhetä", "perheä", "perheessä"] },
+  { g: "e", tag: "Тип -e (-ee-)", base: "osoite", suf: "ssa", form: "osoitteessa", ru: "адрес (по адресу)", fakes: ["osoitessa", "osoiteessa", "osoitetta"] },
+  { g: "e", tag: "Тип -e (-ee-)", base: "parveke", suf: "lla", form: "parvekkeella", ru: "балкон (на балконе)", fakes: ["parvekella", "parvekeella", "parveketta"] },
+  { g: "e", tag: "Тип -e (-ee-)", base: "tietokone", suf: "lla", form: "tietokoneella", ru: "компьютер (на компьютере)", fakes: ["tietokonella", "tietokonetta", "tietokoneessa"] },
+  { g: "e", tag: "Тип -e (-ee-)", base: "vaate", suf: "tta", form: "vaatetta", ru: "одежда (партитив)", fakes: ["vaateta", "vaatteea", "vaatteessa"] },
+  { g: "e", tag: "Тип -e (-ee-)", base: "kirje", suf: "n", form: "kirjeen", ru: "письмо (генетив)", fakes: ["kirjen", "kirjettä", "kirjeellä"] },
+  { g: "e", tag: "Тип -e (-ee-)", base: "terve", suf: "ttä", form: "tervettä", ru: "здоровый (партитив)", fakes: ["tervetä", "terveä", "terveessä"] },
+  { g: "e", tag: "Тип -e (-ee-)", base: "kappale", suf: "tta", form: "kappaletta", ru: "глава / штука (партитив)", fakes: ["kappaleta", "kappaleea", "kappaleessa"] },
+  { g: "e", tag: "Тип -e (-ee-)", base: "liikenne", suf: "ssä", form: "liikenteessä", ru: "движение / транспорт (в)", fakes: ["liikennessä", "liikeneessä", "liikennettä"] },
+
+  // === ТИП -I НОВЫЕ (12) ===
+  { g: "inew", tag: "Тип -i (новые)", base: "pankki", suf: "ssa", form: "pankissa", ru: "банк (в банке)", fakes: ["pankkissa", "pankessa", "pankkia"] },
+  { g: "inew", tag: "Тип -i (новые)", base: "pankki", suf: "a", form: "pankkia", ru: "банк (партитив)", fakes: ["pankia", "pankkea", "pankitta"] },
+  { g: "inew", tag: "Тип -i (новые)", base: "bussi", suf: "lla", form: "bussilla", ru: "автобус (на автобусе)", fakes: ["bussella", "bussia", "bussilta"] },
+  { g: "inew", tag: "Тип -i (новые)", base: "hotelli", suf: "ssa", form: "hotellissa", ru: "отель (в отеле)", fakes: ["hotellessa", "hotellia", "hotellilta"] },
+  { g: "inew", tag: "Тип -i (новые)", base: "kahvi", suf: "a", form: "kahvia", ru: "кофе (партитив)", fakes: ["kahvea", "kahvita", "kahvissa"] },
+  { g: "inew", tag: "Тип -i (новые)", base: "tuoli", suf: "lla", form: "tuolilla", ru: "стул (на стуле)", fakes: ["tuolella", "tuolia", "tuolissa"] },
+  { g: "inew", tag: "Тип -i (новые)", base: "lasi", suf: "ssa", form: "lasissa", ru: "стакан (в стакане)", fakes: ["lasessa", "ladessa", "lasia"] },
+  { g: "inew", tag: "Тип -i (новые)", base: "posti", suf: "sta", form: "postista", ru: "почта (с почты)", fakes: ["postesta", "postia", "postilta"] },
+  { g: "inew", tag: "Тип -i (новые)", base: "äiti", suf: "lle", form: "äidille", ru: "мама (маме)", fakes: ["äitille", "äidelle", "äitiä"] },
+  { g: "inew", tag: "Тип -i (новые)", base: "tori", suf: "lla", form: "torilla", ru: "рынок (на рынке)", fakes: ["torella", "toria", "torissa"] },
+  { g: "inew", tag: "Тип -i (новые)", base: "kaupunki", suf: "ssa", form: "kaupungissa", ru: "город (в городе)", fakes: ["kaupunkissa", "kaupungessa", "kaupunkia"] },
+  { g: "inew", tag: "Тип -i (новые)", base: "teatteri", suf: "ssa", form: "teatterissa", ru: "театр (в театре)", fakes: ["teatteressa", "teatteria", "teatterilla"] },
+
+  // === ТИП -I СТАРЫЕ (12) ===
+  { g: "iold", tag: "Тип -i (старые)", base: "ovi", suf: "n", form: "oven", ru: "дверь (генетив)", fakes: ["ovin", "ovea", "ovella"] },
+  { g: "iold", tag: "Тип -i (старые)", base: "ovi", suf: "a", form: "ovea", ru: "дверь (партитив)", fakes: ["ovia", "ovetta", "oven"] },
+  { g: "iold", tag: "Тип -i (старые)", base: "Suomi", suf: "a", form: "suomea", ru: "финский язык (партитив)", fakes: ["suomia", "suometta", "Suomessa"] },
+  { g: "iold", tag: "Тип -i (старые)", base: "nimi", suf: "n", form: "nimen", ru: "имя (генетив)", fakes: ["nimin", "nimeä", "nimellä"] },
+  { g: "iold", tag: "Тип -i (старые)", base: "pieni", suf: "ssä", form: "pienessä", ru: "маленький (в маленьком)", fakes: ["pienissä", "pientä", "pienellä"] },
+  { g: "iold", tag: "Тип -i (старые)", base: "pieni", suf: "tä", form: "pientä", ru: "маленький (партитив)", fakes: ["pieniä", "pieneä", "pienettä"] },
+  { g: "iold", tag: "Тип -i (старые)", base: "kieli", suf: "tä", form: "kieltä", ru: "язык (партитив)", fakes: ["kieliä", "kieleä", "kielettä"] },
+  { g: "iold", tag: "Тип -i (старые)", base: "uusi", suf: "ssa", form: "uudessa", ru: "новый (в новом)", fakes: ["uusissa", "uudissa", "uutta"] },
+  { g: "iold", tag: "Тип -i (старые)", base: "uusi", suf: "tta", form: "uutta", ru: "новый (партитив)", fakes: ["uusia", "uudea", "uusita"] },
+  { g: "iold", tag: "Тип -i (старые)", base: "vesi", suf: "ttä", form: "vettä", ru: "вода (партитив)", fakes: ["vesiä", "vedettä", "vedessä"] },
+  { g: "iold", tag: "Тип -i (старые)", base: "käsi", suf: "ssä", form: "kädessä", ru: "рука (в руке)", fakes: ["käsissä", "kädissä", "kättä"] },
+  { g: "iold", tag: "Тип -i (старые)", base: "vuosi", suf: "n", form: "vuoden", ru: "год (генетив)", fakes: ["vuosin", "vuodin", "vuotta"] }
+];
+const $ = id => document.getElementById(id);
+const isAndroid = /Android/i.test(navigator.userAgent);
+const STORAGE_KEY = 'sm1_sanatyypit_learned_v1', MUTE_KEY = 'sm1_global_mute_v1', THEME_KEY = 'sm1_new_theme_v1';
+let isDark = false, learnedSet = new Set(), isMuted = false;
+let selectedTopics = new Set(['nen', 'e', 'inew', 'iold']);
+let currentMode = 'quiz', roundLimit = 10;
+let pool = [], totalInRound = 0, learnedCount = 0, errorCount = 0, answered = false;
+let sessionMistakes = new Map(), isSpeaking = false;
+
+const svg = (p, c = 'icon') => '<svg class="' + c + '" viewBox="0 0 24 24">' + p + '</svg>';
+const ICONS = {
+  quiz: svg('<polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>'),
+  type: svg('<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 16h10M6 8h.01M10 8h.01M14 8h.01M18 8h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01"/>'),
+  volOn: svg('<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>'),
+  volOff: svg('<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>'),
+  speak: svg('<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/>', 'icon-md'),
+  trophy: svg('<circle cx="12" cy="8" r="6"/><path d="M8.21 13.89L7 23l5-3 5 3-1.21-9.12"/>', 'icon-lg')
+};
+
+function loadStorage() {
+  try {
+    learnedSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+    isMuted = localStorage.getItem(MUTE_KEY) === '1';
+    isDark = localStorage.getItem(THEME_KEY) !== 'light';
+  } catch (e) {}
+}
+function saveStorage() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([...learnedSet]));
+    localStorage.setItem(MUTE_KEY, isMuted ? '1' : '0');
+    localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+  } catch (e) {}
+}
+function applyTheme() {
+  document.documentElement.classList.toggle('light', !isDark);
+  document.body.classList.toggle('light', !isDark);
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.setAttribute('content', isDark ? '#111317' : '#EFEFEF');
+  const label = isDark ? 'Светлая тема' : 'Тёмная тема';
+  if ($("themeBtn")) $("themeBtn").textContent = label;
+  if ($("themeBtnLand")) $("themeBtnLand").textContent = label;
+}
+function toggleTheme() { isDark = !isDark; saveStorage(); applyTheme(); }
+function toggleModal(id, show) { $(id).classList.toggle('open', show); }
+function getTaskKey(item) { return item.g + '_' + item.base + '_' + item.suf; }
+
+function clearProgress() {
+  if (!confirm('Сбросить прогресс для выбранных типов слов?')) return;
+  typesDB.filter(x => selectedTopics.has(x.g)).forEach(x => learnedSet.delete(getTaskKey(x)));
+  saveStorage();
+  resetSession();
+}
+function toggleTopic(g, el) {
+  if (selectedTopics.has(g)) {
+    if (selectedTopics.size > 1) { selectedTopics.delete(g); el.classList.remove('active'); }
+  } else {
+    selectedTopics.add(g); el.classList.add('active');
+  }
+  resetSession();
+}
+function selectAllTopic(all) {
+  const chips = document.querySelectorAll('#topicBar .chip');
+  if (all) {
+    selectedTopics = new Set(['nen', 'e', 'inew', 'iold']);
+    chips.forEach(c => c.classList.add('active'));
+  } else {
+    selectedTopics = new Set(['nen']);
+    chips.forEach((c, i) => c.classList.toggle('active', i === 0));
+  }
+  resetSession();
+}
+function toggleMute() { isMuted = !isMuted; saveStorage(); updateMuteBtn(); }
+function updateMuteBtn() {
+  const b = $("muteBtn");
+  b.innerHTML = (isMuted ? ICONS.volOff : ICONS.volOn) + ' Звук';
+  b.classList.toggle('muted', isMuted);
+}
+function renderModesBar() {
+  $("modesBar").innerHTML =
+    '<button class="mode-btn active" id="btnQuiz" onclick="setMode(\'quiz\')">' + ICONS.quiz + ' Тест</button>' +
+    '<button class="mode-btn" id="btnTyping" onclick="setMode(\'typing\')">' + ICONS.type + ' Ввод</button>';
+}
+function setMode(m) {
+  currentMode = m;
+  $("btnQuiz").classList.toggle('active', m === 'quiz');
+  $("btnTyping").classList.toggle('active', m === 'typing');
+  resetSession();
+}
+function toggleRoundSize() {
+  roundLimit = roundLimit === 10 ? 20 : roundLimit === 20 ? 0 : 10;
+  $("sizeBtn").textContent = roundLimit ? roundLimit + ' слов' : 'Все слова';
+  resetSession();
+}
+
+let audioCtx = null;
+document.addEventListener('touchstart', () => {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const buf = audioCtx.createBuffer(1, 1, 22050);
+    const src = audioCtx.createBufferSource();
+    src.buffer = buf;
+    src.connect(audioCtx.destination);
+    src.start(0);
+  } catch (e) {}
+}, { once: true });
+
+function playTone(ok) {
+  if (isMuted) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    if (ok) {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.setValueAtTime(659.25, now + 0.11);
+      gain.gain.setValueAtTime(0.75, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.32);
+      osc.start(now);
+      osc.stop(now + 0.32);
+    } else {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.linearRampToValueAtTime(165, now + 0.26);
+      gain.gain.setValueAtTime(0.65, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+      osc.start(now);
+      osc.stop(now + 0.3);
+    }
+  } catch (e) {}
+}
+
+function speak(text, manual = false, onDone = null) {
+  const finish = () => { if (onDone) { const cb = onDone; onDone = null; cb(); } };
+  if (!isAndroid || (isMuted && !manual) || isSpeaking) { finish(); return; }
+  const btn = $("speakBtn");
+  const reset = () => { isSpeaking = false; if (btn) { btn.disabled = false; btn.innerHTML = ICONS.speak; } finish(); };
+  isSpeaking = true;
+  if (btn) btn.disabled = true;
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    const voices = window.speechSynthesis.getVoices();
+    const fi = voices.find(v => v.lang.toLowerCase().startsWith('fi'));
+    if (fi) { u.voice = fi; u.lang = fi.lang; } else { u.lang = 'fi-FI'; }
+    u.rate = 0.9;
+    u.onend = reset; u.onerror = reset;
+    window.speechSynthesis.speak(u);
+  } else { reset(); }
+  setTimeout(() => { if (isSpeaking) reset(); }, 3500);
+}
+function getQuizOptions(item) {
+  const fakes = item.fakes.filter(f => f.toLowerCase() !== item.form.toLowerCase()).slice(0, 3);
+  return [item.form, ...fakes].sort(() => Math.random() - 0.5);
+}
+
+function resetSession(onlyM = false, all = false) {
+  if (onlyM && sessionMistakes.size > 0) {
+    pool = [...sessionMistakes.values()].sort(() => Math.random() - 0.5);
+  } else {
+    const inT = typesDB.filter(x => selectedTopics.has(x.g));
+    const un = all ? inT : inT.filter(x => !learnedSet.has(getTaskKey(x)));
+    const sh = un.sort(() => Math.random() - 0.5);
+    pool = roundLimit ? sh.slice(0, roundLimit) : sh;
+  }
+  totalInRound = pool.length;
+  learnedCount = 0;
+  errorCount = 0;
+  sessionMistakes.clear();
+  answered = false;
+  renderCard();
+}
+
+function renderCard() {
+  const inT = typesDB.filter(x => selectedTopics.has(x.g));
+  const done = inT.filter(x => learnedSet.has(getTaskKey(x))).length;
+  $("globalStatText").innerHTML = 'Освоено: <b>' + done + '</b> из <b>' + inT.length + '</b>';
+  $("progressText").textContent = pool.length ? 'Осталось: ' + pool.length : 'Готово!';
+  $("errorsText").textContent = '';
+  $("learnedText").innerHTML = 'Ответы: <span style="color:var(--success-text)">' + learnedCount + '</span> / <span style="color:var(--error-text)">' + errorCount + '</span>';
+  const area = $("gameArea");
+
+  if (!pool.length) {
+    if (totalInRound === 0) {
+      area.innerHTML =
+        '<div class="word-box"><div style="color:var(--success-text)">' + ICONS.trophy + '</div>' +
+        '<div class="word-main" style="color:var(--success-text)">Всё пройдено!</div></div>' +
+        '<div class="buttons">' +
+        '<button class="btn-secondary" onclick="resetSession(false,true)">Повторить вразброс</button>' +
+        '<button class="btn-wrong" onclick="clearProgress()">Сбросить прогресс</button></div>';
+      return;
+    }
+    const mArr = [...sessionMistakes.values()];
+    const mHTML = mArr.length
+      ? '<div class="mistakes-list"><div style="font-weight:700;margin-bottom:4px;">Ошибки (' + mArr.length + '):</div>' +
+        mArr.map(m => '<div><b>' + m.base + ' + ' + m.suf + ' → ' + m.form + '</b> (' + m.ru + ')</div>').join('') + '</div>'
+      : '';
+    area.innerHTML =
+      '<div class="word-box"><div style="color:var(--success-text)">' + ICONS.trophy + '</div>' +
+      '<div class="word-main" style="color:var(--success-text)">Hyvää työtä!</div>' +
+      '<div style="font-size:13px;color:var(--text-muted);margin-top:6px;">Раунд завершён!' + mHTML + '</div></div>' +
+      '<div class="buttons">' +
+      (mArr.length ? '<button class="btn-wrong" onclick="resetSession(true)">Повторить ошибки</button>' : '') +
+      '<button class="btn-primary" onclick="resetSession(false)">Следующий раунд →</button></div>';
+    return;
+  }
+
+  const item = pool.at(0);
+  const speakBtn = isAndroid
+    ? '<button type="button" class="btn-speak" id="speakBtn" onclick="speak(\'' + item.form.replace(/'/g, "\\'") + '\',true)" title="Произнести">' + ICONS.speak + '</button>'
+    : '';
+  const umlauts = currentMode === 'typing'
+    ? '<div class="umlauts"><button type="button" class="umlaut-btn" onclick="addChar(\'ä\')">ä</button><button type="button" class="umlaut-btn" onclick="addChar(\'ö\')">ö</button></div>'
+    : '';
+  const hdr = '<div class="header-row"><span class="tag">' + item.tag + '</span>' + umlauts + speakBtn + '</div>';
+  const promptHTML = item.base + ' <span style="color:var(--word-accent)">+ -' + item.suf + '</span>';
+
+  if (currentMode === 'quiz') {
+    const opts = getQuizOptions(item);
+    area.innerHTML = hdr +
+      '<div class="word-box"><div class="word-main">' + promptHTML + '</div><div class="word-sub">' + item.ru + '</div></div>' +
+      '<div class="options-grid">' +
+      opts.map(o => '<button class="opt-btn" onclick="checkQuiz(this,\'' + o.replace(/'/g, "\\'") + '\')">' + o + '</button>').join('') +
+      '</div><div id="typeFeedback"></div><div class="buttons" id="typeBtns" style="display:none;"></div>';
+  } else {
+    area.innerHTML = hdr +
+      '<div class="word-box"><div class="word-main">' + promptHTML + '</div><div class="word-sub">' + item.ru + '</div></div>' +
+      '<input type="search" id="typeInput" class="answer-input" placeholder="Введите слово с окончанием..." readonly ' +
+      'autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" ' +
+      'onfocus="this.removeAttribute(\'readonly\');clearHint()" oninput="clearHint()" ' +
+      'onkeydown="if(event.key===\'Enter\')(answered?nextItem(false):checkTyping())">' +
+      '<div id="typeFeedback"></div><div class="buttons" id="typeBtns">' +
+      '<button class="btn-secondary" onclick="showHint()">Подсказка</button>' +
+      '<button class="btn-primary" onclick="checkTyping()">Проверить</button></div>';
+  }
+}
+
+function clearHint() {
+  const fb = $("typeFeedback");
+  if (fb && !fb.querySelector('.wrong')) fb.innerHTML = '';
+}
+function addChar(c) {
+  const i = $("typeInput");
+  if (i && !i.disabled) { i.value += c; i.focus(); }
+}
+function showHint() {
+  const ans = pool.at(0).form;
+  const masked = ans.length <= 2 ? ans : [ans.at(0), ...Array(ans.length - 2).fill('_'), ans.at(-1)].join(' ');
+  $("typeFeedback").innerHTML = '<div class="feedback-box correct" style="letter-spacing:1px;"><b>' + masked + '</b></div>';
+}
+
+function checkQuiz(btn, chosen) {
+  if (answered) return;
+  answered = true;
+  document.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
+  const item = pool.at(0);
+  const ok = chosen.toLowerCase() === item.form.toLowerCase();
+  const btns = $("typeBtns");
+  const okCircle = '<svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="var(--success-text)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg>';
+  const badCircle = '<svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="var(--error-text)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>';
+  const html = item.base + ' + -' + item.suf + ' → <b>' + item.form + '</b><span class="fb-trans">' + item.ru + '</span>';
+
+  if (ok) {
+    btn.classList.add('correct');
+    btn.insertAdjacentHTML('beforeend', okCircle);
+    $("typeFeedback").innerHTML = '<div class="feedback-box correct">' + html + '</div>';
+  } else {
+    btn.classList.add('wrong');
+    btn.insertAdjacentHTML('beforeend', badCircle);
+    document.querySelectorAll('.opt-btn').forEach(b => {
+      if (b.textContent.toLowerCase() === item.form.toLowerCase()) {
+        b.classList.add('correct');
+        b.insertAdjacentHTML('beforeend', okCircle);
+      }
+    });
+    $("typeFeedback").innerHTML = '<div class="feedback-box wrong">' + html + '</div>';
+  }
+
+  const showNext = () => {
+    btns.innerHTML = '<button class="btn-success" onclick="nextItem(' + ok + ')">Дальше</button>';
+    btns.style.display = 'flex';
+  };
+  playTone(ok);
+  setTimeout(() => speak(item.form, false, showNext), isAndroid && !isMuted ? 450 : 0);
+}
+
+function checkTyping() {
+  if (answered) return;
+  const inp = $("typeInput"), raw = inp.value.trim();
+  if (!raw) { inp.focus(); return; }
+  inp.blur();
+  answered = true;
+  inp.disabled = true;
+  const item = pool.at(0);
+  const ok = raw.toLowerCase() === item.form.toLowerCase();
+  const html = item.base + ' + -' + item.suf + ' → <b>' + item.form + '</b><span class="fb-trans">' + item.ru + '</span>';
+
+  $("typeFeedback").innerHTML = '<div class="feedback-box ' + (ok ? 'correct' : 'wrong') + '">' + html + '</div>';
+  $("typeBtns").innerHTML = '';
+
+  const showNext = () => {
+    $("typeBtns").innerHTML = '<button class="' + (ok ? 'btn-success' : 'btn-primary') + '" onclick="nextItem(' + ok + ')">Дальше</button>';
+  };
+  playTone(ok);
+  setTimeout(() => speak(item.form, false, showNext), isAndroid && !isMuted ? 450 : 0);
+}
+
+function nextItem(ok) {
+  const c = pool.shift();
+  if (ok) { learnedCount++; learnedSet.add(getTaskKey(c)); saveStorage(); }
+  else { errorCount++; sessionMistakes.set(getTaskKey(c), c); }
+  answered = false;
+  renderCard();
+}
+
+window.addEventListener('pageshow', () => { loadStorage(); applyTheme(); updateMuteBtn(); });
+renderModesBar();
+loadStorage();
+applyTheme();
+updateMuteBtn();
+resetSession();
+</script>
+</body>
+</html>
