@@ -986,6 +986,7 @@ function checkTyping() {
   const html = `${hl(t.fullSentence, t.form)}<span class="fb-trans">${getFullTranslation(t)}</span>`;
 
   $("typeFeedback").innerHTML = `<div class="feedback-box ${ok ? 'correct' : 'wrong'}">${html}</div>`;
+  inp.classList.add(ok ? 'correct' : 'wrong');
   $("typeBtns").innerHTML = '';
 
   const showNext = () => {

@@ -1650,6 +1650,7 @@ function checkTyping() {
   }
 
   $("typeFeedback").innerHTML = '<div class="feedback-box ' + (ok ? 'correct' : 'wrong') + '">' + rightText + '</div>';
+  inp.classList.add(ok ? 'correct' : 'wrong');
   $("typeBtns").innerHTML = '';
 
   const showNext = () => {

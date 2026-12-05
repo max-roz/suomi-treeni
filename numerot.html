@@ -642,6 +642,7 @@ function checkTyping() {
   const html = item.fi + '<span class="fb-trans">' + item.prompt + ' · ' + item.sub + '</span>';
 
   $("typeFeedback").innerHTML = '<div class="feedback-box ' + (ok ? 'correct' : 'wrong') + '">' + html + '</div>';
+  inp.classList.add(ok ? 'correct' : 'wrong');
   $("typeBtns").innerHTML = '';
 
   const showNext = () => {

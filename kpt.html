@@ -645,6 +645,7 @@ function showHint() {
   $("typeFeedback").innerHTML = '<div class="feedback-box correct" style="letter-spacing:1px;">' + masked + ' (' + item.rule + ')</div>';
 }
 const hl = (full, ans) => full.replace(new RegExp(`(^|[^A-Za-zÄÖÅäöå-])(${ans.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})(?=$|[^A-Za-zÄÖÅäöå-])`, 'i'), '$1<span style="color:var(--word-accent);font-weight:700">$2</span>');
+const formatRu = (s) => s.replace(/\s*\(([^)]+)\)/, ' → $1');
 
 function checkTyping() {
   if (answered) return;
@@ -657,9 +658,10 @@ function checkTyping() {
   const expected = direction === 'strong-to-weak' ? item.form : item.base;
   const ok = raw.toLowerCase() === expected.toLowerCase();
  const pairText = item.base + ' + ' + item.suf + ' → <span style="color:var(--word-accent);font-weight:700">' + item.form + '</span>';
- const html = pairText + '<span class="fb-trans">' + item.ru + '</span>';
+const html = pairText + '<span class="fb-trans">' + formatRu(item.ru) + '</span>';
 
   $("typeFeedback").innerHTML = '<div class="feedback-box ' + (ok ? 'correct' : 'wrong') + '">' + html + '</div>';
+  inp.classList.add(ok ? 'correct' : 'wrong');
   $("typeBtns").innerHTML = '';
 
   const showNext = () => {
@@ -682,7 +684,7 @@ function checkQuiz(btn, chosen) {
   const okCircle = '<svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="var(--success-text)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg>';
   const badCircle = '<svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="var(--error-text)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>';
   const pairText = item.base + ' + ' + item.suf + ' → <span style="color:var(--word-accent);font-weight:700">' + item.form + '</span>';
-  const html = pairText + '<span class="fb-trans">' + item.ru + '</span>';
+  const html = pairText + '<span class="fb-trans">' + formatRu(item.ru) + '</span>';
 
   if (ok) {
     btn.classList.add('correct');
