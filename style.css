@@ -229,6 +229,25 @@ button { font-family: inherit; border: none; cursor: pointer; background: none; 
   .stats, .footer-bar { display: none; }
 }
 
+.home-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
+  background-color: #111317;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  z-index: 10;
+}
+
+body.light .home-footer {
+  background-color: #EFEFEF;
+  border-top-color: rgba(0, 0, 0, 0.06);
+}
+
+.wrap {
+  padding-bottom: 16px;
+}
 
 
 
