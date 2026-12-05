@@ -753,6 +753,9 @@ function showHint() {
   const q = pool.at(0);
   $("typeFeedback").innerHTML = '<div class="feedback-box correct">💡 ' + q.hint + '</div>';
 }
+
+const hl = (full, ans) => full.replace(new RegExp(`(^|[^A-Za-zÄÖÅäöå-])(${ans.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})(?=$|[^A-Za-zÄÖÅäöå-])`, 'i'), '$1<span style="color:var(--word-accent);font-weight:700">$2</span>');
+
 function checkTyping() {
   if (answered) return;
   const inp = $("typeInput"), raw = inp.value.trim();
@@ -762,7 +765,7 @@ function checkTyping() {
   inp.disabled = true;
   const q = pool.at(0);
   const ok = raw.toLowerCase() === q.answer.toLowerCase();
-  const html = q.fullSentence + '<span class="fb-trans">' + q.translation + '</span>';
+  const html = hl(q.fullSentence, q.answer) + '<span class="fb-trans">' + q.translation + '</span>';
 
   $("typeFeedback").innerHTML = '<div class="feedback-box ' + (ok ? 'correct' : 'wrong') + '">' + html + '</div>';
   $("typeBtns").innerHTML = '';
@@ -774,6 +777,7 @@ function checkTyping() {
   setTimeout(() => speak(q.fullSentence, false, showNext), isAndroid && !isMuted ? 450 : 0);
 }
 
+
 function checkQuiz(btn, chosen) {
   if (answered) return;
   answered = true;
@@ -783,7 +787,7 @@ function checkQuiz(btn, chosen) {
 
   const okCircle = '<svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="var(--success-text)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg>';
   const badCircle = '<svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="var(--error-text)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>';
-  const html = q.fullSentence + '<span class="fb-trans">' + q.translation + '</span>';
+  const html = hl(q.fullSentence, q.answer) + '<span class="fb-trans">' + q.translation + '</span>';
 
   if (ok) {
     btn.classList.add('correct');

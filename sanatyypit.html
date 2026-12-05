@@ -462,6 +462,8 @@ function showHint() {
   const masked = ans.length <= 2 ? ans : [ans.at(0), ...Array(ans.length - 2).fill('_'), ans.at(-1)].join(' ');
   $("typeFeedback").innerHTML = '<div class="feedback-box correct" style="letter-spacing:1px;"><b>' + masked + '</b></div>';
 }
+const hl = (full, ans) => full.replace(new RegExp(`(^|[^A-Za-zÄÖÅäöå-])(${ans.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})(?=$|[^A-Za-zÄÖÅäöå-])`, 'i'), '$1<span style="color:var(--word-accent);font-weight:700">$2</span>');
+
 
 function checkQuiz(btn, chosen) {
   if (answered) return;

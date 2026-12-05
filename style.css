@@ -146,18 +146,20 @@ button { font-family: inherit; border: none; cursor: pointer; background: none; 
   position: relative;
   width: 100%;
   min-height: 46px;
-  padding: 8px 34px;
+  padding: 8px 10px;
   border-radius: 12px;
   background: var(--surface);
   border: 1.5px solid var(--border);
   color: var(--text-main);
-  font-size: 14.5px;
+  font-size: 13.5px;
   font-weight: 500;
   text-align: center;
   display: flex;
   align-items: center;
   justify-content: center;
-  word-break: break-word;
+  word-break: normal;
+  overflow-wrap: break-word;
+  hyphens: none;
   line-height: 1.25;
 }
 .opt-btn.correct { background: var(--success-bg); border-color: var(--success-border); color: var(--text-main); }
@@ -176,8 +178,15 @@ button { font-family: inherit; border: none; cursor: pointer; background: none; 
 .answer-input { width: 100%; height: 46px; border-radius: 12px; background: var(--surface); border: 1.5px solid var(--border); color: var(--text-main); font-size: 17px; font-weight: 500; text-align: center; padding: 0 12px; outline: none; }
 .answer-input:focus { border-color: var(--border-active); }
 .feedback-box { margin-top: 8px; padding: 10px 12px; border-radius: 12px; font-size: 16.5px; font-weight: 500; text-align: center; }
-.feedback-box.correct { background: var(--success-bg); border: 1px solid var(--success-border); color: var(--success-text); }
-.feedback-box.wrong { background: var(--error-bg); border: 1px solid var(--error-border); color: var(--error-text); }
+.feedback-box.correct,
+.feedback-box.wrong {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+}
+
+
+
 .fb-trans { font-style: italic; color: var(--text-muted); font-size: 14.5px; margin-top: 4px; display: block; }
 
 /* Кнопки действий */
