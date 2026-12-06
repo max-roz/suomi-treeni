@@ -122,40 +122,40 @@
       <div class="rules-title">1. Внутренние и внешние падежи</div>
       <table class="rules-table">
         <tr><th>Вопрос</th><th>Внутри (-s-)</th><th>На поверхности (-l-)</th></tr>
-        <tr><td><b>Missä?</b> (Где?)</td><td><b>-ssa / -ssä</b><br><i>talossa</i></td><td><b>-lla / -llä</b><br><i>asemalla</i></td></tr>
-        <tr><td><b>Mistä?</b> (Откуда?)</td><td><b>-sta / -stä</b><br><i>talosta</i></td><td><b>-lta / -ltä</b><br><i>asemalta</i></td></tr>
-        <tr><td><b>Mihin?</b> (Куда?)</td><td><b>-Vn / -hVn / -seen</b><br><i>taloon, maahan</i></td><td><b>-lle</b><br><i>asemalle</i></td></tr>
+        <tr><td><b>Missä?</b><br>(Где?)</td><td><b>-ssa / -ssä</b><br><i>talossa</i></td><td><b>-lla / -llä</b><br><i>asemalla</i></td></tr>
+        <tr><td><b>Mistä?</b><br>(Откуда?)</td><td><b>-sta / -stä</b><br><i>talosta</i></td><td><b>-lta / -ltä</b><br><i>asemalta</i></td></tr>
+        <tr><td><b>Mihin?</b><br>(Куда?)</td><td><b>-Vn / -hVn / -seen</b><br><i>taloon</i><br><i>maahan</i></td><td><b>-lle</b><br><i>asemalle</i></td></tr>
       </table>
 
       <div class="rules-title">2. Особые случаи и ступени чередования</div>
       <div class="rules-note">
-        • <b>Слабая ступень:</b> в <i>Missä?</i>, <i>Mistä?</i> и <i>-lle</i> (<i>kauppa → kaupassa, kaupasta; pöytä → pöydällä</i>).<br>
-        • <b>Сильная ступень:</b> во внутреннем <i>Mihin?</i> (<i>kauppa → kauppaan, pankki → pankkiin</i>).<br>
-        • <b>Внешние падежи (-lla/-lta/-lle)</b> берут остановки, вокзалы, открытые места и некоторые города: <i>asemalla, torilla, kurssilla, lomalla, Tampereella, Vantaalla</i>.<br>
-        • <b>Исключение koti:</b> <i>kotona</i> (дома), <i>kotoa</i> (из дома), <i>kotiin</i> (домой).
+        • <b>Слабая ступень:</b> в <i>Missä?</i>, <i>Mistä?</i> и <i>-lle</i>:
+        <table style="border-collapse:collapse; margin:2px 0 6px 12px; font-size:inherit; color:inherit;">
+          <tr><td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>kauppa</i></td><td style="padding:1px 0;">→&nbsp;&nbsp;<i>kaupassa, kaupasta</i></td></tr>
+          <tr><td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>pöytä</i></td><td style="padding:1px 0;">→&nbsp;&nbsp;<i>pöydällä</i></td></tr>
+        </table>
+        • <b>Сильная ступень:</b> во внутреннем <i>Mihin?</i>:
+        <table style="border-collapse:collapse; margin:2px 0 6px 12px; font-size:inherit; color:inherit;">
+          <tr><td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>kauppa</i></td><td style="padding:1px 0;">→&nbsp;&nbsp;<i>kauppaan</i></td></tr>
+          <tr><td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>pankki</i></td><td style="padding:1px 0;">→&nbsp;&nbsp;<i>pankkiin</i></td></tr>
+        </table>
+        • <b>Внешние падежи (-lla/-lta/-lle)</b> берут остановки, вокзалы, открытые места и некоторые города:
+        <div style="padding-left:12px; margin:2px 0 6px 0;">
+          <i>asemalla, torilla, kurssilla, lomalla, Tampereella, Vantaalla</i>
+        </div>
+        • <b>Исключение <i>koti</i>:</b>
+        <table style="border-collapse:collapse; margin:2px 0 0 12px; font-size:inherit; color:inherit;">
+          <tr><td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>kotona</i></td><td style="padding:1px 0;">-&nbsp;&nbsp;дома</td></tr>
+          <tr><td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>kotoa</i></td><td style="padding:1px 0;">-&nbsp;&nbsp;из дома</td></tr>
+          <tr><td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>kotiin</i></td><td style="padding:1px 0;">-&nbsp;&nbsp;домой</td></tr>
+        </table>
       </div>
     </div>
     <button type="button" class="btn-primary" style="width:100%; flex:none;" onclick="toggleModal('rulesModal',false)">Закрыть</button>
   </div>
 </div>
 
-<div class="help-modal" id="helpModal" onclick="if(event.target===this)toggleModal('helpModal',false)">
-  <div class="help-box">
-    <div class="help-head">
-      <h2>Как работать с тренажером</h2>
-      <button type="button" class="help-close" onclick="toggleModal('helpModal',false)">×</button>
-    </div>
-    <div class="help-body">
-      <ul>
-        <li><b>Разделы:</b> выберите один или несколько вопросов — <b>Missä?</b> (где), <b>Mistä?</b> (откуда), <b>Mihin?</b> (куда).</li>
-        <li><b>Задание:</b> поставьте слово в нужный местный падеж с учётом внутреннего/внешнего значения и чередования.</li>
-        <li><b>Режимы:</b> <b>Тест</b> (4 варианта) и <b>Ввод</b> с клавиатуры.</li>
-        <li><b>Звук и прогресс:</b> озвучка предложений доступна на Android; таблица окончаний открывается в разделе <b>«Грамматика»</b>.</li>
-      </ul>
-    </div>
-    <button type="button" class="btn-primary" style="width:100%; flex:none;" onclick="toggleModal('helpModal',false)">Понятно</button>
-  </div>
-</div>
+
 
 <script src="core.js"></script>
 <script>

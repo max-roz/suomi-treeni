@@ -1,1026 +1,1281 @@
 <!DOCTYPE html>
 <html lang="ru" style="background-color: #111317;">
+
 <head>
-<meta charset="UTF-8">
-<meta name="referrer" content="no-referrer">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#111317">
+  <meta charset="UTF-8">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#111317">
 
 
 
 
 
-<style>
-  html, body { background-color: #111317 !important; }
-  html.light, html.light body { background-color: #EFEFEF !important; }
-</style>
+  <style>
+    html,
+    body {
+      background-color: #111317 !important;
+    }
 
-<script>
-(function() {
-  var isLight = localStorage.getItem('sm1_new_theme_v1') === 'light';
-  if (isLight) document.documentElement.classList.add('light');
-  var m = document.querySelector('meta[name="theme-color"]');
-  if (m) m.setAttribute('content', isLight ? '#EFEFEF' : '#111317');
-})();
-</script>
+    html.light,
+    html.light body {
+      background-color: #EFEFEF !important;
+    }
+  </style>
+
+  <script>
+    (function () {
+      var isLight = localStorage.getItem('sm1_new_theme_v1') === 'light';
+      if (isLight) document.documentElement.classList.add('light');
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', isLight ? '#EFEFEF' : '#111317');
+    })();
+  </script>
 
 
-<title>Suomen verbit — Спряжение глаголов</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap
+  <title>Suomen verbit — Спряжение глаголов</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap
 ">
 
-<link rel="stylesheet" href="style.css">
-<!-- Yandex.Metrika counter -->
-<script type="text/javascript">
-    (function(m,e,t,r,i,k,a){
-        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-        m[i].l=1*new Date();
-        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114902831', 'ym');
+  <link rel="stylesheet" href="style.css">
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+    (function (m, e, t, r, i, k, a) {
+      m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments) };
+      m[i].l = 1 * new Date();
+      for (var j = 0; j < document.scripts.length; j++) { if (document.scripts[j].src === r) { return; } }
+      k = e.createElement(t), a = e.getElementsByTagName(t)[0], k.async = 1, k.src = r, a.parentNode.insertBefore(k, a)
+    })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js?id=114902831', 'ym');
 
-    ym(114902831, 'init', {ssr:true, webvisor:true, clickmap:true, referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-</script>
-<noscript><div><img src="https://mc.yandex.ru/watch/114902831" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-<!-- /Yandex.Metrika counter -->
+    ym(114902831, 'init', { ssr: true, webvisor: true, clickmap: true, referrer: document.referrer, url: location.href, accurateTrackBounce: true, trackLinks: true });
+  </script>
+  <noscript>
+    <div><img src="https://mc.yandex.ru/watch/114902831" style="position:absolute; left:-9999px;" alt="" /></div>
+  </noscript>
+  <!-- /Yandex.Metrika counter -->
 
 </head>
+
 <body>
-<div class="wrap">
-  <div class="panel-top">
-    <div class="top-bar">
-      <a href="index.html" class="back-btn">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-        МЕНЮ
-      </a>
-      <span>ТИПЫ ГЛАГОЛОВ:</span>
-      <div>
-  <button class="link-btn" onclick="selectAll(true)">Все</button> ·
-  <button class="link-btn" onclick="selectAll(false)">Сброс</button>
-</div>
+  <div class="wrap">
+    <div class="panel-top">
+      <div class="top-bar">
+        <a href="index.html" class="back-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12" />
+            <polyline points="12 19 5 12 12 5" />
+          </svg>
+          МЕНЮ
+        </a>
+        <span>ТИПЫ ГЛАГОЛОВ:</span>
+        <div>
+          <button class="link-btn" onclick="selectAll(true)">Все</button> ·
+          <button class="link-btn" onclick="selectAll(false)">Сброс</button>
+        </div>
 
+      </div>
+
+      <div class="types-grid" id="lessonsContainer">
+        <div class="chip active" onclick="toggleType(1, this)">Тип 1</div>
+        <div class="chip active" onclick="toggleType(2, this)">Тип 2</div>
+        <div class="chip active" onclick="toggleType(3, this)">Тип 3</div>
+        <div class="chip active" onclick="toggleType(4, this)">Тип 4</div>
+        <div class="chip active" onclick="toggleType(5, this)">Тип 5</div>
+      </div>
+
+      <div class="global-progress">
+        <span id="globalStatText">Освоено форм: <b>0</b> из <b>0</b></span>
+        <button class="reset-link" onclick="clearProgress()">
+          Сбросить прогресс
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10" />
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="modes-row" id="modesBar"></div>
+
+      <div class="settings-row-4">
+        <button class="mini-btn" id="dirBtn" onclick="toggleDirection()">Инф.<svg width="10" height="11"
+            viewBox="7 4 10 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>Форма</button>
+        <button class="mini-btn" id="polBtn" onclick="togglePolarity()"><svg width="12" height="12" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg><svg width="8" height="12" viewBox="0 0 16 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round">
+            <line x1="12" y1="5" x2="4" y2="19" />
+          </svg><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+            stroke-linecap="round">
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg></button>
+        <button class="mini-btn" id="muteBtn" onclick="toggleMute()"></button>
+        <button class="mini-btn" id="sizeBtn" onclick="toggleRoundSize()">10 слов</button>
+      </div>
     </div>
 
-    <div class="types-grid" id="lessonsContainer">
-      <div class="chip active" onclick="toggleType(1, this)">Тип 1</div>
-      <div class="chip active" onclick="toggleType(2, this)">Тип 2</div>
-      <div class="chip active" onclick="toggleType(3, this)">Тип 3</div>
-      <div class="chip active" onclick="toggleType(4, this)">Тип 4</div>
-      <div class="chip active" onclick="toggleType(5, this)">Тип 5</div>
+    <div class="panel-main">
+      <div id="gameArea"></div>
+      <div class="stats">
+        <span id="progressText"></span>
+        <span id="errorsText" style="display:none"></span>
+        <span id="learnedText"></span>
+      </div>
+      <div class="footer-bar footer-landscape">
+        <button type="button" class="link-btn footer-icon-btn" id="themeBtnLand" onclick="toggleTheme()"
+          aria-label="Сменить тему" title="Сменить тему">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" />
+            <path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+        </button>
+        <button type="button" class="link-btn footer-rules-btn" onclick="toggleModal('rulesModal', true)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+          </svg>
+          <span>Грамматика</span>
+        </button>
+        <button type="button" class="link-btn footer-icon-btn" onclick="toggleModal('helpModal', true)"
+          aria-label="Справка" title="Справка">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+        </button>
+      </div>
     </div>
 
-    <div class="global-progress">
-      <span id="globalStatText">Освоено форм: <b>0</b> из <b>0</b></span>
-      <button class="reset-link" onclick="clearProgress()">
-        Сбросить прогресс
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-      </button>
-    </div>
-
-    <div class="modes-row" id="modesBar"></div>
-
-    <div class="settings-row-4">
-      <button class="mini-btn" id="dirBtn" onclick="toggleDirection()">Инф.<svg width="10" height="11" viewBox="7 4 10 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>Форма</button>
-      <button class="mini-btn" id="polBtn" onclick="togglePolarity()"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><svg width="8" height="12" viewBox="0 0 16 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="4" y2="19"/></svg><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
-      <button class="mini-btn" id="muteBtn" onclick="toggleMute()"></button>
-      <button class="mini-btn" id="sizeBtn" onclick="toggleRoundSize()">10 слов</button>
-    </div>
-  </div>
-
-  <div class="panel-main">
-    <div id="gameArea"></div>
-    <div class="stats">
-      <span id="progressText"></span>
-      <span id="errorsText" style="display:none"></span>
-      <span id="learnedText"></span>
-    </div>
-        <div class="footer-bar footer-landscape">
-      <button type="button" class="link-btn footer-icon-btn" id="themeBtnLand" onclick="toggleTheme()" aria-label="Сменить тему" title="Сменить тему">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+    <div class="footer-bar">
+      <button type="button" class="link-btn footer-icon-btn" id="themeBtn" onclick="toggleTheme()"
+        aria-label="Сменить тему" title="Сменить тему">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2" />
+          <path d="M12 20v2" />
+          <path d="m4.93 4.93 1.41 1.41" />
+          <path d="m17.66 17.66 1.41 1.41" />
+          <path d="M2 12h2" />
+          <path d="M20 12h2" />
+          <path d="m6.34 17.66-1.41 1.41" />
+          <path d="m19.07 4.93-1.41 1.41" />
+        </svg>
       </button>
       <button type="button" class="link-btn footer-rules-btn" onclick="toggleModal('rulesModal', true)">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+        </svg>
         <span>Грамматика</span>
       </button>
-      <button type="button" class="link-btn footer-icon-btn" onclick="toggleModal('helpModal', true)" aria-label="Справка" title="Справка">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <button type="button" class="link-btn footer-icon-btn" onclick="toggleModal('helpModal', true)"
+        aria-label="Справка" title="Справка">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10" />
+          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+          <line x1="12" y1="17" x2="12.01" y2="17" />
+        </svg>
       </button>
     </div>
-  </div>
 
-  <div class="footer-bar">
-    <button type="button" class="link-btn footer-icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Сменить тему" title="Сменить тему">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-    </button>
-    <button type="button" class="link-btn footer-rules-btn" onclick="toggleModal('rulesModal', true)">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-      <span>Грамматика</span>
-    </button>
-    <button type="button" class="link-btn footer-icon-btn" onclick="toggleModal('helpModal', true)" aria-label="Справка" title="Справка">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-    </button>
-  </div>
+    <div class="modal-overlay" id="rulesModal" onclick="if(event.target===this)toggleModal('rulesModal',false)">
 
-<div class="modal-overlay" id="rulesModal" onclick="if(event.target===this)toggleModal('rulesModal',false)">
+      <div class="modal-box">
+        <div class="modal-head">
+          <h2>Спряжение глаголов (5 типов)</h2>
+          <button type="button" class="modal-close" onclick="toggleModal('rulesModal',false)">×</button>
+        </div>
+        <div class="modal-body">
+          <div class="rules-title">1. Личные окончания</div>
+          <table class="rules-table">
+            <tr>
+              <th>Лицо</th>
+              <th>Окончание</th>
+              <th>Отрицание</th>
+              <th>Пример (puhua)</th>
+            </tr>
+            <tr>
+              <td><b>minä</b></td>
+              <td><b>-n</b></td>
+              <td><b>en</b> + основа</td>
+              <td>puhu<b>n</b> / en puhu</td>
+            </tr>
+            <tr>
+              <td><b>sinä</b></td>
+              <td><b>-t</b></td>
+              <td><b>et</b> + основа</td>
+              <td>puhu<b>t</b> / et puhu</td>
+            </tr>
+            <tr>
+              <td><b>hän</b></td>
+              <td>удв. гласная</td>
+              <td><b>ei</b> + основа</td>
+              <td>puhu<b>u</b> / ei puhu</td>
+            </tr>
+            <tr>
+              <td><b>me</b></td>
+              <td><b>-mme</b></td>
+              <td><b>emme</b> + основа</td>
+              <td>puhu<b>mme</b> / emme puhu</td>
+            </tr>
+            <tr>
+              <td><b>te</b></td>
+              <td><b>-tte</b></td>
+              <td><b>ette</b> + основа</td>
+              <td>puhu<b>tte</b> / ette puhu</td>
+            </tr>
+            <tr>
+              <td><b>he</b></td>
+              <td><b>-vat / -vät</b></td>
+              <td><b>eivät</b> + основа</td>
+              <td>puhu<b>vat</b> / eivät puhu</td>
+            </tr>
+          </table>
 
-  <div class="modal-box">
-    <div class="modal-head">
-      <h2>Спряжение глаголов (5 типов)</h2>
-      <button type="button" class="modal-close" onclick="toggleModal('rulesModal',false)">×</button>
+          <div class="rules-title">2. Как найти основу глагола по типам</div>
+          <div class="rules-note">
+            • <b>Тип 1 (-a/-ä после гласной) — прямое чередование:</b>
+            <div style="padding-left:14px; margin-bottom:8px;">
+              - убираем <b>-a/-ä</b>:
+              <table style="border-collapse:collapse; margin:2px 0 4px 10px; font-size:inherit; color:inherit;">
+                <tr>
+                  <td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>puhua</i></td>
+                  <td style="padding:1px 0;">→&nbsp;&nbsp;<i>puhu-</i></td>
+                </tr>
+                <tr>
+                  <td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>ottaa</i></td>
+                  <td style="padding:1px 0;">→&nbsp;&nbsp;<i>ota-</i></td>
+                </tr>
+              </table>
+              - <strong style="color:var(--text-soft); font-weight:600;">слабая ступень</strong> в <i>minä, sinä, me,
+                te</i> и в отрицательных предложениях<br>
+              - <strong style="color:var(--text-soft); font-weight:600;">сильная ступень</strong> в <i>hän, he</i>
+            </div>
+
+            • <b>Тип 2 (-da/-dä):</b>
+            <div style="padding-left:14px; margin-bottom:8px;">
+              - убираем <b>-da/-dä</b>:
+              <table style="border-collapse:collapse; margin:2px 0 4px 10px; font-size:inherit; color:inherit;">
+                <tr>
+                  <td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>syödä</i></td>
+                  <td style="padding:1px 0;">→&nbsp;&nbsp;<i>syö-</i></td>
+                </tr>
+                <tr>
+                  <td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>juoda</i></td>
+                  <td style="padding:1px 0;">→&nbsp;&nbsp;<i>juo-</i></td>
+                </tr>
+              </table>
+              - в <i>hän</i> окончание не добавляется (<i>hän syö</i>)<br>
+              - <strong style="color:var(--text-soft); font-weight:600;">чередования согласных нет</strong>, кроме:
+              <table style="border-collapse:collapse; margin:2px 0 0 10px; font-size:inherit; color:inherit;">
+                <tr>
+                  <td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>tehdä</i></td>
+                  <td style="padding:1px 0;">→&nbsp;&nbsp;<i>teen</i></td>
+                </tr>
+                <tr>
+                  <td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>nähdä</i></td>
+                  <td style="padding:1px 0;">→&nbsp;&nbsp;<i>näen</i></td>
+                </tr>
+              </table>
+            </div>
+
+            • <b>Тип 3 (-lla/-llä, -nna/-nnä, -rra/-rrä, -sta/-stä) — обратное чередование:</b>
+            <div style="padding-left:14px; margin-bottom:8px;">
+              - убираем 2 последние буквы и добавляем <b>-e-</b>:
+              <table style="border-collapse:collapse; margin:2px 0 4px 10px; font-size:inherit; color:inherit;">
+                <tr>
+                  <td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>tulla</i></td>
+                  <td style="padding:1px 0;">→&nbsp;&nbsp;<i>tule-</i></td>
+                </tr>
+                <tr>
+                  <td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>pestä</i></td>
+                  <td style="padding:1px 0;">→&nbsp;&nbsp;<i>pese-</i></td>
+                </tr>
+                <tr>
+                  <td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>juosta</i></td>
+                  <td style="padding:1px 0;">→&nbsp;&nbsp;<i>juokse-</i> (возвращается <b>k</b>)</td>
+                </tr>
+                <tr>
+                  <td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>olla</i></td>
+                  <td style="padding:1px 0;">→&nbsp;&nbsp;<i>ole-</i> (но: <i>hän on, he ovat</i>)</td>
+                </tr>
+              </table>
+              - в инфинитиве слабая ступень, а во всех лицах и в отрицании — <strong
+                style="color:var(--text-soft); font-weight:600;">сильная ступень</strong>:
+              <table style="border-collapse:collapse; margin:2px 0 0 10px; font-size:inherit; color:inherit;">
+                <tr>
+                  <td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>ajatella</i></td>
+                  <td style="padding:1px 0;">→&nbsp;&nbsp;<i>ajattelen</i> (t → tt)</td>
+                </tr>
+                <tr>
+                  <td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>esitellä</i></td>
+                  <td style="padding:1px 0;">→&nbsp;&nbsp;<i>esittelen</i> (t → tt)</td>
+                </tr>
+                <tr>
+                  <td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>kuunnella</i></td>
+                  <td style="padding:1px 0;">→&nbsp;&nbsp;<i>kuuntelen</i> (nn → nt)</td>
+                </tr>
+                <tr>
+                  <td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>ommella</i></td>
+                  <td style="padding:1px 0;">→&nbsp;&nbsp;<i>ompelen</i> (mm → mp)</td>
+                </tr>
+              </table>
+            </div>
+
+            • <b>Тип 4 (-ata/-ätä, -ota/-ötä, -uta/-ytä) — обратное чередование:</b>
+            <div style="padding-left:14px; margin-bottom:8px;">
+              - убираем <b>-t-</b> и добавляем <b>-a/-ä</b>:
+              <table style="border-collapse:collapse; margin:2px 0 4px 10px; font-size:inherit; color:inherit;">
+                <tr>
+                  <td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>haluta</i></td>
+                  <td style="padding:1px 0;">→&nbsp;&nbsp;<i>halua-</i></td>
+                </tr>
+                <tr>
+                  <td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>avata</i></td>
+                  <td style="padding:1px 0;">→&nbsp;&nbsp;<i>avaa-</i></td>
+                </tr>
+              </table>
+              - в инфинитиве слабая ступень, а во всех лицах и в отрицании — <strong
+                style="color:var(--text-soft); font-weight:600;">сильная ступень</strong>:
+              <table style="border-collapse:collapse; margin:2px 0 0 10px; font-size:inherit; color:inherit;">
+                <tr>
+                  <td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>tavata</i></td>
+                  <td style="padding:1px 0;">→&nbsp;&nbsp;<i>tapaan</i> (v → p)</td>
+                </tr>
+                <tr>
+                  <td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>luvata</i></td>
+                  <td style="padding:1px 0;">→&nbsp;&nbsp;<i>lupaan</i> (v → p)</td>
+                </tr>
+                <tr>
+                  <td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>pakata</i></td>
+                  <td style="padding:1px 0;">→&nbsp;&nbsp;<i>pakkaan</i> (k → kk)</td>
+                </tr>
+                <tr>
+                  <td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>tykätä</i></td>
+                  <td style="padding:1px 0;">→&nbsp;&nbsp;<i>tykkään</i> (k → kk)</td>
+                </tr>
+                <tr>
+                  <td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>hypätä</i></td>
+                  <td style="padding:1px 0;">→&nbsp;&nbsp;<i>hyppään</i> (p → pp)</td>
+                </tr>
+                <tr>
+                  <td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>pudota</i></td>
+                  <td style="padding:1px 0;">→&nbsp;&nbsp;<i>putoan</i> (d → t)</td>
+                </tr>
+                <tr>
+                  <td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>kadota</i></td>
+                  <td style="padding:1px 0;">→&nbsp;&nbsp;<i>katoan</i> (d → t)</td>
+                </tr>
+              </table>
+            </div>
+
+            • <b>Тип 5 (-ita/-itä):</b>
+            <div style="padding-left:14px;">
+              - убираем <b>-ta/-tä</b> и добавляем <b>-tse-</b>:
+              <table style="border-collapse:collapse; margin:2px 0 4px 10px; font-size:inherit; color:inherit;">
+                <tr>
+                  <td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>tarvita</i></td>
+                  <td style="padding:1px 0;">→&nbsp;&nbsp;<i>tarvitse-</i></td>
+                </tr>
+                <tr>
+                  <td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>valita</i></td>
+                  <td style="padding:1px 0;">→&nbsp;&nbsp;<i>valitse-</i></td>
+                </tr>
+              </table>
+              - <strong style="color:var(--text-soft); font-weight:600;">чередования согласных нет</strong>:
+              <table style="border-collapse:collapse; margin:2px 0 0 10px; font-size:inherit; color:inherit;">
+                <tr>
+                  <td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>tarvita</i></td>
+                  <td style="padding:1px 0;">→&nbsp;&nbsp;<i>tarvitsen, en tarvitse</i></td>
+                </tr>
+              </table>
+            </div>
+          </div>
+
+
+
+
+          <div class="rules-title">3. Основные чередования согласных</div>
+          <table class="rules-table">
+            <colgroup>
+              <col style="width: 28%;">
+              <col style="width: 22%;">
+              <col style="width: 50%;">
+            </colgroup>
+            <tr>
+              <th>Сильная</th>
+              <th>Слабая</th>
+              <th>Пример</th>
+            </tr>
+            <tr>
+              <td><b>kk / pp / tt</b></td>
+              <td><b>k / p / t</b></td>
+              <td>
+                <span style="white-space:nowrap">nu<b>kk</b>ua → nu<b>k</b>un</span><br>
+                <span style="white-space:nowrap">o<b>tt</b>aa → o<b>t</b>an</span>
+              </td>
+            </tr>
+            <tr>
+              <td><b>k</b></td>
+              <td><b>—</b></td>
+              <td>
+                <span style="white-space:nowrap">lu<b>k</b>ea → luen</span><br>
+                <span style="white-space:nowrap">te<b>h</b>dä → teen</span>
+              </td>
+            </tr>
+            <tr>
+              <td><b>p</b></td>
+              <td><b>v</b></td>
+              <td>
+                <span style="white-space:nowrap">ta<b>p</b>aan → ta<b>v</b>ata</span>
+              </td>
+            </tr>
+            <tr>
+              <td><b>t</b></td>
+              <td><b>d</b></td>
+              <td>
+                <span style="white-space:nowrap">tie<b>t</b>ää → tie<b>d</b>än</span>
+              </td>
+            </tr>
+            <tr>
+              <td><b>nt</b></td>
+              <td><b>nn</b></td>
+              <td>
+                <span style="white-space:nowrap">a<b>nt</b>aa → a<b>nn</b>an</span><br>
+                <span style="white-space:nowrap">kuu<b>nt</b>elen → kuu<b>nn</b>ella</span>
+              </td>
+            </tr>
+            <tr>
+              <td><b>lt</b></td>
+              <td><b>ll</b></td>
+              <td>
+                <span style="white-space:nowrap">kieltää → kiellän</span>
+              </td>
+            </tr>
+            <tr>
+              <td><b>rt</b></td>
+              <td><b>rr</b></td>
+              <td>
+                <span style="white-space:nowrap">ymmä<b>rt</b>ää → ymmä<b>rr</b>än</span>
+              </td>
+            </tr>
+            <tr>
+              <td><b>mp</b></td>
+              <td><b>mm</b></td>
+              <td>
+                <span style="white-space:nowrap">o<b>mp</b>elen → o<b>mm</b>ella</span>
+              </td>
+            </tr>
+          </table>
+
+
+
+        </div>
+        <button type="button" class="btn-primary" style="width:100%; flex:none;"
+          onclick="toggleModal('rulesModal',false)">Закрыть</button>
+      </div>
     </div>
-    <div class="modal-body">
-      <div class="rules-title">1. Личные окончания</div>
-      <table class="rules-table">
-        <tr><th>Лицо</th><th>Окончание</th><th>Отрицание</th><th>Пример (puhua)</th></tr>
-        <tr><td><b>minä</b></td><td><b>-n</b></td><td><b>en</b> + основа</td><td>puhu<b>n</b> / en puhu</td></tr>
-        <tr><td><b>sinä</b></td><td><b>-t</b></td><td><b>et</b> + основа</td><td>puhu<b>t</b> / et puhu</td></tr>
-        <tr><td><b>hän</b></td><td>удв. гласная</td><td><b>ei</b> + основа</td><td>puhu<b>u</b> / ei puhu</td></tr>
-        <tr><td><b>me</b></td><td><b>-mme</b></td><td><b>emme</b> + основа</td><td>puhu<b>mme</b> / emme puhu</td></tr>
-        <tr><td><b>te</b></td><td><b>-tte</b></td><td><b>ette</b> + основа</td><td>puhu<b>tte</b> / ette puhu</td></tr>
-        <tr><td><b>he</b></td><td><b>-vat / -vät</b></td><td><b>eivät</b> + основа</td><td>puhu<b>vat</b> / eivät puhu</td></tr>
-      </table>
 
-
-      
-      <div class="rules-title">2. Как найти основу глагола по типам</div>
-<div class="rules-note">
-  • <b>Тип 1 (-a/-ä после гласной):</b>
-  <div style="padding-left:14px; margin-bottom:8px;">
-    - убираем <b>-a/-ä</b>
-    <div style="padding-left:10px;">(<i>puhua → puhu-, ottaa → ota-</i>)</div>
-    - <strong style="color:var(--text-soft); font-weight:600;">слабая ступень</strong> в <i>minä, sinä, me, te</i> и в отрицательных предложениях<br>
-    - <strong style="color:var(--text-soft); font-weight:600;">сильная ступень</strong> в <i>hän, he</i>
-  </div>
-
-  • <b>Тип 2 (-da/-dä):</b>
-  <div style="padding-left:14px; margin-bottom:8px;">
-    - убираем <b>-da/-dä</b>
-    <div style="padding-left:10px;">(<i>syödä → syö-, juoda → juo-</i>)</div>
-    - в <i>hän</i> окончание не добавляется
-    <div style="padding-left:10px;">(<i>hän syö</i>)</div>
-    - <strong style="color:var(--text-soft); font-weight:600;">чередования согласных нет</strong>
-    <div style="padding-left:10px;">(кроме <i>tehdä → teen, nähdä → näen</i>)</div>
-  </div>
-
-  • <b>Тип 3 (-lla/-llä, -nna/-nnä, -rra/-rrä, -sta/-stä):</b>
-  <div style="padding-left:14px; margin-bottom:8px;">
-    - убираем 2 последние буквы и добавляем <b>-e-</b>
-    <div style="padding-left:10px;">(<i>tulla → tule-, pestä → pese-</i>)</div>
-    - <strong style="color:var(--text-soft); font-weight:600;">сильная ступень</strong> во всех лицах и в отрицании
-    <div style="padding-left:10px;">(<i>ajatella → ajattelen, en ajattele</i>)</div>
-  </div>
-
-  • <b>Тип 4 (-ata/-ätä, -ota/-ötä, -uta/-ytä):</b>
-  <div style="padding-left:14px; margin-bottom:8px;">
-    - убираем <b>-t-</b> и добавляем <b>-a/-ä</b>
-    <div style="padding-left:10px;">(<i>haluta → halua-, tavata → tapaa-</i>)</div>
-    - <strong style="color:var(--text-soft); font-weight:600;">сильная ступень</strong> во всех лицах и в отрицании
-    <div style="padding-left:10px;">(<i>tavata → tapaan, en tapaa</i>)</div>
-  </div>
-
-  • <b>Тип 5 (-ita/-itä):</b>
-  <div style="padding-left:14px;">
-    - убираем <b>-ta/-tä</b> и добавляем <b>-tse-</b>
-    <div style="padding-left:10px;">(<i>tarvita → tarvitse-, valita → valitse-</i>)</div>
-    - <strong style="color:var(--text-soft); font-weight:600;">чередования согласных нет</strong>
-    <div style="padding-left:10px;">(<i>tarvita → tarvitsen, en tarvitse</i>)</div>
-  </div>
-</div>
-
-
-
-
-
-        <div class="rules-title">3. Основные чередования согласных</div>
-<table class="rules-table">
-  <colgroup>
-    <col style="width: 28%;">
-    <col style="width: 22%;">
-    <col style="width: 50%;">
-  </colgroup>
-  <tr><th>Сильная</th><th>Слабая</th><th>Пример</th></tr>
-  <tr>
-    <td><b>kk / pp / tt</b></td>
-    <td><b>k / p / t</b></td>
-    <td>
-      <span style="white-space:nowrap">nu<b>kk</b>ua → nu<b>k</b>un</span><br>
-      <span style="white-space:nowrap">o<b>tt</b>aa → o<b>t</b>an</span>
-    </td>
-  </tr>
-  <tr>
-    <td><b>k</b></td>
-    <td><b>—</b></td>
-    <td>
-      <span style="white-space:nowrap">lu<b>k</b>ea → luen</span><br>
-      <span style="white-space:nowrap">te<b>h</b>dä → teen</span>
-    </td>
-  </tr>
-  <tr>
-    <td><b>p</b></td>
-    <td><b>v</b></td>
-    <td>
-      <span style="white-space:nowrap">ta<b>p</b>aan → ta<b>v</b>ata</span>
-    </td>
-  </tr>
-  <tr>
-    <td><b>t</b></td>
-    <td><b>d</b></td>
-    <td>
-      <span style="white-space:nowrap">tie<b>t</b>ää → tie<b>d</b>än</span>
-    </td>
-  </tr>
-  <tr>
-    <td><b>nt / lt / rt</b></td>
-    <td><b>nn / ll / rr</b></td>
-    <td>
-      <span style="white-space:nowrap">a<b>nt</b>aa → a<b>nn</b>an</span><br>
-      <span style="white-space:nowrap">ymmä<b>rt</b>ää → ymmä<b>rr</b>än</span>
-    </td>
-  </tr>
-</table>
-
-
-
-      
+    <div class="help-modal" id="helpModal" onclick="if(event.target===this)toggleModal('helpModal',false)">
+      <div class="help-box">
+        <div class="help-head">
+          <h2>Как работать с тренажером</h2>
+          <button type="button" class="help-close" onclick="toggleModal('helpModal',false)">×</button>
+        </div>
+        <div class="help-body">
+          <ul>
+            <li><b>Разделы:</b> выберите типы глаголов (<b>1–5</b>), направление и полярность (<b>+</b>, <b>−</b> или
+              <b>+ / −</b>).</li>
+            <li><b>Задание:</b> проспрягайте глагол в нужном лице и числе или назовите его инфинитив.</li>
+            <li><b>Режимы:</b> <b>Карточки</b> (обзор глаголов), <b>Тест</b> (4 варианта) и <b>Ввод</b> с клавиатуры.
+            </li>
+            <li><b>Звук и прогресс:</b> озвучка доступна на Android; глагол засчитывается после освоения всех его личных
+              форм.</li>
+          </ul>
+        </div>
+        <button type="button" class="btn-primary" style="width:100%; flex:none;"
+          onclick="toggleModal('helpModal',false)">Понятно</button>
+      </div>
     </div>
-    <button type="button" class="btn-primary" style="width:100%; flex:none;" onclick="toggleModal('rulesModal',false)">Закрыть</button>
-  </div>
-</div>
-
-<div class="help-modal" id="helpModal" onclick="if(event.target===this)toggleModal('helpModal',false)">
-  <div class="help-box">
-    <div class="help-head">
-      <h2>Как работать с тренажером</h2>
-      <button type="button" class="help-close" onclick="toggleModal('helpModal',false)">×</button>
-    </div>
-    <div class="help-body">
-      <ul>
-        <li><b>Разделы:</b> выберите типы глаголов (<b>1–5</b>), направление и полярность (<b>+</b>, <b>−</b> или <b>+ / −</b>).</li>
-        <li><b>Задание:</b> проспрягайте глагол в нужном лице и числе или назовите его инфинитив.</li>
-        <li><b>Режимы:</b> <b>Карточки</b> (обзор глаголов), <b>Тест</b> (4 варианта) и <b>Ввод</b> с клавиатуры.</li>
-        <li><b>Звук и прогресс:</b> озвучка доступна на Android; глагол засчитывается после освоения всех его личных форм.</li>
-      </ul>
-    </div>
-    <button type="button" class="btn-primary" style="width:100%; flex:none;" onclick="toggleModal('helpModal',false)">Понятно</button>
-  </div>
-</div>
 
 
 
-<script>
-const verbsDB = [
-  // === ТИП 1 (-a / -ä после гласной) ===
-  { t: 1, inf: "puhua", ru: "говорить", s1: "puhu", v3: "puhuu", v6: "puhuvat", obj: "suomea" },
-  { t: 1, inf: "asua", ru: "жить", s1: "asu", v3: "asuu", v6: "asuvat", obj: "Suomessa" },
-  { t: 1, inf: "ostaa", ru: "покупать", s1: "osta", v3: "ostaa", v6: "ostavat", obj: "ruokaa" },
-  { t: 1, inf: "maksaa", ru: "платить / стоить", s1: "maksa", v3: "maksaa", v6: "maksavat", obj: "laskun" },
-  { t: 1, inf: "katsoa", ru: "смотреть", s1: "katso", v3: "katsoo", v6: "katsovat", obj: "televisiota" },
-  { t: 1, inf: "sanoa", ru: "сказать", s1: "sano", v3: "sanoo", v6: "sanovat", obj: "hei" },
-  { t: 1, inf: "kysyä", ru: "спрашивать", s1: "kysy", v3: "kysyy", v6: "kysyvät", obj: "tietä" },
-  { t: 1, inf: "etsiä", ru: "искать", s1: "etsi", v3: "etsii", v6: "etsivät", obj: "työtä" },
-  { t: 1, inf: "istua", ru: "сидеть", s1: "istu", v3: "istuu", v6: "istuvat", obj: "tuolilla" },
-  { t: 1, inf: "seisoa", ru: "стоять", s1: "seiso", v3: "seisoo", v6: "seisovat", obj: "ulkona" },
-  { t: 1, inf: "lukea", ru: "читать", s1: "lue", v3: "lukee", v6: "lukevat", obj: "kirjaa" },
-  { t: 1, inf: "nukkua", ru: "спать", s1: "nuku", v3: "nukkuu", v6: "nukkuvat", obj: "hyvin" },
-  { t: 1, inf: "ottaa", ru: "брать", s1: "ota", v3: "ottaa", v6: "ottavat", obj: "kahvia" },
-  { t: 1, inf: "kirjoittaa", ru: "писать", s1: "kirjoita", v3: "kirjoittaa", v6: "kirjoittavat", obj: "viestiä" },
-  { t: 1, inf: "soittaa", ru: "звонить / играть", s1: "soita", v3: "soittaa", v6: "soittavat", obj: "ystävälle" },
-  { t: 1, inf: "odottaa", ru: "ждать", s1: "odota", v3: "odottaa", v6: "odottavat", obj: "bussia" },
-  { t: 1, inf: "tietää", ru: "знать", s1: "tiedä", v3: "tietää", v6: "tietävät", obj: "vastauksen" },
-  { t: 1, inf: "antaa", ru: "давать", s1: "anna", v3: "antaa", v6: "antavat", obj: "lahjan" },
-  { t: 1, inf: "ymmärtää", ru: "понимать", s1: "ymmärrä", v3: "ymmärtää", v6: "ymmärtävät", obj: "kaiken" },
-  { t: 1, inf: "lähteä", ru: "отправляться / уходить", s1: "lähde", v3: "lähtee", v6: "lähtevät", obj: "kotiin" },
-  { t: 1, inf: "ajaa", ru: "водить машину / ехать", s1: "aja", v3: "ajaa", v6: "ajavat", obj: "autoa" },
-  { t: 1, inf: "hiihtää", ru: "ходить на лыжах", s1: "hiihdä", v3: "hiihtää", v6: "hiihtävät", obj: "talvella" },
-   { t: 1, inf: "kuulua", ru: "относиться / принадлежать", s1: "kuulu", v3: "kuuluu", v6: "kuuluvat", obj: "ryhmään" },
-  { t: 1, inf: "laulaa", ru: "петь", s1: "laula", v3: "laulaa", v6: "laulavat", obj: "laulua" },
-  { t: 1, inf: "auttaa", ru: "помогать", s1: "auta", v3: "auttaa", v6: "auttavat", obj: "ystävää" },
-  { t: 1, inf: "matkustaa", ru: "путешествовать", s1: "matkusta", v3: "matkustaa", v6: "matkustavat", obj: "paljon" },
-  { t: 1, inf: "peseytyä", ru: "умываться", s1: "peseydy", v3: "peseytyy", v6: "peseytyvät", obj: "aamulla" },
-  { t: 1, inf: "polttaa", ru: "курить / жечь", s1: "polta", v3: "polttaa", v6: "polttavat", obj: "tupakkaa" },
-  { t: 1, inf: "pysähtyä", ru: "останавливаться", s1: "pysähdy", v3: "pysähtyy", v6: "pysähtyvät", obj: "tähän" },
-  { t: 1, inf: "sopia", ru: "подходить / договариваться", s1: "sovi", v3: "sopii", v6: "sopivat", obj: "tänne" },
-  { t: 1, inf: "tanssia", ru: "танцевать", s1: "tanssi", v3: "tanssii", v6: "tanssivat", obj: "hyvin" },
+    <script>
+      const verbsDB = [
+        // === ТИП 1 (-a / -ä после гласной) ===
+        { t: 1, inf: "puhua", ru: "говорить", s1: "puhu", v3: "puhuu", v6: "puhuvat", obj: "suomea" },
+        { t: 1, inf: "asua", ru: "жить", s1: "asu", v3: "asuu", v6: "asuvat", obj: "Suomessa" },
+        { t: 1, inf: "ostaa", ru: "покупать", s1: "osta", v3: "ostaa", v6: "ostavat", obj: "ruokaa" },
+        { t: 1, inf: "maksaa", ru: "платить / стоить", s1: "maksa", v3: "maksaa", v6: "maksavat", obj: "laskun" },
+        { t: 1, inf: "katsoa", ru: "смотреть", s1: "katso", v3: "katsoo", v6: "katsovat", obj: "televisiota" },
+        { t: 1, inf: "sanoa", ru: "сказать", s1: "sano", v3: "sanoo", v6: "sanovat", obj: "hei" },
+        { t: 1, inf: "kysyä", ru: "спрашивать", s1: "kysy", v3: "kysyy", v6: "kysyvät", obj: "tietä" },
+        { t: 1, inf: "etsiä", ru: "искать", s1: "etsi", v3: "etsii", v6: "etsivät", obj: "työtä" },
+        { t: 1, inf: "istua", ru: "сидеть", s1: "istu", v3: "istuu", v6: "istuvat", obj: "tuolilla" },
+        { t: 1, inf: "seisoa", ru: "стоять", s1: "seiso", v3: "seisoo", v6: "seisovat", obj: "ulkona" },
+        { t: 1, inf: "lukea", ru: "читать", s1: "lue", v3: "lukee", v6: "lukevat", obj: "kirjaa" },
+        { t: 1, inf: "nukkua", ru: "спать", s1: "nuku", v3: "nukkuu", v6: "nukkuvat", obj: "hyvin" },
+        { t: 1, inf: "ottaa", ru: "брать", s1: "ota", v3: "ottaa", v6: "ottavat", obj: "kahvia" },
+        { t: 1, inf: "kirjoittaa", ru: "писать", s1: "kirjoita", v3: "kirjoittaa", v6: "kirjoittavat", obj: "viestiä" },
+        { t: 1, inf: "soittaa", ru: "звонить / играть", s1: "soita", v3: "soittaa", v6: "soittavat", obj: "ystävälle" },
+        { t: 1, inf: "odottaa", ru: "ждать", s1: "odota", v3: "odottaa", v6: "odottavat", obj: "bussia" },
+        { t: 1, inf: "tietää", ru: "знать", s1: "tiedä", v3: "tietää", v6: "tietävät", obj: "vastauksen" },
+        { t: 1, inf: "antaa", ru: "давать", s1: "anna", v3: "antaa", v6: "antavat", obj: "lahjan" },
+        { t: 1, inf: "ymmärtää", ru: "понимать", s1: "ymmärrä", v3: "ymmärtää", v6: "ymmärtävät", obj: "kaiken" },
+        { t: 1, inf: "lähteä", ru: "отправляться / уходить", s1: "lähde", v3: "lähtee", v6: "lähtevät", obj: "kotiin" },
+        { t: 1, inf: "ajaa", ru: "водить машину / ехать", s1: "aja", v3: "ajaa", v6: "ajavat", obj: "autoa" },
+        { t: 1, inf: "hiihtää", ru: "ходить на лыжах", s1: "hiihdä", v3: "hiihtää", v6: "hiihtävät", obj: "talvella" },
+        { t: 1, inf: "kuulua", ru: "относиться / принадлежать", s1: "kuulu", v3: "kuuluu", v6: "kuuluvat", obj: "ryhmään" },
+        { t: 1, inf: "laulaa", ru: "петь", s1: "laula", v3: "laulaa", v6: "laulavat", obj: "laulua" },
+        { t: 1, inf: "auttaa", ru: "помогать", s1: "auta", v3: "auttaa", v6: "auttavat", obj: "ystävää" },
+        { t: 1, inf: "matkustaa", ru: "путешествовать", s1: "matkusta", v3: "matkustaa", v6: "matkustavat", obj: "paljon" },
+        { t: 1, inf: "peseytyä", ru: "умываться", s1: "peseydy", v3: "peseytyy", v6: "peseytyvät", obj: "aamulla" },
+        { t: 1, inf: "polttaa", ru: "курить / жечь", s1: "polta", v3: "polttaa", v6: "polttavat", obj: "tupakkaa" },
+        { t: 1, inf: "pysähtyä", ru: "останавливаться", s1: "pysähdy", v3: "pysähtyy", v6: "pysähtyvät", obj: "tähän" },
+        { t: 1, inf: "sopia", ru: "подходить / договариваться", s1: "sovi", v3: "sopii", v6: "sopivat", obj: "tänne" },
+        { t: 1, inf: "tanssia", ru: "танцевать", s1: "tanssi", v3: "tanssii", v6: "tanssivat", obj: "hyvin" },
 
 
-  // === ТИП 2 (-da / -dä) ===
-  { t: 2, inf: "syödä", ru: "есть (кушать)", s1: "syö", v3: "syö", v6: "syövät", obj: "aamupalaa" },
-  { t: 2, inf: "juoda", ru: "пить", s1: "juo", v3: "juo", v6: "juovat", obj: "vettä" },
-  { t: 2, inf: "saada", ru: "получать / мочь", s1: "saa", v3: "saa", v6: "saavat", obj: "apua" },
-  { t: 2, inf: "voida", ru: "мочь / чувствовать себя", s1: "voi", v3: "voi", v6: "voivat", obj: "hyvin" },
-  { t: 2, inf: "käydä", ru: "посещать / ходить", s1: "käy", v3: "käy", v6: "käyvät", obj: "kaupassa" },
-  { t: 2, inf: "tuoda", ru: "приносить / привозить", s1: "tuo", v3: "tuo", v6: "tuovat", obj: "kahvia" },
-  { t: 2, inf: "viedä", ru: "уносить / отвозить", s1: "vie", v3: "vie", v6: "vievät", obj: "roskat" },
-  { t: 2, inf: "myydä", ru: "продавать", s1: "myy", v3: "myy", v6: "myyvät", obj: "auton" },
-  { t: 2, inf: "tehdä", ru: "делать", s1: "tee", v3: "tekee", v6: "tekevät", obj: "ruokaa" },
-  { t: 2, inf: "nähdä", ru: "видеть", s1: "näe", v3: "näkee", v6: "näkevät", obj: "ystävän" },
-  { t: 2, inf: "uida", ru: "плавать", s1: "ui", v3: "ui", v6: "uivat", obj: "järvessä" },
-  { t: 2, inf: "haravoida", ru: "сгребать граблями", s1: "haravoi", v3: "haravoi", v6: "haravoivat", obj: "lehtiä" },
-  { t: 2, inf: "imuroida", ru: "пылесосить", s1: "imuroi", v3: "imuroi", v6: "imuroivat", obj: "lattiaa" },
-  { t: 2, inf: "pysäköidä", ru: "парковаться", s1: "pysäköi", v3: "pysäköi", v6: "pysäköivät", obj: "tähän" },
-  { t: 2, inf: "tupakoida", ru: "курить", s1: "tupakoi", v3: "tupakoi", v6: "tupakoivat", obj: "ulkona" },
-  { t: 2, inf: "jäädä", ru: "оставаться", s1: "jää", v3: "jää", v6: "jäävät", obj: "kotiin" },
-  { t: 2, inf: "lyödä", ru: "бить / ударять", s1: "lyö", v3: "lyö", v6: "lyövät", obj: "palloa" },
-  { t: 2, inf: "luennoida", ru: "читать лекцию", s1: "luennoi", v3: "luennoi", v6: "luennoivat", obj: "yliopistolla" },
-  { t: 2, inf: "organisoida", ru: "организовывать", s1: "organisoi", v3: "organisoi", v6: "organisoivat", obj: "juhlat" },
-  { t: 2, inf: "kopioida", ru: "копировать", s1: "kopioi", v3: "kopioi", v6: "kopioivat", obj: "paperin" },
-  // === ТИП 3 (-lla/-llä, -nna/-nnä, -rra/-rrä, -sta/-stä) ===
-  { t: 3, inf: "tulla", ru: "приходить / приезжать", s1: "tule", v3: "tulee", v6: "tulevat", obj: "kotiin" },
-  { t: 3, inf: "mennä", ru: "идти / ехать", s1: "mene", v3: "menee", v6: "menevät", obj: "kouluun" },
-  { t: 3, inf: "olla", ru: "быть", s1: "ole", v3: "on", v6: "ovat", obj: "kotona" },
-  { t: 3, inf: "opiskella", ru: "учиться", s1: "opiskele", v3: "opiskelee", v6: "opiskelevat", obj: "suomea" },
-  { t: 3, inf: "kävellä", ru: "гулять / идти пешком", s1: "kävele", v3: "kävelee", v6: "kävelevat", obj: "puistossa" },
-  { t: 3, inf: "kuunnella", ru: "слушать", s1: "kuuntele", v3: "kuuntelee", v6: "kuuntelevat", obj: "musiikkia" },
-  { t: 3, inf: "katsella", ru: "рассматривать / смотреть", s1: "katsele", v3: "katselee", v6: "katselevat", obj: "kuvia" },
-  { t: 3, inf: "keskustella", ru: "беседовать / обсуждать", s1: "keskustele", v3: "keskustelee", v6: "keskustelevat", obj: "asiasta" },
-  { t: 3, inf: "ajatella", ru: "думать", s1: "ajattele", v3: "ajattelee", v6: "ajattelevat", obj: "sinua" },
-  { t: 3, inf: "esitellä", ru: "представлять / знакомить", s1: "esittele", v3: "esittelee", v6: "esittelevät", obj: "tiimin" },
-  { t: 3, inf: "hymyillä", ru: "улыбаться", s1: "hymyile", v3: "hymyilee", v6: "hymyilevät", obj: "iloisesti" },
-  { t: 3, inf: "pyöräillä", ru: "кататься на велосипеде", s1: "pyöräile", v3: "pyöräilee", v6: "pyöräilevät", obj: "töihin" },
-  { t: 3, inf: "luistella", ru: "кататься на коньках", s1: "luistele", v3: "luistelee", v6: "luistelevat", obj: "talvella" },
-  { t: 3, inf: "pestä", ru: "мыть / стирать", s1: "pese", v3: "pesee", v6: "pesevät", obj: "hampaat" },
-  { t: 3, inf: "nousta", ru: "вставать / подниматься", s1: "nouse", v3: "nousee", v6: "nousevat", obj: "ylös" },
-  { t: 3, inf: "juosta", ru: "бежать / бегать", s1: "juokse", v3: "juoksee", v6: "juoksevat", obj: "nopeasti" },
-  { t: 3, inf: "panna", ru: "класть / ставить", s1: "pane", v3: "panee", v6: "panevat", obj: "kirjaa pöydälle" },
-  { t: 3, inf: "purra", ru: "кусать", s1: "pure", v3: "puree", v6: "purevat", obj: "omenan" },
-  { t: 3, inf: "surra", ru: "горевать / печалиться", s1: "sure", v3: "suree", v6: "surevat", obj: "asiaa" },
-  { t: 3, inf: "ommella", ru: "шить", s1: "ompele", v3: "ompelee", v6: "ompelevat", obj: "mekkoa" },
-  { t: 3, inf: "rullaluistella", ru: "кататься на роликах", s1: "rullaluistele", v3: "rullaluistelee", v6: "rullaluistelevat", obj: "kesällä" },
-  { t: 3, inf: "urheilla", ru: "заниматься спортом", s1: "urheile", v3: "urheilee", v6: "urheilevat", obj: "usein" },
+        // === ТИП 2 (-da / -dä) ===
+        { t: 2, inf: "syödä", ru: "есть (кушать)", s1: "syö", v3: "syö", v6: "syövät", obj: "aamupalaa" },
+        { t: 2, inf: "juoda", ru: "пить", s1: "juo", v3: "juo", v6: "juovat", obj: "vettä" },
+        { t: 2, inf: "saada", ru: "получать / мочь", s1: "saa", v3: "saa", v6: "saavat", obj: "apua" },
+        { t: 2, inf: "voida", ru: "мочь / чувствовать себя", s1: "voi", v3: "voi", v6: "voivat", obj: "hyvin" },
+        { t: 2, inf: "käydä", ru: "посещать / ходить", s1: "käy", v3: "käy", v6: "käyvät", obj: "kaupassa" },
+        { t: 2, inf: "tuoda", ru: "приносить / привозить", s1: "tuo", v3: "tuo", v6: "tuovat", obj: "kahvia" },
+        { t: 2, inf: "viedä", ru: "уносить / отвозить", s1: "vie", v3: "vie", v6: "vievät", obj: "roskat" },
+        { t: 2, inf: "myydä", ru: "продавать", s1: "myy", v3: "myy", v6: "myyvät", obj: "auton" },
+        { t: 2, inf: "tehdä", ru: "делать", s1: "tee", v3: "tekee", v6: "tekevät", obj: "ruokaa" },
+        { t: 2, inf: "nähdä", ru: "видеть", s1: "näe", v3: "näkee", v6: "näkevät", obj: "ystävän" },
+        { t: 2, inf: "uida", ru: "плавать", s1: "ui", v3: "ui", v6: "uivat", obj: "järvessä" },
+        { t: 2, inf: "haravoida", ru: "сгребать граблями", s1: "haravoi", v3: "haravoi", v6: "haravoivat", obj: "lehtiä" },
+        { t: 2, inf: "imuroida", ru: "пылесосить", s1: "imuroi", v3: "imuroi", v6: "imuroivat", obj: "lattiaa" },
+        { t: 2, inf: "pysäköidä", ru: "парковаться", s1: "pysäköi", v3: "pysäköi", v6: "pysäköivät", obj: "tähän" },
+        { t: 2, inf: "tupakoida", ru: "курить", s1: "tupakoi", v3: "tupakoi", v6: "tupakoivat", obj: "ulkona" },
+        { t: 2, inf: "jäädä", ru: "оставаться", s1: "jää", v3: "jää", v6: "jäävät", obj: "kotiin" },
+        { t: 2, inf: "lyödä", ru: "бить / ударять", s1: "lyö", v3: "lyö", v6: "lyövät", obj: "palloa" },
+        { t: 2, inf: "luennoida", ru: "читать лекцию", s1: "luennoi", v3: "luennoi", v6: "luennoivat", obj: "yliopistolla" },
+        { t: 2, inf: "organisoida", ru: "организовывать", s1: "organisoi", v3: "organisoi", v6: "organisoivat", obj: "juhlat" },
+        { t: 2, inf: "kopioida", ru: "копировать", s1: "kopioi", v3: "kopioi", v6: "kopioivat", obj: "paperin" },
+        // === ТИП 3 (-lla/-llä, -nna/-nnä, -rra/-rrä, -sta/-stä) ===
+        { t: 3, inf: "tulla", ru: "приходить / приезжать", s1: "tule", v3: "tulee", v6: "tulevat", obj: "kotiin" },
+        { t: 3, inf: "mennä", ru: "идти / ехать", s1: "mene", v3: "menee", v6: "menevät", obj: "kouluun" },
+        { t: 3, inf: "olla", ru: "быть", s1: "ole", v3: "on", v6: "ovat", obj: "kotona" },
+        { t: 3, inf: "opiskella", ru: "учиться", s1: "opiskele", v3: "opiskelee", v6: "opiskelevat", obj: "suomea" },
+        { t: 3, inf: "kävellä", ru: "гулять / идти пешком", s1: "kävele", v3: "kävelee", v6: "kävelevat", obj: "puistossa" },
+        { t: 3, inf: "kuunnella", ru: "слушать", s1: "kuuntele", v3: "kuuntelee", v6: "kuuntelevat", obj: "musiikkia" },
+        { t: 3, inf: "katsella", ru: "рассматривать / смотреть", s1: "katsele", v3: "katselee", v6: "katselevat", obj: "kuvia" },
+        { t: 3, inf: "keskustella", ru: "беседовать / обсуждать", s1: "keskustele", v3: "keskustelee", v6: "keskustelevat", obj: "asiasta" },
+        { t: 3, inf: "ajatella", ru: "думать", s1: "ajattele", v3: "ajattelee", v6: "ajattelevat", obj: "sinua" },
+        { t: 3, inf: "esitellä", ru: "представлять / знакомить", s1: "esittele", v3: "esittelee", v6: "esittelevät", obj: "tiimin" },
+        { t: 3, inf: "hymyillä", ru: "улыбаться", s1: "hymyile", v3: "hymyilee", v6: "hymyilevät", obj: "iloisesti" },
+        { t: 3, inf: "pyöräillä", ru: "кататься на велосипеде", s1: "pyöräile", v3: "pyöräilee", v6: "pyöräilevät", obj: "töihin" },
+        { t: 3, inf: "luistella", ru: "кататься на коньках", s1: "luistele", v3: "luistelee", v6: "luistelevat", obj: "talvella" },
+        { t: 3, inf: "pestä", ru: "мыть / стирать", s1: "pese", v3: "pesee", v6: "pesevät", obj: "hampaat" },
+        { t: 3, inf: "nousta", ru: "вставать / подниматься", s1: "nouse", v3: "nousee", v6: "nousevat", obj: "ylös" },
+        { t: 3, inf: "juosta", ru: "бежать / бегать", s1: "juokse", v3: "juoksee", v6: "juoksevat", obj: "nopeasti" },
+        { t: 3, inf: "panna", ru: "класть / ставить", s1: "pane", v3: "panee", v6: "panevat", obj: "kirjaa pöydälle" },
+        { t: 3, inf: "purra", ru: "кусать", s1: "pure", v3: "puree", v6: "purevat", obj: "omenan" },
+        { t: 3, inf: "surra", ru: "горевать / печалиться", s1: "sure", v3: "suree", v6: "surevat", obj: "asiaa" },
+        { t: 3, inf: "ommella", ru: "шить", s1: "ompele", v3: "ompelee", v6: "ompelevat", obj: "mekkoa" },
+        { t: 3, inf: "rullaluistella", ru: "кататься на роликах", s1: "rullaluistele", v3: "rullaluistelee", v6: "rullaluistelevat", obj: "kesällä" },
+        { t: 3, inf: "urheilla", ru: "заниматься спортом", s1: "urheile", v3: "urheilee", v6: "urheilevat", obj: "usein" },
 
 
-  // === ТИП 4 (-ata/-ätä, -ota/-ötä, -uta/-ytä) ===
-  { t: 4, inf: "haluta", ru: "хотеть", s1: "halua", v3: "haluaa", v6: "haluavat", obj: "kahvia" },
-  { t: 4, inf: "pelata", ru: "играть (в игры)", s1: "pelaa", v3: "pelaa", v6: "pelaavat", obj: "jalkapalloa" },
-  { t: 4, inf: "siivota", ru: "убирать / наводить порядок", s1: "siivoa", v3: "siivoaa", v6: "siivoavat", obj: "kotia" },
-  { t: 4, inf: "herätä", ru: "просыпаться", s1: "herää", v3: "herää", v6: "heräävät", obj: "aikaisin" },
-  { t: 4, inf: "avata", ru: "открывать", s1: "avaa", v3: "avaa", v6: "avaavat", obj: "oven" },
-  { t: 4, inf: "tilata", ru: "заказывать", s1: "tilaa", v3: "tilaa", v6: "tilaavat", obj: "ruokaa" },
-  { t: 4, inf: "vastata", ru: "отвечать", s1: "vastaa", v3: "vastaa", v6: "vastaavat", obj: "puhelimeen" },
-  { t: 4, inf: "osata", ru: "уметь", s1: "osaa", v3: "osaa", v6: "osaavat", obj: "uida" },
-  { t: 4, inf: "tykätä", ru: "нравиться / любить", s1: "tykkää", v3: "tykkää", v6: "tykkäävät", obj: "kahvista" },
-  { t: 4, inf: "tavata", ru: "встречать / встречаться", s1: "tapaa", v3: "tapaa", v6: "tapaavat", obj: "ystäviä" },
-  { t: 4, inf: "levätä", ru: "отдыхать", s1: "lepää", v3: "lepää", v6: "lepäävät", obj: "kotona" },
-  { t: 4, inf: "pakata", ru: "упаковывать / собирать вещи", s1: "pakkaa", v3: "pakkaa", v6: "pakkaavat", obj: "laukun" },
-  { t: 4, inf: "hypätä", ru: "прыгать", s1: "hyppää", v3: "hyppää", v6: "hyppäävät", obj: "korkealle" },
-  { t: 4, inf: "korjata", ru: "ремонтировать / исправлять", s1: "korjaa", v3: "korjaa", v6: "korjaavat", obj: "auton" },
-  { t: 4, inf: "tiskata", ru: "мыть посуду", s1: "tiskaa", v3: "tiskaa", v6: "tiskaavat", obj: "astiat" },
-  { t: 4, inf: "varata", ru: "бронировать", s1: "varaa", v3: "varaa", v6: "varaavat", obj: "hotellin" },
-  { t: 4, inf: "tarjota", ru: "предлагать / угощать", s1: "tarjoa", v3: "tarjoaa", v6: "tarjoavat", obj: "kahvit" },
-  { t: 4, inf: "pudota", ru: "падать", s1: "putoa", v3: "putoaa", v6: "putoavat", obj: "alas" },
-  { t: 4, inf: "kadota", ru: "исчезать / пропадать", s1: "katoa", v3: "katoaa", v6: "katoavat", obj: "nopeasti" },
-  { t: 4, inf: "luvata", ru: "обещать", s1: "lupaa", v3: "lupaa", v6: "lupaavat", obj: "auttaa" },
+        // === ТИП 4 (-ata/-ätä, -ota/-ötä, -uta/-ytä) ===
+        { t: 4, inf: "haluta", ru: "хотеть", s1: "halua", v3: "haluaa", v6: "haluavat", obj: "kahvia" },
+        { t: 4, inf: "pelata", ru: "играть (в игры)", s1: "pelaa", v3: "pelaa", v6: "pelaavat", obj: "jalkapalloa" },
+        { t: 4, inf: "siivota", ru: "убирать / наводить порядок", s1: "siivoa", v3: "siivoaa", v6: "siivoavat", obj: "kotia" },
+        { t: 4, inf: "herätä", ru: "просыпаться", s1: "herää", v3: "herää", v6: "heräävät", obj: "aikaisin" },
+        { t: 4, inf: "avata", ru: "открывать", s1: "avaa", v3: "avaa", v6: "avaavat", obj: "oven" },
+        { t: 4, inf: "tilata", ru: "заказывать", s1: "tilaa", v3: "tilaa", v6: "tilaavat", obj: "ruokaa" },
+        { t: 4, inf: "vastata", ru: "отвечать", s1: "vastaa", v3: "vastaa", v6: "vastaavat", obj: "puhelimeen" },
+        { t: 4, inf: "osata", ru: "уметь", s1: "osaa", v3: "osaa", v6: "osaavat", obj: "uida" },
+        { t: 4, inf: "tykätä", ru: "нравиться / любить", s1: "tykkää", v3: "tykkää", v6: "tykkäävät", obj: "kahvista" },
+        { t: 4, inf: "tavata", ru: "встречать / встречаться", s1: "tapaa", v3: "tapaa", v6: "tapaavat", obj: "ystäviä" },
+        { t: 4, inf: "levätä", ru: "отдыхать", s1: "lepää", v3: "lepää", v6: "lepäävät", obj: "kotona" },
+        { t: 4, inf: "pakata", ru: "упаковывать / собирать вещи", s1: "pakkaa", v3: "pakkaa", v6: "pakkaavat", obj: "laukun" },
+        { t: 4, inf: "hypätä", ru: "прыгать", s1: "hyppää", v3: "hyppää", v6: "hyppäävät", obj: "korkealle" },
+        { t: 4, inf: "korjata", ru: "ремонтировать / исправлять", s1: "korjaa", v3: "korjaa", v6: "korjaavat", obj: "auton" },
+        { t: 4, inf: "tiskata", ru: "мыть посуду", s1: "tiskaa", v3: "tiskaa", v6: "tiskaavat", obj: "astiat" },
+        { t: 4, inf: "varata", ru: "бронировать", s1: "varaa", v3: "varaa", v6: "varaavat", obj: "hotellin" },
+        { t: 4, inf: "tarjota", ru: "предлагать / угощать", s1: "tarjoa", v3: "tarjoaa", v6: "tarjoavat", obj: "kahvit" },
+        { t: 4, inf: "pudota", ru: "падать", s1: "putoa", v3: "putoaa", v6: "putoavat", obj: "alas" },
+        { t: 4, inf: "kadota", ru: "исчезать / пропадать", s1: "katoa", v3: "katoaa", v6: "katoavat", obj: "nopeasti" },
+        { t: 4, inf: "luvata", ru: "обещать", s1: "lupaa", v3: "lupaa", v6: "lupaavat", obj: "auttaa" },
 
-  // === ТИП 5 (-ita / -itä) ===
-  { t: 5, inf: "tarvita", ru: "нуждаться", s1: "tarvitse", v3: "tarvitsee", v6: "tarvitsevat", obj: "apua" },
-  { t: 5, inf: "valita", ru: "выбирать", s1: "valitse", v3: "valitsee", v6: "valitsevat", obj: "kirjan" },
-  { t: 5, inf: "häiritä", ru: "мешать / беспокоить", s1: "häiritse", v3: "häiritsee", v6: "häiritsevät", obj: "työtä" },
-  { t: 5, inf: "merkitä", ru: "значить / отмечать", s1: "merkitse", v3: "merkitsee", v6: "merkitsevät", obj: "paljon" },
-  { t: 5, inf: "palkita", ru: "награждать", s1: "palkitse", v3: "palkitsee", v6: "palkitsevat", obj: "voittajan" },
-  { t: 5, inf: "tulkita", ru: "толковать / переводить", s1: "tulkitse", v3: "tulkitsee", v6: "tulkitsevat", obj: "tekstin" },
-  { t: 5, inf: "mainita", ru: "упоминать", s1: "mainitse", v3: "mainitsee", v6: "mainitsevat", obj: "nimen" },
-  { t: 5, inf: "harkita", ru: "обдумывать / взвешивать", s1: "harkitse", v3: "harkitsee", v6: "harkitsevat", obj: "asiaa" },
-  { t: 5, inf: "hallita", ru: "владеть / управлять", s1: "hallitse", v3: "hallitsee", v6: "hallitsevat", obj: "kieltä" },
-   { t: 5, inf: "selvitä", ru: "справляться", s1: "selvitse", v3: "selvitsee", v6: "selvitsevät", obj: "hyvin" },
-  { t: 5, inf: "ansaita", ru: "зарабатывать / заслуживать", s1: "ansaitse", v3: "ansaitsee", v6: "ansaitsevat", obj: "rahaa" },
-  { t: 5, inf: "havaita", ru: "замечать / обнаруживать", s1: "havaitse", v3: "havaitsee", v6: "havaitsevat", obj: "virheen" },
-  { t: 5, inf: "ravita", ru: "питать / кормить", s1: "ravitse", v3: "ravitsee", v6: "ravitsevat", obj: "hyvin" },
-  { t: 5, inf: "rohjeta", ru: "осмеливаться", s1: "rohjetse", v3: "rohjetsee", v6: "rohjetsevat", obj: "kysyä" },
-  { t: 5, inf: "lukita", ru: "запирать на замок", s1: "lukitse", v3: "lukitsee", v6: "lukitsevat", obj: "oven" },
-  { t: 5, inf: "huolita", ru: "принимать / хотеть", s1: "huolitse", v3: "huolitsee", v6: "huolitsevat", obj: "apua" },
-  { t: 5, inf: "tuomita", ru: "осуждать / судить", s1: "tuomitse", v3: "tuomitsee", v6: "tuomitsevat", obj: "teon" },
-  { t: 5, inf: "hillitä", ru: "сдерживать", s1: "hillitse", v3: "hillitsee", v6: "hillitsevät", obj: "itsensä" },
-  { t: 5, inf: "lääkitä", ru: "лечить лекарствами", s1: "lääkitse", v3: "lääkitsee", v6: "lääkitsevät", obj: "potilasta" },
-  { t: 5, inf: "villitä", ru: "подстрекать / заводить", s1: "villitse", v3: "villitsee", v6: "villitsevät", obj: "yleisöä" }
-];
-const isAndroid = /Android/i.test(navigator.userAgent);
-const $ = id => document.getElementById(id);
-const STORAGE_KEY = 'sm_verbs_v1', MUTE_KEY = 'sm1_global_mute_v1', THEME_KEY = 'sm1_new_theme_v1';
-let isDark = false, learnedTasks = new Set(), isMuted = false, selectedTypes = new Set();
-let currentMode = 'flashcards', direction = 'inf-to-form', polarity = 'both', roundLimit = 10;
-let pool = [], totalInRound = 0, learnedCount = 0, errorCount = 0, isFlipped = false;
-let sessionMistakes = new Map(), isSpeaking = false, currentAudio = null;
+        // === ТИП 5 (-ita / -itä) ===
+        { t: 5, inf: "tarvita", ru: "нуждаться", s1: "tarvitse", v3: "tarvitsee", v6: "tarvitsevat", obj: "apua" },
+        { t: 5, inf: "valita", ru: "выбирать", s1: "valitse", v3: "valitsee", v6: "valitsevat", obj: "kirjan" },
+        { t: 5, inf: "häiritä", ru: "мешать / беспокоить", s1: "häiritse", v3: "häiritsee", v6: "häiritsevät", obj: "työtä" },
+        { t: 5, inf: "merkitä", ru: "значить / отмечать", s1: "merkitse", v3: "merkitsee", v6: "merkitsevät", obj: "paljon" },
+        { t: 5, inf: "palkita", ru: "награждать", s1: "palkitse", v3: "palkitsee", v6: "palkitsevat", obj: "voittajan" },
+        { t: 5, inf: "tulkita", ru: "толковать / переводить", s1: "tulkitse", v3: "tulkitsee", v6: "tulkitsevat", obj: "tekstin" },
+        { t: 5, inf: "mainita", ru: "упоминать", s1: "mainitse", v3: "mainitsee", v6: "mainitsevat", obj: "nimen" },
+        { t: 5, inf: "harkita", ru: "обдумывать / взвешивать", s1: "harkitse", v3: "harkitsee", v6: "harkitsevat", obj: "asiaa" },
+        { t: 5, inf: "hallita", ru: "владеть / управлять", s1: "hallitse", v3: "hallitsee", v6: "hallitsevat", obj: "kieltä" },
+        { t: 5, inf: "selvitä", ru: "справляться", s1: "selvitse", v3: "selvitsee", v6: "selvitsevät", obj: "hyvin" },
+        { t: 5, inf: "ansaita", ru: "зарабатывать / заслуживать", s1: "ansaitse", v3: "ansaitsee", v6: "ansaitsevat", obj: "rahaa" },
+        { t: 5, inf: "havaita", ru: "замечать / обнаруживать", s1: "havaitse", v3: "havaitsee", v6: "havaitsevat", obj: "virheen" },
+        { t: 5, inf: "ravita", ru: "питать / кормить", s1: "ravitse", v3: "ravitsee", v6: "ravitsevat", obj: "hyvin" },
+        { t: 5, inf: "rohjeta", ru: "осмеливаться", s1: "rohjetse", v3: "rohjetsee", v6: "rohjetsevat", obj: "kysyä" },
+        { t: 5, inf: "lukita", ru: "запирать на замок", s1: "lukitse", v3: "lukitsee", v6: "lukitsevat", obj: "oven" },
+        { t: 5, inf: "huolita", ru: "принимать / хотеть", s1: "huolitse", v3: "huolitsee", v6: "huolitsevat", obj: "apua" },
+        { t: 5, inf: "tuomita", ru: "осуждать / судить", s1: "tuomitse", v3: "tuomitsee", v6: "tuomitsevat", obj: "teon" },
+        { t: 5, inf: "hillitä", ru: "сдерживать", s1: "hillitse", v3: "hillitsee", v6: "hillitsevät", obj: "itsensä" },
+        { t: 5, inf: "lääkitä", ru: "лечить лекарствами", s1: "lääkitse", v3: "lääkitsee", v6: "lääkitsevät", obj: "potilasta" },
+        { t: 5, inf: "villitä", ru: "подстрекать / заводить", s1: "villitse", v3: "villitsee", v6: "villitsevät", obj: "yleisöä" }
+      ];
+      const isAndroid = /Android/i.test(navigator.userAgent);
+      const $ = id => document.getElementById(id);
+      const STORAGE_KEY = 'sm_verbs_v1', MUTE_KEY = 'sm1_global_mute_v1', THEME_KEY = 'sm1_new_theme_v1';
+      let isDark = false, learnedTasks = new Set(), isMuted = false, selectedTypes = new Set();
+      let currentMode = 'flashcards', direction = 'inf-to-form', polarity = 'both', roundLimit = 10;
+      let pool = [], totalInRound = 0, learnedCount = 0, errorCount = 0, isFlipped = false;
+      let sessionMistakes = new Map(), isSpeaking = false, currentAudio = null;
 
-const PERSONS = [
-  { key: 'minä', pron: 'Minä', neg: 'en', end: 'n' },
-  { key: 'sinä', pron: 'Sinä', neg: 'et', end: 't' },
-  { key: 'hän',  pron: 'Hän',  neg: 'ei', end: '3' },
-  { key: 'me',   pron: 'Me',   neg: 'emme', end: 'mme' },
-  { key: 'te',   pron: 'Te',   neg: 'ette', end: 'tte' },
-  { key: 'he',   pron: 'He',   neg: 'eivät', end: '6' }
-];
+      const PERSONS = [
+        { key: 'minä', pron: 'Minä', neg: 'en', end: 'n' },
+        { key: 'sinä', pron: 'Sinä', neg: 'et', end: 't' },
+        { key: 'hän', pron: 'Hän', neg: 'ei', end: '3' },
+        { key: 'me', pron: 'Me', neg: 'emme', end: 'mme' },
+        { key: 'te', pron: 'Te', neg: 'ette', end: 'tte' },
+        { key: 'he', pron: 'He', neg: 'eivät', end: '6' }
+      ];
 
-const svg = (p, c = 'icon') => `<svg class="${c}" viewBox="0 0 24 24">${p}</svg>`;
-const ICONS = {
-  cards: svg('<rect x="3" y="5" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/>'),
-  quiz: svg('<polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>'),
-  type: svg('<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 16h10M6 8h.01M10 8h.01M14 8h.01M18 8h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01"/>'),
-  volOn: svg('<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>'),
-  volOff: svg('<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>'),
-  speak: svg('<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/>', 'icon-md'),
-  check: svg('<polyline points="20 6 9 17 4 12"/>'),
-  x: svg('<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>'),
-  trophy: svg('<circle cx="12" cy="8" r="6"/><path d="M8.21 13.89L7 23l5-3 5 3-1.21-9.12"/>', 'icon-lg')
-};
+      const svg = (p, c = 'icon') => `<svg class="${c}" viewBox="0 0 24 24">${p}</svg>`;
+      const ICONS = {
+        cards: svg('<rect x="3" y="5" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/>'),
+        quiz: svg('<polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>'),
+        type: svg('<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 16h10M6 8h.01M10 8h.01M14 8h.01M18 8h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01"/>'),
+        volOn: svg('<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>'),
+        volOff: svg('<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>'),
+        speak: svg('<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/>', 'icon-md'),
+        check: svg('<polyline points="20 6 9 17 4 12"/>'),
+        x: svg('<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>'),
+        trophy: svg('<circle cx="12" cy="8" r="6"/><path d="M8.21 13.89L7 23l5-3 5 3-1.21-9.12"/>', 'icon-lg')
+      };
 
-function loadStorage() {
-  try {
-    learnedTasks = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
-    isMuted = localStorage.getItem(MUTE_KEY) === '1';
-    isDark = localStorage.getItem('sm1_new_theme_v1') !== 'light';
-  } catch (e) {}
-}
-function saveStorage() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify([...learnedTasks]));
-    localStorage.setItem(MUTE_KEY, isMuted ? '1' : '0');
-    localStorage.setItem('sm1_new_theme_v1', isDark ? 'dark' : 'light');
-  } catch (e) {}
-}
-const SUN_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
-const MOON_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+      function loadStorage() {
+        try {
+          learnedTasks = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+          isMuted = localStorage.getItem(MUTE_KEY) === '1';
+          isDark = localStorage.getItem('sm1_new_theme_v1') !== 'light';
+        } catch (e) { }
+      }
+      function saveStorage() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify([...learnedTasks]));
+          localStorage.setItem(MUTE_KEY, isMuted ? '1' : '0');
+          localStorage.setItem('sm1_new_theme_v1', isDark ? 'dark' : 'light');
+        } catch (e) { }
+      }
+      const SUN_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
+      const MOON_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
 
-function applyTheme() {
-  document.documentElement.classList.toggle('light', !isDark);
-  document.body.classList.toggle('light', !isDark);
-  const metaTheme = document.querySelector('meta[name="theme-color"]');
-  if (metaTheme) metaTheme.setAttribute('content', isDark ? '#111317' : '#EFEFEF');
-  const icon = isDark ? SUN_ICON : MOON_ICON;
-  const title = isDark ? 'Включить светлую тему' : 'Включить тёмную тему';
-  if ($("themeBtn")) { $("themeBtn").innerHTML = icon; $("themeBtn").title = title; }
-  if ($("themeBtnLand")) { $("themeBtnLand").innerHTML = icon; $("themeBtnLand").title = title; }
-}
+      function applyTheme() {
+        document.documentElement.classList.toggle('light', !isDark);
+        document.body.classList.toggle('light', !isDark);
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute('content', isDark ? '#111317' : '#EFEFEF');
+        const icon = isDark ? SUN_ICON : MOON_ICON;
+        const title = isDark ? 'Включить светлую тему' : 'Включить тёмную тему';
+        if ($("themeBtn")) { $("themeBtn").innerHTML = icon; $("themeBtn").title = title; }
+        if ($("themeBtnLand")) { $("themeBtnLand").innerHTML = icon; $("themeBtnLand").title = title; }
+      }
 
 
 
 
-function toggleTheme() { isDark = !isDark; saveStorage(); applyTheme(); }
+      function toggleTheme() { isDark = !isDark; saveStorage(); applyTheme(); }
 
-function updateMuteBtn() {
-  const b = $("muteBtn");
-  b.innerHTML = (isMuted ? ICONS.volOff : ICONS.volOn) + ' Звук';
-  b.classList.toggle('muted', isMuted);
-}
-
-
-
-function clearProgress() {
-  if (!confirm('Сбросить прогресс изучения для выбранных типов глаголов?')) return;
-  const activeVerbs = new Set(verbsDB.filter(v => selectedTypes.has(v.t)).map(v => v.inf));
-  [...learnedTasks].forEach(k => { if (activeVerbs.has(k.split('_')[0])) learnedTasks.delete(k); });
-  saveStorage();
-  resetSession();
-}
-function init() {
-  loadStorage();
-  applyTheme();
-  $("modesBar").innerHTML =
-    `<button class="tab-btn active" onclick="setMode('flashcards', this)">${ICONS.cards} Карточки</button>` +
-    `<button class="tab-btn" onclick="setMode('quiz', this)">${ICONS.quiz} Тест</button>` +
-    `<button class="tab-btn" onclick="setMode('typing', this)">${ICONS.type} Ввод</button>`;
-  updateMuteBtn();
-  selectedTypes.add(1);
-  renderChips();
-  setMode('flashcards', document.querySelector('.tab-btn'));
-}
-
-function toggleMute() { isMuted = !isMuted; saveStorage(); updateMuteBtn(); }
-
-
-function renderChips() {
-  const types = Array.of(1, 2, 3, 4, 5);
-  $("lessonsContainer").innerHTML = types.map(t =>
-    `<div class="chip ${selectedTypes.has(t) ? 'active' : ''}" onclick="toggleType(${t})">Тип ${t}</div>`
-  ).join('');
-}
-
-function toggleType(t) {
-  if (selectedTypes.has(t)) { if (selectedTypes.size > 1) selectedTypes.delete(t); }
-  else selectedTypes.add(t);
-  renderChips();
-  resetSession();
-}
-
-function selectAll(all) {
-  selectedTypes = all ? new Set(Array.of(1, 2, 3, 4, 5)) : new Set(Array.of(1));
-  renderChips();
-  resetSession();
-}
-
-
-function toggleRoundSize() {
-  roundLimit = roundLimit === 10 ? 20 : roundLimit === 20 ? 0 : 10;
-  $("sizeBtn").textContent = roundLimit ? `${roundLimit} форм` : 'Все формы';
-  resetSession();
-}
-
-function toggleDirection() {
-  direction = direction === 'inf-to-form' ? 'form-to-inf' : 'inf-to-form';
-  const chev = '<svg width="10" height="11" viewBox="7 4 10 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>';
- $("dirBtn").innerHTML = direction === 'inf-to-form'?`Инф.${chev}Форма`:`Форма${chev}Инф.`;
-  resetSession();
-}
-
-
-function togglePolarity() {
-  polarity = polarity === 'both' ? 'pos' : polarity === 'pos' ? 'neg' : 'both';
-  const plus = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>';
-  const slash = '<svg width="8" height="12" viewBox="0 0 16 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="4" y2="19"/></svg>';
-  const minus = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>';
-  $("polBtn").innerHTML = polarity === 'both' ? `${plus}${slash}${minus}` : polarity === 'pos' ? plus : minus;
-  resetSession();
-}
+      function updateMuteBtn() {
+        const b = $("muteBtn");
+        b.innerHTML = (isMuted ? ICONS.volOff : ICONS.volOn) + ' Звук';
+        b.classList.toggle('muted', isMuted);
+      }
 
 
 
-function setMode(m, btn) {
-  currentMode = m;
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  const isCards = m === 'flashcards';
-  $("sizeBtn").disabled = isCards; $("sizeBtn").style.opacity = isCards ? '0.45' : '1';
-  $("dirBtn").disabled = isCards;  $("dirBtn").style.opacity = isCards ? '0.45' : '1';
-  $("polBtn").disabled = isCards;  $("polBtn").style.opacity = isCards ? '0.45' : '1';
-  resetSession();
-}
+      function clearProgress() {
+        if (!confirm('Сбросить прогресс изучения для выбранных типов глаголов?')) return;
+        const activeVerbs = new Set(verbsDB.filter(v => selectedTypes.has(v.t)).map(v => v.inf));
+        [...learnedTasks].forEach(k => { if (activeVerbs.has(k.split('_')[0])) learnedTasks.delete(k); });
+        saveStorage();
+        resetSession();
+      }
+      function init() {
+        loadStorage();
+        applyTheme();
+        $("modesBar").innerHTML =
+          `<button class="tab-btn active" onclick="setMode('flashcards', this)">${ICONS.cards} Карточки</button>` +
+          `<button class="tab-btn" onclick="setMode('quiz', this)">${ICONS.quiz} Тест</button>` +
+          `<button class="tab-btn" onclick="setMode('typing', this)">${ICONS.type} Ввод</button>`;
+        updateMuteBtn();
+        selectedTypes.add(1);
+        renderChips();
+        setMode('flashcards', document.querySelector('.tab-btn'));
+      }
 
-function conjugate(v, p, isNeg) {
-  if (isNeg) return v.s1;
-  if (p.end === '3') return v.v3;
-  if (p.end === '6') return v.v6;
-  return v.s1 + p.end;
-}
-
-function getQuizOptions(task) {
-  const { v, p, isNeg, answer } = task;
-  const set = new Set([answer]);
-
-  if (direction === 'inf-to-form') {
-    PERSONS.forEach(pr => {
-      set.add(conjugate(v, pr, false));
-      set.add(conjugate(v, pr, true));
-    });
-    const raw = v.inf.slice(0, -1);
-    if (!isNeg && p.end !== '3' && p.end !== '6') set.add(raw + p.end);
-    if (isNeg) { set.add(v.v3); set.add(v.s1 + 'n'); set.add(v.inf); }
-    if (p.end === '3') { set.add(v.s1); set.add(v.s1 + v.s1.slice(-1)); }
-  } else {
-    const sameT = verbsDB.filter(x => x.t === v.t && x.inf !== v.inf).sort(() => Math.random() - 0.5);
-    const otherT = verbsDB.filter(x => x.t !== v.t).sort(() => Math.random() - 0.5);
-    [...sameT.slice(0, 2), ...otherT].forEach(x => { if (set.size < 4) set.add(x.inf); });
-  }
-
-  const distractors = [...set].filter(x => x !== answer && x.length > 1).sort(() => Math.random() - 0.5).slice(0, 3);
-  return [answer, ...distractors].sort(() => Math.random() - 0.5);
-}
-function buildTasks() {
-  const active = verbsDB.filter(v => selectedTypes.has(v.t));
-  if (currentMode === 'flashcards') {
-    return active.map(v => ({ key: v.inf + '_card', v }));
-  }
-  const list = [];
-  const modes = polarity === 'both' ? [false, true] : [polarity === 'neg'];
-  active.forEach(v => {
-    PERSONS.forEach(p => {
-      modes.forEach(isNeg => {
-        const form = conjugate(v, p, isNeg);
-        const answer = direction === 'inf-to-form' ? form : v.inf;
-        const fullSentence = isNeg ? `${p.pron} ${p.neg} ${form} ${v.obj}.` : `${p.pron} ${form} ${v.obj}.`;
-        list.push({
-          key: `${v.inf}_${p.key}_${isNeg ? 'neg' : 'pos'}_${direction}`,
-          v, p, isNeg, form, answer, fullSentence
-        });
-      });
-    });
-  });
-  return list;
-}
-
-function resetSession(onlyM = false, all = false) {
-  if (onlyM && sessionMistakes.size > 0) {
-    pool = [...sessionMistakes.values()].sort(() => Math.random() - 0.5);
-  } else {
-    const tasks = buildTasks();
-    const filtered = (all || currentMode === 'flashcards') ? tasks : tasks.filter(t => !learnedTasks.has(t.key));
-    const shuffled = filtered.sort(() => Math.random() - 0.5);
-    const limit = currentMode === 'flashcards' ? 0 : roundLimit;
-    pool = limit ? shuffled.slice(0, limit) : shuffled;
-  }
-  totalInRound = pool.length; learnedCount = 0; errorCount = 0; sessionMistakes.clear(); isFlipped = false;
-  renderCard();
-}
-
-let audioCtx = null;
-document.addEventListener('touchstart', () => {
-  try {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    const buf = audioCtx.createBuffer(1, 1, 22050);
-    const src = audioCtx.createBufferSource();
-    src.buffer = buf;
-    src.connect(audioCtx.destination);
-    src.start(0);
-  } catch (e) {}
-}, { once: true });
+      function toggleMute() { isMuted = !isMuted; saveStorage(); updateMuteBtn(); }
 
 
-function playTone(ok) {
-  if (typeof isMuted !== 'undefined' && isMuted) return;
-  try {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    const now = audioCtx.currentTime;
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
+      function renderChips() {
+        const types = Array.of(1, 2, 3, 4, 5);
+        $("lessonsContainer").innerHTML = types.map(t =>
+          `<div class="chip ${selectedTypes.has(t) ? 'active' : ''}" onclick="toggleType(${t})">Тип ${t}</div>`
+        ).join('');
+      }
 
-    if (ok) {
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(523.25, now);
-      osc.frequency.setValueAtTime(659.25, now + 0.11);
-      gain.gain.setValueAtTime(0.75, now);
-      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.32);
-      osc.start(now);
-      osc.stop(now + 0.32);
+      function toggleType(t) {
+        if (selectedTypes.has(t)) { if (selectedTypes.size > 1) selectedTypes.delete(t); }
+        else selectedTypes.add(t);
+        renderChips();
+        resetSession();
+      }
+
+      function selectAll(all) {
+        selectedTypes = all ? new Set(Array.of(1, 2, 3, 4, 5)) : new Set(Array.of(1));
+        renderChips();
+        resetSession();
+      }
+
+
+      function toggleRoundSize() {
+        roundLimit = roundLimit === 10 ? 20 : roundLimit === 20 ? 0 : 10;
+        $("sizeBtn").textContent = roundLimit ? `${roundLimit} форм` : 'Все формы';
+        resetSession();
+      }
+
+      function toggleDirection() {
+        direction = direction === 'inf-to-form' ? 'form-to-inf' : 'inf-to-form';
+        const chev = '<svg width="10" height="11" viewBox="7 4 10 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>';
+        $("dirBtn").innerHTML = direction === 'inf-to-form' ? `Инф.${chev}Форма` : `Форма${chev}Инф.`;
+        resetSession();
+      }
+
+
+      function togglePolarity() {
+        polarity = polarity === 'both' ? 'pos' : polarity === 'pos' ? 'neg' : 'both';
+        const plus = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>';
+        const slash = '<svg width="8" height="12" viewBox="0 0 16 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="4" y2="19"/></svg>';
+        const minus = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>';
+        $("polBtn").innerHTML = polarity === 'both' ? `${plus}${slash}${minus}` : polarity === 'pos' ? plus : minus;
+        resetSession();
+      }
+
+
+
+      function setMode(m, btn) {
+        currentMode = m;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const isCards = m === 'flashcards';
+        $("sizeBtn").disabled = isCards; $("sizeBtn").style.opacity = isCards ? '0.45' : '1';
+        $("dirBtn").disabled = isCards; $("dirBtn").style.opacity = isCards ? '0.45' : '1';
+        $("polBtn").disabled = isCards; $("polBtn").style.opacity = isCards ? '0.45' : '1';
+        resetSession();
+      }
+
+      function conjugate(v, p, isNeg) {
+        if (isNeg) return v.s1;
+        if (p.end === '3') return v.v3;
+        if (p.end === '6') return v.v6;
+        return v.s1 + p.end;
+      }
+
+      function getQuizOptions(task) {
+        const { v, p, isNeg, answer } = task;
+        const set = new Set([answer]);
+
+        if (direction === 'inf-to-form') {
+          PERSONS.forEach(pr => {
+            set.add(conjugate(v, pr, false));
+            set.add(conjugate(v, pr, true));
+          });
+          const raw = v.inf.slice(0, -1);
+          if (!isNeg && p.end !== '3' && p.end !== '6') set.add(raw + p.end);
+          if (isNeg) { set.add(v.v3); set.add(v.s1 + 'n'); set.add(v.inf); }
+          if (p.end === '3') { set.add(v.s1); set.add(v.s1 + v.s1.slice(-1)); }
         } else {
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(165, now);
-      osc.frequency.setValueAtTime(145, now + 0.11);
-      gain.gain.setValueAtTime(0.55, now);
-      gain.gain.exponentialRampToValueAtTime(0.08, now + 0.09);
-      gain.gain.setValueAtTime(0.5, now + 0.11);
-      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.24);
-      osc.start(now);
-      osc.stop(now + 0.24);
-    }
+          const sameT = verbsDB.filter(x => x.t === v.t && x.inf !== v.inf).sort(() => Math.random() - 0.5);
+          const otherT = verbsDB.filter(x => x.t !== v.t).sort(() => Math.random() - 0.5);
+          [...sameT.slice(0, 2), ...otherT].forEach(x => { if (set.size < 4) set.add(x.inf); });
+        }
+
+        const distractors = [...set].filter(x => x !== answer && x.length > 1).sort(() => Math.random() - 0.5).slice(0, 3);
+        return [answer, ...distractors].sort(() => Math.random() - 0.5);
+      }
+      function buildTasks() {
+        const active = verbsDB.filter(v => selectedTypes.has(v.t));
+        if (currentMode === 'flashcards') {
+          return active.map(v => ({ key: v.inf + '_card', v }));
+        }
+        const list = [];
+        const modes = polarity === 'both' ? [false, true] : [polarity === 'neg'];
+        active.forEach(v => {
+          PERSONS.forEach(p => {
+            modes.forEach(isNeg => {
+              const form = conjugate(v, p, isNeg);
+              const answer = direction === 'inf-to-form' ? form : v.inf;
+              const fullSentence = isNeg ? `${p.pron} ${p.neg} ${form} ${v.obj}.` : `${p.pron} ${form} ${v.obj}.`;
+              list.push({
+                key: `${v.inf}_${p.key}_${isNeg ? 'neg' : 'pos'}_${direction}`,
+                v, p, isNeg, form, answer, fullSentence
+              });
+            });
+          });
+        });
+        return list;
+      }
+
+      function resetSession(onlyM = false, all = false) {
+        if (onlyM && sessionMistakes.size > 0) {
+          pool = [...sessionMistakes.values()].sort(() => Math.random() - 0.5);
+        } else {
+          const tasks = buildTasks();
+          const filtered = (all || currentMode === 'flashcards') ? tasks : tasks.filter(t => !learnedTasks.has(t.key));
+          const shuffled = filtered.sort(() => Math.random() - 0.5);
+          const limit = currentMode === 'flashcards' ? 0 : roundLimit;
+          pool = limit ? shuffled.slice(0, limit) : shuffled;
+        }
+        totalInRound = pool.length; learnedCount = 0; errorCount = 0; sessionMistakes.clear(); isFlipped = false;
+        renderCard();
+      }
+
+      let audioCtx = null;
+      document.addEventListener('touchstart', () => {
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const buf = audioCtx.createBuffer(1, 1, 22050);
+          const src = audioCtx.createBufferSource();
+          src.buffer = buf;
+          src.connect(audioCtx.destination);
+          src.start(0);
+        } catch (e) { }
+      }, { once: true });
+
+
+      function playTone(ok) {
+        if (typeof isMuted !== 'undefined' && isMuted) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          if (ok) {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(523.25, now);
+            osc.frequency.setValueAtTime(659.25, now + 0.11);
+            gain.gain.setValueAtTime(0.75, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.32);
+            osc.start(now);
+            osc.stop(now + 0.32);
+          } else {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(165, now);
+            osc.frequency.setValueAtTime(145, now + 0.11);
+            gain.gain.setValueAtTime(0.55, now);
+            gain.gain.exponentialRampToValueAtTime(0.08, now + 0.09);
+            gain.gain.setValueAtTime(0.5, now + 0.11);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.24);
+            osc.start(now);
+            osc.stop(now + 0.24);
+          }
 
 
 
 
-  } catch (e) {}
-}
+        } catch (e) { }
+      }
 
 
 
-function speak(text, manual = false, onDone = null) {
-  const finish = () => { if (onDone) { const cb = onDone; onDone = null; cb(); } };
-  if (!isAndroid || (isMuted && !manual) || isSpeaking) { finish(); return; }
-  const btn = $("speakBtn");
-  const reset = () => {
-    isSpeaking = false;
-    if (btn) btn.disabled = false;
-    finish();
-  };
-  isSpeaking = true;
-  if (btn) btn.disabled = true;
+      function speak(text, manual = false, onDone = null) {
+        const finish = () => { if (onDone) { const cb = onDone; onDone = null; cb(); } };
+        if (!isAndroid || (isMuted && !manual) || isSpeaking) { finish(); return; }
+        const btn = $("speakBtn");
+        const reset = () => {
+          isSpeaking = false;
+          if (btn) btn.disabled = false;
+          finish();
+        };
+        isSpeaking = true;
+        if (btn) btn.disabled = true;
 
-  if (currentAudio) { currentAudio.pause(); currentAudio = null; }
-  if ('speechSynthesis' in window) {
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    const voices = window.speechSynthesis.getVoices();
-    const fiVoice = voices.find(v => v.lang.toLowerCase().startsWith('fi'));
-    if (fiVoice) { u.voice = fiVoice; u.lang = fiVoice.lang; } else { u.lang = 'fi-FI'; }
-    u.rate = 0.9;
-    u.onend = reset;
-    u.onerror = reset;
-    window.speechSynthesis.speak(u);
-  } else {
-    reset();
-  }
-  setTimeout(() => { if (isSpeaking) reset(); }, 3500);
-}
-
-
-function clearHint() {
-  const fb = $("typeFeedback");
-  if (fb && !fb.querySelector('.wrong')) fb.innerHTML = '';
-}
-let isFirstRender = true;
-function renderCard() {
-    const activeVerbs = verbsDB.filter(v => selectedTypes.has(v.t));
-  const polModes = polarity === 'both' ? ['pos', 'neg'] : [polarity];
-  const doneVerbs = activeVerbs.filter(v =>
-    PERSONS.every(p =>
-      polModes.every(pol => learnedTasks.has(`${v.inf}_${p.key}_${pol}_${direction}`))
-    )
-  ).length;
-  $("globalStatText").innerHTML = `Освоено глаголов: <b>${doneVerbs}</b> из <b>${activeVerbs.length}</b>`;
-
-  const statsBar = document.querySelector('.stats');
-  if (currentMode === 'flashcards') {
-    statsBar.style.display = 'none';
-  } else {
-    statsBar.style.display = 'flex';
-       $("progressText").textContent = pool.length ? `Осталось: ${pool.length}` : 'Готово!';
-    $("errorsText").textContent = '';
-    $("learnedText").innerHTML = `Ответы: <span style="color:var(--success-text)">${learnedCount}</span> / <span style="color:var(--error-text)">${errorCount}</span>`;
-  }
-
-   const area = $("gameArea");
-
-  if (!pool.length) {
-    if (totalInRound === 0) {
-      area.innerHTML =
-        `<div class="word-box"><div style="color:var(--success-text)">${ICONS.trophy}</div>` +
-        `<div class="word-main" style="color:var(--success-text)">Все формы выучены!</div>` +
-        `<div class="word-trans" style="border:none">Неизученных заданий в выбранных типах нет.</div></div>` +
-        `<div class="buttons"><button class="btn-secondary" onclick="resetSession(false, true)">Повторить вразброс</button>` +
-        `<button class="btn-wrong" onclick="clearProgress()">Сбросить прогресс</button></div>`;
-      return;
-    }
-    const mArr = [...sessionMistakes.values()];
-    const mHTML = mArr.length
-      ? `<div class="mistakes-list"><div style="font-weight:700;margin-bottom:4px;">Ошибки (${mArr.length}):</div>` +
-        mArr.map(m => `<div><b>${m.fullSentence}</b> (${m.v.inf} — ${m.v.ru})</div>`).join('') + `</div>`
-      : '';
-    area.innerHTML =
-      `<div class="word-box"><div style="color:var(--success-text)">${ICONS.trophy}</div>` +
-      `<div class="word-main" style="color:var(--success-text)">Hyvää työtä!</div>` +
-      `<div class="word-trans" style="border:none">Раунд завершен!${currentMode === 'flashcards' ? '' : ` Ошибок: <b>${errorCount}</b>`}${mHTML}</div></div>` +
-      `<div class="buttons">${mArr.length ? `<button class="btn-wrong" onclick="resetSession(true)">Повторить ошибки</button>` : ''}` +
-      `<button class="btn-primary" onclick="resetSession(false)">Следующие →</button></div>`;
-    return;
-  }
-
-  const task = pool.at(0), v = task.v;
-  const speakText = currentMode === 'flashcards' ? v.inf : task.fullSentence;
-  const speakBtn = isAndroid
-    ? `<button type="button" class="btn-speak" id="speakBtn" onclick="speak('${speakText.replace(/'/g, "\\'")}', true)">${ICONS.speak}</button>`
-    : '';
-  const umlauts = (currentMode === 'typing')
-    ? `<div class="umlauts"><button type="button" class="umlaut-btn" onclick="addChar('ä')">ä</button><button type="button" class="umlaut-btn" onclick="addChar('ö')">ö</button></div>`
-    : '';
-  const negTag = (currentMode !== 'flashcards' && task.isNeg) ? `<span class="tag tag-neg"> · Отрицание</span>` : '';
-  const hdr = `<div class="header-row"><div class="tag-group"><span class="tag">Тип ${v.t}</span>${negTag}</div>${umlauts}${speakBtn}</div>`;
+        if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          const voices = window.speechSynthesis.getVoices();
+          const fiVoice = voices.find(v => v.lang.toLowerCase().startsWith('fi'));
+          if (fiVoice) { u.voice = fiVoice; u.lang = fiVoice.lang; } else { u.lang = 'fi-FI'; }
+          u.rate = 0.9;
+          u.onend = reset;
+          u.onerror = reset;
+          window.speechSynthesis.speak(u);
+        } else {
+          reset();
+        }
+        setTimeout(() => { if (isSpeaking) reset(); }, 3500);
+      }
 
 
-    if (currentMode === 'flashcards') {
-    area.innerHTML = hdr +
-      `<div class="word-box fixed-card"><div class="word-main">${v.inf}</div>` +
-      `<div class="word-trans" style="${isFlipped ? '' : 'opacity:0;'}"><b>${v.ru}</b><div class="word-sub">minä <b>${v.s1}n</b> · hän <b>${v.v3}</b> · en <b>${v.s1}</b></div></div></div>` +
-      `<div class="buttons">${!isFlipped
-        ? `<button class="btn-primary" onclick="isFlipped=true;renderCard()">Показать перевод и формы</button>`
-        : `<button class="btn-primary" onclick="nextCard(false, true)">Следующий глагол</button>`}</div>`;
-    if (!isFirstRender && !isFlipped) {
-  speak(v.inf, false);
-}
-isFirstRender = false;
-    return;
-  }
+      function clearHint() {
+        const fb = $("typeFeedback");
+        if (fb && !fb.querySelector('.wrong')) fb.innerHTML = '';
+      }
+      let isFirstRender = true;
+      function renderCard() {
+        const activeVerbs = verbsDB.filter(v => selectedTypes.has(v.t));
+        const polModes = polarity === 'both' ? ['pos', 'neg'] : [polarity];
+        const doneVerbs = activeVerbs.filter(v =>
+          PERSONS.every(p =>
+            polModes.every(pol => learnedTasks.has(`${v.inf}_${p.key}_${pol}_${direction}`))
+          )
+        ).length;
+        $("globalStatText").innerHTML = `Освоено глаголов: <b>${doneVerbs}</b> из <b>${activeVerbs.length}</b>`;
+
+        const statsBar = document.querySelector('.stats');
+        if (currentMode === 'flashcards') {
+          statsBar.style.display = 'none';
+        } else {
+          statsBar.style.display = 'flex';
+          $("progressText").textContent = pool.length ? `Осталось: ${pool.length}` : 'Готово!';
+          $("errorsText").textContent = '';
+          $("learnedText").innerHTML = `Ответы: <span style="color:var(--success-text)">${learnedCount}</span> / <span style="color:var(--error-text)">${errorCount}</span>`;
+        }
+
+        const area = $("gameArea");
+
+        if (!pool.length) {
+          if (totalInRound === 0) {
+            area.innerHTML =
+              `<div class="word-box"><div style="color:var(--success-text)">${ICONS.trophy}</div>` +
+              `<div class="word-main" style="color:var(--success-text)">Все формы выучены!</div>` +
+              `<div class="word-trans" style="border:none">Неизученных заданий в выбранных типах нет.</div></div>` +
+              `<div class="buttons"><button class="btn-secondary" onclick="resetSession(false, true)">Повторить вразброс</button>` +
+              `<button class="btn-wrong" onclick="clearProgress()">Сбросить прогресс</button></div>`;
+            return;
+          }
+          const mArr = [...sessionMistakes.values()];
+          const mHTML = mArr.length
+            ? `<div class="mistakes-list"><div style="font-weight:700;margin-bottom:4px;">Ошибки (${mArr.length}):</div>` +
+            mArr.map(m => `<div><b>${m.fullSentence}</b> (${m.v.inf} — ${m.v.ru})</div>`).join('') + `</div>`
+            : '';
+          area.innerHTML =
+            `<div class="word-box"><div style="color:var(--success-text)">${ICONS.trophy}</div>` +
+            `<div class="word-main" style="color:var(--success-text)">Hyvää työtä!</div>` +
+            `<div class="word-trans" style="border:none">Раунд завершен!${currentMode === 'flashcards' ? '' : ` Ошибок: <b>${errorCount}</b>`}${mHTML}</div></div>` +
+            `<div class="buttons">${mArr.length ? `<button class="btn-wrong" onclick="resetSession(true)">Повторить ошибки</button>` : ''}` +
+            `<button class="btn-primary" onclick="resetSession(false)">Следующие →</button></div>`;
+          return;
+        }
+
+        const task = pool.at(0), v = task.v;
+        const speakText = currentMode === 'flashcards' ? v.inf : task.fullSentence;
+        const speakBtn = isAndroid
+          ? `<button type="button" class="btn-speak" id="speakBtn" onclick="speak('${speakText.replace(/'/g, "\\'")}', true)">${ICONS.speak}</button>`
+          : '';
+        const umlauts = (currentMode === 'typing')
+          ? `<div class="umlauts"><button type="button" class="umlaut-btn" onclick="addChar('ä')">ä</button><button type="button" class="umlaut-btn" onclick="addChar('ö')">ö</button></div>`
+          : '';
+        const negTag = (currentMode !== 'flashcards' && task.isNeg) ? `<span class="tag tag-neg"> · Отрицание</span>` : '';
+        const hdr = `<div class="header-row"><div class="tag-group"><span class="tag">Тип ${v.t}</span>${negTag}</div>${umlauts}${speakBtn}</div>`;
 
 
-  const prefix = task.isNeg ? `${task.p.pron} ${task.p.neg}` : task.p.pron;
-    const sentenceHTML = direction === 'inf-to-form'
-       ? `${prefix} <span class="blank-wrap"><span class="blank-hint" style="color:var(--word-accent)">(${v.inf})</span><span class="blank-slot"></span></span> ${v.obj}.`
-    : `${prefix} <span style="color:var(--word-accent)">(${task.form})</span> ${v.obj}.<div class="word-sub">Назовите Инф. глагола</div>`;
+        if (currentMode === 'flashcards') {
+          area.innerHTML = hdr +
+            `<div class="word-box fixed-card"><div class="word-main">${v.inf}</div>` +
+            `<div class="word-trans" style="${isFlipped ? '' : 'opacity:0;'}"><b>${v.ru}</b><div class="word-sub">minä <b>${v.s1}n</b> · hän <b>${v.v3}</b> · en <b>${v.s1}</b></div></div></div>` +
+            `<div class="buttons">${!isFlipped
+              ? `<button class="btn-primary" onclick="isFlipped=true;renderCard()">Показать перевод и формы</button>`
+              : `<button class="btn-primary" onclick="nextCard(false, true)">Следующий глагол</button>`}</div>`;
+          if (!isFirstRender && !isFlipped) {
+            speak(v.inf, false);
+          }
+          isFirstRender = false;
+          return;
+        }
 
-  if (currentMode === 'quiz') {
-    const opts = getQuizOptions(task);
-    area.innerHTML = hdr + `<div class="word-box"><div class="word-main">${sentenceHTML}</div></div>` +
-      `<div class="options-grid">${opts.map(o => `<button class="opt-btn" onclick="checkQuiz(this, '${o}')">${o}</button>`).join('')}</div>` +
-      `<div id="typeFeedback"></div><div class="buttons" id="typeBtns" style="display:none;"></div>`;
-  } else {
-    const ph = direction === 'inf-to-form' ? 'Введите форму глагола...' : 'Введите Инф....';
-    area.innerHTML = hdr + `<div class="word-box"><div class="word-main">${sentenceHTML}</div></div>` +
-    
-        
 
-        '<input type="search" id="typeInput" class="answer-input" placeholder="' + ph + '" readonly ' +
-        'autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" ' +
-        'onfocus="this.removeAttribute(\'readonly\');clearHint()" oninput="clearHint()" ' +
-        'onkeydown="if(event.key===\'Enter\')checkTyping()">' +
+        const prefix = task.isNeg ? `${task.p.pron} ${task.p.neg}` : task.p.pron;
+        const sentenceHTML = direction === 'inf-to-form'
+          ? `${prefix} <span class="blank-wrap"><span class="blank-hint" style="color:var(--word-accent)">(${v.inf})</span><span class="blank-slot"></span></span> ${v.obj}.`
+          : `${prefix} <span style="color:var(--word-accent)">(${task.form})</span> ${v.obj}.<div class="word-sub">Назовите Инф. глагола</div>`;
+
+        if (currentMode === 'quiz') {
+          const opts = getQuizOptions(task);
+          area.innerHTML = hdr + `<div class="word-box"><div class="word-main">${sentenceHTML}</div></div>` +
+            `<div class="options-grid">${opts.map(o => `<button class="opt-btn" onclick="checkQuiz(this, '${o}')">${o}</button>`).join('')}</div>` +
+            `<div id="typeFeedback"></div><div class="buttons" id="typeBtns" style="display:none;"></div>`;
+        } else {
+          const ph = direction === 'inf-to-form' ? 'Введите форму глагола...' : 'Введите Инф....';
+          area.innerHTML = hdr + `<div class="word-box"><div class="word-main">${sentenceHTML}</div></div>` +
+
+
+
+            '<input type="search" id="typeInput" class="answer-input" placeholder="' + ph + '" readonly ' +
+            'autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" ' +
+            'onfocus="this.removeAttribute(\'readonly\');clearHint()" oninput="clearHint()" ' +
+            'onkeydown="if(event.key===\'Enter\')checkTyping()">' +
 
 
             `<div id="typeFeedback"></div><div class="buttons" id="typeBtns">` +
-      `<button type="button" class="btn-secondary" onpointerdown="event.preventDefault()" onclick="showAns()">Подсказка</button>` +
-      `<button type="button" class="btn-primary" onpointerdown="event.preventDefault()" onclick="checkTyping()">Проверить</button></div>`;
- }
-}
-
-
-
-function nextCard(ok, studyOnly = false) {
-  const c = pool.shift();
-  if (studyOnly) {
-    learnedCount++;
-  } else if (ok) {
-    learnedCount++;
-    learnedTasks.add(c.key);
-    saveStorage();
-  } else {
-    errorCount++;
-    sessionMistakes.set(c.key, c);
-  }
-  isFlipped = false;
-  renderCard();
-}
-
-
-const PRON_RU = {
-  'minä': { pos: 'Я', neg: 'Я не' },
-  'sinä': { pos: 'Ты', neg: 'Ты не' },
-  'hän':  { pos: 'Он/она', neg: 'Он/она не' },
-  'me':   { pos: 'Мы', neg: 'Мы не' },
-  'te':   { pos: 'Вы', neg: 'Вы не' },
-  'he':   { pos: 'Они', neg: 'Они не' }
-};
-
-const RU_DATA = {
-  // Тип 1
-  puhua:      { f: ["говорю", "говоришь", "говорит", "говорим", "говорите", "говорят"], o: "по-фински" },
-  asua:       { f: ["живу", "живёшь", "живёт", "живём", "живёте", "живут"], o: "в Финляндии" },
-  ostaa:      { f: ["покупаю", "покупаешь", "покупает", "покупаем", "покупаете", "покупают"], o: "еду" },
-  maksaa:     { f: ["оплачиваю", "оплачиваешь", "оплачивает", "оплачиваем", "оплачиваете", "оплачивают"], o: "счёт" },
-  katsoa:     { f: ["смотрю", "смотришь", "смотрит", "смотрим", "смотрите", "смотрят"], o: "телевизор" },
-  sanoa:      { f: ["говорю", "говоришь", "говорит", "говорим", "говорите", "говорят"], o: "«привет»" },
-  kysyä:      { f: ["спрашиваю", "спрашиваешь", "спрашивает", "спрашиваем", "спрашиваете", "спрашивают"], o: "дорогу" },
-  etsiä:      { f: ["ищу", "ищешь", "ищет", "ищем", "ищете", "ищут"], o: "работу" },
-  istua:      { f: ["сижу", "сидишь", "сидит", "сидим", "сидите", "сидят"], o: "на стуле" },
-  seisoa:     { f: ["стою", "стоишь", "стоит", "стоим", "стоите", "стоят"], o: "на улице" },
-  lukea:      { f: ["читаю", "читаешь", "читает", "читаем", "читаете", "читают"], o: "книгу" },
-  nukkua:     { f: ["сплю", "спишь", "спит", "спим", "спите", "спят"], o: "хорошо" },
-  ottaa:      { f: ["беру", "берёшь", "берёт", "берём", "берёте", "берут"], o: "кофе" },
-  kirjoittaa: { f: ["пишу", "пишешь", "пишет", "пишем", "пишете", "пишут"], o: "сообщение" },
-  soittaa:    { f: ["звоню", "звонишь", "звонит", "звоним", "звоните", "звонят"], o: "другу" },
-  odottaa:    { f: ["жду", "ждёшь", "ждёт", "ждём", "ждёте", "ждут"], o: "автобус" },
-  tietää:     { f: ["знаю", "знаешь", "знает", "знаем", "знаете", "знают"], o: "ответ" },
-  antaa:      { f: ["дарю", "даришь", "дарит", "дарим", "дарите", "дарят"], o: "подарок" },
-  ymmärtää:   { f: ["понимаю", "понимаешь", "понимает", "понимаем", "понимаете", "понимают"], o: "всё" },
-  lähteä:     { f: ["ухожу", "уходишь", "уходит", "уходим", "уходите", "уходят"], o: "домой" },
-  ajaa:       { f: ["вожу", "водишь", "водит", "водим", "водите", "водят"], o: "машину" },
-  hiihtää:    { f: ["хожу на лыжах", "ходишь на лыжах", "ходит на лыжах", "ходим на лыжах", "ходите на лыжах", "ходят на лыжах"], o: "зимой" },
-   kuulua:     { f: ["отношусь", "относишься", "относится", "относимся", "относитесь", "относятся"], o: "к группе" },
-  laulaa:     { f: ["пою", "поёшь", "поёт", "поём", "поёте", "поют"], o: "песню" },
-  auttaa:     { f: ["помогаю", "помогаешь", "помогает", "помогаем", "помогаете", "помогают"], o: "другу" },
-  matkustaa:  { f: ["путешествую", "путешествуешь", "путешествует", "путешествуем", "путешествуете", "путешествуют"], o: "много" },
-  peseytyä:   { f: ["умываюсь", "умываешься", "умывается", "умываемся", "умываетесь", "умываются"], o: "утром" },
-  polttaa:    { f: ["курю", "куришь", "курит", "курим", "курите", "курят"], o: "сигарету" },
-  pysähtyä:   { f: ["останавливаюсь", "останавливаешься", "останавливается", "останавливаемся", "останавливаетесь", "останавливаются"], o: "здесь" },
-  sopia:      { f: ["подхожу", "подходишь", "подходит", "подходим", "подходите", "подходят"], o: "сюда" },
-  tanssia:    { f: ["танцую", "танцуешь", "танцует", "танцуем", "танцуете", "танцуют"], o: "хорошо" },
-
-  
-  // Тип 2
-  syödä:      { f: ["ем", "ешь", "ест", "едим", "едите", "едят"], o: "завтрак" },
-  juoda:      { f: ["пью", "пьёшь", "пьёт", "пьём", "пьёте", "пьют"], o: "воду" },
-  saada:      { f: ["получаю", "получаешь", "получает", "получаем", "получаете", "получают"], o: "помощь" },
-  voida:      { f: ["чувствую себя", "чувствуешь себя", "чувствует себя", "чувствуем себя", "чувствуете себя", "чувствуют себя"], o: "хорошо" },
-  käydä:      { f: ["хожу", "ходишь", "ходит", "ходим", "ходите", "ходят"], o: "в магазин" },
-  tuoda:      { f: ["приношу", "приносишь", "приносит", "приносим", "приносите", "приносят"], o: "кофе" },
-  viedä:      { f: ["выношу", "выносишь", "выносит", "выносим", "выносите", "выносят"], o: "мусор" },
-  myydä:      { f: ["продаю", "продаёшь", "продаёт", "продаём", "продаёте", "продадут"], o: "машину" },
-  tehdä:      { f: ["готовлю", "готовишь", "готовит", "готовим", "готовите", "готовят"], o: "еду" },
-  nähdä:      { f: ["вижу", "видишь", "видит", "видим", "видите", "видят"], o: "друга" },
-  uida:       { f: ["плаваю", "плаваешь", "плавает", "плаваем", "плаваете", "плавают"], o: "в озере" },
-    haravoida:  { f: ["сгребаю", "сгребаешь", "сгребает", "сгребаем", "сгребаете", "сгребают"], o: "листья" },
-  imuroida:   { f: ["пылесошу", "пылесосишь", "пылесосит", "пылесосим", "пылесосите", "пылесосят"], o: "пол" },
-  pysäköidä:  { f: ["паркуюсь", "паркуешься", "паркуется", "паркуемся", "паркуетесь", "паркуются"], o: "здесь" },
-  tupakoida:  { f: ["курю", "куришь", "курит", "курим", "курите", "курят"], o: "на улице" },
-  jäädä:      { f: ["остаюсь", "остаёшься", "остаётся", "остаёмся", "остаётесь", "остаются"], o: "дома" },
-  lyödä:      { f: ["бью", "бьёшь", "бьёт", "бьём", "бьёте", "бьют"], o: "мяч" },
-  luennoida:  { f: ["читаю лекцию", "читаешь лекцию", "читает лекцию", "читаем лекцию", "читаете лекцию", "читают лекцию"], o: "в университете" },
-  organisoida:{ f: ["организую", "организуешь", "организует", "организуем", "организуете", "организуют"], o: "праздник" },
-  kopioida:   { f: ["копирую", "копируешь", "копирует", "копируем", "копируете", "копируют"], o: "бумагу" },
-  // Тип 3
-  tulla:      { f: ["прихожу", "приходишь", "приходит", "приходим", "приходите", "приходят"], o: "домой" },
-  mennä:      { f: ["иду", "идёшь", "идёт", "идём", "идёте", "идут"], o: "в школу" },
-  olla:       { f: ["нахожусь", "находишься", "находится", "находимся", "находитесь", "находятся"], o: "дома" },
-  opiskella:  { f: ["изучаю", "изучаешь", "изучает", "изучаем", "изучаете", "изучают"], o: "финский язык" },
-  kävellä:    { f: ["гуляю", "гуляешь", "гуляет", "гуляем", "гуляете", "гуляют"], o: "в парке" },
-  kuunnella:  { f: ["слушаю", "слушаешь", "слушает", "слушаем", "слушаете", "слушают"], o: "музыку" },
-  katsella:   { f: ["рассматриваю", "рассматриваешь", "рассматривает", "рассматриваем", "рассматриваете", "рассматривают"], o: "фотографии" },
-  keskustella:{ f: ["обсуждаю", "обсуждаешь", "обсуждает", "обсуждаем", "обсуждаете", "обсуждают"], o: "дело" },
-  ajatella:   { f: ["думаю", "думаешь", "думает", "думаем", "думаете", "думают"], o: "о тебе" },
-  esitellä:   { f: ["представляю", "представляешь", "представляет", "представляем", "представляете", "представляют"], o: "команду" },
-  hymyillä:   { f: ["улыбаюсь", "улыбаешься", "улыбается", "улыбаемся", "улыбаетесь", "улыбаются"], o: "радостно" },
-  pyöräillä:  { f: ["еду на велосипеде", "едешь на велосипеде", "едет на велосипеде", "едем на велосипеде", "едете на велосипеде", "едут на велосипеде"], o: "на работу" },
-  luistella:  { f: ["катаюсь на коньках", "катаешься на коньках", "катается на коньках", "катаемся на коньках", "катаетесь на коньках", "катаются на коньках"], o: "зимой" },
-  pestä:      { f: ["чищу", "чистишь", "чистит", "чистим", "чистите", "чистят"], o: "зубы" },
-  nousta:     { f: ["встаю", "встаёшь", "встаёт", "встаём", "встаёте", "встают"], o: "наверх" },
-  juosta:     { f: ["бегу", "бежишь", "бежит", "бежим", "бежите", "бегут"], o: "быстро" },
-  panna:      { f: ["кладу", "кладёшь", "кладёт", "кладём", "кладёте", "кладут"], o: "книгу на стол" },
-  purra:      { f: ["кусаю", "кусаешь", "кусает", "кусаем", "кусаете", "кусают"], o: "яблоко" },
-  surra:      { f: ["горюю", "горюешь", "горюет", "горюем", "горюете", "горюют"], o: "об этом" },
-  ommella:    { f: ["шью", "шьёшь", "шьёт", "шьём", "шьёте", "шьют"], o: "платье" },
-  rullaluistella: { f: ["катаюсь на роликах", "катаешься на роликах", "катается на роликах", "катаемся на роликах", "катаетесь на роликах", "катаются на роликах"], o: "летом" },
-  urheilla:   { f: ["занимаюсь спортом", "занимаешься спортом", "занимается спортом", "занимаемся спортом", "занимаетесь спортом", "занимаются спортом"], o: "часто" },
-
-  // Тип 4
-  haluta:     { f: ["хочу", "хочешь", "хочет", "хотим", "хотите", "хотят"], o: "кофе" },
-  pelata:     { f: ["играю", "играешь", "играет", "играем", "играете", "играют"], o: "в футбол" },
-  siivota:    { f: ["убираю", "убираешь", "убирает", "убираем", "убираете", "убирают"], o: "дом" },
-  herätä:     { f: ["просыпаюсь", "просыпаешься", "просыпается", "просыпаемся", "просыпаетесь", "просыпаются"], o: "рано" },
-  avata:      { f: ["открываю", "открываешь", "открывает", "открываем", "открываете", "открывают"], o: "дверь" },
-  tilata:     { f: ["заказываю", "заказываешь", "заказывает", "заказываем", "заказываете", "заказывают"], o: "еду" },
-  vastata:    { f: ["отвечаю", "отвечаешь", "отвечает", "отвечаем", "отвечаете", "отвечают"], o: "на телефон" },
-  osata:      { f: ["умею", "умеешь", "умеет", "умеем", "умеете", "умеют"], o: "плавать" },
-  tykätä:     { f: ["люблю", "любишь", "любит", "любим", "любите", "любят"], o: "кофе" },
-  tavata:     { f: ["встречаю", "встречаешь", "встречает", "встречаем", "встречаете", "встречают"], o: "друзей" },
-  levätä:     { f: ["отдыхаю", "отдыхаешь", "отдыхает", "отдыхаем", "отдыхаете", "отдыхают"], o: "дома" },
-  pakata:     { f: ["собираю", "собираешь", "собирает", "собираем", "собираете", "собирают"], o: "сумку" },
-  hypätä:     { f: ["прыгаю", "прыгаешь", "прыгает", "прыгаем", "прыгаете", "прыгают"], o: "высоко" },
-  korjata:    { f: ["чиню", "чинишь", "чинит", "чиним", "чините", "чинят"], o: "машину" },
-  tiskata:    { f: ["мою", "моешь", "моет", "моем", "моете", "моют"], o: "посуду" },
-  varata:     { f: ["бронирую", "бронируешь", "бронирует", "бронируем", "бронируете", "бронируют"], o: "отель" },
-  tarjota:    { f: ["предлагаю", "предлагаешь", "предлагает", "предлагаем", "предлагаете", "предлагают"], o: "кофе" },
-  pudota:     { f: ["падаю", "падаешь", "падает", "падаем", "падаете", "падают"], o: "вниз" },
-  kadota:     { f: ["исчезаю", "исчезаешь", "исчезает", "исчезаем", "исчезаете", "исчезают"], o: "быстро" },
-  luvata:     { f: ["обещаю", "обещаешь", "обещает", "обещаем", "обещаете", "обещают"], o: "помочь" },
-  // Тип 5
-  tarvita:    { f: ["нуждаюсь", "нуждаешься", "нуждается", "нуждаемся", "нуждаетесь", "нуждаются"], o: "в помощи" },
-  valita:     { f: ["выбираю", "выбираешь", "выбирает", "выбираем", "выбираете", "выбирают"], o: "книгу" },
-  häiritä:    { f: ["мешаю", "мешаешь", "мешает", "мешаем", "мешаете", "мешают"], o: "работе" },
-  merkitä:    { f: ["значу", "значишь", "значит", "значим", "значите", "значат"], o: "много" },
-  palkita:    { f: ["награждаю", "награждаешь", "награждает", "награждаем", "награждаете", "награждают"], o: "победителя" },
-  tulkita:    { f: ["перевожу", "переводишь", "переводит", "переводим", "переводите", "переводят"], o: "текст" },
-  mainita:    { f: ["упоминаю", "упоминаешь", "упоминает", "упоминаем", "упоминаете", "упоминают"], o: "имя" },
-  harkita:    { f: ["обдумываю", "обдумываешь", "обдумывает", "обдумываем", "обдумываете", "обдумывают"], o: "дело" },
-  hallita:    { f: ["владею", "владеешь", "владеет", "владеем", "владеете", "владеют"], o: "языком" },
-   selvitä:    { f: ["справляюсь", "справляешься", "справляется", "справляемся", "справляетесь", "справляются"], o: "хорошо" },
-  ansaita:    { f: ["зарабатываю", "зарабатываешь", "зарабатывает", "зарабатываем", "зарабатываете", "зарабатывают"], o: "деньги" },
-  havaita:    { f: ["замечаю", "замечаешь", "замечает", "замечаем", "замечаете", "замечают"], o: "ошибку" },
-  ravita:     { f: ["кормлю", "кормишь", "кормит", "кормим", "кормите", "кормят"], o: "хорошо" },
-  rohjeta:    { f: ["осмеливаюсь", "осмеливаешься", "осмеливается", "осмеливаемся", "осмеливаетесь", "осмеливаются"], o: "спросить" },
-  lukita:     { f: ["запираю", "запираешь", "запирает", "запираем", "запираете", "запирают"], o: "дверь" },
-  huolita:    { f: ["принимаю", "принимаешь", "принимает", "принимаем", "принимаете", "принимают"], o: "помощь" },
-  tuomita:    { f: ["осуждаю", "осуждаешь", "осуждает", "осуждаем", "осуждаете", "осуждают"], o: "поступок" },
-  hillitä:    { f: ["сдерживаю", "сдерживаешь", "сдерживает", "сдерживаем", "сдерживаете", "сдерживают"], o: "себя" },
-  lääkitä:    { f: ["лечу", "лечишь", "лечит", "лечим", "лечите", "лечат"], o: "пациента" },
-  villitä:    { f: ["завожу", "заводишь", "заводит", "заводим", "заводите", "заводят"], o: "публику" }
-};
-
-function getFullTranslation(t) {
-  const idx = PERSONS.findIndex(p => p.key === t.p.key);
-  const pr = PRON_RU[t.p.key][t.isNeg ? 'neg' : 'pos'];
-  const entry = RU_DATA[t.v.inf];
-  if (entry) {
-    return `${pr} ${entry.f[idx]} ${entry.o}.`;
-  }
-  return `${pr} ${t.v.ru.split('/').at(0).split('(').at(0).trim()}.`;
-
-}
-
-const hl = (full, ans) => full.replace(new RegExp(`(^|[^A-Za-zÄÖÅäöå-])(${ans.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})(?=$|[^A-Za-zÄÖÅäöå-])`, 'i'), '$1<span style="color:var(--word-accent);font-weight:700">$2</span>');
-
-
-function checkQuiz(btn, chosen) {
-  document.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
-  const t = pool.at(0);
-  const ok = chosen.toLowerCase() === t.answer.toLowerCase();
-  const btns = $("typeBtns");
-  const okCircle = '<svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="var(--success-text)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg>';
-  const badCircle = '<svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="var(--error-text)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>';
-  const html = `${hl(t.fullSentence, t.form)}<span class="fb-trans">${getFullTranslation(t)}</span>`;
-
-  if (ok) {
-    btn.classList.add('correct');
-    btn.insertAdjacentHTML('beforeend', okCircle);
-    $("typeFeedback").innerHTML = `<div class="feedback-box correct">${html}</div>`;
-  } else {
-    btn.classList.add('wrong');
-    btn.insertAdjacentHTML('beforeend', badCircle);
-    document.querySelectorAll('.opt-btn').forEach(b => {
-      if (b.textContent.trim().toLowerCase() === t.answer.toLowerCase()) {
-        b.classList.add('correct');
-        b.insertAdjacentHTML('beforeend', okCircle);
+            `<button type="button" class="btn-secondary" onpointerdown="event.preventDefault()" onclick="showAns()">Подсказка</button>` +
+            `<button type="button" class="btn-primary" onpointerdown="event.preventDefault()" onclick="checkTyping()">Проверить</button></div>`;
+        }
       }
-    });
-    $("typeFeedback").innerHTML = `<div class="feedback-box wrong">${html}</div>`;
-  }
-
-  btns.innerHTML = '<button class="btn-primary" onclick="nextCard(' + ok + ')">Дальше</button>';
-  btns.style.display = 'flex';
-  playTone(ok);
-  setTimeout(() => speak(t.fullSentence, false), isAndroid && !isMuted ? 120 : 0);
-}
-
-function checkTyping() {
-  const inp = $("typeInput");
-  if (!inp || inp.disabled || !inp.value.trim()) return;
-  const val = inp.value.trim().toLowerCase();
-  inp.blur();
-  inp.disabled = true;
-
-  const t = pool.at(0);
-  const fullNeg = t.isNeg ? `${t.p.neg} ${t.answer}` : t.answer;
-  const ok = (val === t.answer.toLowerCase()) || (direction === 'inf-to-form' && t.isNeg && val === fullNeg.toLowerCase());
-  const html = `${hl(t.fullSentence, t.form)}<span class="fb-trans">${getFullTranslation(t)}</span>`;
-
-  $("typeFeedback").innerHTML = `<div class="feedback-box ${ok ? 'correct' : 'wrong'}">${html}</div>`;
-  inp.classList.add(ok ? 'correct' : 'wrong');
-  $("typeBtns").innerHTML = '<button class="btn-primary" onclick="nextCard(' + ok + ')">Дальше</button>';
-  playTone(ok);
-  setTimeout(() => speak(t.fullSentence, false), isAndroid && !isMuted ? 120 : 0);
-}
 
 
 
+      function nextCard(ok, studyOnly = false) {
+        const c = pool.shift();
+        if (studyOnly) {
+          learnedCount++;
+        } else if (ok) {
+          learnedCount++;
+          learnedTasks.add(c.key);
+          saveStorage();
+        } else {
+          errorCount++;
+          sessionMistakes.set(c.key, c);
+        }
+        isFlipped = false;
+        renderCard();
+      }
 
 
-function toggleModal(id, show) { $(id).classList.toggle("open", show); }
-init();
-</script>
+      const PRON_RU = {
+        'minä': { pos: 'Я', neg: 'Я не' },
+        'sinä': { pos: 'Ты', neg: 'Ты не' },
+        'hän': { pos: 'Он/она', neg: 'Он/она не' },
+        'me': { pos: 'Мы', neg: 'Мы не' },
+        'te': { pos: 'Вы', neg: 'Вы не' },
+        'he': { pos: 'Они', neg: 'Они не' }
+      };
+
+      const RU_DATA = {
+        // Тип 1
+        puhua: { f: ["говорю", "говоришь", "говорит", "говорим", "говорите", "говорят"], o: "по-фински" },
+        asua: { f: ["живу", "живёшь", "живёт", "живём", "живёте", "живут"], o: "в Финляндии" },
+        ostaa: { f: ["покупаю", "покупаешь", "покупает", "покупаем", "покупаете", "покупают"], o: "еду" },
+        maksaa: { f: ["оплачиваю", "оплачиваешь", "оплачивает", "оплачиваем", "оплачиваете", "оплачивают"], o: "счёт" },
+        katsoa: { f: ["смотрю", "смотришь", "смотрит", "смотрим", "смотрите", "смотрят"], o: "телевизор" },
+        sanoa: { f: ["говорю", "говоришь", "говорит", "говорим", "говорите", "говорят"], o: "«привет»" },
+        kysyä: { f: ["спрашиваю", "спрашиваешь", "спрашивает", "спрашиваем", "спрашиваете", "спрашивают"], o: "дорогу" },
+        etsiä: { f: ["ищу", "ищешь", "ищет", "ищем", "ищете", "ищут"], o: "работу" },
+        istua: { f: ["сижу", "сидишь", "сидит", "сидим", "сидите", "сидят"], o: "на стуле" },
+        seisoa: { f: ["стою", "стоишь", "стоит", "стоим", "стоите", "стоят"], o: "на улице" },
+        lukea: { f: ["читаю", "читаешь", "читает", "читаем", "читаете", "читают"], o: "книгу" },
+        nukkua: { f: ["сплю", "спишь", "спит", "спим", "спите", "спят"], o: "хорошо" },
+        ottaa: { f: ["беру", "берёшь", "берёт", "берём", "берёте", "берут"], o: "кофе" },
+        kirjoittaa: { f: ["пишу", "пишешь", "пишет", "пишем", "пишете", "пишут"], o: "сообщение" },
+        soittaa: { f: ["звоню", "звонишь", "звонит", "звоним", "звоните", "звонят"], o: "другу" },
+        odottaa: { f: ["жду", "ждёшь", "ждёт", "ждём", "ждёте", "ждут"], o: "автобус" },
+        tietää: { f: ["знаю", "знаешь", "знает", "знаем", "знаете", "знают"], o: "ответ" },
+        antaa: { f: ["дарю", "даришь", "дарит", "дарим", "дарите", "дарят"], o: "подарок" },
+        ymmärtää: { f: ["понимаю", "понимаешь", "понимает", "понимаем", "понимаете", "понимают"], o: "всё" },
+        lähteä: { f: ["ухожу", "уходишь", "уходит", "уходим", "уходите", "уходят"], o: "домой" },
+        ajaa: { f: ["вожу", "водишь", "водит", "водим", "водите", "водят"], o: "машину" },
+        hiihtää: { f: ["хожу на лыжах", "ходишь на лыжах", "ходит на лыжах", "ходим на лыжах", "ходите на лыжах", "ходят на лыжах"], o: "зимой" },
+        kuulua: { f: ["отношусь", "относишься", "относится", "относимся", "относитесь", "относятся"], o: "к группе" },
+        laulaa: { f: ["пою", "поёшь", "поёт", "поём", "поёте", "поют"], o: "песню" },
+        auttaa: { f: ["помогаю", "помогаешь", "помогает", "помогаем", "помогаете", "помогают"], o: "другу" },
+        matkustaa: { f: ["путешествую", "путешествуешь", "путешествует", "путешествуем", "путешествуете", "путешествуют"], o: "много" },
+        peseytyä: { f: ["умываюсь", "умываешься", "умывается", "умываемся", "умываетесь", "умываются"], o: "утром" },
+        polttaa: { f: ["курю", "куришь", "курит", "курим", "курите", "курят"], o: "сигарету" },
+        pysähtyä: { f: ["останавливаюсь", "останавливаешься", "останавливается", "останавливаемся", "останавливаетесь", "останавливаются"], o: "здесь" },
+        sopia: { f: ["подхожу", "подходишь", "подходит", "подходим", "подходите", "подходят"], o: "сюда" },
+        tanssia: { f: ["танцую", "танцуешь", "танцует", "танцуем", "танцуете", "танцуют"], o: "хорошо" },
+
+
+        // Тип 2
+        syödä: { f: ["ем", "ешь", "ест", "едим", "едите", "едят"], o: "завтрак" },
+        juoda: { f: ["пью", "пьёшь", "пьёт", "пьём", "пьёте", "пьют"], o: "воду" },
+        saada: { f: ["получаю", "получаешь", "получает", "получаем", "получаете", "получают"], o: "помощь" },
+        voida: { f: ["чувствую себя", "чувствуешь себя", "чувствует себя", "чувствуем себя", "чувствуете себя", "чувствуют себя"], o: "хорошо" },
+        käydä: { f: ["хожу", "ходишь", "ходит", "ходим", "ходите", "ходят"], o: "в магазин" },
+        tuoda: { f: ["приношу", "приносишь", "приносит", "приносим", "приносите", "приносят"], o: "кофе" },
+        viedä: { f: ["выношу", "выносишь", "выносит", "выносим", "выносите", "выносят"], o: "мусор" },
+        myydä: { f: ["продаю", "продаёшь", "продаёт", "продаём", "продаёте", "продадут"], o: "машину" },
+        tehdä: { f: ["готовлю", "готовишь", "готовит", "готовим", "готовите", "готовят"], o: "еду" },
+        nähdä: { f: ["вижу", "видишь", "видит", "видим", "видите", "видят"], o: "друга" },
+        uida: { f: ["плаваю", "плаваешь", "плавает", "плаваем", "плаваете", "плавают"], o: "в озере" },
+        haravoida: { f: ["сгребаю", "сгребаешь", "сгребает", "сгребаем", "сгребаете", "сгребают"], o: "листья" },
+        imuroida: { f: ["пылесошу", "пылесосишь", "пылесосит", "пылесосим", "пылесосите", "пылесосят"], o: "пол" },
+        pysäköidä: { f: ["паркуюсь", "паркуешься", "паркуется", "паркуемся", "паркуетесь", "паркуются"], o: "здесь" },
+        tupakoida: { f: ["курю", "куришь", "курит", "курим", "курите", "курят"], o: "на улице" },
+        jäädä: { f: ["остаюсь", "остаёшься", "остаётся", "остаёмся", "остаётесь", "остаются"], o: "дома" },
+        lyödä: { f: ["бью", "бьёшь", "бьёт", "бьём", "бьёте", "бьют"], o: "мяч" },
+        luennoida: { f: ["читаю лекцию", "читаешь лекцию", "читает лекцию", "читаем лекцию", "читаете лекцию", "читают лекцию"], o: "в университете" },
+        organisoida: { f: ["организую", "организуешь", "организует", "организуем", "организуете", "организуют"], o: "праздник" },
+        kopioida: { f: ["копирую", "копируешь", "копирует", "копируем", "копируете", "копируют"], o: "бумагу" },
+        // Тип 3
+        tulla: { f: ["прихожу", "приходишь", "приходит", "приходим", "приходите", "приходят"], o: "домой" },
+        mennä: { f: ["иду", "идёшь", "идёт", "идём", "идёте", "идут"], o: "в школу" },
+        olla: { f: ["нахожусь", "находишься", "находится", "находимся", "находитесь", "находятся"], o: "дома" },
+        opiskella: { f: ["изучаю", "изучаешь", "изучает", "изучаем", "изучаете", "изучают"], o: "финский язык" },
+        kävellä: { f: ["гуляю", "гуляешь", "гуляет", "гуляем", "гуляете", "гуляют"], o: "в парке" },
+        kuunnella: { f: ["слушаю", "слушаешь", "слушает", "слушаем", "слушаете", "слушают"], o: "музыку" },
+        katsella: { f: ["рассматриваю", "рассматриваешь", "рассматривает", "рассматриваем", "рассматриваете", "рассматривают"], o: "фотографии" },
+        keskustella: { f: ["обсуждаю", "обсуждаешь", "обсуждает", "обсуждаем", "обсуждаете", "обсуждают"], o: "дело" },
+        ajatella: { f: ["думаю", "думаешь", "думает", "думаем", "думаете", "думают"], o: "о тебе" },
+        esitellä: { f: ["представляю", "представляешь", "представляет", "представляем", "представляете", "представляют"], o: "команду" },
+        hymyillä: { f: ["улыбаюсь", "улыбаешься", "улыбается", "улыбаемся", "улыбаетесь", "улыбаются"], o: "радостно" },
+        pyöräillä: { f: ["еду на велосипеде", "едешь на велосипеде", "едет на велосипеде", "едем на велосипеде", "едете на велосипеде", "едут на велосипеде"], o: "на работу" },
+        luistella: { f: ["катаюсь на коньках", "катаешься на коньках", "катается на коньках", "катаемся на коньках", "катаетесь на коньках", "катаются на коньках"], o: "зимой" },
+        pestä: { f: ["чищу", "чистишь", "чистит", "чистим", "чистите", "чистят"], o: "зубы" },
+        nousta: { f: ["встаю", "встаёшь", "встаёт", "встаём", "встаёте", "встают"], o: "наверх" },
+        juosta: { f: ["бегу", "бежишь", "бежит", "бежим", "бежите", "бегут"], o: "быстро" },
+        panna: { f: ["кладу", "кладёшь", "кладёт", "кладём", "кладёте", "кладут"], o: "книгу на стол" },
+        purra: { f: ["кусаю", "кусаешь", "кусает", "кусаем", "кусаете", "кусают"], o: "яблоко" },
+        surra: { f: ["горюю", "горюешь", "горюет", "горюем", "горюете", "горюют"], o: "об этом" },
+        ommella: { f: ["шью", "шьёшь", "шьёт", "шьём", "шьёте", "шьют"], o: "платье" },
+        rullaluistella: { f: ["катаюсь на роликах", "катаешься на роликах", "катается на роликах", "катаемся на роликах", "катаетесь на роликах", "катаются на роликах"], o: "летом" },
+        urheilla: { f: ["занимаюсь спортом", "занимаешься спортом", "занимается спортом", "занимаемся спортом", "занимаетесь спортом", "занимаются спортом"], o: "часто" },
+
+        // Тип 4
+        haluta: { f: ["хочу", "хочешь", "хочет", "хотим", "хотите", "хотят"], o: "кофе" },
+        pelata: { f: ["играю", "играешь", "играет", "играем", "играете", "играют"], o: "в футбол" },
+        siivota: { f: ["убираю", "убираешь", "убирает", "убираем", "убираете", "убирают"], o: "дом" },
+        herätä: { f: ["просыпаюсь", "просыпаешься", "просыпается", "просыпаемся", "просыпаетесь", "просыпаются"], o: "рано" },
+        avata: { f: ["открываю", "открываешь", "открывает", "открываем", "открываете", "открывают"], o: "дверь" },
+        tilata: { f: ["заказываю", "заказываешь", "заказывает", "заказываем", "заказываете", "заказывают"], o: "еду" },
+        vastata: { f: ["отвечаю", "отвечаешь", "отвечает", "отвечаем", "отвечаете", "отвечают"], o: "на телефон" },
+        osata: { f: ["умею", "умеешь", "умеет", "умеем", "умеете", "умеют"], o: "плавать" },
+        tykätä: { f: ["люблю", "любишь", "любит", "любим", "любите", "любят"], o: "кофе" },
+        tavata: { f: ["встречаю", "встречаешь", "встречает", "встречаем", "встречаете", "встречают"], o: "друзей" },
+        levätä: { f: ["отдыхаю", "отдыхаешь", "отдыхает", "отдыхаем", "отдыхаете", "отдыхают"], o: "дома" },
+        pakata: { f: ["собираю", "собираешь", "собирает", "собираем", "собираете", "собирают"], o: "сумку" },
+        hypätä: { f: ["прыгаю", "прыгаешь", "прыгает", "прыгаем", "прыгаете", "прыгают"], o: "высоко" },
+        korjata: { f: ["чиню", "чинишь", "чинит", "чиним", "чините", "чинят"], o: "машину" },
+        tiskata: { f: ["мою", "моешь", "моет", "моем", "моете", "моют"], o: "посуду" },
+        varata: { f: ["бронирую", "бронируешь", "бронирует", "бронируем", "бронируете", "бронируют"], o: "отель" },
+        tarjota: { f: ["предлагаю", "предлагаешь", "предлагает", "предлагаем", "предлагаете", "предлагают"], o: "кофе" },
+        pudota: { f: ["падаю", "падаешь", "падает", "падаем", "падаете", "падают"], o: "вниз" },
+        kadota: { f: ["исчезаю", "исчезаешь", "исчезает", "исчезаем", "исчезаете", "исчезают"], o: "быстро" },
+        luvata: { f: ["обещаю", "обещаешь", "обещает", "обещаем", "обещаете", "обещают"], o: "помочь" },
+        // Тип 5
+        tarvita: { f: ["нуждаюсь", "нуждаешься", "нуждается", "нуждаемся", "нуждаетесь", "нуждаются"], o: "в помощи" },
+        valita: { f: ["выбираю", "выбираешь", "выбирает", "выбираем", "выбираете", "выбирают"], o: "книгу" },
+        häiritä: { f: ["мешаю", "мешаешь", "мешает", "мешаем", "мешаете", "мешают"], o: "работе" },
+        merkitä: { f: ["значу", "значишь", "значит", "значим", "значите", "значат"], o: "много" },
+        palkita: { f: ["награждаю", "награждаешь", "награждает", "награждаем", "награждаете", "награждают"], o: "победителя" },
+        tulkita: { f: ["перевожу", "переводишь", "переводит", "переводим", "переводите", "переводят"], o: "текст" },
+        mainita: { f: ["упоминаю", "упоминаешь", "упоминает", "упоминаем", "упоминаете", "упоминают"], o: "имя" },
+        harkita: { f: ["обдумываю", "обдумываешь", "обдумывает", "обдумываем", "обдумываете", "обдумывают"], o: "дело" },
+        hallita: { f: ["владею", "владеешь", "владеет", "владеем", "владеете", "владеют"], o: "языком" },
+        selvitä: { f: ["справляюсь", "справляешься", "справляется", "справляемся", "справляетесь", "справляются"], o: "хорошо" },
+        ansaita: { f: ["зарабатываю", "зарабатываешь", "зарабатывает", "зарабатываем", "зарабатываете", "зарабатывают"], o: "деньги" },
+        havaita: { f: ["замечаю", "замечаешь", "замечает", "замечаем", "замечаете", "замечают"], o: "ошибку" },
+        ravita: { f: ["кормлю", "кормишь", "кормит", "кормим", "кормите", "кормят"], o: "хорошо" },
+        rohjeta: { f: ["осмеливаюсь", "осмеливаешься", "осмеливается", "осмеливаемся", "осмеливаетесь", "осмеливаются"], o: "спросить" },
+        lukita: { f: ["запираю", "запираешь", "запирает", "запираем", "запираете", "запирают"], o: "дверь" },
+        huolita: { f: ["принимаю", "принимаешь", "принимает", "принимаем", "принимаете", "принимают"], o: "помощь" },
+        tuomita: { f: ["осуждаю", "осуждаешь", "осуждает", "осуждаем", "осуждаете", "осуждают"], o: "поступок" },
+        hillitä: { f: ["сдерживаю", "сдерживаешь", "сдерживает", "сдерживаем", "сдерживаете", "сдерживают"], o: "себя" },
+        lääkitä: { f: ["лечу", "лечишь", "лечит", "лечим", "лечите", "лечат"], o: "пациента" },
+        villitä: { f: ["завожу", "заводишь", "заводит", "заводим", "заводите", "заводят"], o: "публику" }
+      };
+
+      function getFullTranslation(t) {
+        const idx = PERSONS.findIndex(p => p.key === t.p.key);
+        const pr = PRON_RU[t.p.key][t.isNeg ? 'neg' : 'pos'];
+        const entry = RU_DATA[t.v.inf];
+        if (entry) {
+          return `${pr} ${entry.f[idx]} ${entry.o}.`;
+        }
+        return `${pr} ${t.v.ru.split('/').at(0).split('(').at(0).trim()}.`;
+
+      }
+
+      const hl = (full, ans) => full.replace(new RegExp(`(^|[^A-Za-zÄÖÅäöå-])(${ans.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})(?=$|[^A-Za-zÄÖÅäöå-])`, 'i'), '$1<span style="color:var(--word-accent);font-weight:700">$2</span>');
+
+
+      function checkQuiz(btn, chosen) {
+        document.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
+        const t = pool.at(0);
+        const ok = chosen.toLowerCase() === t.answer.toLowerCase();
+        const btns = $("typeBtns");
+        const okCircle = '<svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="var(--success-text)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg>';
+        const badCircle = '<svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="var(--error-text)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>';
+        const html = `${hl(t.fullSentence, t.form)}<span class="fb-trans">${getFullTranslation(t)}</span>`;
+
+        if (ok) {
+          btn.classList.add('correct');
+          btn.insertAdjacentHTML('beforeend', okCircle);
+          $("typeFeedback").innerHTML = `<div class="feedback-box correct">${html}</div>`;
+        } else {
+          btn.classList.add('wrong');
+          btn.insertAdjacentHTML('beforeend', badCircle);
+          document.querySelectorAll('.opt-btn').forEach(b => {
+            if (b.textContent.trim().toLowerCase() === t.answer.toLowerCase()) {
+              b.classList.add('correct');
+              b.insertAdjacentHTML('beforeend', okCircle);
+            }
+          });
+          $("typeFeedback").innerHTML = `<div class="feedback-box wrong">${html}</div>`;
+        }
+
+        btns.innerHTML = '<button class="btn-primary" onclick="nextCard(' + ok + ')">Дальше</button>';
+        btns.style.display = 'flex';
+        playTone(ok);
+        setTimeout(() => speak(t.fullSentence, false), isAndroid && !isMuted ? 120 : 0);
+      }
+
+      function checkTyping() {
+        const inp = $("typeInput");
+        if (!inp || inp.disabled || !inp.value.trim()) return;
+        const val = inp.value.trim().toLowerCase();
+        inp.blur();
+        inp.disabled = true;
+
+        const t = pool.at(0);
+        const fullNeg = t.isNeg ? `${t.p.neg} ${t.answer}` : t.answer;
+        const ok = (val === t.answer.toLowerCase()) || (direction === 'inf-to-form' && t.isNeg && val === fullNeg.toLowerCase());
+        const html = `${hl(t.fullSentence, t.form)}<span class="fb-trans">${getFullTranslation(t)}</span>`;
+
+        $("typeFeedback").innerHTML = `<div class="feedback-box ${ok ? 'correct' : 'wrong'}">${html}</div>`;
+        inp.classList.add(ok ? 'correct' : 'wrong');
+        $("typeBtns").innerHTML = '<button class="btn-primary" onclick="nextCard(' + ok + ')">Дальше</button>';
+        playTone(ok);
+        setTimeout(() => speak(t.fullSentence, false), isAndroid && !isMuted ? 120 : 0);
+      }
+
+
+
+
+
+      function toggleModal(id, show) { $(id).classList.toggle("open", show); }
+      init();
+    </script>
 </body>
+
 </html>

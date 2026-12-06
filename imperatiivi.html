@@ -127,39 +127,29 @@
       </div>
       <table class="rules-table">
         <tr><th>Инфинитив</th><th>Утверждение (+)</th><th>Отрицание (−)</th></tr>
-        <tr><td><b>puhua</b> (Тип 1)</td><td><b>Puhu!</b> (Говори!)</td><td><b>Älä puhu!</b></td></tr>
-        <tr><td><b>lukea</b> (Тип 1)</td><td><b>Lue!</b> (Читай!)</td><td><b>Älä lue!</b></td></tr>
-        <tr><td><b>ottaa</b> (Тип 1)</td><td><b>Ota!</b> (Бери!)</td><td><b>Älä ota!</b></td></tr>
-        <tr><td><b>syödä</b> (Тип 2)</td><td><b>Syö!</b> (Ешь!)</td><td><b>Älä syö!</b></td></tr>
-        <tr><td><b>tulla</b> (Тип 3)</td><td><b>Tule!</b> (Приходи!)</td><td><b>Älä tule!</b></td></tr>
-        <tr><td><b>avata</b> (Тип 4)</td><td><b>Avaa!</b> (Открой!)</td><td><b>Älä avaa!</b></td></tr>
-        <tr><td><b>valita</b> (Тип 5)</td><td><b>Valitse!</b> (Выбирай!)</td><td><b>Älä valitse!</b></td></tr>
+        <tr><td style="white-space:nowrap;"><b>puhua</b> (Тип 1)</td><td><span style="white-space:nowrap;"><b>Puhu!</b> (Говори!)</span></td><td style="white-space:nowrap;"><b>Älä puhu!</b></td></tr>
+        <tr><td style="white-space:nowrap;"><b>lukea</b> (Тип 1)</td><td><span style="white-space:nowrap;"><b>Lue!</b> (Читай!)</span></td><td style="white-space:nowrap;"><b>Älä lue!</b></td></tr>
+        <tr><td style="white-space:nowrap;"><b>ottaa</b> (Тип 1)</td><td><span style="white-space:nowrap;"><b>Ota!</b> (Бери!)</span></td><td style="white-space:nowrap;"><b>Älä ota!</b></td></tr>
+        <tr><td style="white-space:nowrap;"><b>syödä</b> (Тип 2)</td><td><span style="white-space:nowrap;"><b>Syö!</b> (Ешь!)</span></td><td style="white-space:nowrap;"><b>Älä syö!</b></td></tr>
+        <tr><td style="white-space:nowrap;"><b>tulla</b> (Тип 3)</td><td><span style="white-space:nowrap;"><b>Tule!</b> (Приходи!)</span></td><td style="white-space:nowrap;"><b>Älä tule!</b></td></tr>
+        <tr><td style="white-space:nowrap;"><b>avata</b> (Тип 4)</td><td><span style="white-space:nowrap;"><b>Avaa!</b> (Открой!)</span></td><td style="white-space:nowrap;"><b>Älä avaa!</b></td></tr>
+        <tr><td style="white-space:nowrap;"><b>valita</b> (Тип 5)</td><td><span style="white-space:nowrap;"><b>Valitse!</b> (Выбирай!)</span></td><td style="white-space:nowrap;"><b>Älä valitse!</b></td></tr>
       </table>
+
+      <div class="rules-title">2. Падеж объекта в приказе и запрете</div>
       <div class="rules-note">
-        • <b>Важно про объект:</b> в утвердительном приказе (<i>Ota kahvi! Avaa ovi!</i>) исчисляемый объект ставится в <b>номинатив (без -n)</b>, а при отрицании (<i>Älä ota kahvia! Älä avaa ovea!</i>) — в <b>партитив</b>.
+        • В <b>утвердительном приказе (+)</b> исчисляемый объект ставится в <b>номинатив (без -n)</b>, а в <b>отрицании (−)</b> — в <b>партитив</b>:
+        <table style="border-collapse:collapse; margin:4px 0 0 12px; font-size:inherit; color:inherit;">
+          <tr><td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>Ota kahvi!</i></td><td style="padding:1px 0; white-space:nowrap;">→&nbsp;&nbsp;<i>Älä ota kahvia!</i></td></tr>
+          <tr><td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>Avaa ovi!</i></td><td style="padding:1px 0; white-space:nowrap;">→&nbsp;&nbsp;<i>Älä avaa ovea!</i></td></tr>
+        </table>
       </div>
     </div>
     <button type="button" class="btn-primary" style="width:100%; flex:none;" onclick="toggleModal('rulesModal',false)">Закрыть</button>
   </div>
 </div>
 
-<div class="help-modal" id="helpModal" onclick="if(event.target===this)toggleModal('helpModal',false)">
-  <div class="help-box">
-    <div class="help-head">
-      <h2>Как работать с тренажером</h2>
-      <button type="button" class="help-close" onclick="toggleModal('helpModal',false)">×</button>
-    </div>
-    <div class="help-body">
-      <ul>
-        <li><b>Разделы:</b> выберите утвердительные формы (<b>+</b>) или отрицательные запреты с <b>Älä</b> (<b>−</b>).</li>
-        <li><b>Задание:</b> поставьте глагол из скобок в форму повелительного наклонения на «ты» (<i>sinä</i>).</li>
-        <li><b>Режимы:</b> <b>Тест</b> (4 варианта) и <b>Ввод</b> с клавиатуры.</li>
-        <li><b>Звук и прогресс:</b> озвучка команд доступна на Android; таблица по всем типам глаголов — в разделе <b>«Грамматика»</b>.</li>
-      </ul>
-    </div>
-    <button type="button" class="btn-primary" style="width:100%; flex:none;" onclick="toggleModal('helpModal',false)">Понятно</button>
-  </div>
-</div>
+
 
 <script src="core.js"></script>
 <script>

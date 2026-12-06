@@ -121,48 +121,48 @@
     <div class="modal-body">
       <div class="rules-title">1. Глаголы с окончанием -sta / -stä</div>
       <div class="rules-note">
-        • <b>pitää / tykätä + -sta/-stä</b> (нравиться / любить):<br>
-        <div style="padding-left:12px;"><i>Pidän kahvi<b>sta</b>. Tykkään suome<b>sta</b>.</i></div>
-        • <b>puhua / keskustella / kertoa + -sta/-stä</b> (говорить / рассказывать о чём-то):<br>
-        <div style="padding-left:12px;"><i>Puhumme sää<b>stä</b>. Kerron perhee<b>stä</b>.</i></div>
+        • <b>pitää / tykätä + -sta/-stä</b> (нравиться / любить):
+        <div style="padding-left:12px; margin:2px 0 6px 0;">
+          <i>Pidän kahvi<b>sta</b>.</i><br>
+          <i>Tykkään suome<b>sta</b>.</i>
+        </div>
+        • <b>puhua / keskustella / kertoa + -sta/-stä</b> (говорить / рассказывать о чём-то):
+        <div style="padding-left:12px; margin-top:2px;">
+          <i>Puhumme sää<b>stä</b>.</i><br>
+          <i>Kerron perhee<b>stä</b>.</i>
+        </div>
       </div>
 
       <div class="rules-title">2. Глаголы движения и места (Mihin vs Missä)</div>
       <div class="rules-note">
-        • <b>mennä / tulla / jäädä + Mihin?</b> (куда? — даже для <i>jäädä</i> «оставаться»!):<br>
-        <div style="padding-left:12px;"><i>Jään koti<b>in</b>. Tulen Suome<b>en</b>.</i></div>
-        • <b>käydä + Missä?</b> (посещать / сходить куда-то — в финском используется падеж «где?»):<br>
-        <div style="padding-left:12px;"><i>Käyn kaupa<b>ssa</b>. Käymme tori<b>lla</b>.</i></div>
+        • <b>mennä / tulla / jäädä + Mihin?</b> (куда? — даже для <i>jäädä</i> «оставаться»!):
+        <div style="padding-left:12px; margin:2px 0 6px 0;">
+          <i>Jään koti<b>in</b>.</i><br>
+          <i>Tulen Suome<b>en</b>.</i>
+        </div>
+        • <b>käydä + Missä?</b> (посещать / сходить куда-то — в финском используется падеж «где?»):
+        <div style="padding-left:12px; margin-top:2px;">
+          <i>Käyn kaupa<b>ssa</b>.</i><br>
+          <i>Käymme tori<b>lla</b>.</i>
+        </div>
       </div>
 
       <div class="rules-title">3. Конструкция долженствования (Täytyy)</div>
       <div class="rules-note">
-        • <b>Кто должен</b> → в <b>генитиве (-n)</b>: <i>Minun, Sinun, Hänen, Meidän, Teidän, Heidän, Liisan</i>.<br>
-        • Глагол <b>täytyy</b> не меняется по лицам, а второй глагол стоит в <b>инфинитиве</b>:<br>
-        <div style="padding-left:12px;"><i>Minu<b>n</b> täytyy <b>mennä</b> kotiin.</i> (Мне нужно идти домой.)</div>
+        • <b>Кто должен</b> → в <b>генитиве (-n)</b>:
+        <div style="padding-left:12px; margin:2px 0 6px 0;">
+          <i>Minun, Sinun, Hänen, Meidän, Teidän, Heidän, Liisan</i>
+        </div>
+        • Глагол <b>täytyy</b> не меняется по лицам, а второй глагол стоит в <b>инфинитиве</b>:
+        <div style="padding-left:12px; margin-top:2px;">
+          <i>Minu<b>n</b> täytyy <b>mennä</b> kotiin.</i> - Мне нужно идти домой.
+        </div>
       </div>
     </div>
     <button type="button" class="btn-primary" style="width:100%; flex:none;" onclick="toggleModal('rulesModal',false)">Закрыть</button>
   </div>
 </div>
 
-<div class="help-modal" id="helpModal" onclick="if(event.target===this)toggleModal('helpModal',false)">
-  <div class="help-box">
-    <div class="help-head">
-      <h2>Как работать с тренажером</h2>
-      <button type="button" class="help-close" onclick="toggleModal('helpModal',false)">×</button>
-    </div>
-    <div class="help-body">
-      <ul>
-        <li><b>Разделы:</b> выберите глаголы с <b>-sta/-stä</b>, выбор <b>Mihin / Missä</b> или конструкцию <b>Täytyy</b>.</li>
-        <li><b>Задание:</b> вставьте слово из скобок в правильной падежной или инфинитивной форме.</li>
-        <li><b>Режимы:</b> <b>Тест</b> (4 варианта) и <b>Ввод</b> с клавиатуры.</li>
-        <li><b>Звук и прогресс:</b> озвучка фраз доступна на Android; правила управления собраны в кнопке <b>«Грамматика»</b>.</li>
-      </ul>
-    </div>
-    <button type="button" class="btn-primary" style="width:100%; flex:none;" onclick="toggleModal('helpModal',false)">Понятно</button>
-  </div>
-</div>
 
 <script src="core.js"></script>
 <script>

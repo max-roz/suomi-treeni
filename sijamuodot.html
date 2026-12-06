@@ -483,29 +483,42 @@ const RULES_HTML =
     '<div id="tab-gen" class="tab-content active">' +
       '<div class="rules-title">1. Когда применять?</div>' +
       '<div class="rules-note">' +
-        '• <b>Принадлежность:</b>' +
-        '<div style="padding-left:20px;"><i>kenen? - чей?</i><br><i>minkä? - чего?</i></div>' +
+               '• <b>Принадлежность:</b>' +
+        '<table style="border-collapse:collapse; margin:2px 0 6px 14px; font-size:inherit; color:inherit;">' +
+          '<tr><td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>kenen?</i></td><td style="padding:1px 0;">-&nbsp;&nbsp;чей?</td></tr>' +
+          '<tr><td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>minkä?</i></td><td style="padding:1px 0;">-&nbsp;&nbsp;чего?</td></tr>' +
+        '</table>' +
         '• <b>С послелогами:</b>' +
-        '<div style="padding-left:20px;"><i>kanssa</i> - с<br><i>luona</i> - у<br><i>edessä</i> - перед</div>' +
+        '<table style="border-collapse:collapse; margin:2px 0 0 14px; font-size:inherit; color:inherit;">' +
+          '<tr><td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>kanssa</i></td><td style="padding:1px 0;">-&nbsp;&nbsp;с</td></tr>' +
+          '<tr><td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>luona</i></td><td style="padding:1px 0;">-&nbsp;&nbsp;у</td></tr>' +
+          '<tr><td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>edessä</i></td><td style="padding:1px 0;">-&nbsp;&nbsp;перед</td></tr>' +
+        '</table>' +
+
       '</div>' +
       '<div class="rules-title">2. Образование (слабая ступень KPT + -n)</div>' +
       '<table class="rules-table"><tr><th>Тип слова</th><th>Правило</th><th>Пример</th></tr>' +
-        '<tr><td>Обычные</td><td>Слабая основа<br><b>+ n</b></td><td>talo → <span class="ex-gen">talon</span></td></tr>' +
-        '<tr><td>На <b>-nen</b></td><td><b>-nen</b> → <b>-se-</b><br><b> + n</b></td><td>nainen → <span class="ex-gen">naisen</span></td></tr>' +
-        '<tr><td>На <b>-e</b></td><td>Удвоение <b>-e-</b><br><b> + n</b></td><td>huone → <span class="ex-gen">huoneen</span></td></tr>' +
-        '<tr><td>Особые</td><td>Основа на согласную</td><td>mies → <span class="ex-gen">miehen</span><br> lapsi → <span class="ex-gen">lapsen</span><br> poika → <span class="ex-gen">pojan</span><br> veli → <span class="ex-gen">veljen</span></td></tr>' +
+        '<tr><td>Обычные</td><td style="white-space:nowrap;">Слабая основа <b>+ n</b></td><td><span style="white-space:nowrap;"><span style="display:inline-block;width:44px;">talo</span>→&nbsp;&nbsp;<span class="ex-gen">talon</span></span></td></tr>' +
+        '<tr><td>На <b>-nen</b></td><td style="white-space:nowrap;"><b>-nen</b> → <b>-se-</b> <b>+ n</b></td><td><span style="white-space:nowrap;"><span style="display:inline-block;width:44px;">nainen</span>→&nbsp;&nbsp;<span class="ex-gen">naisen</span></span></td></tr>' +
+        '<tr><td>На <b>-e</b></td><td style="white-space:nowrap;">Удвоение <b>-e-</b> <b>+ n</b></td><td><span style="white-space:nowrap;"><span style="display:inline-block;width:44px;">huone</span>→&nbsp;&nbsp;<span class="ex-gen">huoneen</span></span></td></tr>' +
+        '<tr><td>Особые</td><td>Основа на согласную</td><td>' +
+          '<span style="white-space:nowrap;"><span style="display:inline-block;width:44px;">mies</span>→&nbsp;&nbsp;<span class="ex-gen">miehen</span></span><br>' +
+          '<span style="white-space:nowrap;"><span style="display:inline-block;width:44px;">lapsi</span>→&nbsp;&nbsp;<span class="ex-gen">lapsen</span></span><br>' +
+          '<span style="white-space:nowrap;"><span style="display:inline-block;width:44px;">poika</span>→&nbsp;&nbsp;<span class="ex-gen">pojan</span></span><br>' +
+          '<span style="white-space:nowrap;"><span style="display:inline-block;width:44px;">veli</span>→&nbsp;&nbsp;<span class="ex-gen">veljen</span></span>' +
+        '</td></tr>' +
       '</table>' +
       '<div class="rules-title">3. Местоимения</div>' +
-      '<div class="rules-note" style="display:grid; grid-template-columns:max-content max-content; gap:3px 28px;">' +
+      '<div class="rules-note" style="display:grid; grid-template-columns:max-content max-content; gap:3px 28px; padding-left:10px;">' +
         '<div>' +
-          '<div><span style="display:inline-block;width:28px;">minä</span><span style="margin:0 8px 0 2px;">→</span><b>minun</b></div>' +
-          '<div><span style="display:inline-block;width:28px;">sinä</span><span style="margin:0 8px 0 2px;">→</span><b>sinun</b></div>' +
-          '<div><span style="display:inline-block;width:28px;">hän</span><span style="margin:0 8px 0 2px;">→</span><b>hänen</b></div>' +
+          '<div><span style="display:inline-block;width:30px;">minä</span>→&nbsp;&nbsp;<b>minun</b></div>' +
+          '<div><span style="display:inline-block;width:30px;">sinä</span>→&nbsp;&nbsp;<b>sinun</b></div>' +
+          '<div><span style="display:inline-block;width:30px;">hän</span>→&nbsp;&nbsp;<b>hänen</b></div>' +
         '</div>' +
         '<div>' +
-          '<div><span style="display:inline-block;width:22px;">me</span><span style="margin:0 8px 0 2px;">→</span><b>meidän</b></div>' +
-          '<div><span style="display:inline-block;width:22px;">te</span><span style="margin:0 8px 0 2px;">→</span><b>teidän</b></div>' +
-          '<div><span style="display:inline-block;width:22px;">he</span><span style="margin:0 8px 0 2px;">→</span><b>heidän</b></div>' +
+          '<div><span style="display:inline-block;width:24px;">me</span>→&nbsp;&nbsp;<b>meidän</b></div>' +
+          '<div><span style="display:inline-block;width:24px;">te</span>→&nbsp;&nbsp;<b>teidän</b></div>' +
+          '<div><span style="display:inline-block;width:24px;">he</span>→&nbsp;&nbsp;<b>heidän</b></div>' +
         '</div>' +
       '</div>' +
     '</div>' +
@@ -513,11 +526,11 @@ const RULES_HTML =
       '<div class="rules-title">1. Когда применять?</div>' +
       '<div class="rules-note">' +
         '• <b>Отрицание:</b>' +
-        '<div style="padding-left:20px;">после <i>ei</i> (<i>En näe koiraa</i>)</div>' +
+        '<div style="padding-left:14px; margin-bottom:4px;">после <i>ei</i> (<i>En näe koiraa</i>)</div>' +
         '• <b>Числа и количество:</b>' +
-        '<div style="padding-left:20px;">числа > 1 (<i>kaksi taloa</i>), <i>paljon, vähän</i></div>' +
+        '<div style="padding-left:14px; margin-bottom:4px;">числа &gt; 1 (<i>kaksi taloa</i>), <i>paljon, vähän</i></div>' +
         '• <b>Глаголы процесса:</b>' +
-        '<div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:2px 8px; padding-left:20px; margin-top:2px;">' +
+        '<div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:2px 8px; padding-left:14px; margin-top:2px;">' +
           '<div><i>auttaa<br>etsiä<br>katsoa<br>kuunnella</i></div>' +
           '<div><i>odottaa<br>pelata<br>puhua<br>rakastaa</i></div>' +
           '<div><i>soittaa<br>tuntea<br>ymmärtää</i></div>' +
@@ -525,10 +538,13 @@ const RULES_HTML =
       '</div>' +
       '<div class="rules-title">2. Образование (БЕЗ чередования KPT)</div>' +
       '<table class="rules-table"><tr><th>Тип слова</th><th>Окончание</th><th>Пример</th></tr>' +
-        '<tr><td>1 гласная <br> (кроме e)</td><td><b>-a / -ä</b></td><td>talo → <span class="ex-part">taloa</span></td></tr>' +
-        '<tr><td>2 гласные / согласная</td><td><b>-ta / -tä</b></td><td>maa → <span class="ex-part">maata</span><br>mies → <span class="ex-part">miestä</span></td></tr>' +
-        '<tr><td>Слова на <b>-e</b></td><td><b>-tta / -ttä</b></td><td>huone → <span class="ex-part">huonetta</span></td></tr>' +
-        '<tr><td>Слова на <b>-nen</b></td><td><b>-sta / -stä</b></td><td>nainen → <span class="ex-part">naista</span></td></tr>' +
+        '<tr><td>1 гласная<br>(кроме e)</td><td><b>-a / -ä</b></td><td><span style="white-space:nowrap;"><span style="display:inline-block;width:44px;">talo</span>→&nbsp;&nbsp;<span class="ex-part">taloa</span></span></td></tr>' +
+        '<tr><td>2 гласные / согласная</td><td><b>-ta / -tä</b></td><td>' +
+          '<span style="white-space:nowrap;"><span style="display:inline-block;width:44px;">maa</span>→&nbsp;&nbsp;<span class="ex-part">maata</span></span><br>' +
+          '<span style="white-space:nowrap;"><span style="display:inline-block;width:44px;">mies</span>→&nbsp;&nbsp;<span class="ex-part">miestä</span></span>' +
+        '</td></tr>' +
+        '<tr><td>Слова на <b>-e</b></td><td><b>-tta / -ttä</b></td><td><span style="white-space:nowrap;"><span style="display:inline-block;width:44px;">huone</span>→&nbsp;&nbsp;<span class="ex-part">huonetta</span></span></td></tr>' +
+        '<tr><td>Слова на <b>-nen</b></td><td><b>-sta / -stä</b></td><td><span style="white-space:nowrap;"><span style="display:inline-block;width:44px;">nainen</span>→&nbsp;&nbsp;<span class="ex-part">naista</span></span></td></tr>' +
       '</table>' +
       '<div class="rules-title">3. Исключения и местоимения</div>' +
       '<div class="rules-note">' +
@@ -536,19 +552,22 @@ const RULES_HTML =
         '<div>• <b>Местоимения:</b></div>' +
         '<div style="display:grid; grid-template-columns:max-content max-content; gap:3px 28px; margin-top:3px; padding-left:10px;">' +
           '<div>' +
-            '<div><span style="display:inline-block;width:28px;">minä</span><span style="margin:0 8px 0 2px;">→</span><b>minua</b></div>' +
-            '<div><span style="display:inline-block;width:28px;">sinä</span><span style="margin:0 8px 0 2px;">→</span><b>sinua</b></div>' +
-            '<div><span style="display:inline-block;width:28px;">hän</span><span style="margin:0 8px 0 2px;">→</span><b>häntä</b></div>' +
+            '<div><span style="display:inline-block;width:30px;">minä</span>→&nbsp;&nbsp;<b>minua</b></div>' +
+            '<div><span style="display:inline-block;width:30px;">sinä</span>→&nbsp;&nbsp;<b>sinua</b></div>' +
+            '<div><span style="display:inline-block;width:30px;">hän</span>→&nbsp;&nbsp;<b>häntä</b></div>' +
           '</div>' +
           '<div>' +
-            '<div><span style="display:inline-block;width:22px;">me</span><span style="margin:0 8px 0 2px;">→</span><b>meitä</b></div>' +
-            '<div><span style="display:inline-block;width:22px;">te</span><span style="margin:0 8px 0 2px;">→</span><b>teitä</b></div>' +
-            '<div><span style="display:inline-block;width:22px;">he</span><span style="margin:0 8px 0 2px;">→</span><b>heitä</b></div>' +
+            '<div><span style="display:inline-block;width:24px;">me</span>→&nbsp;&nbsp;<b>meitä</b></div>' +
+            '<div><span style="display:inline-block;width:24px;">te</span>→&nbsp;&nbsp;<b>teitä</b></div>' +
+            '<div><span style="display:inline-block;width:24px;">he</span>→&nbsp;&nbsp;<b>heitä</b></div>' +
           '</div>' +
         '</div>' +
       '</div>' +
     '</div>' +
   '</div>';
+
+
+
 
 
 $("rulesContainer").innerHTML = RULES_HTML;
