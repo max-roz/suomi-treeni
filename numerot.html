@@ -121,7 +121,7 @@
       <button type="button" class="modal-close" onclick="toggleModal('rulesModal',false)">×</button>
     </div>
     <div class="modal-body">
-      <div class="rules-title">1. Числительные (Perus- ja järjestysluvut)</div>
+            <div class="rules-title">1. Числительные (Perus- ja järjestysluvut)</div>
       <table class="rules-table">
         <tr><th>Число</th><th>Количеств.</th><th>Порядковое</th></tr>
         <tr><td><b>1</b></td><td>yksi</td><td>ensimmäinen (1.)</td></tr>
@@ -134,45 +134,54 @@
         <tr><td><b>8</b></td><td>kahdeksan</td><td>kahdeksas (8.)</td></tr>
         <tr><td><b>9</b></td><td>yhdeksän</td><td>yhdeksäs (9.)</td></tr>
         <tr><td><b>10</b></td><td>kymmenen</td><td>kymmenes (10.)</td></tr>
-        <tr><td><b>11–19</b></td><td>...<b>toista</b> (yksitoista)</td><td>yhdes<b>toista</b>...</td></tr>
-        <tr><td><b>20, 30...</b></td><td>kaksi<b>kymmentä</b></td><td>kahdes<b>kymmenes</b></td></tr>
-        <tr><td><b>100 / 200</b></td><td>sata / kaksi<b>sataa</b></td><td>sadas / kahdessadas</td></tr>
-        <tr><td><b>1000 / 2000</b></td><td>tuhat / kaksi<b>tuhatta</b></td><td>tuhannes / kahdestuhannes</td></tr>
+        <tr><td><b>11<br>12...</b></td><td>yksi<b>toista</b><br>kaksi<b>toista</b></td><td>yhdes<b>toista</b><br>kahdes<b>toista</b></td></tr>
+        <tr><td><b>20<br>30...</b></td><td>kaksi<b>kymmentä</b><br>kolme<b>kymmentä</b></td><td>kahdes<b>kymmenes</b><br>kolmas<b>kymmenes</b></td></tr>
+        <tr><td><b>100<br>200...</b></td><td>sata<br>kaksi<b>sataa</b></td><td>sadas<br>kahdessadas</td></tr>
+        <tr><td><b>1000<br>2000...</b></td><td>tuhat<br>kaksi<b>tuhatta</b></td><td>tuhannes<br>kahdestuhannes</td></tr>
       </table>
 
-      <div class="rules-title">2. Время (Mitä kello on?)</div>
+
+           <div class="rules-title">2. Время (Mitä kello on?)</div>
       <div class="rules-note">
-        • <b>Ровный час:</b> <i>Kello on kolme (3:00).</i><br>
-        • <b>Половина (вперёд к следующему часу!):</b>
-        <table style="border-collapse:collapse; margin:2px 0 6px 12px; font-size:inherit; color:inherit;">
-          <tr><td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>4:30</i></td><td style="padding:1px 0;">→&nbsp;&nbsp;<i><b>puoli viisi</b></i> («полпятого»)</td></tr>
-          <tr><td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>11:30</i></td><td style="padding:1px 0;">→&nbsp;&nbsp;<i><b>puoli kaksitoista</b></i></td></tr>
-        </table>
-        • <b>После часа (1–29 мин):</b> минуты + <b>yli</b> + час
-        <table style="border-collapse:collapse; margin:2px 0 6px 12px; font-size:inherit; color:inherit;">
-          <tr><td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>3:15</i></td><td style="padding:1px 0;">→&nbsp;&nbsp;<i><b>varttia yli kolme</b></i> (или <i>viisitoista yli kolme</i>)</td></tr>
-        </table>
-        • <b>До часа (31–59 мин):</b> минуты + <b>vaille</b> + следующий час
-        <table style="border-collapse:collapse; margin:2px 0 0 12px; font-size:inherit; color:inherit;">
-          <tr><td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>3:45</i></td><td style="padding:1px 0;">→&nbsp;&nbsp;<i><b>varttia vaille neljä</b></i> (без 15 четыре)</td></tr>
-        </table>
+        <div style="padding-left:11px; text-indent:-11px; margin-bottom:6px;">
+          • <b>Ровный час:</b> <br><i>Kello on kolme (3:00).</i>
+        </div>
+        <div style="padding-left:11px; text-indent:-11px; margin-bottom:6px;">
+          • <b>Половина (вперёд к следующему часу!):</b>
+          <table style="border-collapse:collapse; margin:2px 0 0 2px; font-size:inherit; color:inherit; text-indent:0;">
+            <tr><td style="width:34px; padding:1px 5px 1px 0; white-space:nowrap; vertical-align:top;"><i>4:30</i></td><td style="padding:1px 0; vertical-align:top;">→&nbsp;&nbsp;<i>puoli viisi</i> («полпятого»)</td></tr>
+            <tr><td style="width:34px; padding:1px 5px 1px 0; white-space:nowrap; vertical-align:top;"><i>11:30</i></td><td style="padding:1px 0; vertical-align:top;">→&nbsp;&nbsp;<i>puoli kaksitoista</i></td></tr>
+          </table>
+        </div>
+        <div style="padding-left:11px; text-indent:-11px; margin-bottom:6px;">
+          • <b>После часа (1–29 мин):<br></b> минуты + <b>yli</b> + час
+          <table style="border-collapse:collapse; margin:2px 0 0 2px; font-size:inherit; color:inherit; text-indent:0;">
+            <tr><td style="width:34px; padding:1px 5px 1px 0; white-space:nowrap; vertical-align:top;"><i>3:15</i></td><td style="padding:1px 0; vertical-align:top;">→&nbsp;&nbsp;<i>varttia yli kolme</i><br> (или <i>viisitoista yli kolme</i>)</td></tr>
+          </table>
+        </div>
+        <div style="padding-left:11px; text-indent:-11px;">
+          • <b>До часа (31–59 мин):<br></b> минуты + <b>vaille</b> + следующий час
+          <table style="border-collapse:collapse; margin:2px 0 0 2px; font-size:inherit; color:inherit; text-indent:0;">
+            <tr><td style="width:34px; padding:1px 5px 1px 0; white-space:nowrap; vertical-align:top;"><i>3:45</i></td><td style="padding:1px 0; vertical-align:top;">→&nbsp;&nbsp;<i>varttia vaille neljä</i><br> (без 15 четыре)</td></tr>
+          </table>
+        </div>
       </div>
 
       <div class="rules-title">3. Месяцы и даты (Kuukaudet ja päivämäärät)</div>
       <div class="rules-note">
-        • <b>В каком месяце? (Missä kuussa?):</b> добавляем <b>-ssa</b>
-        <table style="border-collapse:collapse; margin:2px 0 6px 12px; font-size:inherit; color:inherit;">
-          <tr><td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>tammikuu</i></td><td style="padding:1px 0;">→&nbsp;&nbsp;<i><b>tammikuussa</b></i> (в январе)</td></tr>
-        </table>
-        • <b>Какое число? (Monesko päivä?):</b> порядковое число с точкой + <b>партитив месяца (-ta)</b>
-        <table style="border-collapse:collapse; margin:2px 0 0 12px; font-size:inherit; color:inherit;">
-          <tr><td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>5.12.</i></td><td style="padding:1px 0;">→&nbsp;&nbsp;<i><b>viides joulukuuta</b></i> (пятое декабря)</td></tr>
-        </table>
+        <div style="padding-left:11px; text-indent:-11px; margin-bottom:6px;">
+          • <b>В каком месяце? </b>(Missä kuussa?): добавляем <b>-ssa</b>
+          <table style="border-collapse:collapse; margin:2px 0 0 2px; font-size:inherit; color:inherit; text-indent:0;">
+            <tr><td style="padding:1px 5px 1px 0; white-space:nowrap; vertical-align:top;"><i>tammikuu</i></td><td style="padding:1px 0; vertical-align:top;">→&nbsp;&nbsp;<i>tammikuu<b>ssa</b></i> (в январе)</td></tr>
+          </table>
+        </div>
+        <div style="padding-left:11px; text-indent:-11px;">
+          • <b>Какое число?</b> (Monesko päivä?): порядковое число с точкой + партитив месяца <b>(-ta)</b>
+          <table style="border-collapse:collapse; margin:2px 0 0 2px; font-size:inherit; color:inherit; text-indent:0;">
+            <tr><td style="padding:1px 5px 1px 0; white-space:nowrap; vertical-align:top;"><i>5.12.</i></td><td style="padding:1px 0; vertical-align:top;">→&nbsp;&nbsp;<i>viides joulukuu<b>ta</b></i><br>     (пятое декабря)</td></tr>
+          </table>
+        </div>
       </div>
-    </div>
-    <button type="button" class="btn-primary" style="width:100%; flex:none;" onclick="toggleModal('rulesModal',false)">Закрыть</button>
-  </div>
-</div>
 
 
 <script src="core.js"></script>
