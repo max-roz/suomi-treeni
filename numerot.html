@@ -467,14 +467,13 @@ function renderCard() {
 
     const isClock = item.g === 'time' && direction === 'to-fi';
   const mainText = direction === 'to-fi' ? item.prompt : item.fi;
-  const subText = direction === 'to-fi' ? item.sub : 'Напишите значение / цифры';
+  const subText = direction === 'to-fi' ? '' : 'Напишите значение / цифры';
   const wordBoxHTML = isClock
-    ? '<div class="word-box" style="flex-direction:row; align-items:center; justify-content:center; gap:16px; padding:6px 4px 10px;">' +
-        renderAnalogClock(item.h, item.m) +
-        '<div style="text-align:left;"><div class="word-main" style="font-size:30px;">' + mainText + '</div><div class="word-sub">' + subText + '</div></div>' +
-      '</div>'
-    : '<div class="word-box"><div class="word-main" style="' + (direction === 'from-fi' ? 'font-size:24px;' : '') + '">' + mainText + '</div><div class="word-sub">' + subText + '</div></div>';
-
+  ? '<div class="word-box" style="flex-direction:row; align-items:center; justify-content:center; gap:16px; padding:6px 4px;">' +
+      renderAnalogClock(item.h, item.m) +
+      '<div style="text-align:left;"><div class="word-main" style="font-size:30px;">' + mainText + '</div></div>' +
+    '</div>'
+  : '<div class="word-box"><div class="word-main" style="' + (direction === 'from-fi' ? 'font-size:24px;' : '') + '">' + mainText + '</div>' + (subText ? '<div class="word-sub">' + subText + '</div>' : '') + '</div>';
   if (currentMode === 'quiz') {
     const opts = getQuizOptions(item);
     area.innerHTML = hdr + wordBoxHTML +
@@ -523,7 +522,7 @@ function checkQuiz(btn, chosen) {
   if (ok) {
     btn.classList.add('correct');
     btn.insertAdjacentHTML('beforeend', okCircle);
-    $("typeFeedback").innerHTML = '<div class="feedback-box correct">' + html + '</div>';
+    
   } else {
     btn.classList.add('wrong');
     btn.insertAdjacentHTML('beforeend', badCircle);
@@ -533,7 +532,7 @@ function checkQuiz(btn, chosen) {
         b.insertAdjacentHTML('beforeend', okCircle);
       }
     });
-    $("typeFeedback").innerHTML = '<div class="feedback-box wrong">' + html + '</div>';
+    
   }
 
   btns.innerHTML = '<button class="btn-primary" onclick="nextItem(' + ok + ')">Дальше</button>';
