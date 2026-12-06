@@ -72,8 +72,8 @@
     <div class="modes-row-2" id="modesBar"></div>
 
     <div class="settings-row">
-      <button class="mini-btn" id="dirBtn" onclick="toggleDirection()">Цифры<svg width="10" height="11" viewBox="7 4 10 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>Фин.</button>
-      <button class="mini-btn" id="muteBtn" onclick="toggleMute()"></button>
+         <button class="mini-btn" id="dirBtn" onclick="toggleDirection()">Числа<svg width="10" height="11" viewBox="7 4 10 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>Фин.</button>
+  <button class="mini-btn" id="muteBtn" onclick="toggleMute()"></button>
       <button class="mini-btn" id="sizeBtn" onclick="toggleRoundSize()">10 слов</button>
     </div>
   </div>
@@ -291,21 +291,21 @@ const  numDB = [
   { g: "month", tag: "Месяцы", prompt: "В ноябре", fi: "marraskuussa", sub: "marraskuu + ssa", fakes: ["marraskuu", "joulukuussa", "marraskuuta"] },
   { g: "month", tag: "Месяцы", prompt: "В декабре", fi: "joulukuussa", sub: "joulukuu + ssa", fakes: ["joulukuu", "tammikuussa", "joulukuuta"] },
 
-  // === ДАТЫ (14) ===
-  { g: "date", tag: "Даты", prompt: "1.1.", fi: "ensimmäinen tammikuuta", sub: "1 января (Новый год)", fakes: ["yksi tammikuu", "ensimmäinen tammikuussa", "toinen tammikuuta"] },
-  { g: "date", tag: "Даты", prompt: "14.2.", fi: "neljästoista helmikuuta", sub: "14 февраля (Ystävänpäivä)", fakes: ["neljätoista helmikuu", "neljäs helmikuuta", "neljästoista helmikuussa"] },
-  { g: "date", tag: "Даты", prompt: "8.3.", fi: "kahdeksas maaliskuuta", sub: "8 марта", fakes: ["kahdeksan maaliskuuta", "kahdeksas maaliskuu", "yhdeksäs maaliskuuta"] },
-  { g: "date", tag: "Даты", prompt: "1.5.", fi: "ensimmäinen toukokuuta", sub: "1 мая (Vappu)", fakes: ["yksi toukokuuta", "ensimmäinen toukokuu", "viides tammikuuta"] },
-  { g: "date", tag: "Даты", prompt: "9.5.", fi: "yhdeksäs toukokuuta", sub: "9 мая", fakes: ["yhdeksän toukokuuta", "kahdeksas toukokuuta", "yhdeksäs toukokuu"] },
-  { g: "date", tag: "Даты", prompt: "12.6.", fi: "kahdestoista kesäkuuta", sub: "12 июня", fakes: ["kaksitoista kesäkuuta", "kahdestoista heinäkuuta", "toinen kesäkuuta"] },
-  { g: "date", tag: "Даты", prompt: "20.7.", fi: "kahdeskymmenes heinäkuuta", sub: "20 июля", fakes: ["kaksikymmentä heinäkuuta", "kahdestoista heinäkuuta", "kahdeskymmenes kesäkuuta"] },
-  { g: "date", tag: "Даты", prompt: "15.8.", fi: "viidestoista elokuuta", sub: "15 августа", fakes: ["viisitoista elokuuta", "viides elokuuta", "viidestoista elokuu"] },
-  { g: "date", tag: "Даты", prompt: "1.9.", fi: "ensimmäinen syyskuuta", sub: "1 сентября", fakes: ["yksi syyskuuta", "ensimmäinen syyskuu", "toinen syyskuuta"] },
-  { g: "date", tag: "Даты", prompt: "10.10.", fi: "kymmenes lokakuuta", sub: "10 октября", fakes: ["kymmenen lokakuuta", "kymmenes lokakuu", "yhdeksäs lokakuuta"] },
-  { g: "date", tag: "Даты", prompt: "11.11.", fi: "yhdestoista marraskuuta", sub: "11 ноября", fakes: ["yksitoista marraskuuta", "ensimmäinen marraskuuta", "kahdestoista marraskuuta"] },
-  { g: "date", tag: "Даты", prompt: "6.12.", fi: "kuudes joulukuuta", sub: "6 декабря (День независимости)", fakes: ["kuusi joulukuuta", "kuudes joulukuu", "viides joulukuuta"] },
-  { g: "date", tag: "Даты", prompt: "24.12.", fi: "kahdeskymmenesneljäs joulukuuta", sub: "24 декабря (Сочельник)", fakes: ["kaksikymmentäneljä joulukuuta", "neljästoista joulukuuta", "kahdeskymmenesneljäs joulukuu"] },
-  { g: "date", tag: "Даты", prompt: "31.12.", fi: "kolmaskymmenesensimmäinen joulukuuta", sub: "31 декабря", fakes: ["kolmekymmentäyksi joulukuuta", "kolmastoista joulukuuta", "kolmaskymmenesensimmäinen joulukuu"] }
+    // === ДАТЫ (14) ===
+  { g: "date", tag: "Даты", prompt: "1.1", fi: "ensimmäinen tammikuuta", sub: "1 января (Новый год)", fakes: ["yksi tammikuu", "ensimmäinen tammikuussa", "toinen tammikuuta"] },
+  { g: "date", tag: "Даты", prompt: "14.2", fi: "neljästoista helmikuuta", sub: "14 февраля (Ystävänpäivä)", fakes: ["neljätoista helmikuu", "neljäs helmikuuta", "neljästoista helmikuussa"] },
+  { g: "date", tag: "Даты", prompt: "8.3", fi: "kahdeksas maaliskuuta", sub: "8 марта", fakes: ["kahdeksan maaliskuuta", "kahdeksas maaliskuu", "yhdeksäs maaliskuuta"] },
+  { g: "date", tag: "Даты", prompt: "1.5", fi: "ensimmäinen toukokuuta", sub: "1 мая (Vappu)", fakes: ["yksi toukokuuta", "ensimmäinen toukokuu", "viides tammikuuta"] },
+  { g: "date", tag: "Даты", prompt: "9.5", fi: "yhdeksäs toukokuuta", sub: "9 мая", fakes: ["yhdeksän toukokuuta", "kahdeksas toukokuuta", "yhdeksäs toukokuu"] },
+  { g: "date", tag: "Даты", prompt: "12.6", fi: "kahdestoista kesäkuuta", sub: "12 июня", fakes: ["kaksitoista kesäkuuta", "kahdestoista heinäkuuta", "toinen kesäkuuta"] },
+  { g: "date", tag: "Даты", prompt: "20.7", fi: "kahdeskymmenes heinäkuuta", sub: "20 июля", fakes: ["kaksikymmentä heinäkuuta", "kahdestoista heinäkuuta", "kahdeskymmenes kesäkuuta"] },
+  { g: "date", tag: "Даты", prompt: "15.8", fi: "viidestoista elokuuta", sub: "15 августа", fakes: ["viisitoista elokuuta", "viides elokuuta", "viidestoista elokuu"] },
+  { g: "date", tag: "Даты", prompt: "1.9", fi: "ensimmäinen syyskuuta", sub: "1 сентября", fakes: ["yksi syyskuuta", "ensimmäinen syyskuu", "toinen syyskuuta"] },
+  { g: "date", tag: "Даты", prompt: "10.10", fi: "kymmenes lokakuuta", sub: "10 октября", fakes: ["kymmenen lokakuuta", "kymmenes lokakuu", "yhdeksäs lokakuuta"] },
+  { g: "date", tag: "Даты", prompt: "11.11", fi: "yhdestoista marraskuuta", sub: "11 ноября", fakes: ["yksitoista marraskuuta", "ensimmäinen marraskuuta", "kahdestoista marraskuuta"] },
+  { g: "date", tag: "Даты", prompt: "6.12", fi: "kuudes joulukuuta", sub: "6 декабря (День независимости)", fakes: ["kuusi joulukuuta", "kuudes joulukuu", "viides joulukuuta"] },
+  { g: "date", tag: "Даты", prompt: "24.12", fi: "kahdeskymmenesneljäs joulukuuta", sub: "24 декабря (Сочельник)", fakes: ["kaksikymmentäneljä joulukuuta", "neljästoista joulukuuta", "kahdeskymmenesneljäs joulukuu"] },
+  { g: "date", tag: "Даты", prompt: "31.12", fi: "kolmaskymmenesensimmäinen joulukuuta", sub: "31 декабря", fakes: ["kolmekymmentäyksi joulukuuta", "kolmastoista joulukuuta", "kolmaskymmenesensimmäinen joulukuu"] }
 ];
 const STORAGE_KEY = 'sm1_numerot_learned_v1';
 let learnedSet = new Set();
@@ -383,14 +383,11 @@ function setMode(m) {
 function toggleDirection() {
   direction = direction === 'to-fi' ? 'from-fi' : 'to-fi';
   const chev = '<svg width="10" height="11" viewBox="7 4 10 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>';
-  $("dirBtn").innerHTML = direction === 'to-fi' ? 'Цифры' + chev + 'Фин.' : 'Фин.' + chev + 'Цифры';
+  $("dirBtn").innerHTML = direction === 'to-fi' ? 'Числа' + chev + 'Фин.' : 'Фин.' + chev + 'Числа';
   resetSession();
 }
-function toggleRoundSize() {
-  roundLimit = roundLimit === 10 ? 20 : roundLimit === 20 ? 0 : 10;
-  $("sizeBtn").textContent = roundLimit ? roundLimit + ' слов' : 'Все слова';
-  resetSession();
-}
+
+
 
 
 
@@ -467,7 +464,8 @@ function renderCard() {
 
     const isClock = item.g === 'time' && direction === 'to-fi';
   const mainText = direction === 'to-fi' ? item.prompt : item.fi;
-  const subText = direction === 'to-fi' ? '' : 'Напишите значение / цифры';
+    const subText = (direction === 'from-fi' && currentMode === 'typing') ? 'Напишите значение' : '';
+
   const wordBoxHTML = isClock
   ? '<div class="word-box" style="flex-direction:row; align-items:center; justify-content:center; gap:16px; padding:6px 4px;">' +
       renderAnalogClock(item.h, item.m) +
@@ -481,8 +479,8 @@ function renderCard() {
       opts.map(o => '<button class="opt-btn" onclick="checkQuiz(this,\'' + o.replace(/'/g, "\\'") + '\')">' + o + '</button>').join('') +
       '</div><div id="typeFeedback"></div><div class="buttons" id="typeBtns" style="display:none;"></div>';
   } else {
-    const ph = direction === 'to-fi' ? 'Напишите по-фински...' : 'Введите цифрами или по-русски...';
-    area.innerHTML = hdr + wordBoxHTML +
+       const ph = direction === 'to-fi' ? 'Напишите по-фински...' : 'Введите значение...';
+   area.innerHTML = hdr + wordBoxHTML +
       '<input type="search" id="typeInput" class="answer-input" placeholder="' + ph + '" readonly ' +
       'autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" ' +
       'onfocus="this.removeAttribute(\'readonly\');clearHint()" oninput="clearHint()" ' +
@@ -504,8 +502,9 @@ function showHint() {
 }
 
 function normalizeAns(s) {
-  return s.toLowerCase().replace(/\s+/g, '').replace(/^0(?=\d:)/, '');
+  return s.toLowerCase().replace(/\s+/g, '').replace(/^0(?=\d:)/, '').replace(/\.$/, '');
 }
+
 
 function checkQuiz(btn, chosen) {
   if (answered) return;
