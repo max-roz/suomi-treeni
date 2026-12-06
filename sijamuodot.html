@@ -142,8 +142,9 @@
 </div>
 
 
+<script src="core.js"></script>
 <script>
-const questions = [
+const  questions = [
   { type: "gen", sentence: "[...] (Äiti) nimi on Anna.", answer: "Äidin", hint: "Genetiivi: «имя мамы» (t → d)", fullSentence: "Äidin nimi on Anna.", translation: "Маму зовут Анна." },
   { type: "gen", sentence: "Tämä on [...] (isä) auto.", answer: "isän", hint: "Genetiivi: «машина папы»", fullSentence: "Tämä on isän auto.", translation: "Это машина папы." },
   { type: "gen", sentence: "Hän asuu [...] (Hanna) kanssa.", answer: "Hannan", hint: "Genetiivi + kanssa (вместе с кем-то)", fullSentence: "Hän asuu Hannan kanssa.", translation: "Он живет вместе с Ханной." },
@@ -246,164 +247,26 @@ const questions = [
   { type: "part", sentence: "En tarvitse [...] (apu) nyt.", answer: "apua", hint: "Отрицание + глагол tarvita → partitiivi", fullSentence: "En tarvitse apua nyt.", translation: "Мне сейчас не нужна помощь." }
 ];
 
-
-const $ = id => document.getElementById(id);
-const isAndroid = /Android/i.test(navigator.userAgent);
-const STORAGE_KEY = 'sm1_cases_learned_v1', MUTE_KEY = 'sm1_global_mute_v1', THEME_KEY = 'sm1_new_theme_v1';
-let isDark = false;
-const svg = (p, c = 'icon') => '<svg class="' + c + '" viewBox="0 0 24 24">' + p + '</svg>';
-const ICONS = {
-  book: svg('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>'),
-  quiz: svg('<polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>'),
-  type: svg('<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 16h10M6 8h.01M10 8h.01M14 8h.01M18 8h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01"/>'),
-  volOn: svg('<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>'),
-  volOff: svg('<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>'),
-  speak: svg('<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/>', 'icon-md'),
-  check: svg('<polyline points="20 6 9 17 4 12"/>'),
-  x: svg('<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>'),
-  trophy: svg('<circle cx="12" cy="8" r="6"/><path d="M8.21 13.89L7 23l5-3 5 3-1.21-9.12"/>', 'icon-lg')
-};
-
-const RULES_HTML =
-  '<div class="tabs">' +
-    '<button class="tab-btn active" onclick="switchTab(\'tab-gen\', this)">Genetiivi</button>' +
-    '<button class="tab-btn" onclick="switchTab(\'tab-part\', this)">Partitiivi</button>' +
-  '</div>' +
-  '<div class="rules-scroll">' +
-    '<div id="tab-gen" class="tab-content active">' +
-      '<div class="rules-title">1. Когда применять?</div>' +
-      '<div class="rules-note">' +
-  '• <b>Принадлежность:</b>' +
-  '<div style="padding-left:20px;"><i>kenen? - чей?</i><br><i>minkä? - чего?</i></div>' +
-  '• <b>С послелогами:</b>' +
-  '<div style="padding-left:20px;"><i>kanssa</i> - с<br><i>luona</i> - у<br><i>edessä</i> - перед</div>' +
-'</div>' +
- '<div class="rules-title">2. Образование (слабая ступень KPT + -n)</div>' +
-      '<table class="rules-table"><tr><th>Тип слова</th><th>Правило</th><th>Пример</th></tr>' +
-      '<tr><td>Обычные</td><td>Слабая основа<br><b>+ n</b></td><td>talo → <span class="ex-gen">talon</span></td></tr>' +
-      '<tr><td>На <b>-nen</b></td><td><b>-nen</b> → <b>-se-</b><br><b> + n</b></td><td>nainen → <span class="ex-gen">naisen</span></td></tr>' +
-      '<tr><td>На <b>-e</b></td><td>Удвоение <b>-e-</b><br><b> + n</b></td><td>huone → <span class="ex-gen">huoneen</span></td></tr>' +
-      '<tr><td>Особые</td><td>Основа на согласную</td><td>mies → <span class="ex-gen">miehen</span><br> lapsi → <span class="ex-gen">lapsen</span><br> poika → <span class="ex-gen">pojan</span><br> veli → <span class="ex-gen">veljen</span></td></tr></table>' +
-      '<div class="rules-title">3. Местоимения</div>' +
-
-     '<div class="rules-note" style="display:grid; grid-template-columns:max-content max-content; gap:3px 28px;">' +
-  '<div>' +
-    '<div><span style="display:inline-block;width:28px;">minä</span><span style="margin:0 8px 0 2px;">→</span><b>minun</b></div>' +
-    '<div><span style="display:inline-block;width:28px;">sinä</span><span style="margin:0 8px 0 2px;">→</span><b>sinun</b></div>' +
-    '<div><span style="display:inline-block;width:28px;">hän</span><span style="margin:0 8px 0 2px;">→</span><b>hänen</b></div>' +
-  '</div>' +
-  '<div>' +
-    '<div><span style="display:inline-block;width:22px;">me</span><span style="margin:0 8px 0 2px;">→</span><b>meidän</b></div>' +
-    '<div><span style="display:inline-block;width:22px;">te</span><span style="margin:0 8px 0 2px;">→</span><b>teidän</b></div>' +
-    '<div><span style="display:inline-block;width:22px;">he</span><span style="margin:0 8px 0 2px;">→</span><b>heidän</b></div>' +
-  '</div>' +
-'</div>' +
-
-
-
-    '</div>' +
-    '<div id="tab-part" class="tab-content">' +
-      '<div class="rules-title">1. Когда применять?</div>' +
-      '<div class="rules-note">' +
-  '• <b>Отрицание:</b>' +
-  '<div style="padding-left:20px;">после <i>ei</i> (<i>En näe koiraa</i>)</div>' +
-  '• <b>Числа и количество:</b>' +
-  '<div style="padding-left:20px;">числа > 1 (<i>kaksi taloa</i>), <i>paljon, vähän</i></div>' +
-  '• <b>Глаголы процесса:</b>' +
-  '<div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:2px 8px; padding-left:20px; margin-top:2px;">' +
-    '<div><i>auttaa<br>etsiä<br>katsoa<br>kuunnella</i></div>' +
-    '<div><i>odottaa<br>pelata<br>puhua<br>rakastaa</i></div>' +
-    '<div><i>soittaa<br>tuntea<br>ymmärtää</i></div>' +
-  '</div>' +
-'</div>' +      '<div class="rules-title">2. Образование (БЕЗ чередования KPT)</div>' +
-      '<table class="rules-table"><tr><th>Тип слова</th><th>Окончание</th><th>Пример</th></tr>' +
-      '<tr><td>1 гласная <br> (кроме e)</td><td><b>-a / -ä</b></td><td>talo → <span class="ex-part">taloa</span></td></tr>' +
-      '<tr><td>2 гласные / согласная</td><td><b>-ta / -tä</b></td><td>maa → <span class="ex-part">maata</span><br>mies → <span class="ex-part">miestä</span></td></tr>' +
-      '<tr><td>Слова на <b>-e</b></td><td><b>-tta / -ttä</b></td><td>huone → <span class="ex-part">huonetta</span></td></tr>' +
-      '<tr><td>Слова на <b>-nen</b></td><td><b>-sta / -stä</b></td><td>nainen → <span class="ex-part">naista</span></td></tr></table>' +
-      '<div class="rules-title">3. Исключения и местоимения</div>' +
-    '<div class="rules-note">' +
-  '<div style="margin-bottom:6px;">• <b>Minulla on + Nominatiivi:</b> <i>nälkä, jano, kiire, kylmä, kuuma</i>.</div>' +
-  '<div>• <b>Местоимения:</b></div>' +
-  '<div style="display:grid; grid-template-columns:max-content max-content; gap:3px 28px; margin-top:3px; padding-left:10px;">' +
-    '<div>' +
-      '<div><span style="display:inline-block;width:28px;">minä</span><span style="margin:0 8px 0 2px;">→</span><b>minua</b></div>' +
-      '<div><span style="display:inline-block;width:28px;">sinä</span><span style="margin:0 8px 0 2px;">→</span><b>sinua</b></div>' +
-      '<div><span style="display:inline-block;width:28px;">hän</span><span style="margin:0 8px 0 2px;">→</span><b>häntä</b></div>' +
-    '</div>' +
-    '<div>' +
-      '<div><span style="display:inline-block;width:22px;">me</span><span style="margin:0 8px 0 2px;">→</span><b>meitä</b></div>' +
-      '<div><span style="display:inline-block;width:22px;">te</span><span style="margin:0 8px 0 2px;">→</span><b>teitä</b></div>' +
-      '<div><span style="display:inline-block;width:22px;">he</span><span style="margin:0 8px 0 2px;">→</span><b>heitä</b></div>' +
-    '</div>' +
-  '</div>' +
-'</div>' +
-
-    '</div>' +
-  '</div>';
-
-let learnedSet = new Set(), isMuted = false, selectedTopics = new Set(['gen', 'part']);
-
+const STORAGE_KEY = 'sm1_cases_learned_v1';
+let learnedSet = new Set(), selectedTopics = new Set(['gen', 'part']);
 let currentMode = 'typing', roundLimit = 10;
 let pool = [], totalInRound = 0, learnedCount = 0, errorCount = 0, answered = false;
-let sessionMistakes = new Map(), isSpeaking = false, currentAudio = null;
-
-function loadStorage() {
-  try {
-    learnedSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
-    isMuted = localStorage.getItem(MUTE_KEY) === '1';
-    isDark = localStorage.getItem('sm1_new_theme_v1') !== 'light';
-  } catch (e) {}
-}
-function saveStorage() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify([...learnedSet]));
-    localStorage.setItem(MUTE_KEY, isMuted ? '1' : '0');
-    localStorage.setItem('sm1_new_theme_v1', isDark ? 'dark' : 'light');
-  } catch (e) {}
-}
-const SUN_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
-const MOON_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
-
-function applyTheme() {
-  document.documentElement.classList.toggle('light', !isDark);
-  document.body.classList.toggle('light', !isDark);
-  const metaTheme = document.querySelector('meta[name="theme-color"]');
-  if (metaTheme) metaTheme.setAttribute('content', isDark ? '#111317' : '#EFEFEF');
-  const icon = isDark ? SUN_ICON : MOON_ICON;
-  const title = isDark ? 'Включить светлую тему' : 'Включить тёмную тему';
-  if ($("themeBtn")) { $("themeBtn").innerHTML = icon; $("themeBtn").title = title; }
-  if ($("themeBtnLand")) { $("themeBtnLand").innerHTML = icon; $("themeBtnLand").title = title; }
-}
-
-
-
-
-function toggleTheme() { isDark = !isDark; saveStorage(); applyTheme(); }
-
-
-function updateMuteBtn() {
-  const b = $("muteBtn");
-  b.innerHTML = (isMuted ? ICONS.volOff : ICONS.volOn) + ' Звук';
-  b.classList.toggle('muted', isMuted);
-}
-
-
+let sessionMistakes = new Map();
 
 function clearProgress() {
   if (!confirm('Сбросить прогресс для выбранного раздела?')) return;
- questions.filter(q => selectedTopics.has(q.type)).forEach(q => learnedSet.delete(q.sentence));
+  questions.filter(q => selectedTopics.has(q.type)).forEach(q => learnedSet.delete(q.sentence));
   saveStorage();
   resetSession();
 }
+
 function toggleModal(id, show) {
   $(id).classList.toggle('open', show);
   if (show && id === 'rulesModal' && pool.length > 0) {
-    const type = pool[0].type; // 'gen' или 'part'
-    const tabId = type === 'part' ? 'tab-part' : 'tab-gen';
+    const type = pool[0].type;
     const btns = document.querySelectorAll('#rulesContainer .tab-btn');
     const targetBtn = type === 'part' ? btns[1] : btns[0];
-    if (targetBtn) switchTab(tabId, targetBtn);
+    if (targetBtn) switchTab(type === 'part' ? 'tab-part' : 'tab-gen', targetBtn);
   }
 }
 
@@ -413,39 +276,29 @@ function switchTab(tabId, btn) {
   btn.classList.add('active');
   $(tabId).classList.add('active');
 }
+
 function toggleTopic(t, el) {
   if (selectedTopics.has(t)) {
-    if (selectedTopics.size > 1) {
-      selectedTopics.delete(t);
-      el.classList.remove('active');
-    }
+    if (selectedTopics.size > 1) { selectedTopics.delete(t); el.classList.remove('active'); }
   } else {
-    selectedTopics.add(t);
-    el.classList.add('active');
+    selectedTopics.add(t); el.classList.add('active');
   }
   resetSession();
 }
 
 function selectAllTopic(all) {
   const chips = document.querySelectorAll('#topicBar .chip');
-  if (all) {
-    selectedTopics = new Set(['gen', 'part']);
-    chips.forEach(c => c.classList.add('active'));
-  } else {
-    selectedTopics = new Set(['gen']);
-    chips.forEach((c, i) => c.classList.toggle('active', i === 0));
-  }
+  selectedTopics = all ? new Set(['gen', 'part']) : new Set(['gen']);
+  chips.forEach((c, i) => c.classList.toggle('active', all || i === 0));
   resetSession();
 }
-
-function toggleMute() { isMuted = !isMuted; saveStorage(); updateMuteBtn(); }
-
 
 function renderModesBar() {
   $("modesBar").innerHTML =
     '<button class="mode-btn" id="btnQuiz" onclick="setMode(\'quiz\')">' + ICONS.quiz + ' Тест</button>' +
     '<button class="mode-btn active" id="btnTyping" onclick="setMode(\'typing\')">' + ICONS.type + ' Ввод</button>';
 }
+
 function setMode(m) {
   currentMode = m;
   $("btnQuiz").classList.toggle('active', m === 'quiz');
@@ -458,6 +311,7 @@ function toggleRoundSize() {
   $("sizeBtn").textContent = roundLimit ? roundLimit + ' слов' : 'Все слова';
   resetSession();
 }
+
 function resetSession(onlyM = false, all = false) {
   if (onlyM && sessionMistakes.size > 0) {
     pool = [...sessionMistakes.values()].sort(() => Math.random() - 0.5);
@@ -467,165 +321,21 @@ function resetSession(onlyM = false, all = false) {
     const sh = un.sort(() => Math.random() - 0.5);
     pool = roundLimit ? sh.slice(0, roundLimit) : sh;
   }
-  totalInRound = pool.length;
-  learnedCount = 0;
-  errorCount = 0;
-  sessionMistakes.clear();
-  answered = false;
+  totalInRound = pool.length; learnedCount = 0; errorCount = 0; sessionMistakes.clear(); answered = false;
   renderCard();
 }
 
-let iosAudioUnlocked = false;
-document.addEventListener('touchstart', () => {
-  if (!iosAudioUnlocked && 'speechSynthesis' in window) {
-    window.speechSynthesis.getVoices();
-    iosAudioUnlocked = true;
-  }
-}, { once: true });
-
-if ('speechSynthesis' in window) {
-  window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
-}
-let audioCtx = null;
-document.addEventListener('touchstart', () => {
-  try {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    const buf = audioCtx.createBuffer(1, 1, 22050);
-    const src = audioCtx.createBufferSource();
-    src.buffer = buf;
-    src.connect(audioCtx.destination);
-    src.start(0);
-  } catch (e) {}
-}, { once: true });
-
-
-function playTone(ok) {
-  if (typeof isMuted !== 'undefined' && isMuted) return;
-  try {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    const now = audioCtx.currentTime;
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-
-    if (ok) {
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(523.25, now);
-      osc.frequency.setValueAtTime(659.25, now + 0.11);
-      gain.gain.setValueAtTime(0.75, now);
-      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.32);
-      osc.start(now);
-      osc.stop(now + 0.32);
-        } else {
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(165, now);
-      osc.frequency.setValueAtTime(145, now + 0.11);
-      gain.gain.setValueAtTime(0.55, now);
-      gain.gain.exponentialRampToValueAtTime(0.08, now + 0.09);
-      gain.gain.setValueAtTime(0.5, now + 0.11);
-      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.24);
-      osc.start(now);
-      osc.stop(now + 0.24);
-    }
-
-  } catch (e) {}
-}
-
-
-
-function speak(text, manual = false, onDone = null) {
-  const finish = () => { if (onDone) { const cb = onDone; onDone = null; cb(); } };
-  if (!isAndroid || (isMuted && !manual) || isSpeaking) { finish(); return; }
-  const btn = $("speakBtn");
-  let fallbackCalled = false;
-
-  const reset = () => {
-    isSpeaking = false;
-    if (btn) { btn.disabled = false; btn.innerHTML = ICONS.speak; }
-    finish();
-  };
-
-  isSpeaking = true;
-  if (btn) { btn.disabled = true; btn.innerHTML = ICONS.speak; }
-
-  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-
-  if (currentAudio) {
-    currentAudio.onended = null;
-    currentAudio.onerror = null;
-    currentAudio.pause();
-    currentAudio = null;
-  }
-  if (!isIOS && 'speechSynthesis' in window) {
-    window.speechSynthesis.cancel();
-  }
-
-  const runFallback = () => {
-    if (fallbackCalled) return;
-    fallbackCalled = true;
-    currentAudio = null;
-    if (!('speechSynthesis' in window)) { reset(); return; }
-
-    window.speechSynthesis.resume();
-    const u = new SpeechSynthesisUtterance(text);
-    const voices = window.speechSynthesis.getVoices();
-    const langVoices = voices.filter(v => v.lang.toLowerCase().startsWith('fi'));
-    const best = langVoices.find(v => /natural|online|satu|enhanced|premium/i.test(v.name)) || langVoices.at(0);
-
-    if (best) {
-      u.voice = best;
-      u.lang = best.lang;
-    } else {
-      u.lang = 'fi-FI';
-    }
-
-    u.rate = 0.9;
-    u.onend = reset;
-    u.onerror = reset;
-    window.speechSynthesis.speak(u);
-  };
-
-  if (!isIOS && location.protocol.startsWith('http')) {
-    const base = 'https://' + 'translate.' + '://google.com';
-    const url = base + '?ie=UTF-8&tl=fi&client=tw-ob&q=' + encodeURIComponent(text);
-    const a = new Audio(url);
-    currentAudio = a;
-    a.onended = reset;
-    a.onerror = runFallback;
-    a.play().catch(runFallback);
-  } else {
-    runFallback();
-  }
-
-  setTimeout(() => { if (isSpeaking) reset(); }, 4000);
-}
-
-
 const SPECIAL_FORMS = {
-  'minä': ['minun', 'minua', 'minä', 'minusta'],
-  'sinä': ['sinun', 'sinua', 'sinä', 'sinusta'],
-  'hän': ['hänen', 'häntä', 'hän', 'hänestä'],
-  'me': ['meidän', 'meitä', 'me', 'meistä'],
-  'te': ['teidän', 'teitä', 'te', 'teistä'],
-  'he': ['heidän', 'heitä', 'he', 'heistä'],
-  'mies': ['miehen', 'miestä', 'mies', 'mieheä'],
-  'lapsi': ['lapsen', 'lasta', 'lapsi', 'lapsia'],
-  'veli': ['veljen', 'veljeä', 'veli', 'velin'],
-  'poika': ['pojan', 'poikaa', 'poika', 'poikan'],
-  'tyttö': ['tytön', 'tyttöä', 'tyttö', 'tyttön'],
-  'äiti': ['äidin', 'äitiä', 'äiti', 'äitin'],
-  'nainen': ['naisen', 'naista', 'nainen', 'nainenia'],
-  'huone': ['huoneen', 'huonetta', 'huone', 'huonea'],
-  'perhe': ['perheen', 'perhettä', 'perhe', 'perheä'],
-  'kirje': ['kirjeen', 'kirjettä', 'kirje', 'kirjeä'],
-  'kiire': ['kiireen', 'kiirettä', 'kiire', 'kiireä'],
-  'suomi': ['suomen', 'suomea', 'suomi', 'suomia'],
-  'lehti': ['lehden', 'lehteä', 'lehti', 'lehtin'],
-  'helsinki': ['helsingin', 'helsinkiä', 'helsinki', 'helsinkin'],
+  'minä': ['minun', 'minua', 'minä', 'minusta'], 'sinä': ['sinun', 'sinua', 'sinä', 'sinusta'],
+  'hän': ['hänen', 'häntä', 'hän', 'hänestä'], 'me': ['meidän', 'meitä', 'me', 'meistä'],
+  'te': ['teidän', 'teitä', 'te', 'teistä'], 'he': ['heidän', 'heitä', 'he', 'heistä'],
+  'mies': ['miehen', 'miestä', 'mies', 'mieheä'], 'lapsi': ['lapsen', 'lasta', 'lapsi', 'lapsia'],
+  'veli': ['veljen', 'veljeä', 'veli', 'velin'], 'poika': ['pojan', 'poikaa', 'poika', 'poikan'],
+  'tyttö': ['tytön', 'tyttöä', 'tyttö', 'tyttön'], 'äiti': ['äidin', 'äitiä', 'äiti', 'äitin'],
+  'nainen': ['naisen', 'naista', 'nainen', 'nainenia'], 'huone': ['huoneen', 'huonetta', 'huone', 'huonea'],
+  'perhe': ['perheen', 'perhettä', 'perhe', 'perheä'], 'kirje': ['kirjeen', 'kirjettä', 'kirje', 'kirjeä'],
+  'kiire': ['kiireen', 'kiirettä', 'kiire', 'kiireä'], 'suomi': ['suomen', 'suomea', 'suomi', 'suomia'],
+  'lehti': ['lehden', 'lehteä', 'lehti', 'lehtin'], 'helsinki': ['helsingin', 'helsinkiä', 'helsinki', 'helsinkin'],
   'nuori nainen': ['nuoren naisen', 'nuorta naista', 'nuori nainen', 'nuorin naisen']
 };
 
@@ -635,66 +345,47 @@ function getQuizOptions(q) {
   const lowBase = rawBase.toLowerCase();
   const isCap = /^[A-ZÄÖÅ]/.test(q.answer);
   const formatCase = s => isCap ? s.charAt(0).toUpperCase() + s.slice(1) : s;
-
   const candidates = new Set();
-  if (SPECIAL_FORMS[lowBase]) {
-    SPECIAL_FORMS[lowBase].forEach(f => candidates.add(formatCase(f)));
-  }
+
+  if (SPECIAL_FORMS[lowBase]) SPECIAL_FORMS[lowBase].forEach(f => candidates.add(formatCase(f)));
 
   if (lowBase) {
     const isFront = /[äöy]/.test(lowBase) && !/[aou]/.test(lowBase);
     const v = isFront ? 'ä' : 'a';
     const stem = lowBase.endsWith('i') ? lowBase.slice(0, -1) + 'e' : lowBase;
+    candidates.add(formatCase(lowBase)); candidates.add(formatCase(stem + 'n'));
+    candidates.add(formatCase(lowBase + v)); candidates.add(formatCase(lowBase + 't' + v));
+    candidates.add(formatCase(lowBase + 'tt' + v)); candidates.add(formatCase(stem + v));
 
-    candidates.add(formatCase(lowBase));
-    candidates.add(formatCase(stem + 'n'));
-    candidates.add(formatCase(lowBase + v));
-    candidates.add(formatCase(lowBase + 't' + v));
-    candidates.add(formatCase(lowBase + 'tt' + v));
-    candidates.add(formatCase(stem + v));
-
-    const kpt = lowBase
-      .replace(/kk/g, 'k').replace(/pp/g, 'p').replace(/tt/g, 't')
+    const kpt = lowBase.replace(/kk/g, 'k').replace(/pp/g, 'p').replace(/tt/g, 't')
       .replace(/nk/g, 'ng').replace(/nt/g, 'nn').replace(/lt/g, 'll').replace(/rt/g, 'rr');
     if (kpt !== lowBase) {
       const kptStem = kpt.endsWith('i') ? kpt.slice(0, -1) + 'e' : kpt;
-      candidates.add(formatCase(kptStem + 'n'));
-      candidates.add(formatCase(kpt + v));
+      candidates.add(formatCase(kptStem + 'n')); candidates.add(formatCase(kpt + v));
     }
   }
 
   const ansLow = q.answer.toLowerCase();
-  const distractors = [...candidates]
-    .filter(w => w.toLowerCase() !== ansLow)
-    .sort(() => Math.random() - 0.5)
-    .slice(0, 3);
-
+  const distractors = [...candidates].filter(w => w.toLowerCase() !== ansLow).sort(() => Math.random() - 0.5).slice(0, 3);
   return [q.answer, ...distractors].sort(() => Math.random() - 0.5);
 }
+
 function renderCard() {
   const inT = questions.filter(q => selectedTopics.has(q.type));
   const done = inT.filter(q => learnedSet.has(q.sentence)).length;
   $("globalStatText").innerHTML = 'Освоено: <b>' + done + '</b> из <b>' + inT.length + '</b>';
-   $("progressText").textContent = pool.length ? 'Осталось: ' + pool.length : 'Готово!';
+  $("progressText").textContent = pool.length ? 'Осталось: ' + pool.length : 'Готово!';
   $("errorsText").textContent = '';
   $("learnedText").innerHTML = 'Ответы: <span style="color:var(--success-text)">' + learnedCount + '</span> / <span style="color:var(--error-text)">' + errorCount + '</span>';
   const area = $("gameArea");
-
-  const statsBar = document.querySelector('.stats');
-  if (currentMode === 'rules') {
-    statsBar.style.display = 'none';
-    area.innerHTML = RULES_HTML;
-    return;
-  }
-  statsBar.style.display = 'flex';
+  document.querySelector('.stats').style.display = 'flex';
 
   if (!pool.length) {
     if (totalInRound === 0) {
       area.innerHTML =
         '<div class="word-box"><div style="color:var(--success-text)">' + ICONS.trophy + '</div>' +
         '<div class="sentence" style="color:var(--success-text)">Все предложения пройдены!</div></div>' +
-        '<div class="buttons">' +
-        '<button class="btn-secondary" onclick="resetSession(false,true)">Повторить вразброс</button>' +
+        '<div class="buttons"><button class="btn-secondary" onclick="resetSession(false,true)">Повторить вразброс</button>' +
         '<button class="btn-wrong" onclick="clearProgress()">Сбросить прогресс</button></div>';
       return;
     }
@@ -703,8 +394,7 @@ function renderCard() {
       '<div class="word-box"><div style="color:var(--success-text)">' + ICONS.trophy + '</div>' +
       '<div class="sentence" style="color:var(--success-text)">Hyvää työtä!</div>' +
       '<div style="font-size:13px;color:var(--text-muted);margin-top:6px;">Раунд завершён! Ошибок: <b>' + errorCount + '</b></div></div>' +
-      '<div class="buttons">' +
-      (mArr.length ? '<button class="btn-wrong" onclick="resetSession(true)">Повторить ошибки</button>' : '') +
+      '<div class="buttons">' + (mArr.length ? '<button class="btn-wrong" onclick="resetSession(true)">Повторить ошибки</button>' : '') +
       '<button class="btn-primary" onclick="resetSession(false)">Следующий раунд →</button></div>';
     return;
   }
@@ -713,83 +403,45 @@ function renderCard() {
   const safeFull = q.fullSentence.replace(/'/g, "\\'");
   const tagClass = q.type === 'gen' ? 'tag gen' : 'tag part';
   const tagLabel = q.type === 'gen' ? 'Genetiivi · kenen?' : 'Partitiivi · mitä?';
-    const umlauts = currentMode === 'typing'
-    ? '<div class="umlauts">' +
-      '<button type="button" class="umlaut-btn" onclick="addChar(\'ä\')">ä</button>' +
-      '<button type="button" class="umlaut-btn" onclick="addChar(\'ö\')">ö</button></div>'
-    : '';
-
-    const speakBtn = isAndroid
-    ? '<button type="button" class="btn-speak" id="speakBtn" onclick="speak(\'' + safeFull + '\',true)" title="Произнести">' + ICONS.speak + '</button>'
-    : '';
+  const umlauts = currentMode === 'typing'
+    ? '<div class="umlauts"><button type="button" class="umlaut-btn" onclick="addChar(\'ä\')">ä</button><button type="button" class="umlaut-btn" onclick="addChar(\'ö\')">ö</button></div>' : '';
+  const speakBtn = isAndroid
+    ? '<button type="button" class="btn-speak" id="speakBtn" onclick="speak(\'' + safeFull + '\',true)" title="Произнести">' + ICONS.speak + '</button>' : '';
   const hdr = '<div class="header-row"><span class="' + tagClass + '">' + tagLabel + '</span>' + umlauts + speakBtn + '</div>';
-
-      const sentHtml = q.sentence.replace(/\[\.\.\.\]\s*\(([^)]+)\)/,
-    '<span class="blank-wrap"><span class="blank-hint" style="color:var(--word-accent)">($1)</span><span class="blank-slot"></span></span>');
-
+  const sentHtml = q.sentence.replace(/\[\.\.\.\]\s*\(([^)]+)\)/, '<span class="blank-wrap"><span class="blank-hint" style="color:var(--word-accent)">($1)</span><span class="blank-slot"></span></span>');
 
   if (currentMode === 'typing') {
-    area.innerHTML = hdr +
-      '<div class="word-box"><div class="sentence">' + sentHtml + '</div></div>' +
-
-
-        '<input type="search" id="typeInput" class="answer-input" placeholder="Введите слово в нужном падеже..." readonly ' +
-        'autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" ' +
-        'onfocus="this.removeAttribute(\'readonly\');clearHintOnEdit()" oninput="clearHintOnEdit()" ' +
-        'onkeydown="if(event.key===\'Enter\')(answered?nextItem(false):checkTyping())">' +
-
-
-      '<div id="typeFeedback"></div>' +
-      '<div class="buttons" id="typeBtns">' +
+    area.innerHTML = hdr + '<div class="word-box"><div class="sentence">' + sentHtml + '</div></div>' +
+      '<input type="search" id="typeInput" class="answer-input" placeholder="Введите слово в нужном падеже..." readonly ' +
+      'autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" ' +
+      'onfocus="this.removeAttribute(\'readonly\');clearHint()" oninput="clearHint()" ' +
+      'onkeydown="if(event.key===\'Enter\')(answered?nextItem(false):checkTyping())">' +
+      '<div id="typeFeedback"></div><div class="buttons" id="typeBtns">' +
       '<button class="btn-secondary" onclick="showHint()">Подсказка</button>' +
       '<button class="btn-primary" onclick="checkTyping()">Проверить</button></div>';
-    
   } else {
     const opts = getQuizOptions(q);
-    area.innerHTML = hdr +
-      '<div class="word-box"><div class="sentence">' + sentHtml + '</div></div>' +
-      '<div class="options-grid">' +
-      opts.map(o => '<button class="opt-btn" onclick="checkQuiz(this,\'' + o.replace(/'/g, "\\'") + '\')">' + o + '</button>').join('') +
-      '</div><div id="typeFeedback"></div>' +
-      '<div class="buttons" id="typeBtns" style="display:none;"></div>';
+    area.innerHTML = hdr + '<div class="word-box"><div class="sentence">' + sentHtml + '</div></div>' +
+      '<div class="options-grid">' + opts.map(o => '<button class="opt-btn" onclick="checkQuiz(this,\'' + o.replace(/'/g, "\\'") + '\')">' + o + '</button>').join('') +
+      '</div><div id="typeFeedback"></div><div class="buttons" id="typeBtns" style="display:none;"></div>';
   }
 }
 
-function clearHintOnEdit() {
-  const fb = $("typeFeedback");
-  if (fb && !fb.querySelector('.wrong')) fb.innerHTML = '';
-}
-function addChar(c) {
-  const i = $("typeInput");
-  if (i && !i.disabled) { i.value += c; i.focus(); }
-}
-function showHint() {
-  const q = pool.at(0);
-  $("typeFeedback").innerHTML = '<div class="feedback-box correct">💡 ' + q.hint + '</div>';
-}
-
-const hl = (full, ans) => full.replace(new RegExp(`(^|[^A-Za-zÄÖÅäöå-])(${ans.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})(?=$|[^A-Za-zÄÖÅäöå-])`, 'i'), '$1<span style="color:var(--word-accent);font-weight:700">$2</span>');
+function showHint() { $("typeFeedback").innerHTML = '<div class="feedback-box correct">💡 ' + pool.at(0).hint + '</div>'; }
 
 function checkTyping() {
   if (answered) return;
   const inp = $("typeInput"), raw = inp.value.trim();
   if (!raw) { inp.focus(); return; }
-  inp.blur();
-  answered = true;
-  inp.disabled = true;
-  const q = pool.at(0);
-  const ok = raw.toLowerCase() === q.answer.toLowerCase();
+  inp.blur(); answered = true; inp.disabled = true;
+  const q = pool.at(0), ok = raw.toLowerCase() === q.answer.toLowerCase();
   const html = hl(q.fullSentence, q.answer) + '<span class="fb-trans">' + q.translation + '</span>';
-
   $("typeFeedback").innerHTML = '<div class="feedback-box ' + (ok ? 'correct' : 'wrong') + '">' + html + '</div>';
   inp.classList.add(ok ? 'correct' : 'wrong');
   $("typeBtns").innerHTML = '<button class="btn-primary" onclick="nextItem(' + ok + ')">Дальше</button>';
   playTone(ok);
   setTimeout(() => speak(q.fullSentence, false), isAndroid && !isMuted ? 120 : 0);
-
-
 }
-
 
 function checkQuiz(btn, chosen) {
   if (answered) return;
@@ -797,59 +449,113 @@ function checkQuiz(btn, chosen) {
   document.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
   const q = pool.at(0), ok = chosen.toLowerCase() === q.answer.toLowerCase();
   const btns = $("typeBtns");
-
-  const okCircle = '<svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="var(--success-text)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg>';
-  const badCircle = '<svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="var(--error-text)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>';
   const html = hl(q.fullSentence, q.answer) + '<span class="fb-trans">' + q.translation + '</span>';
-
   if (ok) {
-    btn.classList.add('correct');
-    btn.insertAdjacentHTML('beforeend', okCircle);
+    btn.classList.add('correct'); btn.insertAdjacentHTML('beforeend', OK_CIRCLE);
     $("typeFeedback").innerHTML = '<div class="feedback-box correct">' + html + '</div>';
   } else {
-    btn.classList.add('wrong');
-    btn.insertAdjacentHTML('beforeend', badCircle);
+    btn.classList.add('wrong'); btn.insertAdjacentHTML('beforeend', BAD_CIRCLE);
     document.querySelectorAll('.opt-btn').forEach(b => {
-      if (b.textContent.toLowerCase() === q.answer.toLowerCase()) {
-        b.classList.add('correct');
-        b.insertAdjacentHTML('beforeend', okCircle);
-      }
+      if (b.textContent.toLowerCase() === q.answer.toLowerCase()) { b.classList.add('correct'); b.insertAdjacentHTML('beforeend', OK_CIRCLE); }
     });
     $("typeFeedback").innerHTML = '<div class="feedback-box wrong">' + html + '</div>';
   }
-
   btns.innerHTML = '<button class="btn-primary" onclick="nextItem(' + ok + ')">Дальше</button>';
   btns.style.display = 'flex';
   playTone(ok);
   setTimeout(() => speak(q.fullSentence, false), isAndroid && !isMuted ? 120 : 0);
-
-
 }
-
-
-
 
 function nextItem(ok) {
   const c = pool.shift();
-  if (ok) {
-    learnedCount++;
-    learnedSet.add(c.sentence);
-    saveStorage();
-  } else {
-    errorCount++;
-    sessionMistakes.set(c.sentence, c);
-  }
+  if (ok) { learnedCount++; learnedSet.add(c.sentence); saveStorage(); }
+  else { errorCount++; sessionMistakes.set(c.sentence, c); }
   answered = false;
   renderCard();
 }
 
+const RULES_HTML =
+  '<div class="tabs">' +
+    '<button class="tab-btn active" onclick="switchTab(\'tab-gen\', this)">Genetiivi</button>' +
+    '<button class="tab-btn" onclick="switchTab(\'tab-part\', this)">Partitiivi</button>' +
+  '</div>' +
+  '<div class="rules-scroll">' +
+    '<div id="tab-gen" class="tab-content active">' +
+      '<div class="rules-title">1. Когда применять?</div>' +
+      '<div class="rules-note">' +
+        '• <b>Принадлежность:</b>' +
+        '<div style="padding-left:20px;"><i>kenen? - чей?</i><br><i>minkä? - чего?</i></div>' +
+        '• <b>С послелогами:</b>' +
+        '<div style="padding-left:20px;"><i>kanssa</i> - с<br><i>luona</i> - у<br><i>edessä</i> - перед</div>' +
+      '</div>' +
+      '<div class="rules-title">2. Образование (слабая ступень KPT + -n)</div>' +
+      '<table class="rules-table"><tr><th>Тип слова</th><th>Правило</th><th>Пример</th></tr>' +
+        '<tr><td>Обычные</td><td>Слабая основа<br><b>+ n</b></td><td>talo → <span class="ex-gen">talon</span></td></tr>' +
+        '<tr><td>На <b>-nen</b></td><td><b>-nen</b> → <b>-se-</b><br><b> + n</b></td><td>nainen → <span class="ex-gen">naisen</span></td></tr>' +
+        '<tr><td>На <b>-e</b></td><td>Удвоение <b>-e-</b><br><b> + n</b></td><td>huone → <span class="ex-gen">huoneen</span></td></tr>' +
+        '<tr><td>Особые</td><td>Основа на согласную</td><td>mies → <span class="ex-gen">miehen</span><br> lapsi → <span class="ex-gen">lapsen</span><br> poika → <span class="ex-gen">pojan</span><br> veli → <span class="ex-gen">veljen</span></td></tr>' +
+      '</table>' +
+      '<div class="rules-title">3. Местоимения</div>' +
+      '<div class="rules-note" style="display:grid; grid-template-columns:max-content max-content; gap:3px 28px;">' +
+        '<div>' +
+          '<div><span style="display:inline-block;width:28px;">minä</span><span style="margin:0 8px 0 2px;">→</span><b>minun</b></div>' +
+          '<div><span style="display:inline-block;width:28px;">sinä</span><span style="margin:0 8px 0 2px;">→</span><b>sinun</b></div>' +
+          '<div><span style="display:inline-block;width:28px;">hän</span><span style="margin:0 8px 0 2px;">→</span><b>hänen</b></div>' +
+        '</div>' +
+        '<div>' +
+          '<div><span style="display:inline-block;width:22px;">me</span><span style="margin:0 8px 0 2px;">→</span><b>meidän</b></div>' +
+          '<div><span style="display:inline-block;width:22px;">te</span><span style="margin:0 8px 0 2px;">→</span><b>teidän</b></div>' +
+          '<div><span style="display:inline-block;width:22px;">he</span><span style="margin:0 8px 0 2px;">→</span><b>heidän</b></div>' +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+    '<div id="tab-part" class="tab-content">' +
+      '<div class="rules-title">1. Когда применять?</div>' +
+      '<div class="rules-note">' +
+        '• <b>Отрицание:</b>' +
+        '<div style="padding-left:20px;">после <i>ei</i> (<i>En näe koiraa</i>)</div>' +
+        '• <b>Числа и количество:</b>' +
+        '<div style="padding-left:20px;">числа > 1 (<i>kaksi taloa</i>), <i>paljon, vähän</i></div>' +
+        '• <b>Глаголы процесса:</b>' +
+        '<div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:2px 8px; padding-left:20px; margin-top:2px;">' +
+          '<div><i>auttaa<br>etsiä<br>katsoa<br>kuunnella</i></div>' +
+          '<div><i>odottaa<br>pelata<br>puhua<br>rakastaa</i></div>' +
+          '<div><i>soittaa<br>tuntea<br>ymmärtää</i></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="rules-title">2. Образование (БЕЗ чередования KPT)</div>' +
+      '<table class="rules-table"><tr><th>Тип слова</th><th>Окончание</th><th>Пример</th></tr>' +
+        '<tr><td>1 гласная <br> (кроме e)</td><td><b>-a / -ä</b></td><td>talo → <span class="ex-part">taloa</span></td></tr>' +
+        '<tr><td>2 гласные / согласная</td><td><b>-ta / -tä</b></td><td>maa → <span class="ex-part">maata</span><br>mies → <span class="ex-part">miestä</span></td></tr>' +
+        '<tr><td>Слова на <b>-e</b></td><td><b>-tta / -ttä</b></td><td>huone → <span class="ex-part">huonetta</span></td></tr>' +
+        '<tr><td>Слова на <b>-nen</b></td><td><b>-sta / -stä</b></td><td>nainen → <span class="ex-part">naista</span></td></tr>' +
+      '</table>' +
+      '<div class="rules-title">3. Исключения и местоимения</div>' +
+      '<div class="rules-note">' +
+        '<div style="margin-bottom:6px;">• <b>Minulla on + Nominatiivi:</b> <i>nälkä, jano, kiire, kylmä, kuuma</i>.</div>' +
+        '<div>• <b>Местоимения:</b></div>' +
+        '<div style="display:grid; grid-template-columns:max-content max-content; gap:3px 28px; margin-top:3px; padding-left:10px;">' +
+          '<div>' +
+            '<div><span style="display:inline-block;width:28px;">minä</span><span style="margin:0 8px 0 2px;">→</span><b>minua</b></div>' +
+            '<div><span style="display:inline-block;width:28px;">sinä</span><span style="margin:0 8px 0 2px;">→</span><b>sinua</b></div>' +
+            '<div><span style="display:inline-block;width:28px;">hän</span><span style="margin:0 8px 0 2px;">→</span><b>häntä</b></div>' +
+          '</div>' +
+          '<div>' +
+            '<div><span style="display:inline-block;width:22px;">me</span><span style="margin:0 8px 0 2px;">→</span><b>meitä</b></div>' +
+            '<div><span style="display:inline-block;width:22px;">te</span><span style="margin:0 8px 0 2px;">→</span><b>teitä</b></div>' +
+            '<div><span style="display:inline-block;width:22px;">he</span><span style="margin:0 8px 0 2px;">→</span><b>heitä</b></div>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
+
+
 $("rulesContainer").innerHTML = RULES_HTML;
-renderModesBar();
-loadStorage();
-applyTheme();
-updateMuteBtn();
-resetSession();
+renderModesBar(); loadStorage(); applyTheme(); updateMuteBtn(); resetSession();
+
 </script>
+
 </body>
 </html>
 

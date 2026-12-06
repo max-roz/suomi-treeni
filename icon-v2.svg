@@ -1,9 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <rect width="512" height="512" fill="#12151C"/>
-  <rect x="64" y="64" width="384" height="384" rx="112" ry="112" fill="#362D1E"/>
-  <g transform="translate(124, 124) scale(11)" fill="none" stroke="#F5BF45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-  </g>
-  <text x="268" y="275" fill="#F5BF45" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="700" font-size="68" text-anchor="middle" letter-spacing="-1">Fi</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#111317"/>
+  <!-- Outer book silhouette -->
+  <path d="M198 148 H346 V364 H198 A32 32 0 0 1 166 332 V180 A32 32 0 0 1 198 148 Z" fill="#F7C244"/>
+  <!-- Top cover interior -->
+  <path d="M202 172 H322 V280 H202 A12 12 0 0 1 190 268 V184 A12 12 0 0 1 202 172 Z" fill="#111317"/>
+  <!-- Bottom page block cutout -->
+  <path d="M208 304 H348 V340 H208 A18 18 0 0 1 190 322 A18 18 0 0 1 208 304 Z" fill="#111317"/>
+  <!-- Curved page edge imitation on the right -->
+  <path d="M326 302 H340 Q330 322 340 342 H326 Q316 322 326 302 Z" fill="#F7C244"/>
+  <!-- Centered Fi -->
+  <text x="256" y="256" fill="#F7C244" font-family="Inter, Arial, Helvetica, sans-serif" font-weight="800" font-size="88" text-anchor="middle">Fi</text>
 </svg>

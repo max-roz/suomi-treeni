@@ -177,8 +177,9 @@
   </div>
 </div>
 
+<script src="core.js"></script>
 <script>
-const numDB = [
+const  numDB = [
   // === ЧИСЛА: Количественные (18) ===
   { g: "num", tag: "Число · Колич.", prompt: "0", fi: "nolla", sub: "количественное", fakes: ["yksi", "kymmenen", "sata"] },
   { g: "num", tag: "Число · Колич.", prompt: "7", fi: "seitsemän", sub: "количественное", fakes: ["kahdeksan", "kuusi", "seitsemäs"] },
@@ -299,78 +300,35 @@ const numDB = [
   { g: "date", tag: "Даты · Monesko päivä?", prompt: "24.12.", fi: "kahdeskymmenesneljäs joulukuuta", sub: "24 декабря (Сочельник)", fakes: ["kaksikymmentäneljä joulukuuta", "neljästoista joulukuuta", "kahdeskymmenesneljäs joulukuu"] },
   { g: "date", tag: "Даты · Monesko päivä?", prompt: "31.12.", fi: "kolmaskymmenesensimmäinen joulukuuta", sub: "31 декабря", fakes: ["kolmekymmentäyksi joulukuuta", "kolmastoista joulukuuta", "kolmaskymmenesensimmäinen joulukuu"] }
 ];
-const $ = id => document.getElementById(id);
-const isAndroid = /Android/i.test(navigator.userAgent);
-const STORAGE_KEY = 'sm1_numerot_learned_v1', MUTE_KEY = 'sm1_global_mute_v1', THEME_KEY = 'sm1_new_theme_v1';
-let isDark = false, learnedSet = new Set(), isMuted = false;
-let selectedTopics = new Set(['num', 'time', 'month', 'date']);
-let currentMode = 'quiz', direction = 'to-fi', roundLimit = 10;
-let pool = [], totalInRound = 0, learnedCount = 0, errorCount = 0, answered = false;
-let sessionMistakes = new Map(), isSpeaking = false;
-
-const svg = (p, c = 'icon') => '<svg class="' + c + '" viewBox="0 0 24 24">' + p + '</svg>';
-const ICONS = {
-  quiz: svg('<polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>'),
-  type: svg('<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 16h10M6 8h.01M10 8h.01M14 8h.01M18 8h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01"/>'),
-  volOn: svg('<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>'),
-  volOff: svg('<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>'),
-  speak: svg('<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/>', 'icon-md'),
-  trophy: svg('<circle cx="12" cy="8" r="6"/><path d="M8.21 13.89L7 23l5-3 5 3-1.21-9.12"/>', 'icon-lg')
-};
+const STORAGE_KEY = 'sm1_numerot_learned_v1';
+let learnedSet = new Set();
+let direction = 'to-fi';
 
 function renderAnalogClock(h, m) {
-  const mDeg = m * 6;
-  const hDeg = ((h % 12) + m / 60) * 30;
+  const hourAngle = ((h % 12) + m / 60) * 30;
+  const minAngle = m * 6;
   let ticks = '';
   for (let i = 0; i < 12; i++) {
     const a = i * 30;
-    const isMain = i % 3 === 0;
-    ticks += `<line x1="50" y1="${isMain ? 7 : 8}" x2="50" y2="${isMain ? 14 : 12}" stroke="var(--text-muted)" stroke-width="${isMain ? 2.2 : 1.3}" stroke-linecap="round" transform="rotate(${a} 50 50)"/>`;
+    const isMajor = i % 3 === 0;
+    ticks += `<line x1="50" y1="${isMajor ? 6 : 8}" x2="50" y2="${isMajor ? 14 : 12}" stroke="var(--text-muted)" stroke-width="${isMajor ? 2.2 : 1.2}" stroke-linecap="round" transform="rotate(${a} 50 50)"/>`;
   }
-    return `
+  return `
     <svg width="72" height="72" viewBox="0 0 100 100" style="display:block; flex-shrink:0;">
-      <circle cx="50" cy="50" r="46" fill="var(--surface)" stroke="var(--border)" stroke-width="3"/>
+      <circle cx="50" cy="50" r="46" fill="var(--surface)" stroke="var(--border)" stroke-width="2.5"/>
       ${ticks}
-      <line x1="50" y1="50" x2="50" y2="25" stroke="var(--text-main)" stroke-width="3.6" stroke-linecap="round" transform="rotate(${hDeg} 50 50)"/>
-      <line x1="50" y1="50" x2="50" y2="15" stroke="var(--word-accent)" stroke-width="2.4" stroke-linecap="round" transform="rotate(${mDeg} 50 50)"/>
+      <line x1="50" y1="50" x2="50" y2="26" stroke="var(--text-main)" stroke-width="3.6" stroke-linecap="round" transform="rotate(${hourAngle} 50 50)"/>
+      <line x1="50" y1="50" x2="50" y2="16" stroke="var(--word-accent)" stroke-width="2.4" stroke-linecap="round" transform="rotate(${minAngle} 50 50)"/>
       <circle cx="50" cy="50" r="3.5" fill="var(--word-accent)"/>
     </svg>`;
 }
 
-function loadStorage() {
-  try {
-    learnedSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
-    isMuted = localStorage.getItem(MUTE_KEY) === '1';
-    isDark = localStorage.getItem(THEME_KEY) !== 'light';
-  } catch (e) {}
-}
-function saveStorage() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify([...learnedSet]));
-    localStorage.setItem(MUTE_KEY, isMuted ? '1' : '0');
-    localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
-  } catch (e) {}
-}
-const SUN_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
-const MOON_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
-
-function applyTheme() {
-  document.documentElement.classList.toggle('light', !isDark);
-  document.body.classList.toggle('light', !isDark);
-  const metaTheme = document.querySelector('meta[name="theme-color"]');
-  if (metaTheme) metaTheme.setAttribute('content', isDark ? '#111317' : '#EFEFEF');
-  const icon = isDark ? SUN_ICON : MOON_ICON;
-  const title = isDark ? 'Включить светлую тему' : 'Включить тёмную тему';
-  document.querySelectorAll('#themeBtn, #themeBtnLand').forEach((btn) => {
-    btn.innerHTML = icon;
-    btn.title = title;
-  });
-}
+let selectedTopics = new Set(['num', 'time', 'month', 'date']);
+let currentMode = 'quiz', roundLimit = 10;
+let pool = [], totalInRound = 0, learnedCount = 0, errorCount = 0, answered = false;
+let sessionMistakes = new Map();
 
 
-
-function toggleTheme() { isDark = !isDark; saveStorage(); applyTheme(); }
-function toggleModal(id, show) { $(id).classList.toggle('open', show); }
 function getTaskKey(item) { return item.g + '_' + item.prompt + '_' + direction; }
 
 function clearProgress() {
@@ -427,71 +385,7 @@ function toggleRoundSize() {
   resetSession();
 }
 
-let audioCtx = null;
-document.addEventListener('touchstart', () => {
-  try {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    const buf = audioCtx.createBuffer(1, 1, 22050);
-    const src = audioCtx.createBufferSource();
-    src.buffer = buf;
-    src.connect(audioCtx.destination);
-    src.start(0);
-  } catch (e) {}
-}, { once: true });
 
-function playTone(ok) {
-  if (isMuted) return;
-  try {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    const now = audioCtx.currentTime;
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    if (ok) {
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(523.25, now);
-      osc.frequency.setValueAtTime(659.25, now + 0.11);
-      gain.gain.setValueAtTime(0.75, now);
-      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.32);
-      osc.start(now);
-      osc.stop(now + 0.32);
-        } else {
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(165, now);
-      osc.frequency.setValueAtTime(145, now + 0.11);
-      gain.gain.setValueAtTime(0.55, now);
-      gain.gain.exponentialRampToValueAtTime(0.08, now + 0.09);
-      gain.gain.setValueAtTime(0.5, now + 0.11);
-      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.24);
-      osc.start(now);
-      osc.stop(now + 0.24);
-    }
-
-  } catch (e) {}
-}
-
-function speak(text, manual = false, onDone = null) {
-  const finish = () => { if (onDone) { const cb = onDone; onDone = null; cb(); } };
-  if (!isAndroid || (isMuted && !manual) || isSpeaking) { finish(); return; }
-  const btn = $("speakBtn");
-  const reset = () => { isSpeaking = false; if (btn) { btn.disabled = false; btn.innerHTML = ICONS.speak; } finish(); };
-  isSpeaking = true;
-  if (btn) btn.disabled = true;
-  if ('speechSynthesis' in window) {
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    const voices = window.speechSynthesis.getVoices();
-    const fi = voices.find(v => v.lang.toLowerCase().startsWith('fi'));
-    if (fi) { u.voice = fi; u.lang = fi.lang; } else { u.lang = 'fi-FI'; }
-    u.rate = 0.9;
-    u.onend = reset; u.onerror = reset;
-    window.speechSynthesis.speak(u);
-  } else { reset(); }
-  setTimeout(() => { if (isSpeaking) reset(); }, 3500);
-}
 
 function getQuizOptions(item) {
   if (direction === 'to-fi') {
@@ -593,14 +487,9 @@ function renderCard() {
   }
 
 }
-function clearHint() {
-  const fb = $("typeFeedback");
-  if (fb && !fb.querySelector('.wrong')) fb.innerHTML = '';
-}
-function addChar(c) {
-  const i = $("typeInput");
-  if (i && !i.disabled) { i.value += c; i.focus(); }
-}
+
+
+
 function showHint() {
   const item = pool.at(0);
   const ans = direction === 'to-fi' ? item.fi : item.prompt;
