@@ -510,8 +510,9 @@
             <li><b>Задание:</b> проспрягайте глагол в нужном лице и числе или назовите его инфинитив.</li>
             <li><b>Режимы:</b> <b>Карточки</b> (обзор глаголов), <b>Тест</b> (4 варианта) и <b>Ввод</b> с клавиатуры.
             </li>
-            <li><b>Звук и прогресс:</b> озвучка доступна на Android; глагол засчитывается после освоения всех его личных
-              форм.</li>
+                      <li><b>Звук и прогресс:</b> озвучка доступна на Android; прогресс считается по каждой освоенной личной форме
+              отдельно для выбранного направления.</li>
+
           </ul>
         </div>
         <button type="button" class="btn-primary" style="width:100%; flex:none;"
@@ -522,14 +523,14 @@
 
 
     <script>
-      const verbsDB = [
+           const verbsDB = [
         // === ТИП 1 (-a / -ä после гласной) ===
         { t: 1, inf: "puhua", ru: "говорить", s1: "puhu", v3: "puhuu", v6: "puhuvat", obj: "suomea" },
         { t: 1, inf: "asua", ru: "жить", s1: "asu", v3: "asuu", v6: "asuvat", obj: "Suomessa" },
         { t: 1, inf: "ostaa", ru: "покупать", s1: "osta", v3: "ostaa", v6: "ostavat", obj: "ruokaa" },
         { t: 1, inf: "maksaa", ru: "платить / стоить", s1: "maksa", v3: "maksaa", v6: "maksavat", obj: "laskun" },
         { t: 1, inf: "katsoa", ru: "смотреть", s1: "katso", v3: "katsoo", v6: "katsovat", obj: "televisiota" },
-        { t: 1, inf: "sanoa", ru: "сказать", s1: "sano", v3: "sanoo", v6: "sanovat", obj: "hei" },
+        { t: 1, inf: "sanoa", ru: "сказать / говорить", s1: "sano", v3: "sanoo", v6: "sanovat", obj: "totuuden" },
         { t: 1, inf: "kysyä", ru: "спрашивать", s1: "kysy", v3: "kysyy", v6: "kysyvät", obj: "tietä" },
         { t: 1, inf: "etsiä", ru: "искать", s1: "etsi", v3: "etsii", v6: "etsivät", obj: "työtä" },
         { t: 1, inf: "istua", ru: "сидеть", s1: "istu", v3: "istuu", v6: "istuvat", obj: "tuolilla" },
@@ -553,9 +554,8 @@
         { t: 1, inf: "peseytyä", ru: "умываться", s1: "peseydy", v3: "peseytyy", v6: "peseytyvät", obj: "aamulla" },
         { t: 1, inf: "polttaa", ru: "курить / жечь", s1: "polta", v3: "polttaa", v6: "polttavat", obj: "tupakkaa" },
         { t: 1, inf: "pysähtyä", ru: "останавливаться", s1: "pysähdy", v3: "pysähtyy", v6: "pysähtyvät", obj: "tähän" },
-        { t: 1, inf: "sopia", ru: "подходить / договариваться", s1: "sovi", v3: "sopii", v6: "sopivat", obj: "tänne" },
+        { t: 1, inf: "sopia", ru: "подходить / договариваться", s1: "sovi", v3: "sopii", v6: "sopivat", obj: "tähän" },
         { t: 1, inf: "tanssia", ru: "танцевать", s1: "tanssi", v3: "tanssii", v6: "tanssivat", obj: "hyvin" },
-
 
         // === ТИП 2 (-da / -dä) ===
         { t: 2, inf: "syödä", ru: "есть (кушать)", s1: "syö", v3: "syö", v6: "syövät", obj: "aamupalaa" },
@@ -575,7 +575,7 @@
         { t: 2, inf: "tupakoida", ru: "курить", s1: "tupakoi", v3: "tupakoi", v6: "tupakoivat", obj: "ulkona" },
         { t: 2, inf: "jäädä", ru: "оставаться", s1: "jää", v3: "jää", v6: "jäävät", obj: "kotiin" },
         { t: 2, inf: "lyödä", ru: "бить / ударять", s1: "lyö", v3: "lyö", v6: "lyövät", obj: "palloa" },
-        { t: 2, inf: "luennoida", ru: "читать лекцию", s1: "luennoi", v3: "luennoi", v6: "luennoivat", obj: "yliopistolla" },
+        { t: 2, inf: "luennoida", ru: "читать лекцию", s1: "luennoi", v3: "luennoi", v6: "luennoivat", obj: "luennon" },
         { t: 2, inf: "organisoida", ru: "организовывать", s1: "organisoi", v3: "organisoi", v6: "organisoivat", obj: "juhlat" },
         { t: 2, inf: "kopioida", ru: "копировать", s1: "kopioi", v3: "kopioi", v6: "kopioivat", obj: "paperin" },
         // === ТИП 3 (-lla/-llä, -nna/-nnä, -rra/-rrä, -sta/-stä) ===
@@ -583,25 +583,24 @@
         { t: 3, inf: "mennä", ru: "идти / ехать", s1: "mene", v3: "menee", v6: "menevät", obj: "kouluun" },
         { t: 3, inf: "olla", ru: "быть", s1: "ole", v3: "on", v6: "ovat", obj: "kotona" },
         { t: 3, inf: "opiskella", ru: "учиться", s1: "opiskele", v3: "opiskelee", v6: "opiskelevat", obj: "suomea" },
-        { t: 3, inf: "kävellä", ru: "гулять / идти пешком", s1: "kävele", v3: "kävelee", v6: "kävelevat", obj: "puistossa" },
+        { t: 3, inf: "kävellä", ru: "гулять / идти пешком", s1: "kävele", v3: "kävelee", v6: "kävelevät", obj: "puistossa" },
         { t: 3, inf: "kuunnella", ru: "слушать", s1: "kuuntele", v3: "kuuntelee", v6: "kuuntelevat", obj: "musiikkia" },
         { t: 3, inf: "katsella", ru: "рассматривать / смотреть", s1: "katsele", v3: "katselee", v6: "katselevat", obj: "kuvia" },
         { t: 3, inf: "keskustella", ru: "беседовать / обсуждать", s1: "keskustele", v3: "keskustelee", v6: "keskustelevat", obj: "asiasta" },
         { t: 3, inf: "ajatella", ru: "думать", s1: "ajattele", v3: "ajattelee", v6: "ajattelevat", obj: "sinua" },
-        { t: 3, inf: "esitellä", ru: "представлять / знакомить", s1: "esittele", v3: "esittelee", v6: "esittelevät", obj: "tiimin" },
+        { t: 3, inf: "esitellä", ru: "представлять / знакомить", s1: "esittele", v3: "esittelee", v6: "esittelevat", obj: "tiimin" },
         { t: 3, inf: "hymyillä", ru: "улыбаться", s1: "hymyile", v3: "hymyilee", v6: "hymyilevät", obj: "iloisesti" },
         { t: 3, inf: "pyöräillä", ru: "кататься на велосипеде", s1: "pyöräile", v3: "pyöräilee", v6: "pyöräilevät", obj: "töihin" },
         { t: 3, inf: "luistella", ru: "кататься на коньках", s1: "luistele", v3: "luistelee", v6: "luistelevat", obj: "talvella" },
         { t: 3, inf: "pestä", ru: "мыть / стирать", s1: "pese", v3: "pesee", v6: "pesevät", obj: "hampaat" },
-        { t: 3, inf: "nousta", ru: "вставать / подниматься", s1: "nouse", v3: "nousee", v6: "nousevat", obj: "ylös" },
+        { t: 3, inf: "nousta", ru: "вставать / подниматься", s1: "nouse", v3: "nousee", v6: "nousevat", obj: "aikaisin" },
         { t: 3, inf: "juosta", ru: "бежать / бегать", s1: "juokse", v3: "juoksee", v6: "juoksevat", obj: "nopeasti" },
-        { t: 3, inf: "panna", ru: "класть / ставить", s1: "pane", v3: "panee", v6: "panevat", obj: "kirjaa pöydälle" },
+        { t: 3, inf: "panna", ru: "класть / ставить", s1: "pane", v3: "panee", v6: "panevat", obj: "kirjan pöydälle" },
         { t: 3, inf: "purra", ru: "кусать", s1: "pure", v3: "puree", v6: "purevat", obj: "omenan" },
         { t: 3, inf: "surra", ru: "горевать / печалиться", s1: "sure", v3: "suree", v6: "surevat", obj: "asiaa" },
         { t: 3, inf: "ommella", ru: "шить", s1: "ompele", v3: "ompelee", v6: "ompelevat", obj: "mekkoa" },
         { t: 3, inf: "rullaluistella", ru: "кататься на роликах", s1: "rullaluistele", v3: "rullaluistelee", v6: "rullaluistelevat", obj: "kesällä" },
         { t: 3, inf: "urheilla", ru: "заниматься спортом", s1: "urheile", v3: "urheilee", v6: "urheilevat", obj: "usein" },
-
 
         // === ТИП 4 (-ata/-ätä, -ota/-ötä, -uta/-ytä) ===
         { t: 4, inf: "haluta", ru: "хотеть", s1: "halua", v3: "haluaa", v6: "haluavat", obj: "kahvia" },
@@ -621,7 +620,7 @@
         { t: 4, inf: "tiskata", ru: "мыть посуду", s1: "tiskaa", v3: "tiskaa", v6: "tiskaavat", obj: "astiat" },
         { t: 4, inf: "varata", ru: "бронировать", s1: "varaa", v3: "varaa", v6: "varaavat", obj: "hotellin" },
         { t: 4, inf: "tarjota", ru: "предлагать / угощать", s1: "tarjoa", v3: "tarjoaa", v6: "tarjoavat", obj: "kahvit" },
-        { t: 4, inf: "pudota", ru: "падать", s1: "putoa", v3: "putoaa", v6: "putoavat", obj: "alas" },
+        { t: 4, inf: "pudota", ru: "падать", s1: "putoa", v3: "putoaa", v6: "putoavat", obj: "tuolilta" },
         { t: 4, inf: "kadota", ru: "исчезать / пропадать", s1: "katoa", v3: "katoaa", v6: "katoavat", obj: "nopeasti" },
         { t: 4, inf: "luvata", ru: "обещать", s1: "lupaa", v3: "lupaa", v6: "lupaavat", obj: "auttaa" },
 
@@ -638,15 +637,18 @@
         { t: 5, inf: "selvitä", ru: "справляться", s1: "selvitse", v3: "selvitsee", v6: "selvitsevät", obj: "hyvin" },
         { t: 5, inf: "ansaita", ru: "зарабатывать / заслуживать", s1: "ansaitse", v3: "ansaitsee", v6: "ansaitsevat", obj: "rahaa" },
         { t: 5, inf: "havaita", ru: "замечать / обнаруживать", s1: "havaitse", v3: "havaitsee", v6: "havaitsevat", obj: "virheen" },
-        { t: 5, inf: "ravita", ru: "питать / кормить", s1: "ravitse", v3: "ravitsee", v6: "ravitsevat", obj: "hyvin" },
+        { t: 5, inf: "ravita", ru: "питать / кормить", s1: "ravitse", v3: "ravitsee", v6: "ravitsevat", obj: "kehoa" },
         { t: 5, inf: "rohjeta", ru: "осмеливаться", s1: "rohjetse", v3: "rohjetsee", v6: "rohjetsevat", obj: "kysyä" },
         { t: 5, inf: "lukita", ru: "запирать на замок", s1: "lukitse", v3: "lukitsee", v6: "lukitsevat", obj: "oven" },
-        { t: 5, inf: "huolita", ru: "принимать / хотеть", s1: "huolitse", v3: "huolitsee", v6: "huolitsevat", obj: "apua" },
+        { t: 5, inf: "sijaita", ru: "находиться / располагаться", s1: "sijaitse", v3: "sijaitsee", v6: "sijaitsevat", obj: "keskustassa" },
         { t: 5, inf: "tuomita", ru: "осуждать / судить", s1: "tuomitse", v3: "tuomitsee", v6: "tuomitsevat", obj: "teon" },
         { t: 5, inf: "hillitä", ru: "сдерживать", s1: "hillitse", v3: "hillitsee", v6: "hillitsevät", obj: "itsensä" },
-        { t: 5, inf: "lääkitä", ru: "лечить лекарствами", s1: "lääkitse", v3: "lääkitsee", v6: "lääkitsevät", obj: "potilasta" },
-        { t: 5, inf: "villitä", ru: "подстрекать / заводить", s1: "villitse", v3: "villitsee", v6: "villitsevät", obj: "yleisöä" }
+        { t: 5, inf: "lääkitä", ru: "лечить лекарствами", s1: "lääkitse", v3: "lääkitsee", v6: "lääkitsevät", obj: "potilasta" }
       ];
+
+
+
+
       const isAndroid = /Android/i.test(navigator.userAgent);
       const $ = id => document.getElementById(id);
       const STORAGE_KEY = 'sm_verbs_v1', MUTE_KEY = 'sm1_global_mute_v1', THEME_KEY = 'sm1_new_theme_v1';
@@ -953,14 +955,18 @@
       }
       let isFirstRender = true;
       function renderCard() {
-        const activeVerbs = verbsDB.filter(v => selectedTypes.has(v.t));
+                const activeVerbs = verbsDB.filter(v => selectedTypes.has(v.t));
         const polModes = polarity === 'both' ? ['pos', 'neg'] : [polarity];
-        const doneVerbs = activeVerbs.filter(v =>
-          PERSONS.every(p =>
-            polModes.every(pol => learnedTasks.has(`${v.inf}_${p.key}_${pol}_${direction}`))
+        const totalForms = activeVerbs.length * PERSONS.length * polModes.length;
+        let doneForms = 0;
+        activeVerbs.forEach(v =>
+          PERSONS.forEach(p =>
+            polModes.forEach(pol => {
+              if (learnedTasks.has(`${v.inf}_${p.key}_${pol}_${direction}`)) doneForms++;
+            })
           )
-        ).length;
-        $("globalStatText").innerHTML = `Освоено глаголов: <b>${doneVerbs}</b> из <b>${activeVerbs.length}</b>`;
+        );
+        $("globalStatText").innerHTML = `Освоено форм глаголов: <b>${doneForms}</b> из <b>${totalForms}</b>`;
 
         const statsBar = document.querySelector('.stats');
         if (currentMode === 'flashcards') {
@@ -1088,7 +1094,7 @@
         ostaa: { f: ["покупаю", "покупаешь", "покупает", "покупаем", "покупаете", "покупают"], o: "еду" },
         maksaa: { f: ["оплачиваю", "оплачиваешь", "оплачивает", "оплачиваем", "оплачиваете", "оплачивают"], o: "счёт" },
         katsoa: { f: ["смотрю", "смотришь", "смотрит", "смотрим", "смотрите", "смотрят"], o: "телевизор" },
-        sanoa: { f: ["говорю", "говоришь", "говорит", "говорим", "говорите", "говорят"], o: "«привет»" },
+        sanoa: { f: ["говорю", "говоришь", "говорит", "говорим", "говорите", "говорят"], o: "правду" },
         kysyä: { f: ["спрашиваю", "спрашиваешь", "спрашивает", "спрашиваем", "спрашиваете", "спрашивают"], o: "дорогу" },
         etsiä: { f: ["ищу", "ищешь", "ищет", "ищем", "ищете", "ищут"], o: "работу" },
         istua: { f: ["сижу", "сидишь", "сидит", "сидим", "сидите", "сидят"], o: "на стуле" },
@@ -1112,9 +1118,8 @@
         peseytyä: { f: ["умываюсь", "умываешься", "умывается", "умываемся", "умываетесь", "умываются"], o: "утром" },
         polttaa: { f: ["курю", "куришь", "курит", "курим", "курите", "курят"], o: "сигарету" },
         pysähtyä: { f: ["останавливаюсь", "останавливаешься", "останавливается", "останавливаемся", "останавливаетесь", "останавливаются"], o: "здесь" },
-        sopia: { f: ["подхожу", "подходишь", "подходит", "подходим", "подходите", "подходят"], o: "сюда" },
+        sopia: { f: ["вписываюсь", "вписываешься", "вписывается", "вписываемся", "вписываетесь", "вписываются"], o: "сюда" },
         tanssia: { f: ["танцую", "танцуешь", "танцует", "танцуем", "танцуете", "танцуют"], o: "хорошо" },
-
 
         // Тип 2
         syödä: { f: ["ем", "ешь", "ест", "едим", "едите", "едят"], o: "завтрак" },
@@ -1124,7 +1129,7 @@
         käydä: { f: ["хожу", "ходишь", "ходит", "ходим", "ходите", "ходят"], o: "в магазин" },
         tuoda: { f: ["приношу", "приносишь", "приносит", "приносим", "приносите", "приносят"], o: "кофе" },
         viedä: { f: ["выношу", "выносишь", "выносит", "выносим", "выносите", "выносят"], o: "мусор" },
-        myydä: { f: ["продаю", "продаёшь", "продаёт", "продаём", "продаёте", "продадут"], o: "машину" },
+        myydä: { f: ["продаю", "продаёшь", "продаёт", "продаём", "продаёте", "продают"], o: "машину" },
         tehdä: { f: ["готовлю", "готовишь", "готовит", "готовим", "готовите", "готовят"], o: "еду" },
         nähdä: { f: ["вижу", "видишь", "видит", "видим", "видите", "видят"], o: "друга" },
         uida: { f: ["плаваю", "плаваешь", "плавает", "плаваем", "плаваете", "плавают"], o: "в озере" },
@@ -1134,7 +1139,7 @@
         tupakoida: { f: ["курю", "куришь", "курит", "курим", "курите", "курят"], o: "на улице" },
         jäädä: { f: ["остаюсь", "остаёшься", "остаётся", "остаёмся", "остаётесь", "остаются"], o: "дома" },
         lyödä: { f: ["бью", "бьёшь", "бьёт", "бьём", "бьёте", "бьют"], o: "мяч" },
-        luennoida: { f: ["читаю лекцию", "читаешь лекцию", "читает лекцию", "читаем лекцию", "читаете лекцию", "читают лекцию"], o: "в университете" },
+        luennoida: { f: ["читаю", "читаешь", "читает", "читаем", "читаете", "читают"], o: "лекцию" },
         organisoida: { f: ["организую", "организуешь", "организует", "организуем", "организуете", "организуют"], o: "праздник" },
         kopioida: { f: ["копирую", "копируешь", "копирует", "копируем", "копируете", "копируют"], o: "бумагу" },
         // Тип 3
@@ -1152,7 +1157,7 @@
         pyöräillä: { f: ["еду на велосипеде", "едешь на велосипеде", "едет на велосипеде", "едем на велосипеде", "едете на велосипеде", "едут на велосипеде"], o: "на работу" },
         luistella: { f: ["катаюсь на коньках", "катаешься на коньках", "катается на коньках", "катаемся на коньках", "катаетесь на коньках", "катаются на коньках"], o: "зимой" },
         pestä: { f: ["чищу", "чистишь", "чистит", "чистим", "чистите", "чистят"], o: "зубы" },
-        nousta: { f: ["встаю", "встаёшь", "встаёт", "встаём", "встаёте", "встают"], o: "наверх" },
+        nousta: { f: ["встаю", "встаёшь", "встаёт", "встаём", "встаёте", "встают"], o: "рано" },
         juosta: { f: ["бегу", "бежишь", "бежит", "бежим", "бежите", "бегут"], o: "быстро" },
         panna: { f: ["кладу", "кладёшь", "кладёт", "кладём", "кладёте", "кладут"], o: "книгу на стол" },
         purra: { f: ["кусаю", "кусаешь", "кусает", "кусаем", "кусаете", "кусают"], o: "яблоко" },
@@ -1179,9 +1184,10 @@
         tiskata: { f: ["мою", "моешь", "моет", "моем", "моете", "моют"], o: "посуду" },
         varata: { f: ["бронирую", "бронируешь", "бронирует", "бронируем", "бронируете", "бронируют"], o: "отель" },
         tarjota: { f: ["предлагаю", "предлагаешь", "предлагает", "предлагаем", "предлагаете", "предлагают"], o: "кофе" },
-        pudota: { f: ["падаю", "падаешь", "падает", "падаем", "падаете", "падают"], o: "вниз" },
+        pudota: { f: ["падаю", "падаешь", "падает", "падаем", "падаете", "падают"], o: "со стула" },
         kadota: { f: ["исчезаю", "исчезаешь", "исчезает", "исчезаем", "исчезаете", "исчезают"], o: "быстро" },
         luvata: { f: ["обещаю", "обещаешь", "обещает", "обещаем", "обещаете", "обещают"], o: "помочь" },
+
         // Тип 5
         tarvita: { f: ["нуждаюсь", "нуждаешься", "нуждается", "нуждаемся", "нуждаетесь", "нуждаются"], o: "в помощи" },
         valita: { f: ["выбираю", "выбираешь", "выбирает", "выбираем", "выбираете", "выбирают"], o: "книгу" },
@@ -1195,26 +1201,31 @@
         selvitä: { f: ["справляюсь", "справляешься", "справляется", "справляемся", "справляетесь", "справляются"], o: "хорошо" },
         ansaita: { f: ["зарабатываю", "зарабатываешь", "зарабатывает", "зарабатываем", "зарабатываете", "зарабатывают"], o: "деньги" },
         havaita: { f: ["замечаю", "замечаешь", "замечает", "замечаем", "замечаете", "замечают"], o: "ошибку" },
-        ravita: { f: ["кормлю", "кормишь", "кормит", "кормим", "кормите", "кормят"], o: "хорошо" },
+        ravita: { f: ["питаю", "питаешь", "питает", "питаем", "питаете", "питают"], o: "организм" },
         rohjeta: { f: ["осмеливаюсь", "осмеливаешься", "осмеливается", "осмеливаемся", "осмеливаетесь", "осмеливаются"], o: "спросить" },
         lukita: { f: ["запираю", "запираешь", "запирает", "запираем", "запираете", "запирают"], o: "дверь" },
-        huolita: { f: ["принимаю", "принимаешь", "принимает", "принимаем", "принимаете", "принимают"], o: "помощь" },
+        sijaita: { f: ["нахожусь", "находишься", "находится", "находимся", "находитесь", "находятся"], o: "в центре" },
         tuomita: { f: ["осуждаю", "осуждаешь", "осуждает", "осуждаем", "осуждаете", "осуждают"], o: "поступок" },
         hillitä: { f: ["сдерживаю", "сдерживаешь", "сдерживает", "сдерживаем", "сдерживаете", "сдерживают"], o: "себя" },
-        lääkitä: { f: ["лечу", "лечишь", "лечит", "лечим", "лечите", "лечат"], o: "пациента" },
-        villitä: { f: ["завожу", "заводишь", "заводит", "заводим", "заводите", "заводят"], o: "публику" }
+        lääkitä: { f: ["лечу", "лечишь", "лечит", "лечим", "лечите", "лечат"], o: "пациента" }
+      };
+
+      const OLLA_RU = {
+        pos: ["Я дома.", "Ты дома.", "Он/она дома.", "Мы дома.", "Вы дома.", "Они дома."],
+        neg: ["Меня нет дома.", "Тебя нет дома.", "Его/её нет дома.", "Нас нет дома.", "Вас нет дома.", "Их нет дома."]
       };
 
       function getFullTranslation(t) {
         const idx = PERSONS.findIndex(p => p.key === t.p.key);
+        if (t.v.inf === 'olla') return OLLA_RU[t.isNeg ? 'neg' : 'pos'][idx];
         const pr = PRON_RU[t.p.key][t.isNeg ? 'neg' : 'pos'];
         const entry = RU_DATA[t.v.inf];
         if (entry) {
           return `${pr} ${entry.f[idx]} ${entry.o}.`;
         }
         return `${pr} ${t.v.ru.split('/').at(0).split('(').at(0).trim()}.`;
-
       }
+
 
       const hl = (full, ans) => full.replace(new RegExp(`(^|[^A-Za-zÄÖÅäöå-])(${ans.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})(?=$|[^A-Za-zÄÖÅäöå-])`, 'i'), '$1<span style="color:var(--word-accent);font-weight:700">$2</span>');
 
