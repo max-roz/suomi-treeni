@@ -511,8 +511,9 @@ function renderCard() {
   : '<div class="word-box"><div class="word-main" style="' + (direction === 'from-fi' ? 'font-size:24px;' : '') + '">' + mainText + '</div>' + (subText ? '<div class="word-sub">' + subText + '</div>' : '') + '</div>';
   if (currentMode === 'quiz') {
     const opts = getQuizOptions(item);
+    const gridClass = direction === 'to-fi' ? 'options-grid single-col' : 'options-grid';
     area.innerHTML = hdr + wordBoxHTML +
-      '<div class="options-grid">' +
+      '<div class="' + gridClass + '">' +
       opts.map(o => '<button class="opt-btn" onclick="checkQuiz(this,\'' + o.replace(/'/g, "\\'") + '\')">' + o + '</button>').join('') +
       '</div><div id="typeFeedback"></div><div class="buttons" id="typeBtns" style="display:none;"></div>';
   } else {

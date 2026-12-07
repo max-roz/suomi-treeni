@@ -1339,11 +1339,10 @@ function renderCard() {
       if (skipFirstAutoSpeak) skipFirstAutoSpeak = false;
       else speak(w.fi, false);
     }
-  } else if (currentMode === 'quiz') {
+   } else if (currentMode === 'quiz') {
     const opts = getSmartOptions(w);
     const optLang = isFi ? 'ru' : 'fi';
-    area.innerHTML = hdr + '<div class="word-box"><div class="word-main">' + boxWord + '</div></div><div class="options-grid">' +
-      opts.map(o => '<button class="opt-btn" lang="' + optLang + '" onclick="checkQuiz(this, ' + (o.fi === w.fi) + ')">' + (isFi ? o.ru : o.fi) + '</button>').join('') +
+    area.innerHTML = hdr + '<div class="word-box"><div class="word-main">' + boxWord + '</div></div><div class="options-grid single-col">' +      opts.map(o => '<button class="opt-btn" lang="' + optLang + '" onclick="checkQuiz(this, ' + (o.fi === w.fi) + ')">' + (isFi ? o.ru : o.fi) + '</button>').join('') +
       '</div><div id="typeFeedback"></div><div class="buttons" id="typeBtns" style="display:none;"></div>';
   } else if (currentMode === 'typing') {
     const ph = isFi ? 'Напишите по-русски...' : 'Напишите по-фински...';

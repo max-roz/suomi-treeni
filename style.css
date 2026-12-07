@@ -353,15 +353,14 @@ button { font-family: inherit; border: none; cursor: pointer; background: none; 
 
 .theme-icon-btn { display: inline-flex; align-items: center; justify-content: center; padding: 2px; }
 
-.options-grid {
-    grid-template-columns: 1fr !important;
-  }
-  .opt-btn {
-    padding: 11px 36px 11px 14px;
-    font-size: 15px;
-    line-height: 1.25;
-    word-break: break-word;
-  }
+/* Одна колонка только для длинных ответов */
+.options-grid.single-col {
+  grid-template-columns: 1fr;
+}
+.options-grid.single-col .opt-btn {
+  padding: 11px 36px 11px 14px;
+  font-size: 15px;
+}
 
 
 
