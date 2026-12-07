@@ -181,3 +181,18 @@ function showHint() {
   $("typeFeedback").innerHTML = `<div class="feedback-box correct" style="letter-spacing:1px;"><b>${makeMask(ans)}</b></div>`;
 };
 
+// --- Автоматическая стрелка для кнопок «Дальше» ---
+const ARROW_SVG = '<svg style="position:absolute; right:12px; top:50%; transform:translateY(-50%); pointer-events:none;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+
+function markNextButtons() {
+  document.querySelectorAll('.btn-primary').forEach(btn => {
+    if (btn.querySelector('svg')) return;
+    const txt = btn.textContent.trim();
+    if (txt === 'Дальше' || txt === 'Следующее слово' || txt === 'Следующий глагол') {
+      btn.style.position = 'relative';
+      btn.insertAdjacentHTML('beforeend', ARROW_SVG);
+    }
+  });
+}
+new MutationObserver(markNextButtons).observe(document.documentElement, { childList: true, subtree: true });
+document.addEventListener('DOMContentLoaded', markNextButtons);
