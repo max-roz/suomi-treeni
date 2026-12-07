@@ -499,16 +499,21 @@ function renderCard() {
     : '';
   const hdr = '<div class="header-row"><span class="tag">' + item.tag + '</span>' + umlauts + speakBtn + '</div>';
 
-    const isClock = item.g === 'time' && direction === 'to-fi';
+  const isClock = item.g === 'time' && direction === 'to-fi';
   const mainText = direction === 'to-fi' ? item.prompt : item.fi;
-    const subText = (direction === 'from-fi' && currentMode === 'typing') ? 'Напишите значение' : '';
+  const subText = (direction === 'from-fi' && currentMode === 'typing') ? 'Напишите значение' : '';
 
   const wordBoxHTML = isClock
-  ? '<div class="word-box" style="flex-direction:row; align-items:center; justify-content:center; gap:14px; padding:2px 4px 6px;">' +
-      renderAnalogClock(item.h, item.m) +
-      '<div style="text-align:left;"><div class="word-main" style="font-size:26px;">' + mainText + '</div></div>' +
-    '</div>'
-  : '<div class="word-box"><div class="word-main" style="' + (direction === 'from-fi' ? 'font-size:24px;' : '') + '">' + mainText + '</div>' + (subText ? '<div class="word-sub">' + subText + '</div>' : '') + '</div>';  if (currentMode === 'quiz') {
+    ? '<div class="word-box" style="height:64px; flex-direction:row; align-items:center; justify-content:center; gap:14px; padding:0 4px;">' +
+        renderAnalogClock(item.h, item.m) +
+        '<div class="word-main">' + mainText + '</div>' +
+      '</div>'
+    : '<div class="word-box" style="height:64px; justify-content:center; padding:0 4px;">' +
+        '<div class="word-main" style="' + (direction === 'from-fi' ? 'font-size:24px;' : '') + '">' + mainText + '</div>' +
+        (subText ? '<div class="word-sub" style="margin-top:2px;">' + subText + '</div>' : '') +
+      '</div>';
+
+  if (currentMode === 'quiz') {
     const opts = getQuizOptions(item);
     const gridClass = direction === 'to-fi' ? 'options-grid single-col' : 'options-grid';
     area.innerHTML = hdr + wordBoxHTML +
