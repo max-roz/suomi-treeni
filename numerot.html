@@ -353,7 +353,7 @@ function renderAnalogClock(h, m) {
     ticks += `<line x1="50" y1="${isMajor ? 6 : 8}" x2="50" y2="${isMajor ? 14 : 12}" stroke="var(--text-muted)" stroke-width="${isMajor ? 2.2 : 1.2}" stroke-linecap="round" transform="rotate(${a} 50 50)"/>`;
   }
   return `
-    <svg width="72" height="72" viewBox="0 0 100 100" style="display:block; flex-shrink:0;">
+    <svg width="56" height="56" viewBox="0 0 100 100" style="display:block; flex-shrink:0;">
       <circle cx="50" cy="50" r="46" fill="var(--surface)" stroke="var(--border)" stroke-width="2.5"/>
       ${ticks}
       <line x1="50" y1="50" x2="50" y2="26" stroke="var(--text-main)" stroke-width="3.6" stroke-linecap="round" transform="rotate(${hourAngle} 50 50)"/>
@@ -504,12 +504,11 @@ function renderCard() {
     const subText = (direction === 'from-fi' && currentMode === 'typing') ? 'Напишите значение' : '';
 
   const wordBoxHTML = isClock
-  ? '<div class="word-box" style="flex-direction:row; align-items:center; justify-content:center; gap:16px; padding:6px 4px;">' +
+  ? '<div class="word-box" style="flex-direction:row; align-items:center; justify-content:center; gap:14px; padding:2px 4px 6px;">' +
       renderAnalogClock(item.h, item.m) +
-      '<div style="text-align:left;"><div class="word-main" style="font-size:30px;">' + mainText + '</div></div>' +
+      '<div style="text-align:left;"><div class="word-main" style="font-size:26px;">' + mainText + '</div></div>' +
     '</div>'
-  : '<div class="word-box"><div class="word-main" style="' + (direction === 'from-fi' ? 'font-size:24px;' : '') + '">' + mainText + '</div>' + (subText ? '<div class="word-sub">' + subText + '</div>' : '') + '</div>';
-  if (currentMode === 'quiz') {
+  : '<div class="word-box"><div class="word-main" style="' + (direction === 'from-fi' ? 'font-size:24px;' : '') + '">' + mainText + '</div>' + (subText ? '<div class="word-sub">' + subText + '</div>' : '') + '</div>';  if (currentMode === 'quiz') {
     const opts = getQuizOptions(item);
     const gridClass = direction === 'to-fi' ? 'options-grid single-col' : 'options-grid';
     area.innerHTML = hdr + wordBoxHTML +

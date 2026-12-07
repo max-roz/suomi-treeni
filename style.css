@@ -358,8 +358,9 @@ button { font-family: inherit; border: none; cursor: pointer; background: none; 
   grid-template-columns: 1fr;
 }
 .options-grid.single-col .opt-btn {
-  padding: 11px 36px 11px 14px;
+  padding: 10px 34px;
   font-size: 15px;
+  min-height: 44px;
 }
 
 
