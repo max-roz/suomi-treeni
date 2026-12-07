@@ -278,6 +278,23 @@
     </div>
   </div>
 
+<div class="help-modal" id="helpModal" onclick="if(event.target===this)toggleModal('helpModal',false)">
+  <div class="help-box">
+    <div class="help-head">
+      <h2>Как работать с тренажером</h2>
+      <button type="button" class="help-close" onclick="toggleModal('helpModal',false)">×</button>
+    </div>
+    <div class="help-body">
+      <ul>
+        <li><b>Разделы:</b> выберите группы чередования согласных (<b>kk/pp/tt</b>, <b>k/p/t</b>, <b>nk/nt/mp</b>, <b>lt/rt</b>, <b>Без KPT</b>) и направление (сильная → слабая ступень или наоборот).</li>
+        <li><b>Задание:</b> добавьте окончание к основе с учётом чередования согласных или восстановите начальную форму слова.</li>
+        <li><b>Режимы:</b> <b>Тест</b> (4 варианта) и <b>Ввод</b> с клавиатуры.</li>
+        <li><b>Звук и прогресс:</b> озвучка слов доступна на Android; шпаргалка по правилам открывается по кнопке <b>«Грамматика»</b>.</li>
+      </ul>
+    </div>
+    <button type="button" class="btn-primary" style="width:100%; flex:none;" onclick="toggleModal('helpModal',false)">Понятно</button>
+  </div>
+</div>
 
 
 
@@ -712,11 +729,15 @@
       renderCard();
     }
 
-    renderModesBar();
-    loadStorage();
-    applyTheme();
-    updateMuteBtn();
-    resetSession();
+     
+
+ 
+renderModesBar();
+loadStorage();
+applyTheme();
+updateMuteBtn();
+resetSession();
+
   </script>
 </body>
 

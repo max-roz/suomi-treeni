@@ -179,13 +179,35 @@
             <tr><td style="padding:1px 5px 1px 0; white-space:nowrap; vertical-align:top;"><i>tammikuu</i></td><td style="padding:1px 0; vertical-align:top;">→&nbsp;&nbsp;<i>tammikuu<b>ssa</b></i> (в январе)</td></tr>
           </table>
         </div>
-        <div style="padding-left:11px; text-indent:-11px;">
+               <div style="padding-left:11px; text-indent:-11px;">
           • <b>Какое число?</b> (Monesko päivä?): порядковое число с точкой + партитив месяца <b>(-ta)</b>
           <table style="border-collapse:collapse; margin:2px 0 0 2px; font-size:inherit; color:inherit; text-indent:0;">
-            <tr><td style="padding:1px 5px 1px 0; white-space:nowrap; vertical-align:top;"><i>5.12.</i></td><td style="padding:1px 0; vertical-align:top;">→&nbsp;&nbsp;<i>viides joulukuu<b>ta</b></i><br>     (пятое декабря)</td></tr>
+            <tr><td style="width:34px; padding:1px 5px 1px 0; white-space:nowrap; vertical-align:top;"><i>5.12.</i></td><td style="padding:1px 0; vertical-align:top;">→&nbsp;&nbsp;<i>viides joulukuu<b>ta</b></i><br>     (пятое декабря)</td></tr>
           </table>
         </div>
       </div>
+    </div>
+    <button type="button" class="btn-primary" style="width:100%; flex:none;" onclick="toggleModal('rulesModal',false)">Закрыть</button>
+  </div>
+</div>
+
+<div class="help-modal" id="helpModal" onclick="if(event.target===this)toggleModal('helpModal',false)">
+  <div class="help-box">
+    <div class="help-head">
+      <h2>Как работать с тренажером</h2>
+      <button type="button" class="help-close" onclick="toggleModal('helpModal',false)">×</button>
+    </div>
+    <div class="help-body">
+      <ul>
+        <li><b>Разделы:</b> выберите <b>Числа</b>, <b>Часы</b>, <b>Месяцы</b> или <b>Даты</b> и направление перевода.</li>
+        <li><b>Задание:</b> напишите число, время или дату по-фински либо укажите их цифровое значение.</li>
+        <li><b>Режимы:</b> <b>Тест</b> (4 варианта) и <b>Ввод</b> с клавиатуры.</li>
+        <li><b>Звук и прогресс:</b> в разделе времени отображаются аналоговые часы; озвучка на финском доступна на Android.</li>
+      </ul>
+    </div>
+    <button type="button" class="btn-primary" style="width:100%; flex:none;" onclick="toggleModal('helpModal',false)">Понятно</button>
+  </div>
+</div>
 
 
 <script src="core.js"></script>
@@ -392,6 +414,11 @@ function toggleDirection() {
 }
 
 
+function toggleRoundSize() {
+  roundLimit = roundLimit === 10 ? 20 : roundLimit === 20 ? 0 : 10;
+  $("sizeBtn").textContent = roundLimit ? roundLimit + ' слов' : 'Все слова';
+  resetSession();
+}
 
 
 
@@ -575,12 +602,15 @@ function nextItem(ok) {
   renderCard();
 }
 
-window.addEventListener('pageshow', () => { loadStorage(); applyTheme(); updateMuteBtn(); });
+ 
+
+ 
 renderModesBar();
 loadStorage();
 applyTheme();
 updateMuteBtn();
 resetSession();
+
 </script>
 </body>
 </html>

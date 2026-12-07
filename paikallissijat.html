@@ -155,7 +155,23 @@
   </div>
 </div>
 
-
+<div class="help-modal" id="helpModal" onclick="if(event.target===this)toggleModal('helpModal',false)">
+  <div class="help-box">
+    <div class="help-head">
+      <h2>Как работать с тренажером</h2>
+      <button type="button" class="help-close" onclick="toggleModal('helpModal',false)">×</button>
+    </div>
+    <div class="help-body">
+      <ul>
+        <li><b>Разделы:</b> выберите один или несколько вопросов — <b>Missä?</b> (где), <b>Mistä?</b> (откуда), <b>Mihin?</b> (куда).</li>
+        <li><b>Задание:</b> поставьте слово в нужный местный падеж с учётом внутреннего/внешнего значения и чередования.</li>
+        <li><b>Режимы:</b> <b>Тест</b> (4 варианта) и <b>Ввод</b> с клавиатуры.</li>
+        <li><b>Звук и прогресс:</b> озвучка предложений доступна на Android; таблица окончаний открывается в разделе <b>«Грамматика»</b>.</li>
+      </ul>
+    </div>
+    <button type="button" class="btn-primary" style="width:100%; flex:none;" onclick="toggleModal('helpModal',false)">Понятно</button>
+  </div>
+</div>
 
 <script src="core.js"></script>
 <script>
@@ -437,12 +453,15 @@ function nextItem(ok) {
   renderCard();
 }
 
-window.addEventListener('pageshow', () => { loadStorage(); applyTheme(); updateMuteBtn(); });
+ 
+
+ 
 renderModesBar();
 loadStorage();
 applyTheme();
 updateMuteBtn();
 resetSession();
+
 </script>
 </body>
 </html>
