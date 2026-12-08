@@ -113,50 +113,111 @@
 
 </div>
 
+
 <div class="modal-overlay" id="rulesModal" onclick="if(event.target===this)toggleModal('rulesModal',false)">
   <div class="modal-box">
     <div class="modal-head">
-      <h2>Типы слов и основы (Sanatyypit)</h2>
+      <h2>Типы слов и основы</h2>
       <button type="button" class="modal-close" onclick="toggleModal('rulesModal',false)">×</button>
     </div>
-    <div class="modal-body">
-      <div class="rules-title">Как образуется основа перед окончанием</div>
-      <table class="rules-table">
-  <tr>
-    <th>Тип слова</th>
-    <th>Основа</th>
-    <th>Партитив<br><span style="font-weight:500;">(-a / -ta)</span></th>
-  </tr>
-  <tr>
-    <td><b>-nen</b><br><i>nainen</i></td>
-    <td><b>-se-</b><br><i><span style="white-space:nowrap">naise-n</span><br><span style="white-space:nowrap">naise-lla</span></i></td>
-    <td><b>-sta / -stä</b><br><i><span style="white-space:nowrap">nais-ta</span></i></td>
-  </tr>
-  <tr>
-    <td><b>-e</b><br><i>huone</i></td>
-    <td><b>-ee-</b><br><i><span style="white-space:nowrap">huonee-n</span><br><span style="white-space:nowrap">huonee-ssa</span></i></td>
-    <td><b>-etta / -että</b><br><i><span style="white-space:nowrap">huone-tta</span></i></td>
-  </tr>
-  <tr>
-    <td><b>-i (новые)</b><br><i>pankki<br>bussi</i></td>
-    <td><b>-i-</b> <span style="font-size:11.5px;">(база)</span><br><i><span style="white-space:nowrap">panki-n</span><br><span style="white-space:nowrap">bussi-ssa</span></i></td>
-    <td><b>-a / -ä</b><br><i><span style="white-space:nowrap">pankki-a</span></i></td>
-  </tr>
-  <tr>
-    <td><b>-i (старые)</b><br><i>ovi, suomi<br>pieni, kieli<br>uusi, vesi</i></td>
-    <td><b>-e-</b><br><i><span style="white-space:nowrap">ove-n, suome-a</span><br><span style="white-space:nowrap">piene-ssä</span><br><span style="white-space:nowrap">uude-n, vede-ssä</span></i></td>
-    <td><b>-e-a / -ta</b><br><i><span style="white-space:nowrap">ove-a</span><br><span style="white-space:nowrap">pien-tä, kiel-tä</span><br><span style="white-space:nowrap">uut-ta, vet-tä</span></i></td>
-  </tr>
-</table>
 
-      <div class="rules-note">
-        • <b>Подсказка:</b> у слов на <b>-e</b> в основе появляется сильная ступень согласных <br><i>parveke → parvekkeella<br> osoite → osoitteessa</i>.<br>
-        • Слова на <b>-si</b> в основе меняют <b>-si на -de-</b> <br> <i>uusi → uudessa<br> vesi → vedestä<br> käsi → kädessä<br> vuosi → vuoden</i><br> В партитиве имеют <b>-tta/-ttä</b> <br> <i>uutta <br> vettä <br> kättä <br> vuotta</i>
+    <div class="modal-body">
+
+      <!-- -nen -->
+      <div class="rules-acc">
+        <button class="rules-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
+          Тип −nen
+        </button>
+        <div class="rules-content">
+          <div class="type-memo">Основа: −se−</div>
+          <div class="stem-list">
+            <div>nainen → naise−</div>
+            <div>naisen, naisella, naisessa</div>
+          </div>
+          <div class="type-memo">Партитив: −sta / −stä</div>
+          <div class="stem-list">
+            <div>nainen → <i>naista</i></div>
+            <div>ihminen → <i>ihmistä</i></div>
+          </div>
+        </div>
       </div>
+
+      <!-- -e -->
+      <div class="rules-acc">
+        <button class="rules-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
+          Тип −e
+        </button>
+        <div class="rules-content">
+          <div class="type-memo">Основа: −ee− (удвоение)</div>
+          <div class="stem-list">
+            <div>huone → huonee−</div>
+            <div>huoneen, huoneessa, huoneella</div>
+          </div>
+          <div class="type-memo">Партитив: −etta / −että</div>
+          <div class="stem-list">
+            <div>huone → <i>huonetta</i></div>
+            <div>perhe → <i>perhettä</i></div>
+          </div>
+          <div class="type-memo">Сильная ступень в основе</div>
+          <div class="stem-list">
+            <div>parveke → <i>parvekkeella</i></div>
+            <div>osoite → <i>osoitteessa</i></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- -i новые -->
+      <div class="rules-acc">
+        <button class="rules-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
+          Тип −i (новые)
+        </button>
+        <div class="rules-content">
+          <div class="type-memo">Основа: −i− (без изменений)</div>
+          <div class="stem-list">
+            <div>pankki → panki−</div>
+            <div>pankissa, bussilla, hotellissa</div>
+          </div>
+          <div class="type-memo">Партитив: −a / −ä</div>
+          <div class="stem-list">
+            <div>pankki → <i>pankkia</i></div>
+            <div>kahvi → <i>kahvia</i></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- -i старые -->
+      <div class="rules-acc">
+        <button class="rules-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
+          Тип −i (старые)
+        </button>
+        <div class="rules-content">
+          <div class="type-memo">Основа: −e−</div>
+          <div class="stem-list">
+            <div>ovi → ove−</div>
+            <div>oven, suomea, pienessä</div>
+          </div>
+          <div class="type-memo">Партитив: −ea / −tä / −tta</div>
+          <div class="stem-list">
+            <div>ovi → <i>ovea</i></div>
+            <div>pieni → <i>pientä</i></div>
+            <div>kieli → <i>kieltä</i></div>
+          </div>
+          <div class="type-memo">Слова на −si → −de−</div>
+          <div class="stem-list">
+            <div>uusi → uude− (uudessa, uutta)</div>
+            <div>vesi → vede− (vedessä, vettä)</div>
+            <div>käsi → käde− (kädessä, kättä)</div>
+            <div>vuosi → vuode− (vuoden, vuotta)</div>
+          </div>
+        </div>
+      </div>
+
     </div>
+
     <button type="button" class="btn-primary" style="width:100%; flex:none;" onclick="toggleModal('rulesModal',false)">Закрыть</button>
   </div>
 </div>
+
 
 <div class="help-modal" id="helpModal" onclick="if(event.target===this)toggleModal('helpModal',false)">
   <div class="help-box">
@@ -236,224 +297,42 @@ const  typesDB = [
   { g: "iold", tag: "Тип -i (старые)", base: "vuosi", suf: "n", form: "vuoden", ru: "год → года", fakes: ["vuosin", "vuodin", "vuotta"] }
 ];
 
-const STORAGE_KEY = 'sm1_sanatyypit_learned_v1';
-let learnedSet = new Set();
-let selectedTopics = new Set(['nen', 'e', 'inew', 'iold']);
-let currentMode = 'quiz', roundLimit = 10;
-let pool = [], totalInRound = 0, learnedCount = 0, errorCount = 0, answered = false;
-let sessionMistakes = new Map();
 
-function getTaskKey(item) { return item.g + '_' + item.base + '_' + item.suf; }
+const trainer = createTrainer({
+  storageKey: 'sm1_sanatyypit_learned_v1',
+  db: typesDB,
+  getKey: item => item.g + '_' + item.base + '_' + item.suf,
+  defaultTopics: new Set(['nen', 'e', 'inew', 'iold']),
 
-function clearProgress() {
-  if (!confirm('Сбросить прогресс для выбранных типов слов?')) return;
-  typesDB.filter(x => selectedTopics.has(x.g)).forEach(x => learnedSet.delete(getTaskKey(x)));
-  saveStorage();
-  resetSession();
-}
-function toggleTopic(g, el) {
-  if (selectedTopics.has(g)) {
-    if (selectedTopics.size > 1) { selectedTopics.delete(g); el.classList.remove('active'); }
-  } else {
-    selectedTopics.add(g); el.classList.add('active');
+  renderPrompt(item) {
+    return {
+      html: `${item.base} <span style="color:var(--word-accent)">+ -${item.suf}</span>`,
+      sub: item.ru,
+      speakText: item.form
+    };
+  },
+
+  getQuizOptions(item) {
+    const fakes = item.fakes.filter(f => f.toLowerCase() !== item.form.toLowerCase()).slice(0, 3);
+    return [item.form, ...fakes].sort(() => Math.random() - 0.5);
+  },
+
+  checkAnswer(item, user) {
+    return user.toLowerCase() === item.form.toLowerCase();
+  },
+
+  formatFeedback(item) {
+    return `${item.base} + -${item.suf} → <span style="color:var(--word-accent);font-weight:700">${item.form}</span>
+            <span class="fb-trans">${item.ru}</span>`;
   }
-  resetSession();
-}
-function selectAllTopic(all) {
-  const chips = document.querySelectorAll('#topicBar .chip');
-  if (all) {
-    selectedTopics = new Set(['nen', 'e', 'inew', 'iold']);
-    chips.forEach(c => c.classList.add('active'));
-  } else {
-    selectedTopics = new Set(['nen']);
-    chips.forEach((c, i) => c.classList.toggle('active', i === 0));
-  }
-  resetSession();
-}
+});
+
+// Кнопки тем
+function toggleTopic(g, el) { trainer.toggleTopic(g, el); }
+function selectAllTopic(all) { trainer.selectAllTopics(all); }
+function clearProgress() { trainer.clearProgress(); }
 function toggleMute() { isMuted = !isMuted; saveStorage(); updateMuteBtn(); }
-function updateMuteBtn() {
-  const b = $("muteBtn");
-  b.innerHTML = (isMuted ? ICONS.volOff : ICONS.volOn) + ' Звук';
-  b.classList.toggle('muted', isMuted);
-}
-function renderModesBar() {
-  $("modesBar").innerHTML =
-    '<button class="mode-btn active" id="btnQuiz" onclick="setMode(\'quiz\')">' + ICONS.quiz + ' Тест</button>' +
-    '<button class="mode-btn" id="btnTyping" onclick="setMode(\'typing\')">' + ICONS.type + ' Ввод</button>';
-}
-function setMode(m) {
-  currentMode = m;
-  $("btnQuiz").classList.toggle('active', m === 'quiz');
-  $("btnTyping").classList.toggle('active', m === 'typing');
-  resetSession();
-}
-function toggleRoundSize() {
-  roundLimit = roundLimit === 10 ? 20 : roundLimit === 20 ? 0 : 10;
-  $("sizeBtn").textContent = roundLimit ? roundLimit + ' слов' : 'Все слова';
-  resetSession();
-}
+function toggleRoundSize() { trainer.toggleRoundSize(); }
 
-
-function getQuizOptions(item) {
-  const fakes = item.fakes.filter(f => f.toLowerCase() !== item.form.toLowerCase()).slice(0, 3);
-  return [item.form, ...fakes].sort(() => Math.random() - 0.5);
-}
-
-function resetSession(onlyM = false, all = false) {
-  if (onlyM && sessionMistakes.size > 0) {
-    pool = [...sessionMistakes.values()].sort(() => Math.random() - 0.5);
-  } else {
-    const inT = typesDB.filter(x => selectedTopics.has(x.g));
-    const un = all ? inT : inT.filter(x => !learnedSet.has(getTaskKey(x)));
-    const sh = un.sort(() => Math.random() - 0.5);
-    pool = roundLimit ? sh.slice(0, roundLimit) : sh;
-  }
-  totalInRound = pool.length;
-  learnedCount = 0;
-  errorCount = 0;
-  sessionMistakes.clear();
-  answered = false;
-  renderCard();
-}
-
-function renderCard() {
-  const inT = typesDB.filter(x => selectedTopics.has(x.g));
-  const done = inT.filter(x => learnedSet.has(getTaskKey(x))).length;
-  $("globalStatText").innerHTML = 'Освоено: <b>' + done + '</b> из <b>' + inT.length + '</b>';
-  $("progressText").textContent = pool.length ? 'Осталось: ' + pool.length : 'Готово!';
-  $("errorsText").textContent = '';
-  $("learnedText").innerHTML = 'Ответы: <span style="color:var(--success-text)">' + learnedCount + '</span> / <span style="color:var(--error-text)">' + errorCount + '</span>';
-  const area = $("gameArea");
-
-  if (!pool.length) {
-    if (totalInRound === 0) {
-      area.innerHTML =
-        '<div class="word-box"><div style="color:var(--success-text)">' + ICONS.trophy + '</div>' +
-        '<div class="word-main" style="color:var(--success-text)">Всё пройдено!</div></div>' +
-        '<div class="buttons">' +
-        '<button class="btn-secondary" onclick="resetSession(false,true)">Повторить вразброс</button>' +
-        '<button class="btn-wrong" onclick="clearProgress()">Сбросить прогресс</button></div>';
-      return;
-    }
-    const mArr = [...sessionMistakes.values()];
-    const mHTML = mArr.length
-      ? '<div class="mistakes-list"><div style="font-weight:700;margin-bottom:4px;">Ошибки (' + mArr.length + '):</div>' +
-        mArr.map(m => '<div><b>' + m.base + ' + ' + m.suf + ' → ' + m.form + '</b> (' + m.ru + ')</div>').join('') + '</div>'
-      : '';
-    area.innerHTML =
-      '<div class="word-box"><div style="color:var(--success-text)">' + ICONS.trophy + '</div>' +
-      '<div class="word-main" style="color:var(--success-text)">Hyvää työtä!</div>' +
-      '<div style="font-size:13px;color:var(--text-muted);margin-top:6px;">Раунд завершён!' + mHTML + '</div></div>' +
-      '<div class="buttons">' +
-      (mArr.length ? '<button class="btn-wrong" onclick="resetSession(true)">Повторить ошибки</button>' : '') +
-      '<button class="btn-primary" onclick="resetSession(false)">Следующий раунд →</button></div>';
-    return;
-  }
-
-  const item = pool.at(0);
-  const speakBtn = isAndroid
-    ? '<button type="button" class="btn-speak" id="speakBtn" onclick="speak(\'' + item.form.replace(/'/g, "\\'") + '\',true)" title="Произнести">' + ICONS.speak + '</button>'
-    : '';
-  const umlauts = currentMode === 'typing'
-    ? '<div class="umlauts"><button type="button" class="umlaut-btn" onclick="addChar(\'ä\')">ä</button><button type="button" class="umlaut-btn" onclick="addChar(\'ö\')">ö</button></div>'
-    : '';
-  const hdr = '<div class="header-row"><span class="tag">' + item.tag + '</span>' + umlauts + speakBtn + '</div>';
-  const promptHTML = item.base + ' <span style="color:var(--word-accent)">+ -' + item.suf + '</span>';
-
-  if (currentMode === 'quiz') {
-    const opts = getQuizOptions(item);
-    area.innerHTML = hdr +
-      '<div class="word-box"><div class="word-main">' + promptHTML + '</div><div class="word-sub">' + item.ru + '</div></div>' +
-      '<div class="options-grid">' +
-      opts.map(o => '<button class="opt-btn" onclick="checkQuiz(this,\'' + o.replace(/'/g, "\\'") + '\')">' + o + '</button>').join('') +
-      '</div><div id="typeFeedback"></div><div class="buttons" id="typeBtns" style="display:none;"></div>';
-  } else {
-    area.innerHTML = hdr +
-      '<div class="word-box"><div class="word-main">' + promptHTML + '</div><div class="word-sub">' + item.ru + '</div></div>' +
-      '<input type="search" id="typeInput" class="answer-input" placeholder="Введите слово с окончанием..." readonly ' +
-      'autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" ' +
-      'onfocus="this.removeAttribute(\'readonly\');clearHint()" oninput="clearHint()" ' +
-      'onkeydown="if(event.key===\'Enter\')(answered?nextItem(false):checkTyping())">' +
-      '<div id="typeFeedback"></div><div class="buttons" id="typeBtns">' +
-      '<button class="btn-secondary" onclick="showHint()">Подсказка</button>' +
-      '<button class="btn-primary" onclick="checkTyping()">Проверить</button></div>';
-  }
-}
-
-
-const formatRu = (s) => s.replace(/\s*\(([^)]+)\)/, ' → $1');
-
-
-function checkQuiz(btn, chosen) {
-  if (answered) return;
-  answered = true;
-  document.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
-  const item = pool.at(0);
-  const ok = chosen.toLowerCase() === item.form.toLowerCase();
-  const btns = $("typeBtns");
-  const okCircle = '<svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="var(--success-text)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg>';
-  const badCircle = '<svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="var(--error-text)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>';
-  const html = item.base + ' + -' + item.suf + ' → <span style="color:var(--word-accent);font-weight:700">' + item.form + '</span><span class="fb-trans">' + item.ru + '</span>';
-
-  if (ok) {
-    btn.classList.add('correct');
-    btn.insertAdjacentHTML('beforeend', okCircle);
-    $("typeFeedback").innerHTML = '<div class="feedback-box correct">' + html + '</div>';
-  } else {
-    btn.classList.add('wrong');
-    btn.insertAdjacentHTML('beforeend', badCircle);
-    document.querySelectorAll('.opt-btn').forEach(b => {
-      if (b.textContent.toLowerCase() === item.form.toLowerCase()) {
-        b.classList.add('correct');
-        b.insertAdjacentHTML('beforeend', okCircle);
-      }
-    });
-    $("typeFeedback").innerHTML = '<div class="feedback-box wrong">' + html + '</div>';
-  }
-
-  btns.innerHTML = '<button class="btn-primary" onclick="nextItem(' + ok + ')">Дальше</button>';
-  btns.style.display = 'flex';
-  playTone(ok);
-  setTimeout(() => speak(item.form, false), isAndroid && !isMuted ? 120 : 0);
-
-
-
-}
-
-function checkTyping() {
-  if (answered) return;
-  const inp = $("typeInput"), raw = inp.value.trim();
-  if (!raw) { inp.focus(); return; }
-  inp.blur();
-  answered = true;
-  inp.disabled = true;
-  const item = pool.at(0);
-  const ok = raw.toLowerCase() === item.form.toLowerCase();
- const html = item.base + ' + -' + item.suf + ' → <span style="color:var(--word-accent);font-weight:700">' + item.form + '</span><span class="fb-trans">' + item.ru + '</span>';
-
-  $("typeFeedback").innerHTML = '<div class="feedback-box ' + (ok ? 'correct' : 'wrong') + '">' + html + '</div>';
-  inp.classList.add(ok ? 'correct' : 'wrong');
-   $("typeBtns").innerHTML = '<button class="btn-primary" onclick="nextItem(' + ok + ')">Дальше</button>';
-  playTone(ok);
-  setTimeout(() => speak(item.form, false), isAndroid && !isMuted ? 120 : 0);
-
-
-}
-
-function nextItem(ok) {
-  const c = pool.shift();
-  if (ok) { learnedCount++; learnedSet.add(getTaskKey(c)); saveStorage(); }
-  else { errorCount++; sessionMistakes.set(getTaskKey(c), c); }
-  answered = false;
-  renderCard();
-}
-
- 
-renderModesBar();
-loadStorage();
-applyTheme();
-updateMuteBtn();
-resetSession();
+trainer.init();
 </script>
-</body>
-</html>

@@ -114,88 +114,100 @@
 
 </div>
 
+
 <div class="modal-overlay" id="rulesModal" onclick="if(event.target===this)toggleModal('rulesModal',false)">
   <div class="modal-box">
     <div class="modal-head">
       <h2>Числительные, время и даты</h2>
       <button type="button" class="modal-close" onclick="toggleModal('rulesModal',false)">×</button>
     </div>
+
     <div class="modal-body">
-            <div class="rules-title">1. Числительные (Perus- ja järjestysluvut)</div>
-      <table class="rules-table">
-        <tr><th>Число</th><th>Количеств.</th><th>Порядковое</th></tr>
-        <tr><td><b>1</b></td><td>yksi</td><td>ensimmäinen (1.)</td></tr>
-        <tr><td><b>2</b></td><td>kaksi</td><td>toinen (2.)</td></tr>
-        <tr><td><b>3</b></td><td>kolme</td><td>kolmas (3.)</td></tr>
-        <tr><td><b>4</b></td><td>neljä</td><td>neljäs (4.)</td></tr>
-        <tr><td><b>5</b></td><td>viisi</td><td>viides (5.)</td></tr>
-        <tr><td><b>6</b></td><td>kuusi</td><td>kuudes (6.)</td></tr>
-        <tr><td><b>7</b></td><td>seitsemän</td><td>seitsemäs (7.)</td></tr>
-        <tr><td><b>8</b></td><td>kahdeksan</td><td>kahdeksas (8.)</td></tr>
-        <tr><td><b>9</b></td><td>yhdeksän</td><td>yhdeksäs (9.)</td></tr>
-        <tr><td><b>10</b></td><td>kymmenen</td><td>kymmenes (10.)</td></tr>
-        <tr><td><b>11<br>12...</b></td><td>yksi<b>toista</b><br>kaksi<b>toista</b></td><td>yhdes<b>toista</b><br>kahdes<b>toista</b></td></tr>
-        <tr><td><b>20<br>30...</b></td><td>kaksi<b>kymmentä</b><br>kolme<b>kymmentä</b></td><td>kahdes<b>kymmenes</b><br>kolmas<b>kymmenes</b></td></tr>
-        <tr><td><b>100<br>200...</b></td><td>sata<br>kaksi<b>sataa</b></td><td>sadas<br>kahdessadas</td></tr>
-        <tr><td><b>1000<br>2000...</b></td><td>tuhat<br>kaksi<b>tuhatta</b></td><td>tuhannes<br>kahdestuhannes</td></tr>
-      </table>
 
-
-           <div class="rules-title">2. Время (Mitä kello on?)</div>
-      <div class="rules-note">
-        <div style="padding-left:11px; text-indent:-11px; margin-bottom:6px;">
-          • <b>Ровный час:</b>
-          <table style="border-collapse:collapse; margin:2px 0 0 2px; font-size:inherit; color:inherit; text-indent:0;">
-            <tr><td style="width:34px; padding:1px 5px 1px 0; white-space:nowrap; vertical-align:top;"><i>3:00</i></td><td style="padding:1px 0; vertical-align:top;">→&nbsp;&nbsp;<i>kello on kolme</i></td></tr>
-              </table>
-        </div>
-        <div style="padding-left:11px; text-indent:-11px; margin-bottom:6px;">
-          • <b>Половина</b> (вперёд к следующему часу):
-          <table style="border-collapse:collapse; margin:2px 0 0 2px; font-size:inherit; color:inherit; text-indent:0;">
-            <tr><td style="width:34px; padding:1px 5px 1px 0; white-space:nowrap; vertical-align:top;"><i>4:30</i></td><td style="padding:1px 0; vertical-align:top;">→&nbsp;&nbsp;<i>puoli viisi</i> («полпятого»)</td></tr>
-            <tr><td style="width:34px; padding:1px 5px 1px 0; white-space:nowrap; vertical-align:top;"><i>11:30</i></td><td style="padding:1px 0; vertical-align:top;">→&nbsp;&nbsp;<i>puoli kaksitoista</i></td></tr>
-          </table>
-        </div>
-        <div style="padding-left:11px; text-indent:-11px; margin-bottom:6px;">
-          • <b>1 – 29 минут:<br></b> минуты/varttia(четверть) + <b>yli</b> (после) + текущий час
-          <table style="border-collapse:collapse; margin:2px 0 0 2px; font-size:inherit; color:inherit; text-indent:0;">
-            <tr><td style="width:34px; padding:1px 5px 1px 0; white-space:nowrap; vertical-align:top;"><i>3:15</i></td><td style="padding:1px 0; vertical-align:top;">→&nbsp;&nbsp;<i>varttia yli kolme</i></td></tr>
-          <tr><td style="width:34px; padding:1px 5px 1px 0; white-space:nowrap; vertical-align:top;"><i>3:15</i></td><td style="padding:1px 0; vertical-align:top;">→&nbsp;&nbsp;<i>viisitoista yli kolme</i></td></tr>
-          
-          </table>
-        </div>
-        <div style="padding-left:11px; text-indent:-11px;">
-          • <b>31 – 59 минут</b>: <br> минуты/varttia(четверть) + <b>vaille</b>  (до) + следующий час <br> 
-          <table style="border-collapse:collapse; margin:2px 0 0 2px; font-size:inherit; color:inherit; text-indent:0;">
-          <tr><td style="width:34px; padding:1px 5px 1px 0; white-space:nowrap; vertical-align:top;"><i>3:45</i></td><td style="padding:1px 0; vertical-align:top;">→&nbsp;&nbsp;<i>varttia vaille neljä</i></td></tr>
-          <tr><td style="width:34px; padding:1px 5px 1px 0; white-space:nowrap; vertical-align:top;"><i>3:45</i></td><td style="padding:1px 0; vertical-align:top;">→&nbsp;&nbsp;<i>viisitoista vaille neljä  </i></td></tr>
-          
-          
-          
-          
+      <!-- Числительные -->
+      <div class="rules-acc">
+        <button class="rules-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
+          1. Числительные
+        </button>
+        <div class="rules-content">
+          <div class="type-memo">Количественные и порядковые</div>
+          <table class="rules-table">
+            <tr><th></th><th>Колич.</th><th>Порядк.</th></tr>
+            <tr><td><b>1</b></td><td>yksi</td><td>ensimmäinen</td></tr>
+            <tr><td><b>2</b></td><td>kaksi</td><td>toinen</td></tr>
+            <tr><td><b>3</b></td><td>kolme</td><td>kolmas</td></tr>
+            <tr><td><b>4</b></td><td>neljä</td><td>neljäs</td></tr>
+            <tr><td><b>5</b></td><td>viisi</td><td>viides</td></tr>
+            <tr><td><b>6</b></td><td>kuusi</td><td>kuudes</td></tr>
+            <tr><td><b>7</b></td><td>seitsemän</td><td>seitsemäs</td></tr>
+            <tr><td><b>8</b></td><td>kahdeksan</td><td>kahdeksas</td></tr>
+            <tr><td><b>9</b></td><td>yhdeksän</td><td>yhdeksäs</td></tr>
+            <tr><td><b>10</b></td><td>kymmenen</td><td>kymmenes</td></tr>
+            <tr><td><b>11–12</b></td><td>yksi<b>toista</b><br>kaksi<b>toista</b></td><td>yhdes<b>toista</b><br>kahdes<b>toista</b></td></tr>
+            <tr><td><b>20–30</b></td><td>kaksi<b>kymmentä</b><br>kolme<b>kymmentä</b></td><td>kahdes<b>kymmenes</b><br>kolmas<b>kymmenes</b></td></tr>
+            <tr><td><b>100</b></td><td>sata<br>kaksi<b>sataa</b></td><td>sadas<br>kahdessadas</td></tr>
+            <tr><td><b>1000</b></td><td>tuhat<br>kaksi<b>tuhatta</b></td><td>tuhannes<br>kahdestuhannes</td></tr>
           </table>
         </div>
       </div>
 
-      <div class="rules-title">3. Месяцы и даты (Kuukaudet ja päivämäärät)</div>
-      <div class="rules-note">
-        <div style="padding-left:11px; text-indent:-11px; margin-bottom:6px;">
-          • <b>В каком месяце? </b>(Missä kuussa?): добавляем <b>-ssa</b>
-          <table style="border-collapse:collapse; margin:2px 0 0 2px; font-size:inherit; color:inherit; text-indent:0;">
-            <tr><td style="padding:1px 5px 1px 0; white-space:nowrap; vertical-align:top;"><i>tammikuu</i></td><td style="padding:1px 0; vertical-align:top;">→&nbsp;&nbsp;<i>tammikuu<b>ssa</b></i> (в январе)</td></tr>
-          </table>
-        </div>
-               <div style="padding-left:11px; text-indent:-11px;">
-          • <b>Какое число?</b> (Monesko päivä?): порядковое число с точкой + партитив месяца <b>(-ta)</b>
-          <table style="border-collapse:collapse; margin:2px 0 0 2px; font-size:inherit; color:inherit; text-indent:0;">
-            <tr><td style="width:28px;  vertical-align:top;"><i>5.12</i></td><td style="padding:1px 0; vertical-align:top;">→&nbsp;<i>viides joulukuu<b>ta</b></i> (пятое декабря)</td></tr>
-          </table>
+      <!-- Время -->
+      <div class="rules-acc">
+        <button class="rules-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
+          2. Время (Mitä kello on?)
+        </button>
+        <div class="rules-content">
+          <div class="type-memo">Ровный час</div>
+          <div class="stem-list">
+            <div>3:00 → <i>kello on kolme</i></div>
+          </div>
+
+          <div class="type-memo">Половина (к следующему часу)</div>
+          <div class="stem-list">
+            <div>4:30 → <i>puoli viisi</i></div>
+            <div>11:30 → <i>puoli kaksitoista</i></div>
+          </div>
+
+          <div class="type-memo">1–29 минут: yli (после)</div>
+          <div class="stem-list">
+            <div>3:15 → <i>varttia yli kolme</i></div>
+            <div>3:15 → <i>viisitoista yli kolme</i></div>
+          </div>
+
+          <div class="type-memo">31–59 минут: vaille (до)</div>
+          <div class="stem-list">
+            <div>3:45 → <i>varttia vaille neljä</i></div>
+            <div>3:45 → <i>viisitoista vaille neljä</i></div>
+          </div>
         </div>
       </div>
+
+      <!-- Месяцы и даты -->
+      <div class="rules-acc">
+        <button class="rules-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
+          3. Месяцы и даты
+        </button>
+        <div class="rules-content">
+          <div class="type-memo">В каком месяце? (Missä kuussa?)</div>
+          <div class="stem-list">
+            <div>tammikuu → <i>tammikuussa</i> (−ssa)</div>
+          </div>
+
+          <div class="type-memo">Какое число? (Monesko päivä?)</div>
+          <div class="stem-list">
+            <div>5.12 → <i>viides joulukuuta</i></div>
+            <div>порядковое + партитив месяца (−ta)</div>
+          </div>
+        </div>
+      </div>
+
     </div>
+
     <button type="button" class="btn-primary" style="width:100%; flex:none;" onclick="toggleModal('rulesModal',false)">Закрыть</button>
   </div>
 </div>
+
+
 
 <div class="help-modal" id="helpModal" onclick="if(event.target===this)toggleModal('helpModal',false)">
   <div class="help-box">
@@ -218,130 +230,57 @@
 
 <script src="core.js"></script>
 <script>
-const  numDB = [
-  // === ЧИСЛА: Количественные (18) ===
-  { g: "num", tag: "Число · Колич.", prompt: "0", fi: "nolla", sub: "количественное", fakes: ["yksi", "kymmenen", "sata"] },
-  { g: "num", tag: "Число · Колич.", prompt: "7", fi: "seitsemän", sub: "количественное", fakes: ["kahdeksan", "kuusi", "seitsemäs"] },
-  { g: "num", tag: "Число · Колич.", prompt: "8", fi: "kahdeksan", sub: "количественное", fakes: ["yhdeksän", "seitsemän", "kahdeksas"] },
-  { g: "num", tag: "Число · Колич.", prompt: "9", fi: "yhdeksän", sub: "количественное", fakes: ["kahdeksan", "kymmenen", "yhdeksäs"] },
-  { g: "num", tag: "Число · Колич.", prompt: "11", fi: "yksitoista", sub: "количественное", fakes: ["kaksitoista", "kymmenen", "yhdestoista"] },
-  { g: "num", tag: "Число · Колич.", prompt: "12", fi: "kaksitoista", sub: "количественное", fakes: ["kaksikymmentä", "yksitoista", "kahdestoista"] },
-  { g: "num", tag: "Число · Колич.", prompt: "15", fi: "viisitoista", sub: "количественное", fakes: ["viisikymmentä", "neljätoista", "viidestoista"] },
-  { g: "num", tag: "Число · Колич.", prompt: "18", fi: "kahdeksantoista", sub: "количественное", fakes: ["kahdeksankymmentä", "yhdeksäntoista", "kahdeksastoista"] },
-  { g: "num", tag: "Число · Колич.", prompt: "20", fi: "kaksikymmentä", sub: "количественное", fakes: ["kaksitoista", "kolmekymmentä", "kahdeskymmenes"] },
-  { g: "num", tag: "Число · Колич.", prompt: "24", fi: "kaksikymmentäneljä", sub: "количественное", fakes: ["neljäkymmentäkaksi", "kaksikymmentäviisi", "neljätoista"] },
-  { g: "num", tag: "Число · Колич.", prompt: "35", fi: "kolmekymmentäviisi", sub: "количественное", fakes: ["viisikymmentäkolme", "kolmekymmentäneljä", "kolmetoista"] },
-  { g: "num", tag: "Число · Колич.", prompt: "40", fi: "neljäkymmentä", sub: "количественное", fakes: ["neljätoista", "viisikymmentä", "neljäsataa"] },
-  { g: "num", tag: "Число · Колич.", prompt: "50", fi: "viisikymmentä", sub: "количественное", fakes: ["viisitoista", "viisisataa", "kuusikymmentä"] },
-  { g: "num", tag: "Число · Колич.", prompt: "76", fi: "seitsemänkymmentäkuusi", sub: "количественное", fakes: ["kuusikymmentäseitsemän", "seitsemänkymmentäviisi", "seitsemäntoista"] },
-  { g: "num", tag: "Число · Колич.", prompt: "100", fi: "sata", sub: "количественное", fakes: ["tuhat", "kymmenen", "sadas"] },
-  { g: "num", tag: "Число · Колич.", prompt: "250", fi: "kaksisataaviisikymmentä", sub: "количественное", fakes: ["kaksituhattaviisikymmentä", "kaksisataaviisitoista", "viisisataakaksikymmentä"] },
-  { g: "num", tag: "Число · Колич.", prompt: "1 000", fi: "tuhat", sub: "количественное", fakes: ["sata", "miljoona", "tuhannes"] },
-  { g: "num", tag: "Число · Колич.", prompt: "2 026", fi: "kaksituhattakaksikymmentäkuusi", sub: "год / число", fakes: ["kaksisataakaksikymmentäkuusi", "kaksituhattakuusikymmentäkaksi", "kaksituhattakaksitoista"] },
+const numDB = [
+  // === ЧИСЛА ===
+  { g: "num", tag: "Числа", prompt: "1", fi: "yksi", sub: "один", fakes: ["ensimmäinen", "yhtä", "ykönen"] },
+  { g: "num", tag: "Числа", prompt: "2", fi: "kaksi", sub: "два", fakes: ["toinen", "kaks", "kakkonen"] },
+  { g: "num", tag: "Числа", prompt: "3", fi: "kolme", sub: "три", fakes: ["kolmas", "kolmonen", "kolmea"] },
+  { g: "num", tag: "Числа", prompt: "4", fi: "neljä", sub: "четыре", fakes: ["neljäs", "nelonen", "neljää"] },
+  { g: "num", tag: "Числа", prompt: "5", fi: "viisi", sub: "пять", fakes: ["viides", "vitonen", "viittä"] },
+  { g: "num", tag: "Числа", prompt: "6", fi: "kuusi", sub: "шесть", fakes: ["kuudes", "kutonen", "kuutta"] },
+  { g: "num", tag: "Числа", prompt: "7", fi: "seitsemän", sub: "семь", fakes: ["seitsemäs", "seiska", "seitsemää"] },
+  { g: "num", tag: "Числа", prompt: "8", fi: "kahdeksan", sub: "восемь", fakes: ["kahdeksas", "kasi", "kahdeksaa"] },
+  { g: "num", tag: "Числа", prompt: "9", fi: "yhdeksän", sub: "девять", fakes: ["yhdeksäs", "ysi", "yhdeksää"] },
+  { g: "num", tag: "Числа", prompt: "10", fi: "kymmenen", sub: "десять", fakes: ["kymmenes", "kymppi", "kymmentä"] },
+  { g: "num", tag: "Числа", prompt: "11", fi: "yksitoista", sub: "одиннадцать", fakes: ["yhdestoista", "yksitoista", "toista"] },
+  { g: "num", tag: "Числа", prompt: "12", fi: "kaksitoista", sub: "двенадцать", fakes: ["kahdestoista", "kaksitoista", "toista"] },
+  { g: "num", tag: "Числа", prompt: "20", fi: "kaksikymmentä", sub: "двадцать", fakes: ["kahdeskymmenes", "kaksikymmentä", "kymmentä"] },
+  { g: "num", tag: "Числа", prompt: "100", fi: "sata", sub: "сто", fakes: ["sadas", "sataa", "satainen"] },
+  { g: "num", tag: "Числа", prompt: "1000", fi: "tuhat", sub: "тысяча", fakes: ["tuhannes", "tuhatta", "tuhatluku"] },
 
-    // === ЧИСЛА: Сотни и тысячи (16) ===
-  { g: "num", tag: "Число · Сотни", prompt: "200", fi: "kaksisataa", sub: "сотни (партитив -sataa)", fakes: ["kaksisata", "kaksituhatta", "kaksikymmentä"] },
-  { g: "num", tag: "Число · Сотни", prompt: "300", fi: "kolmesataa", sub: "сотни (партитив -sataa)", fakes: ["kolmesata", "kolmetuhatta", "kolmekymmentä"] },
-  { g: "num", tag: "Число · Сотни", prompt: "400", fi: "neljäsataa", sub: "сотни (партитив -sataa)", fakes: ["neljäsata", "neljätuhatta", "neljäkymmentä"] },
-  { g: "num", tag: "Число · Сотни", prompt: "500", fi: "viisisataa", sub: "сотни (партитив -sataa)", fakes: ["viisisata", "viisituhatta", "viisikymmentä"] },
-  { g: "num", tag: "Число · Сотни", prompt: "600", fi: "kuusisataa", sub: "сотни (партитив -sataa)", fakes: ["kuusisata", "kuusituhatta", "kuusikymmentä"] },
-  { g: "num", tag: "Число · Сотни", prompt: "700", fi: "seitsemänsataa", sub: "сотни (партитив -sataa)", fakes: ["seitsemänsata", "seitsemäntuhatta", "seitsemänkymmentä"] },
-  { g: "num", tag: "Число · Сотни", prompt: "800", fi: "kahdeksansataa", sub: "сотни (партитив -sataa)", fakes: ["kahdeksansata", "kahdeksantuhatta", "kahdeksankymmentä"] },
-  { g: "num", tag: "Число · Сотни", prompt: "900", fi: "yhdeksänsataa", sub: "сотни (партитив -sataa)", fakes: ["yhdeksänsata", "yhdeksäntuhatta", "yhdeksänkymmentä"] },
-  { g: "num", tag: "Число · Сотни", prompt: "105", fi: "sataviisi", sub: "сотня + единицы", fakes: ["yksihataviisi", "sataviisikymmentä", "tuhatviisi"] },
-  { g: "num", tag: "Число · Сотни", prompt: "340", fi: "kolmesataaneljäkymmentä", sub: "сотни + десятки", fakes: ["kolmesataaneljätoista", "neljäsataakolmekymmentä", "kolmetuhattaneljäkymmentä"] },
-  { g: "num", tag: "Число · Сотни", prompt: "512", fi: "viisisataakaksitoista", sub: "сотни + 12", fakes: ["viisisataakaksikymmentä", "viisituhattakaksitoista", "kaksisataaviisitoista"] },
-  { g: "num", tag: "Число · Тысячи", prompt: "1 500", fi: "tuhatviisisataa", sub: "тысяча + сотни", fakes: ["yksituhattaviisisataa", "tuhatviisikymmentä", "viisituhattasata"] },
-  { g: "num", tag: "Число · Тысячи", prompt: "2 000", fi: "kaksituhatta", sub: "тысячи (партитив -tuhatta)", fakes: ["kaksituhat", "kaksisataa", "kaksikymmentä"] },
-  { g: "num", tag: "Число · Тысячи", prompt: "3 000", fi: "kolmetuhatta", sub: "тысячи (партитив -tuhatta)", fakes: ["kolmetuhat", "kolmesataa", "kolmekymmentä"] },
-  { g: "num", tag: "Число · Тысячи", prompt: "4 200", fi: "neljätuhattakaksisataa", sub: "тысячи + сотни", fakes: ["neljäsataakaksituhatta", "neljätuhattakaksikymmentä", "kaksituhattaneljäsataa"] },
-  { g: "num", tag: "Число · Тысячи", prompt: "10 000", fi: "kymmenentuhatta", sub: "десять тысяч", fakes: ["kymmenensataa", "kymmenentuhat", "satatuhatta"] },
+  // === ЧАСЫ ===
+  { g: "time", tag: "Часы", prompt: "3:00", fi: "kello on kolme", sub: "ровно три", h: 3, m: 0, fakes: ["kello kolme", "kolme", "puoli kolme"] },
+  { g: "time", tag: "Часы", prompt: "4:30", fi: "puoli viisi", sub: "полпятого", h: 4, m: 30, fakes: ["puoli neljä", "neljäkolmekymmentä", "viisi"] },
+  { g: "time", tag: "Часы", prompt: "11:30", fi: "puoli kaksitoista", sub: "полдвенадцатого", h: 11, m: 30, fakes: ["puoli yksitoista", "yksitoista kolmekymmentä", "kaksitoista"] },
+  { g: "time", tag: "Часы", prompt: "3:15", fi: "varttia yli kolme", sub: "четверть четвёртого", h: 3, m: 15, fakes: ["viisitoista yli kolme", "varttia vaille kolme", "kolmevarttia"] },
+  { g: "time", tag: "Часы", prompt: "3:45", fi: "varttia vaille neljä", sub: "без четверти четыре", h: 3, m: 45, fakes: ["viisitoista vaille neljä", "varttia yli kolme", "neljävarttia"] },
+  { g: "time", tag: "Часы", prompt: "7:10", fi: "kymmenen yli seitsemän", sub: "десять минут восьмого", h: 7, m: 10, fakes: ["kymmenen vaille seitsemän", "seitsemän kymmenen", "puoli kahdeksan"] },
+  { g: "time", tag: "Часы", prompt: "9:50", fi: "kymmenen vaille kymmenen", sub: "без десяти десять", h: 9, m: 50, fakes: ["kymmenen yli yhdeksän", "yhdeksän viisikymmentä", "puoli kymmenen"] },
 
+  // === МЕСЯЦЫ ===
+  { g: "month", tag: "Месяцы", prompt: "январь", fi: "tammikuu", sub: "tammikuu", fakes: ["helmikuu", "tammikuussa", "tammikuuta"] },
+  { g: "month", tag: "Месяцы", prompt: "февраль", fi: "helmikuu", sub: "helmikuu", fakes: ["maaliskuu", "helmikuussa", "helmikuuta"] },
+  { g: "month", tag: "Месяцы", prompt: "март", fi: "maaliskuu", sub: "maaliskuu", fakes: ["huhtikuu", "maaliskuussa", "maaliskuuta"] },
+  { g: "month", tag: "Месяцы", prompt: "апрель", fi: "huhtikuu", sub: "huhtikuu", fakes: ["toukokuu", "huhtikuussa", "huhtikuuta"] },
+  { g: "month", tag: "Месяцы", prompt: "май", fi: "toukokuu", sub: "toukokuu", fakes: ["kesäkuu", "toukokuussa", "toukokuuta"] },
+  { g: "month", tag: "Месяцы", prompt: "июнь", fi: "kesäkuu", sub: "kesäkuu", fakes: ["heinäkuu", "kesäkuussa", "kesäkuuta"] },
+  { g: "month", tag: "Месяцы", prompt: "июль", fi: "heinäkuu", sub: "heinäkuu", fakes: ["elokuu", "heinäkuussa", "heinäkuuta"] },
+  { g: "month", tag: "Месяцы", prompt: "август", fi: "elokuu", sub: "elokuu", fakes: ["syyskuu", "elokuussa", "elokuuta"] },
+  { g: "month", tag: "Месяцы", prompt: "сентябрь", fi: "syyskuu", sub: "syyskuu", fakes: ["lokakuu", "syyskuussa", "syyskuuta"] },
+  { g: "month", tag: "Месяцы", prompt: "октябрь", fi: "lokakuu", sub: "lokakuu", fakes: ["marraskuu", "lokakuussa", "lokakuuta"] },
+  { g: "month", tag: "Месяцы", prompt: "ноябрь", fi: "marraskuu", sub: "marraskuu", fakes: ["joulukuu", "marraskuussa", "marraskuuta"] },
+  { g: "month", tag: "Месяцы", prompt: "декабрь", fi: "joulukuu", sub: "joulukuu", fakes: ["tammikuu", "joulukuussa", "joulukuuta"] },
 
-  // === ЧИСЛА: Порядковые (12) ===
-  { g: "num", tag: "Число · Порядк.", prompt: "1.", fi: "ensimmäinen", sub: "порядковое (первый)", fakes: ["yksi", "toinen", "yhdes"] },
-  { g: "num", tag: "Число · Порядк.", prompt: "2.", fi: "toinen", sub: "порядковое (второй)", fakes: ["kaksi", "ensimmäinen", "kolmas"] },
-  { g: "num", tag: "Число · Порядк.", prompt: "3.", fi: "kolmas", sub: "порядковое (третий)", fakes: ["kolme", "neljäs", "toinen"] },
-  { g: "num", tag: "Число · Порядк.", prompt: "4.", fi: "neljäs", sub: "порядковое (четвёртый)", fakes: ["neljä", "kolmas", "viides"] },
-  { g: "num", tag: "Число · Порядк.", prompt: "5.", fi: "viides", sub: "порядковое (пятый)", fakes: ["viisi", "kuudes", "neljäs"] },
-  { g: "num", tag: "Число · Порядк.", prompt: "6.", fi: "kuudes", sub: "порядковое (шестой)", fakes: ["kuusi", "viides", "seitsemäs"] },
-  { g: "num", tag: "Число · Порядк.", prompt: "7.", fi: "seitsemäs", sub: "порядковое (седьмой)", fakes: ["seitsemän", "kahdeksas", "kuudes"] },
-  { g: "num", tag: "Число · Порядк.", prompt: "8.", fi: "kahdeksas", sub: "порядковое (восьмой)", fakes: ["kahdeksan", "yhdeksäs", "seitsemäs"] },
-  { g: "num", tag: "Число · Порядк.", prompt: "9.", fi: "yhdeksäs", sub: "порядковое (девятый)", fakes: ["yhdeksän", "kymmenes", "kahdeksas"] },
-  { g: "num", tag: "Число · Порядк.", prompt: "10.", fi: "kymmenes", sub: "порядковое (десятый)", fakes: ["kymmenen", "yhdeksäs", "yhdestoista"] },
-  { g: "num", tag: "Число · Порядк.", prompt: "11.", fi: "yhdestoista", sub: "порядковое (одиннадцатый)", fakes: ["yksitoista", "kahdestoista", "ensimmäinen"] },
-  { g: "num", tag: "Число · Порядк.", prompt: "12.", fi: "kahdestoista", sub: "порядковое (двенадцатый)", fakes: ["kaksitoista", "yhdestoista", "toinen"] },
-
-  // === ЧАСЫ И ВРЕМЯ (22) ===
-  { g: "time", tag: "Часы", prompt: "03:00", h: 3, m: 0, fi: "kello on kolme", sub: "ровно 3 часа", fakes: ["kello on neljä", "puoli kolme", "kello on kaksi"] },
-  { g: "time", tag: "Часы", prompt: "08:00", h: 8, m: 0, fi: "kello on kahdeksan", sub: "ровно 8 часов", fakes: ["kello on seitsemän", "puoli kahdeksan", "kello on yhdeksän"] },
-  { g: "time", tag: "Часы", prompt: "12:00", h: 12, m: 0, fi: "kello on kaksitoista", sub: "ровно 12 часов", fakes: ["puoli kaksitoista", "kello on yksitoista", "kello on kaksi"] },
-  { g: "time", tag: "Часы · Половина", prompt: "01:30", h: 1, m: 30, fi: "puoli kaksi", sub: "половина второго", fakes: ["puoli yksi", "kaksi yli puoli", "varttia yli yksi"] },
-  { g: "time", tag: "Часы · Половина", prompt: "04:30", h: 4, m: 30, fi: "puoli viisi", sub: "половина пятого", fakes: ["puoli neljä", "viisi yli puoli", "varttia vaille viisi"] },
-  { g: "time", tag: "Часы · Половина", prompt: "06:30", h: 6, m: 30, fi: "puoli seitsemän", sub: "половина седьмого", fakes: ["puoli kuusi", "puoli kahdeksan", "varttia yli kuusi"] },
-  { g: "time", tag: "Часы · Половина", prompt: "09:30", h: 9, m: 30, fi: "puoli kymmenen", sub: "половина десятого", fakes: ["puoli yhdeksän", "puoli yksitoista", "kymmenen yli yhdeksän"] },
-  { g: "time", tag: "Часы · Половина", prompt: "11:30", h: 11, m: 30, fi: "puoli kaksitoista", sub: "половина двенадцатого", fakes: ["puoli yksitoista", "puoli yksi", "varttia vaille kaksitoista"] },
-  { g: "time", tag: "Часы · Половина", prompt: "12:30", h: 12, m: 30, fi: "puoli yksi", sub: "половина первого", fakes: ["puoli kaksitoista", "puoli kaksi", "yksi yli kaksitoista"] },
-  { g: "time", tag: "Часы · Четверть", prompt: "02:15", h: 2, m: 15, fi: "varttia yli kaksi", sub: "15 минут третьего", fakes: ["varttia vaille kaksi", "varttia yli kolme", "puoli kaksi"] },
-  { g: "time", tag: "Часы · Четверть", prompt: "05:15", h: 5, m: 15, fi: "varttia yli viisi", sub: "15 минут шестого", fakes: ["varttia vaille viisi", "varttia yli kuusi", "viisi yli viisitoista"] },
-  { g: "time", tag: "Часы · Четверть", prompt: "10:15", h: 10, m: 15, fi: "varttia yli kymmenen", sub: "15 минут одиннадцатого", fakes: ["varttia vaille kymmenen", "varttia yli yksitoista", "puoli kymmenen"] },
-  { g: "time", tag: "Часы · Четверть", prompt: "03:45", h: 3, m: 45, fi: "varttia vaille neljä", sub: "без пятнадцати четыре", fakes: ["varttia vaille kolme", "varttia yli neljä", "varttia yli kolme"] },
-  { g: "time", tag: "Часы · Четверть", prompt: "07:45", h: 7, m: 45, fi: "varttia vaille kahdeksan", sub: "без пятнадцати восемь", fakes: ["varttia vaille seitsemän", "varttia yli seitsemän", "puoli kahdeksan"] },
-  { g: "time", tag: "Часы · Четверть", prompt: "11:45", h: 11, m: 45, fi: "varttia vaille kaksitoista", sub: "без пятнадцати двенадцать", fakes: ["varttia vaille yksitoista", "varttia yli yksitoista", "puoli kaksitoista"] },
-  { g: "time", tag: "Часы · Минуты", prompt: "04:05", h: 4, m: 5, fi: "viisi yli neljä", sub: "5 минут пятого", fakes: ["viisi vaille neljä", "neljä yli viisi", "viisi yli viisi"] },
-  { g: "time", tag: "Часы · Минуты", prompt: "06:10", h: 6, m: 10, fi: "kymmenen yli kuusi", sub: "10 минут седьмого", fakes: ["kymmenen vaille kuusi", "kuusi yli kymmenen", "kymmenen yli seitsemän"] },
-  { g: "time", tag: "Часы · Минуты", prompt: "08:20", h: 8, m: 20, fi: "kaksikymmentä yli kahdeksan", sub: "20 минут девятого", fakes: ["kaksikymmentä vaille kahdeksan", "kaksikymmentä yli yhdeksän", "kahdeksan yli kaksikymmentä"] },
-  { g: "time", tag: "Часы · Минуты", prompt: "01:50", h: 1, m: 50, fi: "kymmenen vaille kaksi", sub: "без десяти два", fakes: ["kymmenen vaille yksi", "kymmenen yli yksi", "kymmenen yli kaksi"] },
-  { g: "time", tag: "Часы · Минуты", prompt: "05:55", h: 5, m: 55, fi: "viisi vaille kuusi", sub: "без пяти шесть", fakes: ["viisi vaille viisi", "viisi yli viisi", "viisi yli kuusi"] },
-  { g: "time", tag: "Часы · Минуты", prompt: "09:40", h: 9, m: 40, fi: "kaksikymmentä vaille kymmenen", sub: "без двадцати десять", fakes: ["kaksikymmentä vaille yhdeksän", "kaksikymmentä yli yhdeksän", "puoli kymmenen"] },
-  { g: "time", tag: "Часы · Минуты", prompt: "10:50", h: 10, m: 50, fi: "kymmenen vaille yksitoista", sub: "без десяти одиннадцать", fakes: ["kymmenen vaille kymmenen", "kymmenen yli kymmenen", "puoli yksitoista"] },
-
-  // === МЕСЯЦЫ: Базовые и в падеже -ssa (24) ===
-  { g: "month", tag: "Месяцы", prompt: "Январь", fi: "tammikuu", sub: "1-й месяц", fakes: ["helmikuu", "tammikuussa", "joulukuu"] },
-  { g: "month", tag: "Месяцы", prompt: "Февраль", fi: "helmikuu", sub: "2-й месяц", fakes: ["tammikuu", "maaliskuu", "helmikuussa"] },
-  { g: "month", tag: "Месяцы", prompt: "Март", fi: "maaliskuu", sub: "3-й месяц", fakes: ["helmikuu", "huhtikuu", "maaliskuussa"] },
-  { g: "month", tag: "Месяцы", prompt: "Апрель", fi: "huhtikuu", sub: "4-й месяц", fakes: ["maaliskuu", "toukokuu", "huhtikuussa"] },
-  { g: "month", tag: "Месяцы", prompt: "Май", fi: "toukokuu", sub: "5-й месяц", fakes: ["huhtikuu", "kesäkuu", "toukokuussa"] },
-  { g: "month", tag: "Месяцы", prompt: "Июнь", fi: "kesäkuu", sub: "6-й месяц", fakes: ["heinäkuu", "toukokuu", "kesäkuussa"] },
-  { g: "month", tag: "Месяцы", prompt: "Июль", fi: "heinäkuu", sub: "7-й месяц", fakes: ["kesäkuu", "elokuu", "heinäkuussa"] },
-  { g: "month", tag: "Месяцы", prompt: "Август", fi: "elokuu", sub: "8-й месяц", fakes: ["heinäkuu", "syyskuu", "elokuussa"] },
-  { g: "month", tag: "Месяцы", prompt: "Сентябрь", fi: "syyskuu", sub: "9-й месяц", fakes: ["lokakuu", "elokuu", "syyskuussa"] },
-  { g: "month", tag: "Месяцы", prompt: "Октябрь", fi: "lokakuu", sub: "10-й месяц", fakes: ["syyskuu", "marraskuu", "lokakuussa"] },
-  { g: "month", tag: "Месяцы", prompt: "Ноябрь", fi: "marraskuu", sub: "11-й месяц", fakes: ["lokakuu", "joulukuu", "marraskuussa"] },
-  { g: "month", tag: "Месяцы", prompt: "Декабрь", fi: "joulukuu", sub: "12-й месяц", fakes: ["marraskuu", "tammikuu", "joulukuussa"] },
-
-  { g: "month", tag: "Месяцы", prompt: "В январе", fi: "tammikuussa", sub: "tammikuu + ssa", fakes: ["tammikuu", "helmikuussa", "tammikuuta"] },
-  { g: "month", tag: "Месяцы", prompt: "В феврале", fi: "helmikuussa", sub: "helmikuu + ssa", fakes: ["helmikuu", "maaliskuussa", "helmikuuta"] },
-  { g: "month", tag: "Месяцы", prompt: "В марте", fi: "maaliskuussa", sub: "maaliskuu + ssa", fakes: ["maaliskuu", "huhtikuussa", "maaliskuuta"] },
-  { g: "month", tag: "Месяцы", prompt: "В апреле", fi: "huhtikuussa", sub: "huhtikuu + ssa", fakes: ["huhtikuu", "toukokuussa", "huhtikuuta"] },
-  { g: "month", tag: "Месяцы", prompt: "В мае", fi: "toukokuussa", sub: "toukokuu + ssa", fakes: ["toukokuu", "kesäkuussa", "toukokuuta"] },
-  { g: "month", tag: "Месяцы", prompt: "В июне", fi: "kesäkuussa", sub: "kesäkuu + ssa", fakes: ["kesäkuu", "heinäkuussa", "kesäkuuta"] },
-  { g: "month", tag: "Месяцы", prompt: "В июле", fi: "heinäkuussa", sub: "heinäkuu + ssa", fakes: ["heinäkuu", "elokuussa", "heinäkuuta"] },
-  { g: "month", tag: "Месяцы", prompt: "В августе", fi: "elokuussa", sub: "elokuu + ssa", fakes: ["elokuu", "syyskuussa", "elokuuta"] },
-  { g: "month", tag: "Месяцы", prompt: "В сентябре", fi: "syyskuussa", sub: "syyskuu + ssa", fakes: ["syyskuu", "lokakuussa", "syyskuuta"] },
-  { g: "month", tag: "Месяцы", prompt: "В октябре", fi: "lokakuussa", sub: "lokakuu + ssa", fakes: ["lokakuu", "marraskuussa", "lokakuuta"] },
-  { g: "month", tag: "Месяцы", prompt: "В ноябре", fi: "marraskuussa", sub: "marraskuu + ssa", fakes: ["marraskuu", "joulukuussa", "marraskuuta"] },
-  { g: "month", tag: "Месяцы", prompt: "В декабре", fi: "joulukuussa", sub: "joulukuu + ssa", fakes: ["joulukuu", "tammikuussa", "joulukuuta"] },
-
-    // === ДАТЫ (14) ===
-  { g: "date", tag: "Даты", prompt: "1.1", fi: "ensimmäinen tammikuuta", sub: "1 января (Новый год)", fakes: ["yksi tammikuu", "ensimmäinen tammikuussa", "toinen tammikuuta"] },
-  { g: "date", tag: "Даты", prompt: "14.2", fi: "neljästoista helmikuuta", sub: "14 февраля (Ystävänpäivä)", fakes: ["neljätoista helmikuu", "neljäs helmikuuta", "neljästoista helmikuussa"] },
-  { g: "date", tag: "Даты", prompt: "8.3", fi: "kahdeksas maaliskuuta", sub: "8 марта", fakes: ["kahdeksan maaliskuuta", "kahdeksas maaliskuu", "yhdeksäs maaliskuuta"] },
-  { g: "date", tag: "Даты", prompt: "1.5", fi: "ensimmäinen toukokuuta", sub: "1 мая (Vappu)", fakes: ["yksi toukokuuta", "ensimmäinen toukokuu", "viides tammikuuta"] },
-  { g: "date", tag: "Даты", prompt: "9.5", fi: "yhdeksäs toukokuuta", sub: "9 мая", fakes: ["yhdeksän toukokuuta", "kahdeksas toukokuuta", "yhdeksäs toukokuu"] },
-  { g: "date", tag: "Даты", prompt: "12.6", fi: "kahdestoista kesäkuuta", sub: "12 июня", fakes: ["kaksitoista kesäkuuta", "kahdestoista heinäkuuta", "toinen kesäkuuta"] },
-  { g: "date", tag: "Даты", prompt: "20.7", fi: "kahdeskymmenes heinäkuuta", sub: "20 июля", fakes: ["kaksikymmentä heinäkuuta", "kahdestoista heinäkuuta", "kahdeskymmenes kesäkuuta"] },
+  // === ДАТЫ ===
+  { g: "date", tag: "Даты", prompt: "5.12", fi: "viides joulukuuta", sub: "5 декабря", fakes: ["viisi joulukuuta", "viides joulukuu", "kuudes joulukuuta"] },
+  { g: "date", tag: "Даты", prompt: "1.1", fi: "ensimmäinen tammikuuta", sub: "1 января", fakes: ["yksi tammikuuta", "ensimmäinen tammikuu", "toinen tammikuuta"] },
   { g: "date", tag: "Даты", prompt: "15.8", fi: "viidestoista elokuuta", sub: "15 августа", fakes: ["viisitoista elokuuta", "viides elokuuta", "viidestoista elokuu"] },
-  { g: "date", tag: "Даты", prompt: "1.9", fi: "ensimmäinen syyskuuta", sub: "1 сентября", fakes: ["yksi syyskuuta", "ensimmäinen syyskuu", "toinen syyskuuta"] },
-  { g: "date", tag: "Даты", prompt: "10.10", fi: "kymmenes lokakuuta", sub: "10 октября", fakes: ["kymmenen lokakuuta", "kymmenes lokakuu", "yhdeksäs lokakuuta"] },
-  { g: "date", tag: "Даты", prompt: "11.11", fi: "yhdestoista marraskuuta", sub: "11 ноября", fakes: ["yksitoista marraskuuta", "ensimmäinen marraskuuta", "kahdestoista marraskuuta"] },
   { g: "date", tag: "Даты", prompt: "6.12", fi: "kuudes joulukuuta", sub: "6 декабря (День независимости)", fakes: ["kuusi joulukuuta", "kuudes joulukuu", "viides joulukuuta"] },
   { g: "date", tag: "Даты", prompt: "24.12", fi: "kahdeskymmenesneljäs joulukuuta", sub: "24 декабря (Сочельник)", fakes: ["kaksikymmentäneljä joulukuuta", "neljästoista joulukuuta", "kahdeskymmenesneljäs joulukuu"] },
   { g: "date", tag: "Даты", prompt: "31.12", fi: "kolmaskymmenesensimmäinen joulukuuta", sub: "31 декабря", fakes: ["kolmekymmentäyksi joulukuuta", "kolmastoista joulukuuta", "kolmaskymmenesensimmäinen joulukuu"] }
 ];
-const STORAGE_KEY = 'sm1_numerot_learned_v1';
-let learnedSet = new Set();
-let direction = 'to-fi';
+
+let direction = 'to-fi'; // 'to-fi' | 'from-fi'
 
 function renderAnalogClock(h, m) {
   const hourAngle = ((h % 12) + m / 60) * 30;
@@ -362,266 +301,89 @@ function renderAnalogClock(h, m) {
     </svg>`;
 }
 
-let selectedTopics = new Set(['num', 'time', 'month', 'date']);
-let currentMode = 'quiz', roundLimit = 10;
-let pool = [], totalInRound = 0, learnedCount = 0, errorCount = 0, answered = false;
-let sessionMistakes = new Map();
-
-
-function getTaskKey(item) { return item.g + '_' + item.prompt + '_' + direction; }
-
-function clearProgress() {
-  if (!confirm('Сбросить прогресс для выбранных разделов?')) return;
-  numDB.filter(x => selectedTopics.has(x.g)).forEach(x => learnedSet.delete(getTaskKey(x)));
-  saveStorage();
-  resetSession();
-}
-function toggleTopic(g, el) {
-  if (selectedTopics.has(g)) {
-    if (selectedTopics.size > 1) { selectedTopics.delete(g); el.classList.remove('active'); }
-  } else {
-    selectedTopics.add(g); el.classList.add('active');
-  }
-  resetSession();
-}
-function selectAllTopic(all) {
-  const chips = document.querySelectorAll('#topicBar .chip');
-  if (all) {
-    selectedTopics = new Set(['num', 'time', 'month', 'date']);
-    chips.forEach(c => c.classList.add('active'));
-  } else {
-    selectedTopics = new Set(['num']);
-    chips.forEach((c, i) => c.classList.toggle('active', i === 0));
-  }
-  resetSession();
-}
-function toggleMute() { isMuted = !isMuted; saveStorage(); updateMuteBtn(); }
-function updateMuteBtn() {
-  const b = $("muteBtn");
-  b.innerHTML = (isMuted ? ICONS.volOff : ICONS.volOn) + ' Звук';
-  b.classList.toggle('muted', isMuted);
-}
-function renderModesBar() {
-  $("modesBar").innerHTML =
-    '<button class="mode-btn active" id="btnQuiz" onclick="setMode(\'quiz\')">' + ICONS.quiz + ' Тест</button>' +
-    '<button class="mode-btn" id="btnTyping" onclick="setMode(\'typing\')">' + ICONS.type + ' Ввод</button>';
-}
-function setMode(m) {
-  currentMode = m;
-  $("btnQuiz").classList.toggle('active', m === 'quiz');
-  $("btnTyping").classList.toggle('active', m === 'typing');
-  resetSession();
-}
-function toggleDirection() {
-  direction = direction === 'to-fi' ? 'from-fi' : 'to-fi';
-  const chev = '<svg width="10" height="11" viewBox="7 4 10 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>';
-  $("dirBtn").innerHTML = direction === 'to-fi' ? 'Числа' + chev + 'Фин.' : 'Фин.' + chev + 'Числа';
-  resetSession();
-}
-
-
-function toggleRoundSize() {
-  roundLimit = roundLimit === 10 ? 20 : roundLimit === 20 ? 0 : 10;
-  $("sizeBtn").textContent = roundLimit ? roundLimit + ' слов' : 'Все слова';
-  resetSession();
-}
-
-
-
-function getQuizOptions(item) {
-  if (direction === 'to-fi') {
-    const fakes = item.fakes.filter(f => f.toLowerCase() !== item.fi.toLowerCase()).slice(0, 3);
-    return [item.fi, ...fakes].sort(() => Math.random() - 0.5);
-  } else {
-    const sameG = numDB.filter(x => x.g === item.g && x.prompt !== item.prompt).sort(() => Math.random() - 0.5);
-    const fakes = sameG.slice(0, 3).map(x => x.prompt);
-    return [item.prompt, ...fakes].sort(() => Math.random() - 0.5);
-  }
-}
-
-function resetSession(onlyM = false, all = false) {
-  if (onlyM && sessionMistakes.size > 0) {
-    pool = [...sessionMistakes.values()].sort(() => Math.random() - 0.5);
-  } else {
-    const inT = numDB.filter(x => selectedTopics.has(x.g));
-    const un = all ? inT : inT.filter(x => !learnedSet.has(getTaskKey(x)));
-    const sh = un.sort(() => Math.random() - 0.5);
-    pool = roundLimit ? sh.slice(0, roundLimit) : sh;
-  }
-  totalInRound = pool.length;
-  learnedCount = 0;
-  errorCount = 0;
-  sessionMistakes.clear();
-  answered = false;
-  renderCard();
-}
-
-function renderCard() {
-  const inT = numDB.filter(x => selectedTopics.has(x.g));
-  const done = inT.filter(x => learnedSet.has(getTaskKey(x))).length;
-  $("globalStatText").innerHTML = 'Освоено: <b>' + done + '</b> из <b>' + inT.length + '</b>';
-  $("progressText").textContent = pool.length ? 'Осталось: ' + pool.length : 'Готово!';
-  $("errorsText").textContent = '';
-  $("learnedText").innerHTML = 'Ответы: <span style="color:var(--success-text)">' + learnedCount + '</span> / <span style="color:var(--error-text)">' + errorCount + '</span>';
-  const area = $("gameArea");
-
-  if (!pool.length) {
-    if (totalInRound === 0) {
-      area.innerHTML =
-        '<div class="word-box"><div style="color:var(--success-text)">' + ICONS.trophy + '</div>' +
-        '<div class="word-main" style="color:var(--success-text)">Всё пройдено!</div></div>' +
-        '<div class="buttons">' +
-        '<button class="btn-secondary" onclick="resetSession(false,true)">Повторить вразброс</button>' +
-        '<button class="btn-wrong" onclick="clearProgress()">Сбросить прогресс</button></div>';
-      return;
-    }
-    const mArr = [...sessionMistakes.values()];
-    const mHTML = mArr.length
-      ? '<div class="mistakes-list"><div style="font-weight:700;margin-bottom:4px;">Ошибки (' + mArr.length + '):</div>' +
-        mArr.map(m => '<div><b>' + m.prompt + '</b> — ' + m.fi + '</div>').join('') + '</div>'
-      : '';
-    area.innerHTML =
-      '<div class="word-box"><div style="color:var(--success-text)">' + ICONS.trophy + '</div>' +
-      '<div class="word-main" style="color:var(--success-text)">Hyvää työtä!</div>' +
-      '<div style="font-size:13px;color:var(--text-muted);margin-top:6px;">Раунд завершён!' + mHTML + '</div></div>' +
-      '<div class="buttons">' +
-      (mArr.length ? '<button class="btn-wrong" onclick="resetSession(true)">Повторить ошибки</button>' : '') +
-      '<button class="btn-primary" onclick="resetSession(false)">Следующий раунд →</button></div>';
-    return;
-  }
-
-  const item = pool.at(0);
-  const speakBtn = isAndroid
-    ? '<button type="button" class="btn-speak" id="speakBtn" onclick="speak(\'' + item.fi.replace(/'/g, "\\'") + '\',true)" title="Произнести">' + ICONS.speak + '</button>'
-    : '';
-  const umlauts = (currentMode === 'typing' && direction === 'to-fi')
-    ? '<div class="umlauts"><button type="button" class="umlaut-btn" onclick="addChar(\'ä\')">ä</button><button type="button" class="umlaut-btn" onclick="addChar(\'ö\')">ö</button></div>'
-    : '';
-  const hdr = '<div class="header-row"><span class="tag">' + item.tag + '</span>' + umlauts + speakBtn + '</div>';
-
-  const isClock = item.g === 'time' && direction === 'to-fi';
-  const mainText = direction === 'to-fi' ? item.prompt : item.fi;
-  const subText = (direction === 'from-fi' && currentMode === 'typing') ? 'Напишите значение' : '';
-
-  const wordBoxHTML = isClock
-    ? '<div class="word-box" style="height:64px; flex-direction:row; align-items:center; justify-content:center; gap:14px; padding:0 4px;">' +
-        renderAnalogClock(item.h, item.m) +
-        '<div class="word-main">' + mainText + '</div>' +
-      '</div>'
-    : '<div class="word-box" style="height:64px; justify-content:center; padding:0 4px;">' +
-        '<div class="word-main" style="' + (direction === 'from-fi' ? 'font-size:24px;' : '') + '">' + mainText + '</div>' +
-        (subText ? '<div class="word-sub" style="margin-top:2px;">' + subText + '</div>' : '') +
-      '</div>';
-
-  if (currentMode === 'quiz') {
-    const opts = getQuizOptions(item);
-    const gridClass = direction === 'to-fi' ? 'options-grid single-col' : 'options-grid';
-    area.innerHTML = hdr + wordBoxHTML +
-      '<div class="' + gridClass + '">' +
-      opts.map(o => '<button class="opt-btn" onclick="checkQuiz(this,\'' + o.replace(/'/g, "\\'") + '\')">' + o + '</button>').join('') +
-      '</div><div id="typeFeedback"></div><div class="buttons" id="typeBtns" style="display:none;"></div>';
-  } else {
-       const ph = direction === 'to-fi' ? 'Напишите по-фински...' : 'Введите значение...';
-   area.innerHTML = hdr + wordBoxHTML +
-      '<input type="search" id="typeInput" class="answer-input" placeholder="' + ph + '" readonly ' +
-      'autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" ' +
-      'onfocus="this.removeAttribute(\'readonly\');clearHint()" oninput="clearHint()" ' +
-      'onkeydown="if(event.key===\'Enter\')(answered?nextItem(false):checkTyping())">' +
-      '<div id="typeFeedback"></div><div class="buttons" id="typeBtns">' +
-      '<button class="btn-secondary" onclick="showHint()">Подсказка</button>' +
-      '<button class="btn-primary" onclick="checkTyping()">Проверить</button></div>';
-  }
-
-}
-
-
-
-function showHint() {
-  const item = pool.at(0);
-  const ans = direction === 'to-fi' ? item.fi : item.prompt;
-  const masked = ans.length <= 2 ? ans : [ans.at(0), ...Array(ans.length - 2).fill('_'), ans.at(-1)].join(' ');
-  $("typeFeedback").innerHTML = '<div class="feedback-box correct" style="letter-spacing:1px;"><b>' + masked + '</b></div>';
-}
-
 function normalizeAns(s) {
   return s.toLowerCase().replace(/\s+/g, '').replace(/^0(?=\d:)/, '').replace(/\.$/, '');
 }
 
+const trainer = createTrainer({
+  storageKey: 'sm1_numerot_learned_v1',
+  db: numDB,
+  getKey: item => item.g + '_' + item.prompt + '_' + direction,
+  defaultTopics: new Set(['num', 'time', 'month', 'date']),
 
-function checkQuiz(btn, chosen) {
-  if (answered) return;
-  answered = true;
-  document.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
-  const item = pool.at(0);
-  const expected = direction === 'to-fi' ? item.fi : item.prompt;
-  const ok = chosen.toLowerCase() === expected.toLowerCase();
-  const btns = $("typeBtns");
-  const okCircle = '<svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="var(--success-text)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg>';
-  const badCircle = '<svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="var(--error-text)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>';
-  const html = item.fi + '<span class="fb-trans">' + item.prompt + ' · ' + item.sub + '</span>';
+  renderPrompt(item) {
+    const isClock = item.g === 'time' && direction === 'to-fi';
+    const mainText = direction === 'to-fi' ? item.prompt : item.fi;
+    const subText = (direction === 'from-fi') ? 'Напишите значение' : '';
 
-  if (ok) {
-    btn.classList.add('correct');
-    btn.insertAdjacentHTML('beforeend', okCircle);
-    
-  } else {
-    btn.classList.add('wrong');
-    btn.insertAdjacentHTML('beforeend', badCircle);
-    document.querySelectorAll('.opt-btn').forEach(b => {
-      if (b.textContent.toLowerCase() === expected.toLowerCase()) {
-        b.classList.add('correct');
-        b.insertAdjacentHTML('beforeend', okCircle);
-      }
-    });
-    
+    if (isClock) {
+      return {
+        html: `<div style="display:flex; align-items:center; justify-content:center; gap:14px;">
+                 ${renderAnalogClock(item.h, item.m)}
+                 <div class="word-main">${mainText}</div>
+               </div>`,
+        speakText: item.fi
+      };
+    }
+
+    return {
+      html: `<div class="word-main" style="${direction === 'from-fi' ? 'font-size:24px;' : ''}">${mainText}</div>`,
+      sub: subText,
+      speakText: item.fi
+    };
+  },
+
+  getQuizOptions(item) {
+    if (direction === 'to-fi') {
+      const fakes = item.fakes.filter(f => f.toLowerCase() !== item.fi.toLowerCase()).slice(0, 3);
+      return [item.fi, ...fakes].sort(() => Math.random() - 0.5);
+    } else {
+      const sameG = numDB.filter(x => x.g === item.g && x.prompt !== item.prompt)
+                         .sort(() => Math.random() - 0.5);
+      const fakes = sameG.slice(0, 3).map(x => x.prompt);
+      return [item.prompt, ...fakes].sort(() => Math.random() - 0.5);
+    }
+  },
+
+  checkAnswer(item, user) {
+    const expected = direction === 'to-fi' ? item.fi : item.prompt;
+    return normalizeAns(user) === normalizeAns(expected);
+  },
+
+  formatFeedback(item) {
+    return `${item.fi}<span class="fb-trans">${item.prompt} · ${item.sub}</span>`;
+  },
+
+  showHint(item) {
+    const ans = direction === 'to-fi' ? item.fi : item.prompt;
+    const masked = ans.length <= 2 ? ans : [ans[0], ...Array(ans.length - 2).fill('_'), ans.at(-1)].join(' ');
+    $('typeFeedback').innerHTML = `<div class="feedback-box correct" style="letter-spacing:1px;"><b>${masked}</b></div>`;
   }
+});
 
-  btns.innerHTML = '<button class="btn-primary" onclick="nextItem(' + ok + ')">Дальше</button>';
-  btns.style.display = 'flex';
-  playTone(ok);
-  setTimeout(() => speak(item.fi, false), isAndroid && !isMuted ? 120 : 0);
-
-
+// Переключение направления
+function toggleDirection() {
+  direction = direction === 'to-fi' ? 'from-fi' : 'to-fi';
+  const chev = `<svg width="10" height="11" viewBox="7 4 10 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>`;
+  const btn = $('dirBtn');
+  if (btn) {
+    btn.innerHTML = direction === 'to-fi'
+      ? `Числа${chev}Фин.`
+      : `Фин.${chev}Числа`;
+  }
+  trainer.resetSession();
 }
 
-function checkTyping() {
-  if (answered) return;
-  const inp = $("typeInput"), raw = inp.value.trim();
-  if (!raw) { inp.focus(); return; }
-  inp.blur();
-  answered = true;
-  inp.disabled = true;
-  const item = pool.at(0);
-  const expected = direction === 'to-fi' ? item.fi : item.prompt;
-  const ok = normalizeAns(raw) === normalizeAns(expected);
-  const html = item.fi + '<span class="fb-trans">' + item.prompt + ' · ' + item.sub + '</span>';
-
-  $("typeFeedback").innerHTML = '<div class="feedback-box ' + (ok ? 'correct' : 'wrong') + '">' + html + '</div>';
-  inp.classList.add(ok ? 'correct' : 'wrong');
-  $("typeBtns").innerHTML = '<button class="btn-primary" onclick="nextItem(' + ok + ')">Дальше</button>';
-  playTone(ok);
-  setTimeout(() => speak(item.fi, false), isAndroid && !isMuted ? 120 : 0);
-
-
+// Глобальные функции
+function toggleTopic(g, el) { trainer.toggleTopic(g, el); }
+function selectAllTopic(all) { trainer.selectAllTopics(all); }
+function clearProgress() { trainer.clearProgress(); }
+function toggleMute() {
+  isMuted = !isMuted;
+  saveStorage();
+  updateMuteBtn();
 }
+function toggleRoundSize() { trainer.toggleRoundSize(); }
 
-function nextItem(ok) {
-  const c = pool.shift();
-  if (ok) { learnedCount++; learnedSet.add(getTaskKey(c)); saveStorage(); }
-  else { errorCount++; sessionMistakes.set(getTaskKey(c), c); }
-  answered = false;
-  renderCard();
-}
-
- 
-
- 
-renderModesBar();
-loadStorage();
-applyTheme();
-updateMuteBtn();
-resetSession();
-
+trainer.init();
 </script>
-</body>
-</html>

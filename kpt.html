@@ -182,101 +182,99 @@
     </div>
   </div>
 
-  <div class="modal-overlay" id="rulesModal" onclick="if(event.target===this)toggleModal('rulesModal',false)">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h2>Чередование согласных KPT</h2>
-        <button type="button" class="modal-close" onclick="toggleModal('rulesModal',false)">×</button>
-      </div>
-      <div class="modal-body">
-        <div class="rules-title">1. Сильная → Слабая ступень</div>
-        <table class="rules-table">
-          <colgroup>
-            <col style="width: 18%;">
-            <col style="width: 16%;">
-            <col style="width: 66%;">
-          </colgroup>
-          <tr>
-            <th>Сильн.</th>
-            <th>Слаб.</th>
-            <th>Пример</th>
-          </tr>
-          <tr>
-            <td><b>kk</b></td>
-            <td><b>k</b></td>
-            <td><span style="white-space:nowrap;"><span style="display:inline-block;width:42px;">ku<b>kk</b>a</span>→&nbsp;&nbsp;ku<b>k</b>an</span> (цветок)</td>
-          </tr>
-          <tr>
-            <td><b>pp</b></td>
-            <td><b>p</b></td>
-            <td><span style="white-space:nowrap;"><span style="display:inline-block;width:42px;">li<b>pp</b>u</span>→&nbsp;&nbsp;li<b>p</b>un</span> (билет)</td>
-          </tr>
-          <tr>
-            <td><b>tt</b></td>
-            <td><b>t</b></td>
-            <td><span style="white-space:nowrap;"><span style="display:inline-block;width:42px;">ma<b>tt</b>o</span>→&nbsp;&nbsp;ma<b>t</b>olla</span> (ковёр)</td>
-          </tr>
-          <tr>
-            <td><b>k</b></td>
-            <td><b>—</b></td>
-            <td><span style="white-space:nowrap;"><span style="display:inline-block;width:42px;">jal<b>k</b>a</span>→&nbsp;&nbsp;jalan</span> (нога)</td>
-          </tr>
-          <tr>
-            <td><b>p</b></td>
-            <td><b>v</b></td>
-            <td><span style="white-space:nowrap;"><span style="display:inline-block;width:42px;">kyl<b>p</b>y</span>→&nbsp;&nbsp;kyl<b>v</b>yssä</span> (ванна)</td>
-          </tr>
-          <tr>
-            <td><b>t</b></td>
-            <td><b>d</b></td>
-            <td><span style="white-space:nowrap;"><span style="display:inline-block;width:42px;">ko<b>t</b>i</span>→&nbsp;&nbsp;ko<b>d</b>issa</span> (дом)</td>
-          </tr>
-          <tr>
-            <td><b>nk</b></td>
-            <td><b>ng</b></td>
-            <td><span style="white-space:nowrap;"><span style="display:inline-block;width:42px;">sä<b>nk</b>y</span>→&nbsp;&nbsp;sä<b>ng</b>yssä</span> (кровать)</td>
-          </tr>
-          <tr>
-            <td><b>nt</b></td>
-            <td><b>nn</b></td>
-            <td><span style="white-space:nowrap;"><span style="display:inline-block;width:42px;">ra<b>nt</b>a</span>→&nbsp;&nbsp;ra<b>nn</b>alla</span> (берег)</td>
-          </tr>
-          <tr>
-            <td><b>mp</b></td>
-            <td><b>mm</b></td>
-            <td><span style="white-space:nowrap;"><span style="display:inline-block;width:42px;">ka<b>mp</b>a</span>→&nbsp;&nbsp;ka<b>mm</b>alla</span> (расчёска)</td>
-          </tr>
-          <tr>
-            <td><b>lt</b></td>
-            <td><b>ll</b></td>
-            <td><span style="white-space:nowrap;"><span style="display:inline-block;width:42px;">si<b>lt</b>a</span>→&nbsp;&nbsp;si<b>ll</b>alla</span> (мост)</td>
-          </tr>
-          <tr>
-            <td><b>rt</b></td>
-            <td><b>rr</b></td>
-            <td><span style="white-space:nowrap;"><span style="display:inline-block;width:42px;">ke<b>rt</b>a</span>→&nbsp;&nbsp;ke<b>rr</b>alla</span> (раз)</td>
-          </tr>
-        </table>
+  
+<div class="modal-overlay" id="rulesModal" onclick="if(event.target===this)toggleModal('rulesModal',false)">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2>Чередование согласных KPT</h2>
+      <button type="button" class="modal-close" onclick="toggleModal('rulesModal',false)">×</button>
+    </div>
 
-        <div class="rules-title">2. Когда чередования НЕТ</div>
-        <div class="rules-note">
-          • <b>Сочетания согласных (hk, sk, st, tk):</b>
-          <table style="border-collapse:collapse; margin:2px 0 6px 10px; font-size:inherit; color:inherit;">
-            <tr><td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>tasku</i></td><td style="padding:1px 0; white-space:nowrap;">→&nbsp;&nbsp;<i>taskussa</i></td></tr>
-            <tr><td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>puisto</i></td><td style="padding:1px 0; white-space:nowrap;">→&nbsp;&nbsp;<i>puistossa</i></td></tr>
-            <tr><td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>hetki</i></td><td style="padding:1px 0; white-space:nowrap;">→&nbsp;&nbsp;<i>hetkellä</i></td></tr>
-          </table>
-          • <b>Две гласные в основе / на конце:</b>
-          <table style="border-collapse:collapse; margin:2px 0 0 10px; font-size:inherit; color:inherit;">
-            <tr><td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>huone</i></td><td style="padding:1px 0; white-space:nowrap;">→&nbsp;&nbsp;<i>huoneessa</i></td></tr>
-            <tr><td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>perhe</i></td><td style="padding:1px 0; white-space:nowrap;">→&nbsp;&nbsp;<i>perheellä</i></td></tr>
-          </table>
+    <div class="modal-body">
+
+      <!-- Удвоенные -->
+      <div class="rules-acc">
+        <button class="rules-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
+          kk / pp / tt
+        </button>
+        <div class="rules-content">
+          <div class="stem-list">
+            <div>kk → k · kukka → kukan</div>
+            <div>pp → p · lippu → lipun</div>
+            <div>tt → t · matto → matolla</div>
+          </div>
         </div>
       </div>
-      <button type="button" class="btn-primary" style="width:100%; flex:none;"
-        onclick="toggleModal('rulesModal',false)">Закрыть</button>
+
+      <!-- Одиночные -->
+      <div class="rules-acc">
+        <button class="rules-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
+          k / p / t
+        </button>
+        <div class="rules-content">
+          <div class="stem-list">
+            <div>k → — · jalka → jalan</div>
+            <div>p → v · kylpy → kylvyssä</div>
+            <div>t → d · koti → kodissa</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Сонорные -->
+      <div class="rules-acc">
+        <button class="rules-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
+          nk / nt / mp
+        </button>
+        <div class="rules-content">
+          <div class="stem-list">
+            <div>nk → ng · sänky → sängyssä</div>
+            <div>nt → nn · ranta → rannalla</div>
+            <div>mp → mm · kampa → kammalla</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Жидкие -->
+      <div class="rules-acc">
+        <button class="rules-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
+          lt / rt
+        </button>
+        <div class="rules-content">
+          <div class="stem-list">
+            <div>lt → ll · silta → sillalla</div>
+            <div>rt → rr · kerta → kerralla</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Без чередования -->
+      <div class="rules-acc">
+        <button class="rules-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
+          Когда чередования нет
+        </button>
+        <div class="rules-content">
+          <div class="type-memo">Сочетания согласных (hk, sk, st, tk)</div>
+          <div class="stem-list">
+            <div>tasku → taskussa</div>
+            <div>puisto → puistossa</div>
+            <div>hetki → hetkellä</div>
+          </div>
+
+          <div class="type-memo">Две гласные в основе</div>
+          <div class="stem-list">
+            <div>huone → huoneessa</div>
+            <div>perhe → perheellä</div>
+            <div>kirje → kirjeen</div>
+          </div>
+        </div>
+      </div>
+
     </div>
+
+    <button type="button" class="btn-primary" style="width:100%; flex:none;" onclick="toggleModal('rulesModal',false)">Закрыть</button>
   </div>
+</div>
+
 
 <div class="help-modal" id="helpModal" onclick="if(event.target===this)toggleModal('helpModal',false)">
   <div class="help-box">
@@ -299,446 +297,188 @@
 
 
   <script src="core.js"></script>
-  <script>
-    const kptDB = [
-      // === 1. double: kk → k, pp → p, tt → t (20 слов) ===
-      { g: "double", rule: "kk → k", base: "kukka", suf: "n", form: "kukan", ru: "цветок (цветка)" },
-      { g: "double", rule: "kk → k", base: "takki", suf: "ssa", form: "takissa", ru: "куртка (в куртке)" },
-      { g: "double", rule: "kk → k", base: "pankki", suf: "in", form: "pankkiin", ru: "банк (в банк — сильная в illatiivi)" },
-      { g: "double", rule: "kk → k", base: "pankki", suf: "ssa", form: "pankissa", ru: "банк (в банке)" },
-      { g: "double", rule: "kk → k", base: "luokka", suf: "ssa", form: "luokassa", ru: "класс (в классе)" },
-      { g: "double", rule: "kk → k", base: "sukka", suf: "an", form: "sukkaan", ru: "носок (в носок — сильная ступень)" },
-      { g: "double", rule: "pp → p", base: "lippu", suf: "n", form: "lipun", ru: "билет (билета)" },
-      { g: "double", rule: "pp → p", base: "kappale", suf: "en", form: "kappaleen", ru: "глава / песня (главы)" },
-      { g: "double", rule: "pp → p", base: "reppu", suf: "ssa", form: "repussa", ru: "рюкзак (в рюкзаке)" },
-      { g: "double", rule: "pp → p", base: "pappi", suf: "lla", form: "papilla", ru: "священник (у священника)" },
-      { g: "double", rule: "pp → p", base: "nappi", suf: "t", form: "napit", ru: "пуговица (пуговицы)" },
-      { g: "double", rule: "pp → p", base: "soppa", suf: "a", form: "soppaa", ru: "суп (партитив — сильная)" },
-      { g: "double", rule: "tt → t", base: "matto", suf: "lla", form: "matolla", ru: "ковёр (на ковре)" },
-      { g: "double", rule: "tt → t", base: "katto", suf: "lla", form: "katolla", ru: "крыша (на крыше)" },
-      { g: "double", rule: "tt → t", base: "kartta", suf: "lla", form: "kartalla", ru: "карта (на карте)" },
-      { g: "double", rule: "tt → t", base: "mitta", suf: "n", form: "mitan", ru: "мера / размер (меры)" },
-      { g: "double", rule: "tt → t", base: "rotta", suf: "t", form: "rotat", ru: "крыса (крысы)" },
-      { g: "double", rule: "tt → t", base: "tontti", suf: "lla", form: "tontilla", ru: "участок (на участке)" },
-      { g: "double", rule: "kk → k", base: "mökki", suf: "llä", form: "mökillä", ru: "дача (на даче)" },
+<script>
+const kptDB = [
+  // === 1. double: kk → k, pp → p, tt → t ===
+  { g: "double", rule: "kk → k", base: "kukka", suf: "n", form: "kukan", ru: "цветок (цветка)" },
+  { g: "double", rule: "kk → k", base: "takki", suf: "ssa", form: "takissa", ru: "куртка (в куртке)" },
+  { g: "double", rule: "kk → k", base: "pankki", suf: "in", form: "pankkiin", ru: "банк (в банк — сильная в illatiivi)" },
+  { g: "double", rule: "kk → k", base: "pankki", suf: "ssa", form: "pankissa", ru: "банк (в банке)" },
+  { g: "double", rule: "kk → k", base: "luokka", suf: "ssa", form: "luokassa", ru: "класс (в классе)" },
+  { g: "double", rule: "kk → k", base: "sukka", suf: "t", form: "sukat", ru: "носок (носки)" },
+  { g: "double", rule: "pp → p", base: "lippu", suf: "n", form: "lipun", ru: "билет (билета)" },
+  { g: "double", rule: "pp → p", base: "kauppa", suf: "ssa", form: "kaupassa", ru: "магазин (в магазине)" },
+  { g: "double", rule: "pp → p", base: "pappa", suf: "lla", form: "papalla", ru: "дедушка (у дедушки)" },
+  { g: "double", rule: "pp → p", base: "nappi", suf: "a", form: "nappia", ru: "пуговица (пуговицу)" },
+  { g: "double", rule: "tt → t", base: "matto", suf: "lla", form: "matolla", ru: "ковёр (на ковре)" },
+  { g: "double", rule: "tt → t", base: "tyttö", suf: "n", form: "tytön", ru: "девочка (девочки)" },
+  { g: "double", rule: "tt → t", base: "katto", suf: "lla", form: "katolla", ru: "крыша (на крыше)" },
+  { g: "double", rule: "tt → t", base: "hattu", suf: "a", form: "hattua", ru: "шляпа (шляпу)" },
+  { g: "double", rule: "tt → t", base: "setti", suf: "ssä", form: "setissä", ru: "набор (в наборе)" },
 
-      // === 2. single: k → —, p → v, t → d (20 слов) ===
-      { g: "single", rule: "k → —", base: "poika", suf: "n", form: "pojan", ru: "мальчик / сын (мальчика)" },
-      { g: "single", rule: "k → —", base: "aika", suf: "na", form: "aikana", ru: "время (во время — эссив, сильная)" },
-      { g: "single", rule: "k → —", base: "aika", suf: "n", form: "ajan", ru: "время (времени)" },
-      { g: "single", rule: "k → —", base: "luku", suf: "n", form: "luvun", ru: "число / глава (числа)" },
-      { g: "single", rule: "k → —", base: "puku", suf: "ssa", form: "puvussa", ru: "костюм (в костюме)" },
-      { g: "single", rule: "k → —", base: "joki", suf: "lla", form: "joella", ru: "река (на реке)" },
-      { g: "single", rule: "k → —", base: "mäki", suf: "llä", form: "mäellä", ru: "холм / гора (на холме)" },
-      { g: "single", rule: "p → v", base: "lupa", suf: "n", form: "luvan", ru: "разрешение (разрешения)" },
-      { g: "single", rule: "p → v", base: "siipi", suf: "t", form: "siivet", ru: "крыло (крылья)" },
-      { g: "single", rule: "p → v", base: "tapa", suf: "lla", form: "tavalla", ru: "способ (способом)" },
-      { g: "single", rule: "p → v", base: "sopiva", suf: "n", form: "sopivan", ru: "подходящий (подходящего)" },
-      { g: "single", rule: "p → v", base: "kipu", suf: "a", form: "kipua", ru: "боль (партитив — сильная)" },
-      { g: "single", rule: "p → v", base: "kipu", suf: "n", form: "kivun", ru: "боль (боли)" },
-      { g: "single", rule: "t → d", base: "sota", suf: "ssa", form: "sodassa", ru: "война (на войне)" },
-      { g: "single", rule: "t → d", base: "pata", suf: "ssa", form: "padassa", ru: "горшок / казан (в горшке)" },
-      { g: "single", rule: "t → d", base: "veto", suf: "n", form: "vedon", ru: "тяга / пари (пари)" },
-      { g: "single", rule: "t → d", base: "tieto", suf: "n", form: "tiedon", ru: "знание / сведение (сведения)" },
-      { g: "single", rule: "t → d", base: "muoto", suf: "n", form: "muodon", ru: "форма (формы)" },
-      { g: "single", rule: "t → d", base: "täti", suf: "llä", form: "tädillä", ru: "тётя (у тёти)" },
-      { g: "single", rule: "t → d", base: "setä", suf: "llä", form: "sedällä", ru: "дядя (у дяди)" },
+  // === 2. single: k / p / t ===
+  { g: "single", rule: "k → —", base: "jalka", suf: "n", form: "jalan", ru: "нога (ноги)" },
+  { g: "single", rule: "k → —", base: "ruoka", suf: "a", form: "ruokaa", ru: "еда (еду)" },
+  { g: "single", rule: "k → —", base: "paikka", suf: "ssa", form: "paikassa", ru: "место (в месте)" },
+  { g: "single", rule: "p → v", base: "kylpy", suf: "ssä", form: "kylvyssä", ru: "ванна (в ванне)" },
+  { g: "single", rule: "p → v", base: "leipä", suf: "ä", form: "leipää", ru: "хлеб (хлеба)" },
+  { g: "single", rule: "p → v", base: "lupaus", suf: "n", form: "lupauksen", ru: "обещание (обещания)" },
+  { g: "single", rule: "t → d", base: "koti", suf: "ssa", form: "kodissa", ru: "дом (дома)" },
+  { g: "single", rule: "t → d", base: "äiti", suf: "n", form: "äidin", ru: "мама (мамы)" },
+  { g: "single", rule: "t → d", base: "pöytä", suf: "llä", form: "pöydällä", ru: "стол (на столе)" },
+  { g: "single", rule: "t → d", base: "vesi", suf: "ssä", form: "vedessä", ru: "вода (в воде)" },
 
-      // === 3. son: nk → ng, nt → nn, mp → mm (первая десятка из 20) ===
-      { g: "son", rule: "nk → ng", base: "lanka", suf: "n", form: "langan", ru: "нить / пряжа (нити)" },
-      { g: "son", rule: "nk → ng", base: "hanki", suf: "lla", form: "hangella", ru: "сугроб (на сугробе)" },
-      { g: "son", rule: "nk → ng", base: "kaupunki", suf: "ssa", form: "kaupungissa", ru: "город (в городе)" },
-      { g: "son", rule: "nk → ng", base: "runko", suf: "n", form: "rungon", ru: "ствол / корпус (ствола)" },
-      { g: "son", rule: "nt → nn", base: "kunto", suf: "ssa", form: "kunnossa", ru: "состояние / форма (в порядке)" },
-      { g: "son", rule: "nt → nn", base: "hinta", suf: "n", form: "hinnan", ru: "цена (цены)" },
-      { g: "son", rule: "nt → nn", base: "kanta", suf: "n", form: "kannan", ru: "позиция / пятка (позиции)" },
-      { g: "son", rule: "nt → nn", base: "lento", suf: "lla", form: "lennolla", ru: "рейс / полёт (на рейсе)" },
-      { g: "son", rule: "mp → mm", base: "lampi", suf: "lla", form: "lammella", ru: "пруд (на пруду)" },
-      { g: "son", rule: "mp → mm", base: "kumpi", suf: "n", form: "kumman", ru: "который из двух (которого)" },
-      // === 3. son: nk → ng, nt → nn, mp → mm (вторая десятка из 20) ===
-      { g: "son", rule: "nk → ng", base: "kenkä", suf: "t", form: "kengät", ru: "ботинок (ботинки)" },
-      { g: "son", rule: "nk → ng", base: "henki", suf: "n", form: "hengen", ru: "дух / жизнь (духа)" },
-      { g: "son", rule: "nk → ng", base: "onki", suf: "lla", form: "ongella", ru: "удочка (с удочкой)" },
-      { g: "son", rule: "nt → nn", base: "luonto", suf: "ssa", form: "luonnossa", ru: "природа (на природе)" },
-      { g: "son", rule: "nt → nn", base: "asunto", suf: "ssa", form: "asunnossa", ru: "квартира (в квартире)" },
-      { g: "son", rule: "nt → nn", base: "mänty", suf: "ssä", form: "männyssä", ru: "сосна (в сосне)" },
-      { g: "son", rule: "nt → nn", base: "synty", suf: "n", form: "synnyn", ru: "рождение (рождения)" },
-      { g: "son", rule: "mp → mm", base: "lämpö", suf: "ssä", form: "lämmössä", ru: "тепло (в тепле)" },
-      { g: "son", rule: "mp → mm", base: "kumpu", suf: "lla", form: "kummulla", ru: "холм / бугор (на холме)" },
-      { g: "son", rule: "mp → mm", base: "parempi", suf: "n", form: "paremman", ru: "лучший (лучшего)" },
+  // === 3. son: nk / nt / mp ===
+  { g: "son", rule: "nk → ng", base: "sänky", suf: "ssä", form: "sängyssä", ru: "кровать (в кровати)" },
+  { g: "son", rule: "nk → ng", base: "kenkä", suf: "ä", form: "kenkää", ru: "ботинок (ботинок)" },
+  { g: "son", rule: "nt → nn", base: "ranta", suf: "lla", form: "rannalla", ru: "берег (на берегу)" },
+  { g: "son", rule: "nt → nn", base: "lunta", suf: "a", form: "lunta", ru: "снег (снега)" },
+  { g: "son", rule: "mp → mm", base: "kampa", suf: "lla", form: "kammalla", ru: "расчёска (расчёской)" },
+  { g: "son", rule: "mp → mm", base: "lammas", suf: "n", form: "lampaan", ru: "овца (овцы)" },
 
-      // === 4. liq: lt → ll, rt → rr (20 слов) ===
-      { g: "liq", rule: "lt → ll", base: "ilta", suf: "na", form: "iltana", ru: "вечер (вечером — эссив, сильная)" },
-      { g: "liq", rule: "lt → ll", base: "ilta", suf: "n", form: "illan", ru: "вечер (вечера)" },
-      { g: "liq", rule: "lt → ll", base: "pelto", suf: "lla", form: "pellolla", ru: "поле (на поле)" },
-      { g: "liq", rule: "lt → ll", base: "valta", suf: "n", form: "vallan", ru: "власть (власти)" },
-      { g: "liq", rule: "lt → ll", base: "silta", suf: "lla", form: "sillalla", ru: "мост (на мосту)" },
-      { g: "liq", rule: "lt → ll", base: "kulta", suf: "ssa", form: "kullassa", ru: "золото (в золоте)" },
-      { g: "liq", rule: "lt → ll", base: "ilta", suf: "lla", form: "illalla", ru: "вечер (вечером)" },
-      { g: "liq", rule: "lt → ll", base: "kielto", suf: "n", form: "kiellon", ru: "запрет (запрета)" },
-      { g: "liq", rule: "lt → ll", base: "huolto", suf: "ssa", form: "huollossa", ru: "обслуживание (на техобслуживании)" },
-      { g: "liq", rule: "rt → rr", base: "parta", suf: "ssa", form: "parrassa", ru: "борода (в бороде)" },
-      { g: "liq", rule: "rt → rr", base: "kerta", suf: "n", form: "kerran", ru: "раз (один раз)" },
-      { g: "liq", rule: "rt → rr", base: "kerto", suf: "n", form: "kerron", ru: "рассказ / я рассказываю" },
-      { g: "liq", rule: "rt → rr", base: "sorto", suf: "n", form: "sorron", ru: "угнетение (угнетения)" },
-      { g: "liq", rule: "rt → rr", base: "piirto", suf: "n", form: "piirron", ru: "черта / штрих (штриха)" },
-      { g: "liq", rule: "rt → rr", base: "siirto", suf: "n", form: "siirron", ru: "перенос / перевод (перевода)" },
-      { g: "liq", rule: "rt → rr", base: "murto", suf: "n", form: "murron", ru: "взлом / дробь (взлома)" },
-      { g: "liq", rule: "rt → rr", base: "kierto", suf: "ssa", form: "kierrossa", ru: "оборот / круг (в обороте)" },
-      { g: "liq", rule: "rt → rr", base: "porras", suf: "t", form: "portaat", ru: "ступенька (лестница / ступени)" },
-      { g: "liq", rule: "rt → rr", base: "varras", suf: "t", form: "vartaat", ru: "вертел / спица (вертелы)" },
+  // === 4. liq: lt / rt ===
+  { g: "liq", rule: "lt → ll", base: "silta", suf: "lla", form: "sillalla", ru: "мост (на мосту)" },
+  { g: "liq", rule: "lt → ll", base: "kulta", suf: "a", form: "kultaa", ru: "золото (золота)" },
+  { g: "liq", rule: "rt → rr", base: "kerta", suf: "lla", form: "kerralla", ru: "раз (за раз)" },
+  { g: "liq", rule: "rt → rr", base: "parta", suf: "a", form: "partaa", ru: "борода (бороду)" },
 
-      // === 5. none: Без KPT — hk, sk, st, tk, 2 гласные (20 слов) ===
-      { g: "none", rule: "sk — без KPT", base: "lasku", suf: "n", form: "laskun", ru: "счёт (счёта)" },
-      { g: "none", rule: "sk — без KPT", base: "roska", suf: "t", form: "roskat", ru: "мусор (мусор мн.ч.)" },
-      { g: "none", rule: "sk — без KPT", base: "poski", suf: "lla", form: "poskella", ru: "щека (на щеке)" },
-      { g: "none", rule: "sk — без KPT", base: "puska", suf: "ssa", form: "puskassa", ru: "куст (в кустах)" },
-      { g: "none", rule: "st — без KPT", base: "lista", suf: "lla", form: "listalla", ru: "список (в списке)" },
-      { g: "none", rule: "st — без KPT", base: "musta", suf: "n", form: "mustan", ru: "чёрный (чёрного)" },
-      { g: "none", rule: "st — без KPT", base: "keskustelu", suf: "ssa", form: "keskustelussa", ru: "беседа (в беседе)" },
-      { g: "none", rule: "st — без KPT", base: "este", suf: "en", form: "esteen", ru: "препятствие (препятствия)" },
-      { g: "none", rule: "st — без KPT", base: "kaste", suf: "en", form: "kasteen", ru: "роса / крещение (росы)" },
-      { g: "none", rule: "tk — без KPT", base: "retki", suf: "llä", form: "retkellä", ru: "поход / экскурсия (в походе)" },
-      { g: "none", rule: "tk — без KPT", base: "jatko", suf: "ssa", form: "jatkossa", ru: "продолжение (в дальнейшем)" },
-      { g: "none", rule: "tk — без KPT", base: "putki", suf: "ssa", form: "putkessa", ru: "труба (в трубе)" },
-      { g: "none", rule: "tk — без KPT", base: "katko", suf: "n", form: "katkon", ru: "перерыв / сбой (сбоя)" },
-      { g: "none", rule: "hk — без KPT", base: "vihko", suf: "ssa", form: "vihkossa", ru: "тетрадь (в тетради)" },
-      { g: "none", rule: "hk — без KPT", base: "tuhka", suf: "ssa", form: "tuhkassa", ru: "пепел (в пепле)" },
-      { g: "none", rule: "2 гласные", base: "perhe", suf: "en", form: "perheen", ru: "семья (семьи)" },
-      { g: "none", rule: "2 гласные", base: "kone", suf: "ella", form: "koneella", ru: "машина / компьютер (на компьютере)" },
-      { g: "none", rule: "2 гласные", base: "kirje", suf: "en", form: "kirjeen", ru: "письмо (письма)" },
-      { g: "none", rule: "2 гласные", base: "vene", suf: "ellä", form: "veneellä", ru: "лодка (на лодке)" },
-      { g: "none", rule: "2 гласные", base: "tila", suf: "ssa", form: "tilassa", ru: "помещение / состояние (в помещении)" }
-    ];
+  // === 5. none: без чередования ===
+  { g: "none", rule: "hk / sk / st", base: "tasku", suf: "ssa", form: "taskussa", ru: "карман (в кармане)" },
+  { g: "none", rule: "hk / sk / st", base: "puisto", suf: "ssa", form: "puistossa", ru: "парк (в парке)" },
+  { g: "none", rule: "hk / sk / st", base: "hetki", suf: "llä", form: "hetkellä", ru: "момент (в момент)" },
+  { g: "none", rule: "2 гласные", base: "huone", suf: "essa", form: "huoneessa", ru: "комната (в комнате)" },
+  { g: "none", rule: "2 гласные", base: "perhe", suf: "ellä", form: "perheellä", ru: "семья (у семьи)" },
+  { g: "none", rule: "2 гласные", base: "kone", suf: "ella", form: "koneella", ru: "машина / компьютер (на компьютере)" },
+  { g: "none", rule: "2 гласные", base: "kirje", suf: "en", form: "kirjeen", ru: "письмо (письма)" },
+  { g: "none", rule: "2 гласные", base: "vene", suf: "ellä", form: "veneellä", ru: "лодка (на лодке)" },
+  { g: "none", rule: "2 гласные", base: "tila", suf: "ssa", form: "tilassa", ru: "помещение / состояние (в помещении)" }
+];
 
-    const STORAGE_KEY = 'sm1_kpt_learned_v1';
-    let learnedSet = new Set();
-    let selectedTopics = new Set(['double', 'single', 'son', 'liq', 'none']);
-    let currentMode = 'typing', direction = 'strong-to-weak', roundLimit = 10;
-    let pool = [], totalInRound = 0, learnedCount = 0, errorCount = 0, answered = false;
-    let sessionMistakes = new Map();
+let direction = 'strong-to-weak'; // 'strong-to-weak' | 'weak-to-strong'
 
+const GROUP_LABELS = {
+  double: 'kk / pp / tt',
+  single: 'k / p / t',
+  son: 'nk / nt / mp',
+  liq: 'lt / rt',
+  none: 'Без KPT'
+};
 
+const trainer = createTrainer({
+  storageKey: 'sm1_kpt_learned_v1',
+  db: kptDB,
+  getKey: item => item.base + '_' + item.suf + '_' + direction,
+  defaultTopics: new Set(['double', 'single', 'son', 'liq', 'none']),
+  defaultMode: 'typing',
 
-
-
-
-
-
-
-
-    function getTaskKey(item) { return item.base + '_' + item.suf + '_' + direction; }
-
-    function clearProgress() {
-      if (!confirm('Сбросить прогресс для выбранных групп K-P-T?')) return;
-      kptDB.filter(x => selectedTopics.has(x.g)).forEach(x => learnedSet.delete(getTaskKey(x)));
-      saveStorage();
-      resetSession();
+  renderPrompt(item) {
+    if (direction === 'strong-to-weak') {
+      return {
+        html: `${item.base} <span class="suffix-badge">+ ${item.suf}</span>`,
+        speakText: item.form
+      };
+    } else {
+      return {
+        html: item.form,
+        sub: 'Напишите начальную (сильную) форму',
+        speakText: item.base
+      };
     }
+  },
 
-    function toggleTopic(g, el) {
-      if (selectedTopics.has(g)) {
-        if (selectedTopics.size > 1) { selectedTopics.delete(g); el.classList.remove('active'); }
-      } else {
-        selectedTopics.add(g); el.classList.add('active');
-      }
-      resetSession();
+  getQuizOptions(item) {
+  const ans = direction === 'strong-to-weak' ? item.form : item.base;
+  const ansLow = ans.toLowerCase();
+  const fakes = new Set();
+
+  if (direction === 'strong-to-weak') {
+    const b = item.base;
+    const s = item.suf;
+    const noChange = b + s;
+    const iToE = b.endsWith('i') ? b.slice(0, -1) + 'e' + s : noChange;
+    const doubleIt = item.form.replace(/([kpt])([aeiouyäö])/, '$1$1$2');
+    const soften = b
+      .replace(/kk/g, 'k').replace(/pp/g, 'p').replace(/tt/g, 't')
+      .replace(/nk/g, 'ng').replace(/nt/g, 'nn').replace(/mp/g, 'mm')
+      .replace(/lt/g, 'll').replace(/rt/g, 'rr')
+      .replace(/p([aeiouyäö])$/, 'v$1')
+      .replace(/t([aeiouyäö])$/, 'd$1')
+      .replace(/k([aeiouyäö])$/, '$1') + s;
+
+    [noChange, iToE, doubleIt, soften].forEach(w => {
+      if (w && w.toLowerCase() !== ansLow && w.length > 2) fakes.add(w);
+    });
+  } else {
+    const stem = ans.slice(0, -1);
+    const last = ans.slice(-1);
+    const rawStem = item.form.replace(/(ssa|ssä|sta|stä|lla|llä|lta|ltä|lle|en|n|t)$/, '');
+    const harden = stem
+      .replace(/ng/g, 'nk').replace(/nn/g, 'nt').replace(/mm/g, 'mp')
+      .replace(/ll/g, 'lt').replace(/rr/g, 'rt')
+      .replace(/v/g, 'p').replace(/d/g, 't')
+      .replace(/([aeiouyäö])([kpt])([aeiouyäö]?)$/, '$1$2$2$3') + last;
+
+    [rawStem + last, harden, stem + (last === 'a' ? 'ä' : 'i')].forEach(w => {
+      if (w && w.toLowerCase() !== ansLow && w.length > 2) fakes.add(w);
+    });
+  }
+
+  // Надёжно добиваем до 3 уникальных
+  const suffixes = ['n', 't', 'a', 'ä', 'e', 'i', 'o', 'u', 'y'];
+  let i = 0;
+  while (fakes.size < 3 && i < 20) {
+    const extra = ans.slice(0, -1) + suffixes[i % suffixes.length];
+    if (extra.toLowerCase() !== ansLow && !fakes.has(extra)) {
+      fakes.add(extra);
     }
+    i++;
+  }
 
-    function selectAllTopic(all) {
-      const chips = document.querySelectorAll('#topicBar .chip');
-      if (all) {
-        selectedTopics = new Set(['double', 'single', 'son', 'liq', 'none']);
-        chips.forEach(c => c.classList.add('active'));
-      } else {
-        selectedTopics = new Set(['double']);
-        chips.forEach((c, i) => c.classList.toggle('active', i === 0));
-      }
-      resetSession();
-    }
+  const list = [...fakes].slice(0, 3);
+  return [ans, ...list].sort(() => Math.random() - 0.5);
+},
 
-    function toggleMute() { isMuted = !isMuted; saveStorage(); updateMuteBtn(); }
-    function updateMuteBtn() {
-      const b = $("muteBtn");
-      b.innerHTML = (isMuted ? ICONS.volOff : ICONS.volOn) + ' Звук';
-      b.classList.toggle('muted', isMuted);
-    }
+  checkAnswer(item, user) {
+    const expected = direction === 'strong-to-weak' ? item.form : item.base;
+    return user.trim().toLowerCase() === expected.toLowerCase();
+  },
 
+  formatFeedback(item) {
+    const pair = `${item.base} + ${item.suf} → <span style="color:var(--word-accent);font-weight:700">${item.form}</span>`;
+    const ru = item.ru.replace(/\s*\(([^)]+)\)/, ' → $1');
+    return `${pair}<span class="fb-trans">${ru}</span>`;
+  },
 
-    function renderModesBar() {
-      $("modesBar").innerHTML =
-        '<button class="mode-btn" id="btnQuiz" onclick="setMode(\'quiz\')">' + ICONS.quiz + ' Тест</button>' +
-        '<button class="mode-btn active" id="btnTyping" onclick="setMode(\'typing\')">' + ICONS.type + ' Ввод</button>';
-    }
-    function setMode(m) {
-      currentMode = m;
-      $("btnQuiz").classList.toggle('active', m === 'quiz');
-      $("btnTyping").classList.toggle('active', m === 'typing');
-      resetSession();
-    }
+  showHint(item) {
+    const ans = direction === 'strong-to-weak' ? item.form : item.base;
+    const masked = ans.length <= 2 ? ans : [ans[0], ...Array(ans.length - 2).fill('_'), ans.at(-1)].join(' ');
+    $('typeFeedback').innerHTML = `<div class="feedback-box correct" style="letter-spacing:1px;">${masked} (${item.rule})</div>`;
+  }
+});
 
-    function toggleDirection() {
-      direction = direction === 'strong-to-weak' ? 'weak-to-strong' : 'strong-to-weak';
-      const chev = '<svg width="10" height="11" viewBox="7 4 10 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>';
-      $("dirBtn").innerHTML = direction === 'strong-to-weak' ? 'Сильн.' + chev + 'Слаб.' : 'Слаб.' + chev + 'Сильн.';
-      resetSession();
-    }
+// Переключение направления
+function toggleDirection() {
+  direction = direction === 'strong-to-weak' ? 'weak-to-strong' : 'strong-to-weak';
+  const chev = `<svg width="10" height="11" viewBox="7 4 10 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>`;
+  const btn = $('dirBtn');
+  if (btn) {
+    btn.innerHTML = direction === 'strong-to-weak'
+      ? `Сильн.${chev}Слаб.`
+      : `Слаб.${chev}Сильн.`;
+  }
+  trainer.resetSession();
+}
 
-    function toggleRoundSize() {
-      roundLimit = roundLimit === 10 ? 20 : roundLimit === 20 ? 0 : 10;
-      $("sizeBtn").textContent = roundLimit ? roundLimit + ' слов' : 'Все слова';
-      resetSession();
-    }
+// Глобальные функции
+function toggleTopic(g, el) { trainer.toggleTopic(g, el); }
+function selectAllTopic(all) { trainer.selectAllTopics(all); }
+function clearProgress() { trainer.clearProgress(); }
+function toggleMute() {
+  isMuted = !isMuted;
+  saveStorage();
+  updateMuteBtn();
+}
+function toggleRoundSize() { trainer.toggleRoundSize(); }
 
-    function resetSession(onlyM = false, all = false) {
-      if (onlyM && sessionMistakes.size > 0) {
-        pool = [...sessionMistakes.values()].sort(() => Math.random() - 0.5);
-      } else {
-        const inT = kptDB.filter(x => selectedTopics.has(x.g));
-        const un = all ? inT : inT.filter(x => !learnedSet.has(getTaskKey(x)));
-        const sh = un.sort(() => Math.random() - 0.5);
-        pool = roundLimit ? sh.slice(0, roundLimit) : sh;
-      }
-      totalInRound = pool.length;
-      learnedCount = 0;
-      errorCount = 0;
-      sessionMistakes.clear();
-      answered = false;
-      renderCard();
-    }
-
-
-
-
-
-    function getQuizOptions(item) {
-      const ans = direction === 'strong-to-weak' ? item.form : item.base;
-      const fakes = new Set();
-
-      if (direction === 'strong-to-weak') {
-        const b = item.base;
-        const s = item.suf;
-        const noChange = b + s;
-        const iToE = b.endsWith('i') ? b.slice(0, -1) + 'e' + s : noChange;
-        const doubleIt = item.form.replace(/([kpt])([aeiouyäö])/, '$1$1$2');
-        const soften = b
-          .replace(/kk/g, 'k').replace(/pp/g, 'p').replace(/tt/g, 't')
-          .replace(/nk/g, 'ng').replace(/nt/g, 'nn').replace(/mp/g, 'mm').replace(/lt/g, 'll').replace(/rt/g, 'rr')
-          .replace(/p([aeiouyäö])$/, 'v$1').replace(/t([aeiouyäö])$/, 'd$1').replace(/k([aeiouyäö])$/, '$1') + s;
-        const wrongVow = item.form.slice(0, -1) + (item.form.endsWith('a') ? 'ä' : item.form.endsWith('ä') ? 'a' : item.form.endsWith('n') ? 't' : 'n');
-        const singleVow = item.form.replace(/([aeiouyäö])\1/, '$1');
-
-        [noChange, iToE, doubleIt, soften, wrongVow, singleVow].forEach(w => {
-          if (w && w.toLowerCase() !== ans.toLowerCase() && w.length > 2) fakes.add(w);
-        });
-      } else {
-        const stem = ans.slice(0, -1);
-        const last = ans.slice(-1);
-        const rawStem = item.form.replace(/(ssa|ssä|sta|stä|lla|llä|lta|ltä|lle|en|n|t)$/, '');
-        const harden = stem
-          .replace(/ng/g, 'nk').replace(/nn/g, 'nt').replace(/mm/g, 'mp').replace(/ll/g, 'lt').replace(/rr/g, 'rt')
-          .replace(/v/g, 'p').replace(/d/g, 't')
-          .replace(/([aeiouyäö])([kpt])([aeiouyäö]?)$/, '$1$2$2$3') + last;
-        const singleC = stem.replace(/kk/g, 'k').replace(/pp/g, 'p').replace(/tt/g, 't') + last;
-
-        [
-          rawStem + last,
-          rawStem + 'i',
-          rawStem + 'e',
-          harden,
-          singleC,
-          stem + (last === 'a' ? 'ä' : last === 'i' ? 'e' : 'i')
-        ].forEach(w => {
-          if (w && w.toLowerCase() !== ans.toLowerCase() && w.length > 2) fakes.add(w);
-        });
-      }
-
-      const list = [...fakes].slice(0, 3);
-      for (const end of ['n', 't', 'a', 'ä', 'e', 'i', 'ssa', 'lla']) {
-        if (list.length >= 3) break;
-        const extra = ans.slice(0, -1) + end;
-        if (extra.toLowerCase() !== ans.toLowerCase() && !list.includes(extra)) list.push(extra);
-      }
-      return [ans, ...list].sort(() => Math.random() - 0.5);
-
-    }
-
-    const GROUP_LABELS = {
-      double: 'kk / pp / tt',
-      single: 'k / p / t',
-      son: 'nk / nt / mp',
-      liq: 'lt / rt',
-      none: 'Без KPT'
-    };
-
-
-    function renderCard() {
-      const inT = kptDB.filter(x => selectedTopics.has(x.g));
-      const done = inT.filter(x => learnedSet.has(getTaskKey(x))).length;
-      $("globalStatText").innerHTML = 'Освоено: <b>' + done + '</b> из <b>' + inT.length + '</b>';
-      $("progressText").textContent = pool.length ? 'Осталось: ' + pool.length : 'Готово!';
-      $("errorsText").textContent = '';
-      $("learnedText").innerHTML = 'Ответы: <span style="color:var(--success-text)">' + learnedCount + '</span> / <span style="color:var(--error-text)">' + errorCount + '</span>';
-      const area = $("gameArea");
-
-      if (!pool.length) {
-        if (totalInRound === 0) {
-          area.innerHTML =
-            '<div class="word-box"><div style="color:var(--success-text)">' + ICONS.trophy + '</div>' +
-            '<div class="word-main" style="color:var(--success-text)">Все слова пройдены!</div></div>' +
-            '<div class="buttons">' +
-            '<button class="btn-secondary" onclick="resetSession(false,true)">Повторить вразброс</button>' +
-            '<button class="btn-wrong" onclick="clearProgress()">Сбросить прогресс</button></div>';
-          return;
-        }
-        const mArr = [...sessionMistakes.values()];
-        const mHTML = mArr.length
-          ? '<div class="mistakes-list"><div style="font-weight:700;margin-bottom:4px;">Ошибки (' + mArr.length + '):</div>' +
-          mArr.map(m => '<div><b>' + m.base + ' + ' + m.suf + ' → ' + m.form + '</b> (' + m.ru + ')</div>').join('') + '</div>'
-          : '';
-        area.innerHTML =
-          '<div class="word-box"><div style="color:var(--success-text)">' + ICONS.trophy + '</div>' +
-          '<div class="word-main" style="color:var(--success-text)">Hyvää työtä!</div>' +
-          '<div style="font-size:13px;color:var(--text-muted);margin-top:6px;">Раунд завершён!' + mHTML + '</div></div>' +
-          '<div class="buttons">' +
-          (mArr.length ? '<button class="btn-wrong" onclick="resetSession(true)">Повторить ошибки</button>' : '') +
-          '<button class="btn-primary" onclick="resetSession(false)">Следующий раунд →</button></div>';
-        return;
-      }
-
-      const item = pool.at(0);
-      const speakWord = direction === 'strong-to-weak' ? item.form : item.base;
-      const umlauts = currentMode === 'typing'
-        ? '<div class="umlauts">' +
-        '<button type="button" class="umlaut-btn" onclick="addChar(\'ä\')">ä</button>' +
-        '<button type="button" class="umlaut-btn" onclick="addChar(\'ö\')">ö</button></div>'
-        : '';
-      const speakBtn = isAndroid
-        ? '<button type="button" class="btn-speak" id="speakBtn" onclick="speak(\'' + speakWord.replace(/'/g, "\\'") + '\',true)" title="Произнести">' + ICONS.speak + '</button>'
-        : '';
-      const hdr = '<div class="header-row"><span class="tag">' + GROUP_LABELS[item.g] + '</span>' + umlauts + speakBtn + '</div>';
-
-      const promptHTML = direction === 'strong-to-weak'
-        ? item.base + ' <span class="suffix-badge">+ ' + item.suf + '</span>'
-        : item.form + '<div class="word-sub">Напишите начальную (сильную) форму</div>';
-
-      if (currentMode === 'typing') {
-        const ph = direction === 'strong-to-weak' ? 'Введите слово с окончанием...' : 'Введите начальную форму...';
-        area.innerHTML = hdr +
-          '<div class="word-box"><div class="word-main">' + promptHTML + '</div></div>' +
-          '<input type="search" id="typeInput" class="answer-input" placeholder="' + ph + '" readonly ' +
-          'autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" ' +
-          'onfocus="this.removeAttribute(\'readonly\');clearHintOnEdit()" oninput="clearHintOnEdit()" ' +
-          'onkeydown="if(event.key===\'Enter\')(answered?nextItem(false):checkTyping())">' +
-          '<div id="typeFeedback"></div>' +
-          '<div class="buttons" id="typeBtns">' +
-          '<button class="btn-secondary" onclick="showHint()">Подсказка</button>' +
-          '<button class="btn-primary" onclick="checkTyping()">Проверить</button></div>';
-      } else {
-        const opts = getQuizOptions(item);
-        area.innerHTML = hdr +
-          '<div class="word-box"><div class="word-main">' + promptHTML + '</div></div>' +
-          '<div class="options-grid">' +
-          opts.map(o => '<button class="opt-btn" onclick="checkQuiz(this,\'' + o.replace(/'/g, "\\'") + '\')">' + o + '</button>').join('') +
-          '</div><div id="typeFeedback"></div>' +
-          '<div class="buttons" id="typeBtns" style="display:none;"></div>';
-      }
-    }
-
-
-
-
-    function showHint() {
-      const item = pool.at(0);
-      const ans = direction === 'strong-to-weak' ? item.form : item.base;
-      const masked = ans.length <= 2 ? ans : [ans.at(0), ...Array(ans.length - 2).fill('_'), ans.at(-1)].join(' ');
-      $("typeFeedback").innerHTML = '<div class="feedback-box correct" style="letter-spacing:1px;">' + masked + ' (' + item.rule + ')</div>';
-    }
-
-    const formatRu = (s) => s.replace(/\s*\(([^)]+)\)/, ' → $1');
-
-    function checkTyping() {
-      if (answered) return;
-      const inp = $("typeInput"), raw = inp.value.trim();
-      if (!raw) { inp.focus(); return; }
-      inp.blur();
-      answered = true;
-      inp.disabled = true;
-      const item = pool.at(0);
-      const expected = direction === 'strong-to-weak' ? item.form : item.base;
-      const ok = raw.toLowerCase() === expected.toLowerCase();
-      const pairText = item.base + ' + ' + item.suf + ' → <span style="color:var(--word-accent);font-weight:700">' + item.form + '</span>';
-      const html = pairText + '<span class="fb-trans">' + formatRu(item.ru) + '</span>';
-
-      $("typeFeedback").innerHTML = '<div class="feedback-box ' + (ok ? 'correct' : 'wrong') + '">' + html + '</div>';
-      inp.classList.add(ok ? 'correct' : 'wrong');
-      $("typeBtns").innerHTML = '<button class="btn-primary" onclick="nextItem(' + ok + ')">Дальше</button>';
-      playTone(ok);
-      setTimeout(() => speak(expected, false), isAndroid && !isMuted ? 120 : 0);
-
-
-    }
-
-
-    function checkQuiz(btn, chosen) {
-      if (answered) return;
-      answered = true;
-      document.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
-      const item = pool.at(0);
-      const expected = direction === 'strong-to-weak' ? item.form : item.base;
-      const ok = chosen.toLowerCase() === expected.toLowerCase();
-      const btns = $("typeBtns");
-
-      const okCircle = '<svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="var(--success-text)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg>';
-      const badCircle = '<svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="var(--error-text)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>';
-      const pairText = item.base + ' + ' + item.suf + ' → <span style="color:var(--word-accent);font-weight:700">' + item.form + '</span>';
-      const html = pairText + '<span class="fb-trans">' + formatRu(item.ru) + '</span>';
-
-      if (ok) {
-        btn.classList.add('correct');
-        btn.insertAdjacentHTML('beforeend', okCircle);
-        $("typeFeedback").innerHTML = '<div class="feedback-box correct">' + html + '</div>';
-      } else {
-        btn.classList.add('wrong');
-        btn.insertAdjacentHTML('beforeend', badCircle);
-        document.querySelectorAll('.opt-btn').forEach(b => {
-          if (b.textContent.toLowerCase() === expected.toLowerCase()) {
-            b.classList.add('correct');
-            b.insertAdjacentHTML('beforeend', okCircle);
-          }
-        });
-        $("typeFeedback").innerHTML = '<div class="feedback-box wrong">' + html + '</div>';
-      }
-
-      btns.innerHTML = '<button class="btn-primary" onclick="nextItem(' + ok + ')">Дальше</button>';
-      btns.style.display = 'flex';
-      playTone(ok);
-      setTimeout(() => speak(expected, false), isAndroid && !isMuted ? 120 : 0);
-
-
-
-    }
-
-
-
-    function nextItem(ok) {
-      const c = pool.shift();
-      if (ok) { learnedCount++; learnedSet.add(getTaskKey(c)); saveStorage(); }
-      else { errorCount++; sessionMistakes.set(getTaskKey(c), c); }
-      answered = false;
-      renderCard();
-    }
-
-     
-
- 
-renderModesBar();
-loadStorage();
-applyTheme();
-updateMuteBtn();
-resetSession();
-
-  </script>
-</body>
-
-</html>
+trainer.init();
+</script>

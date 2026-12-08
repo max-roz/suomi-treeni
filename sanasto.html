@@ -127,32 +127,30 @@
   <h2>Темы словаря (уровень A1)</h2>
   <button type="button" class="modal-close" onclick="toggleModal('rulesModal',false)">×</button>
 </div>
-
-    <div class="modal-body">
-      <div class="rules-note" style="line-height:1.55;">
-        <b>1</b> — Знакомство, приветствия, дни недели, числа 0–10<br>
-        <b>2</b> — Страны, языки, транспорт, покупки и деньги<br>
-        <b>3</b> — Погода, времена года, месяцы, личные данные<br>
-        <b>4</b> — Семья, внешность, характер, цвета, одежда<br>
-        <b>5</b> — Распорядок дня, действия, время суток, досуг<br>
-        <b>6</b> — Дом, квартира, комнаты, мебель и техника<br>
-        <b>7</b> — Город, достопримечательности, отель, транспорт<br>
-        <b>8</b> — Праздники, еда, напитки, посуда, направления<br>
-        <b>9</b> — Работа, офис, профессии и ресторан
-      </div>
-    </div>
-    <button type="button" class="btn-primary" style="width:100%; flex:none;" onclick="toggleModal('rulesModal',false)">Закрыть</button>
+<div class="modal-body">
+  <div class="topic-list">
+    <div class="topic-item"><span class="topic-num">1</span><span class="topic-dash">–</span><span class="topic-text">Знакомство, приветствия, дни недели, числа 0–10</span></div>
+    <div class="topic-item"><span class="topic-num">2</span><span class="topic-dash">–</span><span class="topic-text">Страны, языки, транспорт, покупки и деньги</span></div>
+    <div class="topic-item"><span class="topic-num">3</span><span class="topic-dash">–</span><span class="topic-text">Погода, времена года, месяцы, личные данные</span></div>
+    <div class="topic-item"><span class="topic-num">4</span><span class="topic-dash">–</span><span class="topic-text">Семья, внешность, характер, цвета, одежда</span></div>
+    <div class="topic-item"><span class="topic-num">5</span><span class="topic-dash">–</span><span class="topic-text">Распорядок дня, действия, время суток, досуг</span></div>
+    <div class="topic-item"><span class="topic-num">6</span><span class="topic-dash">–</span><span class="topic-text">Дом, квартира, комнаты, мебель и техника</span></div>
+    <div class="topic-item"><span class="topic-num">7</span><span class="topic-dash">–</span><span class="topic-text">Город, достопримечательности, отель, транспорт</span></div>
+    <div class="topic-item"><span class="topic-num">8</span><span class="topic-dash">–</span><span class="topic-text">Праздники, еда, напитки, посуда, направления</span></div>
+    <div class="topic-item"><span class="topic-num">9</span><span class="topic-dash">–</span><span class="topic-text">Работа, офис, профессии и ресторан</span></div>
   </div>
 </div>
+</div>
+</div>
 
-<div class="help-modal" id="helpModal" onclick="if(event.target===this)toggleModal('helpModal',false)">
-  <div class="help-box">
-    <div class="help-head">
+<div class="modal-overlay" id="helpModal" onclick="if(event.target===this)toggleModal('helpModal',false)">
+  <div class="modal-box">
+    <div class="modal-head">
       <h2>Как работать с тренажером</h2>
-      <button type="button" class="help-close" onclick="toggleModal('helpModal',false)">×</button>
+      <button type="button" class="modal-close" onclick="toggleModal('helpModal',false)">×</button>
     </div>
-    <div class="help-body">
-      <ul>
+    <div class="modal-body">
+      <ul style="margin:0; padding-left:18px; line-height:1.55;">
         <li><b>Разделы:</b> выберите одну или несколько тем словаря (<b>1–9</b>) и направление перевода.</li>
         <li><b>Задание:</b> переведите слово или фразу с финского на русский или наоборот.</li>
         <li><b>Режимы:</b> <b>Карточки</b> (знакомство со словами), <b>Тест</b> (4 варианта) и <b>Ввод</b> с клавиатуры.</li>

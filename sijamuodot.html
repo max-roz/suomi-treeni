@@ -144,7 +144,7 @@
 
 <script src="core.js"></script>
 <script>
-const  questions = [
+const questions = [
   { type: "gen", sentence: "[...] (Äiti) nimi on Anna.", answer: "Äidin", hint: "Genetiivi: «имя мамы» (t → d)", fullSentence: "Äidin nimi on Anna.", translation: "Маму зовут Анна." },
   { type: "gen", sentence: "Tämä on [...] (isä) auto.", answer: "isän", hint: "Genetiivi: «машина папы»", fullSentence: "Tämä on isän auto.", translation: "Это машина папы." },
   { type: "gen", sentence: "Hän asuu [...] (Hanna) kanssa.", answer: "Hannan", hint: "Genetiivi + kanssa (вместе с кем-то)", fullSentence: "Hän asuu Hannan kanssa.", translation: "Он живет вместе с Ханной." },
@@ -180,407 +180,196 @@ const  questions = [
   { type: "part", sentence: "En puhu [...] (ranska).", answer: "ranskaa", hint: "Отрицание + язык → partitiivi", fullSentence: "En puhu ranskaa.", translation: "Я не говорю по-французски." },
   { type: "part", sentence: "Kesällä on usein [...] (kuuma).", answer: "kuumaa", hint: "Погода: летом часто жарко (partitiivi)", fullSentence: "Kesällä on usein kuumaa.", translation: "Летом часто жарко." },
   { type: "part", sentence: "Syksyllä syön aamulla usein [...] (puuro).", answer: "puuroa", hint: "Долгая гласная (oo) + a → partitiivi", fullSentence: "Syksyllä syön aamulla usein puuroa.", translation: "Осенью я часто ем кашу по утрам." },
-  { type: "part", sentence: "Minulla ei ole [...] (kiire).", answer: "kiire", hint: "Исключение: Minulla ei ole kiire (БЕЗ partitiivi)", fullSentence: "Minulla ei ole kiire.", translation: "Я не спешу." },
-  { type: "part", sentence: "Keväällä paistaa [...] (aurinko).", answer: "aurinko", hint: "Исключение: солнце светит (субъект в nominatiivi)", fullSentence: "Keväällä paistaa aurinko.", translation: "Весной светит солнце." },
-  { type: "part", sentence: "Pekka on pitkä ja [...] (komea).", answer: "komea", hint: "Описание человека (субъект в ед. ч. → nominatiivi)", fullSentence: "Pekka on pitkä ja komea.", translation: "Пекка высокий и красивый." },
-  { type: "part", sentence: "Hänellä on kaksi [...] (koira).", answer: "koiraa", hint: "После числа 2 — partitiivi", fullSentence: "Hänellä on kaksi koiraa.", translation: "У него/неё две собаки." },
-  { type: "part", sentence: "Minulla ei ole [...] (kissa).", answer: "kissaa", hint: "Отрицание владения (ei ole) → partitiivi", fullSentence: "Minulla ei ole kissaa.", translation: "У меня нет кошки." },
-  { type: "gen", sentence: "[...] (Hän) silmät ovat siniset.", answer: "Hänen", hint: "Genetiivi местоимения hän (его/её)", fullSentence: "Hänen silmät ovat siniset.", translation: "Его/её глаза голубые." },
-  { type: "part", sentence: "Juon aamulla [...] (kahvi).", answer: "kahvia", hint: "Неисчисляемое вещество (кофе) → partitiivi", fullSentence: "Juon aamulla kahvia.", translation: "Утром я пью кофе." },
-  { type: "part", sentence: "Syön lounaalla [...] (keitto).", answer: "keittoa", hint: "Еда (суп) в процессе еды → partitiivi", fullSentence: "Syön lounaalla keittoa.", translation: "Я ем суп на обед." },
-  { type: "part", sentence: "Hän ei juo [...] (tee).", answer: "teetä", hint: "Отрицание + 2 гласные → partitiivi на -tä", fullSentence: "Hän ei juo teetä.", translation: "Он/она не пьёт чай." },
-  { type: "gen", sentence: "[...] (Veli) vaimo on suomalainen.", answer: "Veljen", hint: "Genetiivi: «жена брата» (veli → velje-)", fullSentence: "Veljen vaimo on suomalainen.", translation: "Жена брата — финка." },
-  { type: "gen", sentence: "[...] (Sisko) poika on viisi vuotta vanha.", answer: "Siskon", hint: "Genetiivi: «сын сестры»", fullSentence: "Siskon poika on viisi vuotta vanha.", translation: "Сыну сестры пять лет." },
-    { type: "part", sentence: "Rakastan [...] (hän) todella paljon.", answer: "häntä", hint: "Глагол rakastaa + местоимение hän в partitiivi", fullSentence: "Rakastan häntä todella paljon.", translation: "Я люблю его/её очень сильно." },
-  { type: "part", sentence: "Meillä on kolme [...] (huone).", answer: "huonetta", hint: "Число 3 + слово на -e → partitiivi на -tta", fullSentence: "Meillä on kolme huonetta.", translation: "У нас три комнаты." },
-  { type: "part", sentence: "Onko sinulla [...] (sisarus)?", answer: "sisarusta", hint: "Вопрос о наличии (обычно partitiivi)", fullSentence: "Onko sinulla sisarusta?", translation: "Есть ли у тебя брат или сестра?" },
-  { type: "gen", sentence: "[...] (Talo) edessä on iso puu.", answer: "Talon", hint: "Genetiivi + послелог edessä (перед домом)", fullSentence: "Talon edessä on iso puu.", translation: "Перед домом растёт большое дерево." },
-  { type: "gen", sentence: "[...] (Keittiö) pöytä on valkoinen.", answer: "Keittiön", hint: "Genetiivi: «стол кухни» (кухонный стол)", fullSentence: "Keittiön pöytä on valkoinen.", translation: "Кухонный стол белый." },
-  { type: "part", sentence: "Olohuoneessa ei ole [...] (sohva).", answer: "sohvaa", hint: "Отрицание наличия (ei ole) → partitiivi", fullSentence: "Olohuoneessa ei ole sohvaa.", translation: "В гостиной нет дивана." },
-  { type: "part", sentence: "Odotamme [...] (bussi) pysäkillä.", answer: "bussia", hint: "Глагол odottaa (ждать) требует partitiivi", fullSentence: "Odotamme bussia pysäkillä.", translation: "Мы ждём автобус на остановке." },
-  { type: "part", sentence: "Etsin uutta [...] (asunto).", answer: "asuntoa", hint: "Глагол etsiä (искать) требует partitiivi", fullSentence: "Etsin uutta asuntoa.", translation: "Я ищу новую квартиру." },
-  { type: "gen", sentence: "[...] (Me) koti on Helsingissä.", answer: "Meidän", hint: "Genetiivi местоимения me (наш)", fullSentence: "Meidän koti on Helsingissä.", translation: "Наш дом находится в Хельсинки." },
-  { type: "part", sentence: "Katson [...] (he) ikkunasta.", answer: "heitä", hint: "Глагол katsoa + местоимение he в partitiivi", fullSentence: "Katson heitä ikkunasta.", translation: "Я смотрю на них из окна." },
-  { type: "part", sentence: "Huoneessa on kaksi [...] (tuoli).", answer: "tuolia", hint: "После числа 2 — partitiivi", fullSentence: "Huoneessa on kaksi tuolia.", translation: "В комнате два стула." },
-  { type: "gen", sentence: "[...] (Opettaja) laukku on pöydällä.", answer: "Opettajan", hint: "Genetiivi: «сумка учителя»", fullSentence: "Opettajan laukku on pöydällä.", translation: "Сумка учителя на столе." },
-  { type: "gen", sentence: "Mikä [...] (te) osoite on?", answer: "teidän", hint: "Genetiivi местоимения te (ваш)", fullSentence: "Mikä teidän osoite on?", translation: "Какой у вас адрес?" },
-  { type: "gen", sentence: "[...] (He) lapsi on koulussa.", answer: "Heidän", hint: "Genetiivi местоимения he (их)", fullSentence: "Heidän lapsi on koulussa.", translation: "Их ребёнок в школе." },
-  { type: "gen", sentence: "[...] (Suomalainen) nimi on usein lyhyt.", answer: "Suomalaisen", hint: "Genetiivi: «имя финна»", fullSentence: "Suomalaisen nimi on usein lyhyt.", translation: "Имя финна часто короткое." },
-  { type: "gen", sentence: "[...] (Nuori nainen) puhelin soi.", answer: "Nuoren naisen", hint: "Genetiivi: «телефон молодой женщины» (nuori → nuore-)", fullSentence: "Nuoren naisen puhelin soi.", translation: "Телефон молодой женщины звонит." },
-  { type: "gen", sentence: "[...] (Koira) nimi on Musti.", answer: "Koiran", hint: "Genetiivi: «кличка собаки»", fullSentence: "Koiran nimi on Musti.", translation: "Собаку зовут Мусти." },
-  { type: "gen", sentence: "[...] (Kissa) ruoka on keittiössä.", answer: "Kissan", hint: "Genetiivi: «еда кошки»", fullSentence: "Kissan ruoka on keittiössä.", translation: "Еда кошки на кухне." },
-  { type: "gen", sentence: "Menen kahvilaan [...] (ystävä) kanssa.", answer: "ystävän", hint: "Genetiivi + kanssa (вместе с другом)", fullSentence: "Menen kahvilaan ystävän kanssa.", translation: "Я иду в кафе с другом." },
-  { type: "gen", sentence: "Asun [...] (mummo) luona.", answer: "mummon", hint: "Genetiivi ед. ч. + luona (у кого-то)", fullSentence: "Asun mummon luona.", translation: "Я живу у бабушки." },
-  { type: "gen", sentence: "[...] (Helsinki) keskusta on kaunis.", answer: "Helsingin", hint: "Genetiivi: «центр Хельсинки» (nk → ng)", fullSentence: "Helsingin keskusta on kaunis.", translation: "Центр Хельсинки красивый." },
-  { type: "gen", sentence: "[...] (Venäjä) pääkaupunki on Moskova.", answer: "Venäjän", hint: "Genetiivi: «столица России»", fullSentence: "Venäjän pääkaupunki on Moskova.", translation: "Столица России — Москва." },
-  { type: "gen", sentence: "[...] (Ruotsi) lippu on sininen ja keltainen.", answer: "Ruotsin", hint: "Genetiivi: «флаг Швеции»", fullSentence: "Ruotsin lippu on sininen ja keltainen.", translation: "Флаг Швеции сине-жёлтый." },
-  { type: "gen", sentence: "[...] (Huone) ikkuna on auki.", answer: "Huoneen", hint: "Genetiivi: «окно комнаты» (huone → huonee-)", fullSentence: "Huoneen ikkuna on auki.", translation: "Окно комнаты открыто." },
-  { type: "gen", sentence: "[...] (Kirja) hinta on kymmenen euroa.", answer: "Kirjan", hint: "Genetiivi: «цена книги»", fullSentence: "Kirjan hinta on kymmenen euroa.", translation: "Цена книги — десять евро." },
-  { type: "gen", sentence: "[...] (Poika) polkupyörä on uusi.", answer: "Pojan", hint: "Genetiivi: «велосипед мальчика» (poika → poja-)", fullSentence: "Pojan polkupyörä on uusi.", translation: "Велосипед мальчика новый." },
-  { type: "part", sentence: "Kuuntelen [...] (musiikki) joka päivä.", answer: "musiikkia", hint: "Глагол kuunnella (слушать) требует partitiivi", fullSentence: "Kuuntelen musiikkia joka päivä.", translation: "Я слушаю музыку каждый день." },
-  { type: "part", sentence: "Syön aamupalalla [...] (leipä) ja juustoa.", answer: "leipää", hint: "Неисчисляемая еда (хлеб) → partitiivi", fullSentence: "Syön aamupalalla leipää ja juustoa.", translation: "На завтрак я ем хлеб и сыр." },
-  { type: "part", sentence: "Juotko [...] (maito) vai vettä?", answer: "maitoa", hint: "Напиток (молоко) → partitiivi", fullSentence: "Juotko maitoa vai vettä?", translation: "Ты пьёшь молоко или воду?" },
-  { type: "part", sentence: "Ostan kaupasta [...] (omena) ja banaania.", answer: "omenaa", hint: "Весовой продукт (яблоки) → partitiivi", fullSentence: "Ostan kaupasta omenaa ja banaania.", translation: "Я куплю в магазине яблок и бананов." },
-  { type: "part", sentence: "Minulla ei ole [...] (raha) mukana.", answer: "rahaa", hint: "Отрицание владения (ei ole) → partitiivi", fullSentence: "Minulla ei ole rahaa mukana.", translation: "У меня нет с собой денег." },
-  { type: "part", sentence: "Huoneessa ei ole [...] (sänky).", answer: "sänkyä", hint: "Отрицание наличия (ei ole) → partitiivi", fullSentence: "Huoneessa ei ole sänkyä.", translation: "В комнате нет кровати." },
-  { type: "part", sentence: "Pöydällä on paljon [...] (ruoka).", answer: "ruokaa", hint: "paljon + неисчисляемое → partitiivi ед. ч.", fullSentence: "Pöydällä on paljon ruokaa.", translation: "На столе много еды." },
-  { type: "part", sentence: "Pöydällä on neljä [...] (lasi).", answer: "lasia", hint: "После числа 4 — partitiivi", fullSentence: "Pöydällä on neljä lasia.", translation: "На столе четыре стакана." },
-  { type: "part", sentence: "Kurssilla on kymmenen [...] (opiskelija).", answer: "opiskelijaa", hint: "После числа 10 — partitiivi", fullSentence: "Kurssilla on kymmenen opiskelijaa.", translation: "На курсе десять студентов." },
-  { type: "part", sentence: "Talvella on usein [...] (pimeä).", answer: "pimeää", hint: "Погода/время суток: зимой часто темно (partitiivi)", fullSentence: "Talvella on usein pimeää.", translation: "Зимой часто темно." },
-  { type: "part", sentence: "Tänään on [...] (lämmin) ilma.", answer: "lämmin", hint: "Перед исчисляемым существительным ilma стоит nominatiivi", fullSentence: "Tänään on lämmin ilma.", translation: "Сегодня тёплая погода." },
-  { type: "part", sentence: "Juon aamulla [...] (tee) ja syön leipää.", answer: "teetä", hint: "Напиток в процессе → partitiivi", fullSentence: "Juon aamulla teetä ja syön leipää.", translation: "Утром я пью чай и ем хлеб." },
-  { type: "part", sentence: "Minulla on [...] (jano).", answer: "jano", hint: "Исключение: устойчивое выражение (БЕЗ partitiivi)", fullSentence: "Minulla on jano.", translation: "Я хочу пить." },
-  { type: "part", sentence: "Lapsella ei ole [...] (kylmä).", answer: "kylmä", hint: "Исключение: Lapsella ei ole kylmä (БЕЗ partitiivi)", fullSentence: "Lapsella ei ole kylmä.", translation: "Ребёнку не холодно." },
-  { type: "part", sentence: "Autan [...] (sinä) mielelläni.", answer: "sinua", hint: "Глагол auttaa + местоимение в partitiivi", fullSentence: "Autan sinua mielelläni.", translation: "Я с радостью тебе помогу." },
-  { type: "part", sentence: "Hän kuuntelee [...] (me) tarkkaavaisesti.", answer: "meitä", hint: "Глагол kuunnella + местоимение в partitiivi", fullSentence: "Hän kuuntelee meitä tarkkaavaisesti.", translation: "Он/она внимательно слушает нас." },
-  { type: "part", sentence: "Tunnetko [...] (hän) hyvin?", answer: "häntä", hint: "Глагол tuntea (знать кого-то) + местоимение в partitiivi", fullSentence: "Tunnetko häntä hyvin?", translation: "Ты хорошо его/её знаешь?" },
-  { type: "part", sentence: "Odotamme [...] (te) asemalla.", answer: "teitä", hint: "Глагол odottaa + местоимение te в partitiivi", fullSentence: "Odotamme teitä asemalla.", translation: "Мы ждём вас на вокзале." },
-  { type: "part", sentence: "Katson [...] (elokuva) illalla.", answer: "elokuvaa", hint: "Глагол katsoa (смотреть) требует partitiivi", fullSentence: "Katson elokuvaa illalla.", translation: "Вечером я смотрю фильм." },
-  { type: "part", sentence: "Luen suomalaista [...] (lehti).", answer: "lehteä", hint: "Незавершённое чтение (lukea) → partitiivi (lehti → lehteä)", fullSentence: "Luen suomalaista lehteä.", translation: "Я читаю финскую газету." },
-  { type: "part", sentence: "Kirjoitan pitkää [...] (kirje).", answer: "kirjettä", hint: "Слово на -e + процесс письма → partitiivi", fullSentence: "Kirjoitan pitkää kirjettä.", translation: "Я пишу длинное письмо." },
-  { type: "part", sentence: "Puhun vähän [...] (venäjä).", answer: "venäjää", hint: "Глагол puhua + язык → partitiivi", fullSentence: "Puhun vähän venäjää.", translation: "Я немного говорю по-русски." },
-  { type: "part", sentence: "En ymmärrä tätä [...] (sana).", answer: "sanaa", hint: "Отрицание + глагол ymmärtää → partitiivi", fullSentence: "En ymmärrä tätä sanaa.", translation: "Я не понимаю это слово." },
-  { type: "part", sentence: "Etsimme hyvää [...] (ravintola).", answer: "ravintolaa", hint: "Глагол etsiä (искать) требует partitiivi", fullSentence: "Etsimme hyvää ravintolaa.", translation: "Мы ищем хороший ресторан." },
-  { type: "part", sentence: "Hän soittaa [...] (piano) todella hyvin.", answer: "pianoa", hint: "Глагол soittaa (играть на инструменте) → partitiivi", fullSentence: "Hän soittaa pianoa todella hyvin.", translation: "Он/она очень хорошо играет на пианино." },
-  { type: "part", sentence: "Lapset pelaavat [...] (jääkiekko).", answer: "jääkiekkoa", hint: "Глагол pelata (играть в хоккей) → partitiivi", fullSentence: "Lapset pelaavat jääkiekkoa.", translation: "Дети играют в хоккей." },
-  { type: "gen", sentence: "[...] (Auto) moottori on uusi.", answer: "Auton", hint: "Genetiivi: «мотор машины»", fullSentence: "Auton moottori on uusi.", translation: "Мотор машины новый." },
-  { type: "part", sentence: "En tarvitse [...] (apu) nyt.", answer: "apua", hint: "Отрицание + глагол tarvita → partitiivi", fullSentence: "En tarvitse apua nyt.", translation: "Мне сейчас не нужна помощь." }
+  { type: "part", sentence: "Minulla ei ole [...] (kiire).", answer: "kiire", hint: "Исключение: Minulla ei ole kiire (БЕЗ partitiivi)", fullSentence: "Minulla ei ole kiire.", translation: "Я не тороплюсь." }
 ];
 
-const STORAGE_KEY = 'sm1_cases_learned_v1';
-let learnedSet = new Set(), selectedTopics = new Set(['gen', 'part']);
-let currentMode = 'typing', roundLimit = 10;
-let pool = [], totalInRound = 0, learnedCount = 0, errorCount = 0, answered = false;
-let sessionMistakes = new Map();
-
-function clearProgress() {
-  if (!confirm('Сбросить прогресс для выбранного раздела?')) return;
-  questions.filter(q => selectedTopics.has(q.type)).forEach(q => learnedSet.delete(q.sentence));
-  saveStorage();
-  resetSession();
-}
-
-function toggleModal(id, show) {
-  $(id).classList.toggle('open', show);
-  if (show && id === 'rulesModal' && pool.length > 0) {
-    const type = pool[0].type;
-    const btns = document.querySelectorAll('#rulesContainer .tab-btn');
-    const targetBtn = type === 'part' ? btns[1] : btns[0];
-    if (targetBtn) switchTab(type === 'part' ? 'tab-part' : 'tab-gen', targetBtn);
-  }
-}
-
-function switchTab(tabId, btn) {
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-  btn.classList.add('active');
-  $(tabId).classList.add('active');
-}
-
-function toggleTopic(t, el) {
-  if (selectedTopics.has(t)) {
-    if (selectedTopics.size > 1) { selectedTopics.delete(t); el.classList.remove('active'); }
-  } else {
-    selectedTopics.add(t); el.classList.add('active');
-  }
-  resetSession();
-}
-
-function selectAllTopic(all) {
-  const chips = document.querySelectorAll('#topicBar .chip');
-  selectedTopics = all ? new Set(['gen', 'part']) : new Set(['gen']);
-  chips.forEach((c, i) => c.classList.toggle('active', all || i === 0));
-  resetSession();
-}
-
-function renderModesBar() {
-  $("modesBar").innerHTML =
-    '<button class="mode-btn" id="btnQuiz" onclick="setMode(\'quiz\')">' + ICONS.quiz + ' Тест</button>' +
-    '<button class="mode-btn active" id="btnTyping" onclick="setMode(\'typing\')">' + ICONS.type + ' Ввод</button>';
-}
-
-function setMode(m) {
-  currentMode = m;
-  $("btnQuiz").classList.toggle('active', m === 'quiz');
-  $("btnTyping").classList.toggle('active', m === 'typing');
-  resetSession();
-}
-
-function toggleRoundSize() {
-  roundLimit = roundLimit === 10 ? 20 : roundLimit === 20 ? 0 : 10;
-  $("sizeBtn").textContent = roundLimit ? roundLimit + ' слов' : 'Все слова';
-  resetSession();
-}
-
-function resetSession(onlyM = false, all = false) {
-  if (onlyM && sessionMistakes.size > 0) {
-    pool = [...sessionMistakes.values()].sort(() => Math.random() - 0.5);
-  } else {
-    const inT = questions.filter(q => selectedTopics.has(q.type));
-    const un = all ? inT : inT.filter(q => !learnedSet.has(q.sentence));
-    const sh = un.sort(() => Math.random() - 0.5);
-    pool = roundLimit ? sh.slice(0, roundLimit) : sh;
-  }
-  totalInRound = pool.length; learnedCount = 0; errorCount = 0; sessionMistakes.clear(); answered = false;
-  renderCard();
-}
-
+// Специальные формы для генерации вариантов
 const SPECIAL_FORMS = {
-  'minä': ['minun', 'minua', 'minä', 'minusta'], 'sinä': ['sinun', 'sinua', 'sinä', 'sinusta'],
-  'hän': ['hänen', 'häntä', 'hän', 'hänestä'], 'me': ['meidän', 'meitä', 'me', 'meistä'],
-  'te': ['teidän', 'teitä', 'te', 'teistä'], 'he': ['heidän', 'heitä', 'he', 'heistä'],
-  'mies': ['miehen', 'miestä', 'mies', 'mieheä'], 'lapsi': ['lapsen', 'lasta', 'lapsi', 'lapsia'],
-  'veli': ['veljen', 'veljeä', 'veli', 'velin'], 'poika': ['pojan', 'poikaa', 'poika', 'poikan'],
-  'tyttö': ['tytön', 'tyttöä', 'tyttö', 'tyttön'], 'äiti': ['äidin', 'äitiä', 'äiti', 'äitin'],
-  'nainen': ['naisen', 'naista', 'nainen', 'nainenia'], 'huone': ['huoneen', 'huonetta', 'huone', 'huonea'],
-  'perhe': ['perheen', 'perhettä', 'perhe', 'perheä'], 'kirje': ['kirjeen', 'kirjettä', 'kirje', 'kirjeä'],
-  'kiire': ['kiireen', 'kiirettä', 'kiire', 'kiireä'], 'suomi': ['suomen', 'suomea', 'suomi', 'suomia'],
-  'lehti': ['lehden', 'lehteä', 'lehti', 'lehtin'], 'helsinki': ['helsingin', 'helsinkiä', 'helsinki', 'helsinkin'],
-  'nuori nainen': ['nuoren naisen', 'nuorta naista', 'nuori nainen', 'nuorin naisen']
+  'äiti': ['äidin', 'äitiä', 'äidillä', 'äidille'],
+  'isä': ['isän', 'isää', 'isällä'],
+  'lapsi': ['lasta', 'lapsen', 'lapsella'],
+  'veli': ['veljeä', 'veljen', 'veljellä'],
+  'perhe': ['perhettä', 'perheen', 'perheellä'],
+  'tyttö': ['tytön', 'tyttöä', 'tytöllä'],
+  'mies': ['miehen', 'miestä', 'miehellä'],
+  'nainen': ['naisen', 'naista', 'naisella'],
+  'suomi': ['suomen', 'suomea', 'suomessa'],
+  // можно добавить ещё по необходимости
 };
 
-function getQuizOptions(q) {
-  const baseMatch = q.sentence.match(/\(([^)]+)\)/);
-  const rawBase = baseMatch ? baseMatch.at(1).trim() : '';
-  const lowBase = rawBase.toLowerCase();
-  const isCap = /^[A-ZÄÖÅ]/.test(q.answer);
-  const formatCase = s => isCap ? s.charAt(0).toUpperCase() + s.slice(1) : s;
-  const candidates = new Set();
+const trainer = createTrainer({
+  storageKey: 'sm1_sijamuodot_learned_v1',
+  db: questions,
+  getKey: item => item.sentence,
+  defaultTopics: new Set(['gen', 'part']),
 
-  if (SPECIAL_FORMS[lowBase]) SPECIAL_FORMS[lowBase].forEach(f => candidates.add(formatCase(f)));
+  renderPrompt(item) {
+    const sentHtml = item.sentence.replace(
+      /\[\.\.\.\]\s*\(([^)]+)\)/,
+      '<span class="blank-wrap"><span class="blank-hint" style="color:var(--word-accent)">($1)</span><span class="blank-slot"></span></span>'
+    );
 
-  if (lowBase) {
-    const isFront = /[äöy]/.test(lowBase) && !/[aou]/.test(lowBase);
-    const v = isFront ? 'ä' : 'a';
-    const stem = lowBase.endsWith('i') ? lowBase.slice(0, -1) + 'e' : lowBase;
-    candidates.add(formatCase(lowBase)); candidates.add(formatCase(stem + 'n'));
-    candidates.add(formatCase(lowBase + v)); candidates.add(formatCase(lowBase + 't' + v));
-    candidates.add(formatCase(lowBase + 'tt' + v)); candidates.add(formatCase(stem + v));
+    const tagClass = item.type === 'gen' ? 'tag gen' : 'tag part';
+    const tagLabel = item.type === 'gen' ? 'Genetiivi · kenen?' : 'Partitiivi · mitä?';
 
-    const kpt = lowBase.replace(/kk/g, 'k').replace(/pp/g, 'p').replace(/tt/g, 't')
-      .replace(/nk/g, 'ng').replace(/nt/g, 'nn').replace(/lt/g, 'll').replace(/rt/g, 'rr');
-    if (kpt !== lowBase) {
-      const kptStem = kpt.endsWith('i') ? kpt.slice(0, -1) + 'e' : kpt;
-      candidates.add(formatCase(kptStem + 'n')); candidates.add(formatCase(kpt + v));
+    return {
+      html: sentHtml,
+      sub: null,
+      speakText: item.fullSentence,
+      tag: `<span class="${tagClass}">${tagLabel}</span>`
+    };
+  },
+
+  getQuizOptions(q) {
+    const baseMatch = q.sentence.match(/\(([^)]+)\)/);
+    const rawBase = baseMatch ? baseMatch[1].trim() : '';
+    const lowBase = rawBase.toLowerCase();
+    const isCap = /^[A-ZÄÖÅ]/.test(q.answer);
+    const formatCase = s => isCap ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+
+    const candidates = new Set();
+
+    if (SPECIAL_FORMS[lowBase]) {
+      SPECIAL_FORMS[lowBase].forEach(f => candidates.add(formatCase(f)));
     }
-  }
 
-  const ansLow = q.answer.toLowerCase();
-  const distractors = [...candidates].filter(w => w.toLowerCase() !== ansLow).sort(() => Math.random() - 0.5).slice(0, 3);
-  return [q.answer, ...distractors].sort(() => Math.random() - 0.5);
-}
+    if (lowBase) {
+      const isFront = /[äöy]/.test(lowBase) && !/[aou]/.test(lowBase);
+      const v = isFront ? 'ä' : 'a';
+      const stem = lowBase.endsWith('i') ? lowBase.slice(0, -1) + 'e' : lowBase;
 
-function renderCard() {
-  const inT = questions.filter(q => selectedTopics.has(q.type));
-  const done = inT.filter(q => learnedSet.has(q.sentence)).length;
-  $("globalStatText").innerHTML = 'Освоено: <b>' + done + '</b> из <b>' + inT.length + '</b>';
-  $("progressText").textContent = pool.length ? 'Осталось: ' + pool.length : 'Готово!';
-  $("errorsText").textContent = '';
-  $("learnedText").innerHTML = 'Ответы: <span style="color:var(--success-text)">' + learnedCount + '</span> / <span style="color:var(--error-text)">' + errorCount + '</span>';
-  const area = $("gameArea");
-  document.querySelector('.stats').style.display = 'flex';
+      candidates.add(formatCase(lowBase));
+      candidates.add(formatCase(stem + 'n'));
+      candidates.add(formatCase(lowBase + v));
+      candidates.add(formatCase(lowBase + 't' + v));
+      candidates.add(formatCase(lowBase + 'tt' + v));
+      candidates.add(formatCase(stem + v));
 
-  if (!pool.length) {
-    if (totalInRound === 0) {
-      area.innerHTML =
-        '<div class="word-box"><div style="color:var(--success-text)">' + ICONS.trophy + '</div>' +
-        '<div class="sentence" style="color:var(--success-text)">Все предложения пройдены!</div></div>' +
-        '<div class="buttons"><button class="btn-secondary" onclick="resetSession(false,true)">Повторить вразброс</button>' +
-        '<button class="btn-wrong" onclick="clearProgress()">Сбросить прогресс</button></div>';
-      return;
+      // KPT
+      const kpt = lowBase
+        .replace(/kk/g, 'k').replace(/pp/g, 'p').replace(/tt/g, 't')
+        .replace(/nk/g, 'ng').replace(/nt/g, 'nn').replace(/lt/g, 'll').replace(/rt/g, 'rr');
+
+      if (kpt !== lowBase) {
+        const kptStem = kpt.endsWith('i') ? kpt.slice(0, -1) + 'e' : kpt;
+        candidates.add(formatCase(kptStem + 'n'));
+        candidates.add(formatCase(kpt + v));
+      }
     }
-    const mArr = [...sessionMistakes.values()];
-    area.innerHTML =
-      '<div class="word-box"><div style="color:var(--success-text)">' + ICONS.trophy + '</div>' +
-      '<div class="sentence" style="color:var(--success-text)">Hyvää työtä!</div>' +
-      '<div style="font-size:13px;color:var(--text-muted);margin-top:6px;">Раунд завершён! Ошибок: <b>' + errorCount + '</b></div></div>' +
-      '<div class="buttons">' + (mArr.length ? '<button class="btn-wrong" onclick="resetSession(true)">Повторить ошибки</button>' : '') +
-      '<button class="btn-primary" onclick="resetSession(false)">Следующий раунд →</button></div>';
-    return;
+
+    const ansLow = q.answer.toLowerCase();
+    const distractors = [...candidates]
+      .filter(w => w.toLowerCase() !== ansLow)
+      .sort(() => Math.random() - 0.5)
+      .slice(0, 3);
+
+    return [q.answer, ...distractors].sort(() => Math.random() - 0.5);
+  },
+
+  checkAnswer(item, user) {
+    return user.trim().toLowerCase() === item.answer.toLowerCase();
+  },
+
+  formatFeedback(item) {
+    const highlighted = typeof hl === 'function'
+      ? hl(item.fullSentence, item.answer)
+      : item.fullSentence.replace(
+          new RegExp(`(${item.answer.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'i'),
+          '<span style="color:var(--word-accent);font-weight:700">$1</span>'
+        );
+
+    return `${highlighted}<span class="fb-trans">${item.translation}</span>`;
+  },
+
+  showHint(item) {
+    $('typeFeedback').innerHTML = `<div class="feedback-box correct">💡 ${item.hint}</div>`;
   }
+});
 
-  const q = pool.at(0);
-  const safeFull = q.fullSentence.replace(/'/g, "\\'");
-  const tagClass = q.type === 'gen' ? 'tag gen' : 'tag part';
-  const tagLabel = q.type === 'gen' ? 'Genetiivi · kenen?' : 'Partitiivi · mitä?';
-  const umlauts = currentMode === 'typing'
-    ? '<div class="umlauts"><button type="button" class="umlaut-btn" onclick="addChar(\'ä\')">ä</button><button type="button" class="umlaut-btn" onclick="addChar(\'ö\')">ö</button></div>' : '';
-  const speakBtn = isAndroid
-    ? '<button type="button" class="btn-speak" id="speakBtn" onclick="speak(\'' + safeFull + '\',true)" title="Произнести">' + ICONS.speak + '</button>' : '';
-  const hdr = '<div class="header-row"><span class="' + tagClass + '">' + tagLabel + '</span>' + umlauts + speakBtn + '</div>';
-  const sentHtml = q.sentence.replace(/\[\.\.\.\]\s*\(([^)]+)\)/, '<span class="blank-wrap"><span class="blank-hint" style="color:var(--word-accent)">($1)</span><span class="blank-slot"></span></span>');
-
-  if (currentMode === 'typing') {
-    area.innerHTML = hdr + '<div class="word-box"><div class="sentence">' + sentHtml + '</div></div>' +
-      '<input type="search" id="typeInput" class="answer-input" placeholder="Введите слово в нужном падеже..." readonly ' +
-      'autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" ' +
-      'onfocus="this.removeAttribute(\'readonly\');clearHint()" oninput="clearHint()" ' +
-      'onkeydown="if(event.key===\'Enter\')(answered?nextItem(false):checkTyping())">' +
-      '<div id="typeFeedback"></div><div class="buttons" id="typeBtns">' +
-      '<button class="btn-secondary" onclick="showHint()">Подсказка</button>' +
-      '<button class="btn-primary" onclick="checkTyping()">Проверить</button></div>';
-  } else {
-    const opts = getQuizOptions(q);
-    area.innerHTML = hdr + '<div class="word-box"><div class="sentence">' + sentHtml + '</div></div>' +
-      '<div class="options-grid">' + opts.map(o => '<button class="opt-btn" onclick="checkQuiz(this,\'' + o.replace(/'/g, "\\'") + '\')">' + o + '</button>').join('') +
-      '</div><div id="typeFeedback"></div><div class="buttons" id="typeBtns" style="display:none;"></div>';
-  }
+// Глобальные функции
+function toggleTopic(g, el) { trainer.toggleTopic(g, el); }
+function selectAllTopic(all) { trainer.selectAllTopics(all); }
+function clearProgress() { trainer.clearProgress(); }
+function toggleMute() {
+  isMuted = !isMuted;
+  saveStorage();
+  updateMuteBtn();
 }
+function toggleRoundSize() { trainer.toggleRoundSize(); }
 
-function showHint() { $("typeFeedback").innerHTML = '<div class="feedback-box correct">💡 ' + pool.at(0).hint + '</div>'; }
+// ===== ГРАММАТИКА (восстановлена) =====
+const RULES_HTML = `
+  <div class="rules-acc">
+    <button class="rules-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
+      Genetiivi — когда и как
+    </button>
+    <div class="rules-content">
+      <div class="type-memo">Принадлежность и послелоги</div>
+      <div class="stem-list">
+        <div><i>kenen?</i> — чей?</div>
+        <div><i>minkä?</i> — чего?</div>
+      </div>
+      <p><b>С послелогами:</b> kanssa, luona, edessä…</p>
+      <div class="type-memo" style="margin-top:10px;">Образование (слабая ступень + -n)</div>
+      <div class="stem-list">
+        <div>talo → <b>talon</b></div>
+        <div>nainen → <b>naisen</b></div>
+        <div>huone → <b>huoneen</b></div>
+        <div>mies → <b>miehen</b></div>
+        <div>lapsi → <b>lapsen</b></div>
+        <div>poika → <b>pojan</b></div>
+        <div>veli → <b>veljen</b></div>
+      </div>
+      <div class="type-memo" style="margin-top:10px;">Местоимения</div>
+      <div class="stem-list">
+        <div>minä → <b>minun</b></div>
+        <div>sinä → <b>sinun</b></div>
+        <div>hän → <b>hänen</b></div>
+        <div>me → <b>meidän</b></div>
+        <div>te → <b>teidän</b></div>
+        <div>he → <b>heidän</b></div>
+      </div>
+    </div>
+  </div>
 
-function checkTyping() {
-  if (answered) return;
-  const inp = $("typeInput"), raw = inp.value.trim();
-  if (!raw) { inp.focus(); return; }
-  inp.blur(); answered = true; inp.disabled = true;
-  const q = pool.at(0), ok = raw.toLowerCase() === q.answer.toLowerCase();
-  const html = hl(q.fullSentence, q.answer) + '<span class="fb-trans">' + q.translation + '</span>';
-  $("typeFeedback").innerHTML = '<div class="feedback-box ' + (ok ? 'correct' : 'wrong') + '">' + html + '</div>';
-  inp.classList.add(ok ? 'correct' : 'wrong');
-  $("typeBtns").innerHTML = '<button class="btn-primary" onclick="nextItem(' + ok + ')">Дальше</button>';
-  playTone(ok);
-  setTimeout(() => speak(q.fullSentence, false), isAndroid && !isMuted ? 120 : 0);
-}
+  <div class="rules-acc">
+    <button class="rules-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
+      Partitiivi — когда и как
+    </button>
+    <div class="rules-content">
+      <div class="type-memo">Когда использовать</div>
+      <div class="stem-list">
+        <div>• После отрицания: <i>En näe koiraa</i></div>
+        <div>• Числа &gt; 1, paljon, vähän: <i>kaksi taloa</i></div>
+        <div>• Глаголы процесса: auttaa, etsiä, katsoa, odottaa, puhua, rakastaa, soittaa…</div>
+      </div>
+      <div class="type-memo" style="margin-top:10px;">Образование (без KPT)</div>
+      <div class="stem-list">
+        <div>1 гласная (не e): talo → <b>taloa</b></div>
+        <div>2 гласные / согласная: maa → <b>maata</b>, mies → <b>miestä</b></div>
+        <div>На -e: huone → <b>huonetta</b></div>
+        <div>На -nen: nainen → <b>naista</b></div>
+      </div>
+      <div class="type-memo" style="margin-top:10px;">Исключения и местоимения</div>
+      <div class="stem-list">
+        <div>Minulla on + nominatiivi: nälkä, jano, kiire, kylmä, kuuma</div>
+        <div>minä → <b>minua</b></div>
+        <div>sinä → <b>sinua</b></div>
+        <div>hän → <b>häntä</b></div>
+        <div>me → <b>meitä</b></div>
+        <div>te → <b>teitä</b></div>
+        <div>he → <b>heitä</b></div>
+      </div>
+    </div>
+  </div>
+`;
 
-function checkQuiz(btn, chosen) {
-  if (answered) return;
-  answered = true;
-  document.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
-  const q = pool.at(0), ok = chosen.toLowerCase() === q.answer.toLowerCase();
-  const btns = $("typeBtns");
-  const html = hl(q.fullSentence, q.answer) + '<span class="fb-trans">' + q.translation + '</span>';
-  if (ok) {
-    btn.classList.add('correct'); btn.insertAdjacentHTML('beforeend', OK_CIRCLE);
-    $("typeFeedback").innerHTML = '<div class="feedback-box correct">' + html + '</div>';
-  } else {
-    btn.classList.add('wrong'); btn.insertAdjacentHTML('beforeend', BAD_CIRCLE);
-    document.querySelectorAll('.opt-btn').forEach(b => {
-      if (b.textContent.toLowerCase() === q.answer.toLowerCase()) { b.classList.add('correct'); b.insertAdjacentHTML('beforeend', OK_CIRCLE); }
-    });
-    $("typeFeedback").innerHTML = '<div class="feedback-box wrong">' + html + '</div>';
-  }
-  btns.innerHTML = '<button class="btn-primary" onclick="nextItem(' + ok + ')">Дальше</button>';
-  btns.style.display = 'flex';
-  playTone(ok);
-  setTimeout(() => speak(q.fullSentence, false), isAndroid && !isMuted ? 120 : 0);
-}
-
-function nextItem(ok) {
-  const c = pool.shift();
-  if (ok) { learnedCount++; learnedSet.add(c.sentence); saveStorage(); }
-  else { errorCount++; sessionMistakes.set(c.sentence, c); }
-  answered = false;
-  renderCard();
-}
-
-const RULES_HTML =
-  '<div class="tabs">' +
-    '<button class="tab-btn active" onclick="switchTab(\'tab-gen\', this)">Genetiivi</button>' +
-    '<button class="tab-btn" onclick="switchTab(\'tab-part\', this)">Partitiivi</button>' +
-  '</div>' +
-  '<div class="rules-scroll">' +
-    '<div id="tab-gen" class="tab-content active">' +
-      '<div class="rules-title">1. Когда применять?</div>' +
-      '<div class="rules-note">' +
-               '• <b>Принадлежность:</b>' +
-        '<table style="border-collapse:collapse; margin:2px 0 6px 14px; font-size:inherit; color:inherit;">' +
-          '<tr><td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>kenen?</i></td><td style="padding:1px 0;">-&nbsp;&nbsp;чей?</td></tr>' +
-          '<tr><td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>minkä?</i></td><td style="padding:1px 0;">-&nbsp;&nbsp;чего?</td></tr>' +
-        '</table>' +
-        '• <b>С послелогами:</b>' +
-        '<table style="border-collapse:collapse; margin:2px 0 0 14px; font-size:inherit; color:inherit;">' +
-          '<tr><td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>kanssa</i></td><td style="padding:1px 0;">-&nbsp;&nbsp;с</td></tr>' +
-          '<tr><td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>luona</i></td><td style="padding:1px 0;">-&nbsp;&nbsp;у</td></tr>' +
-          '<tr><td style="padding:1px 5px 1px 0; white-space:nowrap;"><i>edessä</i></td><td style="padding:1px 0;">-&nbsp;&nbsp;перед</td></tr>' +
-        '</table>' +
-
-      '</div>' +
-      '<div class="rules-title">2. Образование (слабая ступень KPT + -n)</div>' +
-      '<table class="rules-table"><tr><th>Тип слова</th><th>Правило</th><th>Пример</th></tr>' +
-        '<tr><td>Обычные</td><td style="white-space:nowrap;">Слабая основа <b>+ n</b></td><td><span style="white-space:nowrap;"><span style="display:inline-block;width:44px;">talo</span>→&nbsp;&nbsp;<span class="ex-gen">talon</span></span></td></tr>' +
-        '<tr><td>На <b>-nen</b></td><td style="white-space:nowrap;"><b>-nen</b> → <b>-se-</b> <b>+ n</b></td><td><span style="white-space:nowrap;"><span style="display:inline-block;width:44px;">nainen</span>→&nbsp;&nbsp;<span class="ex-gen">naisen</span></span></td></tr>' +
-        '<tr><td>На <b>-e</b></td><td style="white-space:nowrap;">Удвоение <b>-e-</b> <b>+ n</b></td><td><span style="white-space:nowrap;"><span style="display:inline-block;width:44px;">huone</span>→&nbsp;&nbsp;<span class="ex-gen">huoneen</span></span></td></tr>' +
-        '<tr><td>Особые</td><td>Основа на согласную</td><td>' +
-          '<span style="white-space:nowrap;"><span style="display:inline-block;width:44px;">mies</span>→&nbsp;&nbsp;<span class="ex-gen">miehen</span></span><br>' +
-          '<span style="white-space:nowrap;"><span style="display:inline-block;width:44px;">lapsi</span>→&nbsp;&nbsp;<span class="ex-gen">lapsen</span></span><br>' +
-          '<span style="white-space:nowrap;"><span style="display:inline-block;width:44px;">poika</span>→&nbsp;&nbsp;<span class="ex-gen">pojan</span></span><br>' +
-          '<span style="white-space:nowrap;"><span style="display:inline-block;width:44px;">veli</span>→&nbsp;&nbsp;<span class="ex-gen">veljen</span></span>' +
-        '</td></tr>' +
-      '</table>' +
-      '<div class="rules-title">3. Местоимения</div>' +
-      '<div class="rules-note" style="display:grid; grid-template-columns:max-content max-content; gap:3px 28px; padding-left:10px;">' +
-        '<div>' +
-          '<div><span style="display:inline-block;width:30px;">minä</span>→&nbsp;&nbsp;<b>minun</b></div>' +
-          '<div><span style="display:inline-block;width:30px;">sinä</span>→&nbsp;&nbsp;<b>sinun</b></div>' +
-          '<div><span style="display:inline-block;width:30px;">hän</span>→&nbsp;&nbsp;<b>hänen</b></div>' +
-        '</div>' +
-        '<div>' +
-          '<div><span style="display:inline-block;width:24px;">me</span>→&nbsp;&nbsp;<b>meidän</b></div>' +
-          '<div><span style="display:inline-block;width:24px;">te</span>→&nbsp;&nbsp;<b>teidän</b></div>' +
-          '<div><span style="display:inline-block;width:24px;">he</span>→&nbsp;&nbsp;<b>heidän</b></div>' +
-        '</div>' +
-      '</div>' +
-    '</div>' +
-    '<div id="tab-part" class="tab-content">' +
-      '<div class="rules-title">1. Когда применять?</div>' +
-      '<div class="rules-note">' +
-        '• <b>Отрицание:</b>' +
-        '<div style="padding-left:14px; margin-bottom:4px;">после <i>ei</i> (<i>En näe koiraa</i>)</div>' +
-        '• <b>Числа и количество:</b>' +
-        '<div style="padding-left:14px; margin-bottom:4px;">числа &gt; 1 (<i>kaksi taloa</i>), <i>paljon, vähän</i></div>' +
-        '• <b>Глаголы процесса:</b>' +
-        '<div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:2px 8px; padding-left:14px; margin-top:2px;">' +
-          '<div><i>auttaa<br>etsiä<br>katsoa<br>kuunnella</i></div>' +
-          '<div><i>odottaa<br>pelata<br>puhua<br>rakastaa</i></div>' +
-          '<div><i>soittaa<br>tuntea<br>ymmärtää</i></div>' +
-        '</div>' +
-      '</div>' +
-      '<div class="rules-title">2. Образование (БЕЗ чередования KPT)</div>' +
-      '<table class="rules-table"><tr><th>Тип слова</th><th>Окончание</th><th>Пример</th></tr>' +
-        '<tr><td>1 гласная<br>(кроме e)</td><td><b>-a / -ä</b></td><td><span style="white-space:nowrap;"><span style="display:inline-block;width:44px;">talo</span>→&nbsp;&nbsp;<span class="ex-part">taloa</span></span></td></tr>' +
-        '<tr><td>2 гласные / согласная</td><td><b>-ta / -tä</b></td><td>' +
-          '<span style="white-space:nowrap;"><span style="display:inline-block;width:44px;">maa</span>→&nbsp;&nbsp;<span class="ex-part">maata</span></span><br>' +
-          '<span style="white-space:nowrap;"><span style="display:inline-block;width:44px;">mies</span>→&nbsp;&nbsp;<span class="ex-part">miestä</span></span>' +
-        '</td></tr>' +
-        '<tr><td>Слова на <b>-e</b></td><td><b>-tta / -ttä</b></td><td><span style="white-space:nowrap;"><span style="display:inline-block;width:44px;">huone</span>→&nbsp;&nbsp;<span class="ex-part">huonetta</span></span></td></tr>' +
-        '<tr><td>Слова на <b>-nen</b></td><td><b>-sta / -stä</b></td><td><span style="white-space:nowrap;"><span style="display:inline-block;width:44px;">nainen</span>→&nbsp;&nbsp;<span class="ex-part">naista</span></span></td></tr>' +
-      '</table>' +
-      '<div class="rules-title">3. Исключения и местоимения</div>' +
-      '<div class="rules-note">' +
-        '<div style="margin-bottom:6px;">• <b>Minulla on + Nominatiivi:</b> <i>nälkä, jano, kiire, kylmä, kuuma</i>.</div>' +
-        '<div>• <b>Местоимения:</b></div>' +
-        '<div style="display:grid; grid-template-columns:max-content max-content; gap:3px 28px; margin-top:3px; padding-left:10px;">' +
-          '<div>' +
-            '<div><span style="display:inline-block;width:30px;">minä</span>→&nbsp;&nbsp;<b>minua</b></div>' +
-            '<div><span style="display:inline-block;width:30px;">sinä</span>→&nbsp;&nbsp;<b>sinua</b></div>' +
-            '<div><span style="display:inline-block;width:30px;">hän</span>→&nbsp;&nbsp;<b>häntä</b></div>' +
-          '</div>' +
-          '<div>' +
-            '<div><span style="display:inline-block;width:24px;">me</span>→&nbsp;&nbsp;<b>meitä</b></div>' +
-            '<div><span style="display:inline-block;width:24px;">te</span>→&nbsp;&nbsp;<b>teitä</b></div>' +
-            '<div><span style="display:inline-block;width:24px;">he</span>→&nbsp;&nbsp;<b>heitä</b></div>' +
-          '</div>' +
-        '</div>' +
-      '</div>' +
-    '</div>' +
-  '</div>';
+// Заполняем модалку при старте
+document.addEventListener('DOMContentLoaded', () => {
+  const el = document.getElementById('rulesContainer');
+  if (el) el.innerHTML = RULES_HTML;
+});
 
 
-
-
-
-$("rulesContainer").innerHTML = RULES_HTML;
-renderModesBar(); loadStorage(); applyTheme(); updateMuteBtn(); resetSession();
-
+trainer.init();
 </script>
-
-</body>
-</html>
-
-
-
-
-
-
-

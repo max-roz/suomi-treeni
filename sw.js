@@ -1,4 +1,4 @@
-const CACHE_NAME = 'suomi-treeni-v108';
+const CACHE_NAME = 'suomi-treeni-v109';
 const ASSETS = [
   './',
   './index.html',
@@ -51,3 +51,11 @@ self.addEventListener('fetch', (e) => {
       .catch(() => caches.match(e.request))
   );
 });
+
+
+
+
+
+
+
+

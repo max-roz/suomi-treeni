@@ -196,3 +196,424 @@ function markNextButtons() {
 }
 new MutationObserver(markNextButtons).observe(document.documentElement, { childList: true, subtree: true });
 document.addEventListener('DOMContentLoaded', markNextButtons);
+
+// ==================== УНИВЕРСАЛЬНЫЙ ДВИЖОК ТРЕНАЖЁРА ====================
+
+function createTrainer(config) {
+  const {
+    storageKey,
+    db,
+    getKey,                 // (item) => string
+    getTopics = () => [],   // () => [{id, label}]
+    defaultTopics = null,   // Set или null (все)
+    defaultMode = 'quiz',
+    enableFlashcards = false,
+    defaultRoundLimit = 10,
+    renderPrompt,           // (item, direction?) => { html, speakText, sub? }
+    getQuizOptions,         // (item) => string[]
+    checkAnswer,            // (item, userAnswer) => boolean
+    formatFeedback,         // (item, ok) => string  (HTML)
+    onInit = () => {},
+    extraButtons = '',      // дополнительный HTML в settings-row
+  } = config;
+
+  // --- Состояние ---
+  let learnedSet = new Set();
+  let selectedTopics = new Set(defaultTopics || db.map(x => x.g || x.type || x.k).filter(Boolean));
+  let currentMode = defaultMode;
+  let roundLimit = defaultRoundLimit;
+  let pool = [];
+  let totalInRound = 0;
+  let learnedCount = 0;
+  let errorCount = 0;
+  let answered = false;
+  let sessionMistakes = new Map();
+  let direction = config.defaultDirection || null; // опционально
+
+  // --- Хранилище ---
+  function load() {
+    try {
+      const raw = localStorage.getItem(storageKey);
+      if (raw) learnedSet = new Set(JSON.parse(raw));
+    } catch (e) {}
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify([...learnedSet]));
+    } catch (e) {}
+  }
+
+  // --- Основные методы ---
+  function clearProgress() {
+    if (!confirm('Сбросить прогресс для выбранных разделов?')) return;
+    const relevant = db.filter(item => {
+      const topic = item.g || item.type || item.k;
+      return selectedTopics.has(topic);
+    });
+    relevant.forEach(item => learnedSet.delete(getKey(item)));
+    save();
+    resetSession();
+  }
+
+  function toggleTopic(id, el) {
+    if (selectedTopics.has(id)) {
+      if (selectedTopics.size > 1) {
+        selectedTopics.delete(id);
+        el.classList.remove('active');
+      }
+    } else {
+      selectedTopics.add(id);
+      el.classList.add('active');
+    }
+    resetSession();
+  }
+
+  function selectAllTopics(all) {
+    const chips = document.querySelectorAll('#topicBar .chip, #lessonsContainer .chip');
+    if (all) {
+      selectedTopics = new Set(db.map(x => x.g || x.type || x.k).filter(Boolean));
+      chips.forEach(c => c.classList.add('active'));
+    } else {
+      const first = chips[0];
+      const firstId = first?.dataset?.id || first?.textContent?.trim();
+      selectedTopics = new Set([firstId]);
+      chips.forEach((c, i) => c.classList.toggle('active', i === 0));
+    }
+    resetSession();
+  }
+
+ function setMode(m) {
+  currentMode = m;
+  window.__flashFlipped = false;
+
+  const buttons = {
+    flashcards: $('btnFlash'),
+    quiz: $('btnQuiz'),
+    typing: $('btnTyping')
+  };
+
+  Object.entries(buttons).forEach(([mode, btn]) => {
+    if (btn) btn.classList.toggle('active', mode === m);
+  });
+
+  resetSession();
+}
+
+  function toggleRoundSize() {
+    roundLimit = roundLimit === 10 ? 20 : roundLimit === 20 ? 0 : 10;
+    const btn = $('sizeBtn');
+    if (btn) btn.textContent = roundLimit ? roundLimit + ' слов' : 'Все слова';
+    resetSession();
+  }
+
+  function resetSession(onlyMistakes = false, all = false) {
+    if (onlyMistakes && sessionMistakes.size > 0) {
+      pool = [...sessionMistakes.values()].sort(() => Math.random() - 0.5);
+    } else {
+      const inTopics = db.filter(item => {
+        const topic = item.g || item.type || item.k;
+        return selectedTopics.has(topic);
+      });
+      const unlearned = all ? inTopics : inTopics.filter(item => !learnedSet.has(getKey(item)));
+      const shuffled = unlearned.sort(() => Math.random() - 0.5);
+      pool = roundLimit ? shuffled.slice(0, roundLimit) : shuffled;
+    }
+    totalInRound = pool.length;
+    learnedCount = 0;
+    errorCount = 0;
+    sessionMistakes.clear();
+    answered = false;
+    renderCard();
+  }
+
+  function renderCard() {
+    const inTopics = db.filter(item => {
+      const topic = item.g || item.type || item.k;
+      return selectedTopics.has(topic);
+    });
+    const done = inTopics.filter(item => learnedSet.has(getKey(item))).length;
+
+    const globalStat = $('globalStatText');
+    if (globalStat) {
+      globalStat.innerHTML = `Освоено: <b>${done}</b> из <b>${inTopics.length}</b>`;
+    }
+
+ 
+
+    const area = $('gameArea');
+    if (!area) return;
+
+
+// Скрываем нижний счётчик (ошибки / ответы / осталось) в режиме карточек
+const statsBar = document.querySelector('.stats');
+if (statsBar) {
+  if (currentMode === 'flashcards') {
+    statsBar.style.display = 'none';
+  } else {
+    statsBar.style.display = '';
+    const progressText = $('progressText');
+    if (progressText) progressText.textContent = pool.length ? `Осталось: ${pool.length}` : 'Готово!';
+
+    const learnedText = $('learnedText');
+    if (learnedText) {
+      learnedText.innerHTML = `Ответы: <span style="color:var(--success-text)">${learnedCount}</span> / <span style="color:var(--error-text)">${errorCount}</span>`;
+    }
+  }
+}
+
+
+ 
+// ========== РЕЖИМ КАРТОЧЕК ==========
+if (currentMode === 'flashcards') {
+  if (!pool.length) {
+    area.innerHTML = `
+      <div class="word-box">
+        <div style="color:var(--success-text)">${ICONS.trophy || '🏆'}</div>
+        <div class="word-main" style="color:var(--success-text)">Все формы просмотрены!</div>
+      </div>
+      <div class="buttons">
+        <button class="btn-primary" onclick="trainer.resetSession(false, true)">Сначала</button>
+      </div>`;
+    return;
+  }
+
+  const item = pool[0];
+  const isFlipped = window.__flashFlipped || false;
+
+  // Берём direction из замыкания или из глобальной переменной (verbit.html)
+  const dir = (typeof direction !== 'undefined' && direction) ? direction : (window.direction || null);
+  const front = (dir === 'inf-to-form')
+    ? (item.inf || item.base || item.prompt || '')
+    : (item.fullSentence || item.form || item.answer || '');
+
+  const back = (dir === 'inf-to-form')
+    ? (item.fullSentence || item.form || item.answer || '')
+    : (item.inf || item.base || '');
+
+  area.innerHTML = `
+    <div class="header-row">
+      <span class="tag">${item.tag || ''}</span>
+    </div>
+    <div class="word-box fixed-card">
+      <div class="word-main">${isFlipped ? back : front}</div>
+      ${isFlipped && item.v ? `<div class="word-trans">${item.v.ru || ''}</div>` : ''}
+    </div>
+    <div class="buttons">
+      ${!isFlipped
+        ? `<button class="btn-primary" onclick="window.__flashFlipped=true; trainer.renderCard()">Показать</button>`
+        : `<button class="btn-primary" onclick="window.__flashFlipped=false; trainer.nextItem(true)">Дальше</button>`
+      }
+    </div>`;
+  return;
+}
+
+    // Конец раунда
+    if (!pool.length) {
+      if (totalInRound === 0) {
+        area.innerHTML = `
+          <div class="word-box">
+            <div style="color:var(--success-text)">${ICONS.trophy}</div>
+            <div class="word-main" style="color:var(--success-text)">Всё пройдено!</div>
+          </div>
+          <div class="buttons">
+            <button class="btn-secondary" onclick="trainer.resetSession(false, true)">Повторить вразброс</button>
+            <button class="btn-wrong" onclick="trainer.clearProgress()">Сбросить прогресс</button>
+          </div>`;
+        return;
+      }
+
+      const mArr = [...sessionMistakes.values()];
+      const mHTML = mArr.length
+        ? `<div class="mistakes-list">
+             <div style="font-weight:700;margin-bottom:4px;">Ошибки (${mArr.length}):</div>
+             ${mArr.map(m => `<div><b>${m.full || m.form || m.fi || m.answer}</b> — ${m.ru || m.sub || ''}</div>`).join('')}
+           </div>`
+        : '';
+
+      area.innerHTML = `
+        <div class="word-box">
+          <div style="color:var(--success-text)">${ICONS.trophy}</div>
+          <div class="word-main" style="color:var(--success-text)">Hyvää työtä!</div>
+          <div style="font-size:13px;color:var(--text-muted);margin-top:6px;">Раунд завершён!${mHTML}</div>
+        </div>
+        <div class="buttons">
+          ${mArr.length ? `<button class="btn-wrong" onclick="trainer.resetSession(true)">Повторить ошибки</button>` : ''}
+          <button class="btn-primary" onclick="trainer.resetSession(false)">Следующий раунд →</button>
+        </div>`;
+      return;
+    }
+
+    const item = pool[0];
+    const prompt = renderPrompt(item, direction);
+    const speakText = prompt.speakText || item.form || item.answer || item.fi || item.full;
+
+    const umlauts = currentMode === 'typing'
+      ? `<div class="umlauts">
+           <button type="button" class="umlaut-btn" onclick="addChar('ä')">ä</button>
+           <button type="button" class="umlaut-btn" onclick="addChar('ö')">ö</button>
+         </div>`
+      : '';
+
+    const speakBtn = isAndroid
+      ? `<button type="button" class="btn-speak" id="speakBtn" onclick="speak('${speakText.replace(/'/g, "\\'")}', true)" title="Произнести">${ICONS.speak}</button>`
+      : '';
+
+    const hdr = `<div class="header-row">
+                   <span class="tag">${item.tag || ''}</span>
+                   ${umlauts}${speakBtn}
+                 </div>`;
+
+    if (currentMode === 'quiz') {
+      const opts = getQuizOptions(item);
+      area.innerHTML = hdr +
+        `<div class="word-box">
+           <div class="word-main">${prompt.html}</div>
+           ${prompt.sub ? `<div class="word-sub">${prompt.sub}</div>` : ''}
+         </div>
+         <div class="options-grid">
+           ${opts.map(o => `<button class="opt-btn" onclick="trainer.checkQuiz(this, '${o.replace(/'/g, "\\'")}')">${o}</button>`).join('')}
+         </div>
+         <div id="typeFeedback"></div>
+         <div class="buttons" id="typeBtns" style="display:none;"></div>`;
+    } else {
+      area.innerHTML = hdr +
+        `<div class="word-box">
+           <div class="word-main">${prompt.html}</div>
+           ${prompt.sub ? `<div class="word-sub">${prompt.sub}</div>` : ''}
+         </div>
+         <input type="search" id="typeInput" class="answer-input" placeholder="Введите ответ..." readonly
+                autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
+                onfocus="this.removeAttribute('readonly');clearHint()" oninput="clearHint()"
+                onkeydown="if(event.key==='Enter')(trainer.answered?trainer.nextItem(false):trainer.checkTyping())">
+         <div id="typeFeedback"></div>
+         <div class="buttons" id="typeBtns">
+           <button class="btn-secondary" onclick="trainer.showHint()">Подсказка</button>
+           <button class="btn-primary" onclick="trainer.checkTyping()">Проверить</button>
+         </div>`;
+    }
+  }
+
+  function checkQuiz(btn, chosen) {
+    if (answered) return;
+    answered = true;
+    document.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
+
+    const item = pool[0];
+    const ok = checkAnswer(item, chosen);
+    const btns = $('typeBtns');
+    const feedback = formatFeedback(item, ok);
+
+    const okCircle = `<svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="var(--success-text)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg>`;
+    const badCircle = `<svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="var(--error-text)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>`;
+
+    if (ok) {
+      btn.classList.add('correct');
+      btn.insertAdjacentHTML('beforeend', okCircle);
+      $('typeFeedback').innerHTML = `<div class="feedback-box correct">${feedback}</div>`;
+    } else {
+      btn.classList.add('wrong');
+      btn.insertAdjacentHTML('beforeend', badCircle);
+      document.querySelectorAll('.opt-btn').forEach(b => {
+        if (checkAnswer(item, b.textContent)) {
+          b.classList.add('correct');
+          b.insertAdjacentHTML('beforeend', okCircle);
+        }
+      });
+      $('typeFeedback').innerHTML = `<div class="feedback-box wrong">${feedback}</div>`;
+    }
+
+    btns.innerHTML = `<button class="btn-primary" onclick="trainer.nextItem(${ok})">Дальше</button>`;
+    btns.style.display = 'flex';
+    playTone(ok);
+    setTimeout(() => speak(item.form || item.answer || item.fi || item.full, false), isAndroid && !isMuted ? 120 : 0);
+  }
+
+  function checkTyping() {
+    if (answered) return;
+    const inp = $('typeInput');
+    const raw = inp?.value.trim();
+    if (!raw) { inp?.focus(); return; }
+
+    inp.blur();
+    answered = true;
+    inp.disabled = true;
+
+    const item = pool[0];
+    const ok = checkAnswer(item, raw);
+    const feedback = formatFeedback(item, ok);
+
+    $('typeFeedback').innerHTML = `<div class="feedback-box ${ok ? 'correct' : 'wrong'}">${feedback}</div>`;
+    inp.classList.add(ok ? 'correct' : 'wrong');
+    $('typeBtns').innerHTML = `<button class="btn-primary" onclick="trainer.nextItem(${ok})">Дальше</button>`;
+
+    playTone(ok);
+    setTimeout(() => speak(item.form || item.answer || item.fi || item.full, false), isAndroid && !isMuted ? 120 : 0);
+  }
+
+ function nextItem(ok) {
+  window.__flashFlipped = false;  
+  const c = pool.shift();
+    if (ok) {
+      learnedCount++;
+      learnedSet.add(getKey(c));
+      save();
+    } else {
+      errorCount++;
+      sessionMistakes.set(getKey(c), c);
+    }
+    answered = false;
+    renderCard();
+  }
+
+  function showHint() {
+    // Можно переопределить через config
+    if (config.showHint) return config.showHint(pool[0]);
+    const item = pool[0];
+    const ans = item.form || item.answer || item.fi;
+    const masked = ans.length <= 2 ? ans : [ans[0], ...Array(ans.length - 2).fill('_'), ans.at(-1)].join(' ');
+    $('typeFeedback').innerHTML = `<div class="feedback-box correct" style="letter-spacing:1px;">${masked}</div>`;
+  }
+
+ function renderModesBar() {
+  const bar = $('modesBar');
+  if (!bar) return;
+
+  let html = '';
+  if (enableFlashcards) {
+    html += `<button class="mode-btn ${currentMode === 'flashcards' ? 'active' : ''}" id="btnFlash" onclick="trainer.setMode('flashcards')">${ICONS.cards || '🃏'} Карточки</button>`;
+  }
+  html += `
+    <button class="mode-btn ${currentMode === 'quiz' ? 'active' : ''}" id="btnQuiz" onclick="trainer.setMode('quiz')">${ICONS.quiz} Тест</button>
+    <button class="mode-btn ${currentMode === 'typing' ? 'active' : ''}" id="btnTyping" onclick="trainer.setMode('typing')">${ICONS.type} Ввод</button>`;
+  bar.innerHTML = html;
+}
+
+  // --- Публичный API ---
+const api = {
+  init() {
+    load();
+    renderModesBar();
+    applyTheme();
+    updateMuteBtn();
+    onInit();
+    resetSession();
+    window.trainer = api;
+  },
+  resetSession,
+  clearProgress,
+  setMode,
+  toggleRoundSize,
+  toggleTopic,
+  selectAllTopics,
+  checkQuiz,
+  checkTyping,
+  nextItem,
+  showHint,
+  renderCard,          
+  get answered() { return answered; },
+  get currentMode() { return currentMode; },
+};
+
+  return api;
+}
