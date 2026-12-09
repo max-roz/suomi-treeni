@@ -561,14 +561,16 @@ if (currentMode === 'flashcards') {
                    ${umlauts}${speakBtn}
                  </div>`;
 
-    if (currentMode === 'quiz') {
+        if (currentMode === 'quiz') {
       const opts = getQuizOptions(item);
+      const gridClass = config.singleCol ? 'options-grid single-col' : 'options-grid';
       area.innerHTML = hdr +
         `<div class="word-box">
            <div class="word-main">${prompt.html}</div>
            ${prompt.sub ? `<div class="word-sub">${prompt.sub}</div>` : ''}
          </div>
-         <div class="options-grid">
+         <div class="${gridClass}">
+
            ${opts.map(o => `<button class="opt-btn" onclick="trainer.checkQuiz(this, '${o.replace(/'/g, "\\'")}')">${o}</button>`).join('')}
          </div>
          <div id="typeFeedback"></div>

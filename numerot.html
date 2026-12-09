@@ -307,6 +307,7 @@ function normalizeAns(s) {
 
 const trainer = createTrainer({
   storageKey: 'sm1_numerot_learned_v1',
+  singleCol: true,
   db: numDB,
   getKey: item => item.g + '_' + item.prompt + '_' + direction,
   defaultTopics: new Set(['num', 'time', 'month', 'date']),

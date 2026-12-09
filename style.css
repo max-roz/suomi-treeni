@@ -147,29 +147,23 @@ button { font-family: inherit; border: none; cursor: pointer; background: none; 
   gap: 8px;
 }
 .opt-btn {
-  position: relative;
-  width: 100%;
-  min-width: 0;
-  min-height: 46px;
-  padding: 8px 24px;
-  font-size: 14px;
-  line-height: 1.25;
-  font-weight: 600;
-  border-radius: 12px;
+  background: var(--card-bg);
   border: 1px solid var(--border);
-  background: var(--surface);
+  border-radius: 12px;
+  padding: 10px 14px;
+  min-height: 48px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
   color: var(--text-main);
-  text-align: center;
-  overflow-wrap: break-word;
-  word-break: normal;
-  -webkit-hyphens: auto;
-  hyphens: auto;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.1s, border-color 0.15s, background 0.15s;
+  text-align: center;
+  position: relative;
 }
+
 
 
 .opt-icon {
@@ -390,7 +384,7 @@ button { font-family: inherit; border: none; cursor: pointer; background: none; 
 }
 .options-grid.single-col .opt-btn {
   padding: 10px 34px;
-  font-size: 15px;
+  font-size: 17px;
   min-height: 44px;
 }
 
