@@ -597,10 +597,12 @@ if (currentMode === 'flashcards') {
     const okCircle = `<svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="var(--success-text)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg>`;
     const badCircle = `<svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="var(--error-text)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>`;
 
-    if (ok) {
+        if (ok) {
       btn.classList.add('correct');
       btn.insertAdjacentHTML('beforeend', okCircle);
-      $('typeFeedback').innerHTML = `<div class="feedback-box correct">${feedback}</div>`;
+      if (!config.hideQuizFeedback) {
+        $('typeFeedback').innerHTML = `<div class="feedback-box correct">${feedback}</div>`;
+      }
     } else {
       btn.classList.add('wrong');
       btn.insertAdjacentHTML('beforeend', badCircle);
@@ -610,8 +612,11 @@ if (currentMode === 'flashcards') {
           b.insertAdjacentHTML('beforeend', okCircle);
         }
       });
-      $('typeFeedback').innerHTML = `<div class="feedback-box wrong">${feedback}</div>`;
+      if (!config.hideQuizFeedback) {
+        $('typeFeedback').innerHTML = `<div class="feedback-box wrong">${feedback}</div>`;
+      }
     }
+
 
     btns.innerHTML = `<button class="btn-primary" onclick="trainer.nextItem(${ok})">Дальше</button>`;
     btns.style.display = 'flex';

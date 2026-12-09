@@ -237,14 +237,47 @@ const numDB = [
   { g: "num", tag: "Числа", prompt: "100", fi: "sata", sub: "сто", fakes: ["sadas", "sataa", "satainen"] },
   { g: "num", tag: "Числа", prompt: "1000", fi: "tuhat", sub: "тысяча", fakes: ["tuhannes", "tuhatta", "tuhatluku"] },
 
-  // === ЧАСЫ ===
-  { g: "time", tag: "Часы", prompt: "3:00", fi: "kello on kolme", sub: "ровно три", h: 3, m: 0, fakes: ["kello kolme", "kolme", "puoli kolme"] },
-  { g: "time", tag: "Часы", prompt: "4:30", fi: "puoli viisi", sub: "полпятого", h: 4, m: 30, fakes: ["puoli neljä", "neljäkolmekymmentä", "viisi"] },
+   // === ЧАСЫ (30 заданий) ===
+  // Ровные часы
+  { g: "time", tag: "Часы", prompt: "1:00", fi: "kello on yksi", sub: "ровно час", h: 1, m: 0, fakes: ["kello on kaksi", "puoli yksi", "yksi yli"] },
+  { g: "time", tag: "Часы", prompt: "3:00", fi: "kello on kolme", sub: "ровно три", h: 3, m: 0, fakes: ["kello kolme", "kolmas", "puoli kolme"] },
+  { g: "time", tag: "Часы", prompt: "6:00", fi: "kello on kuusi", sub: "ровно шесть", h: 6, m: 0, fakes: ["puoli kuusi", "kuudes", "kello on viisi"] },
+  { g: "time", tag: "Часы", prompt: "9:00", fi: "kello on yhdeksän", sub: "ровно девять", h: 9, m: 0, fakes: ["puoli yhdeksän", "yhdeksäs", "kello on kymmenen"] },
+  { g: "time", tag: "Часы", prompt: "12:00", fi: "kello on kaksitoista", sub: "ровно двенадцать", h: 12, m: 0, fakes: ["puoli kaksitoista", "kahdestoista", "kello on yksitoista"] },
+
+  // Половины (puoli + следующий час)
+  { g: "time", tag: "Часы", prompt: "1:30", fi: "puoli kaksi", sub: "полвторого", h: 1, m: 30, fakes: ["puoli yksi", "yksi kolmekymmentä", "kaksi"] },
+  { g: "time", tag: "Часы", prompt: "2:30", fi: "puoli kolme", sub: "полтретьего", h: 2, m: 30, fakes: ["puoli kaksi", "kaksi kolmekymmentä", "kolme"] },
+  { g: "time", tag: "Часы", prompt: "4:30", fi: "puoli viisi", sub: "полпятого", h: 4, m: 30, fakes: ["puoli neljä", "neljä kolmekymmentä", "viisi"] },
+  { g: "time", tag: "Часы", prompt: "7:30", fi: "puoli kahdeksan", sub: "полвосьмого", h: 7, m: 30, fakes: ["puoli seitsemän", "seitsemän kolmekymmentä", "kahdeksan"] },
+  { g: "time", tag: "Часы", prompt: "8:30", fi: "puoli yhdeksän", sub: "полдевятого", h: 8, m: 30, fakes: ["puoli kahdeksan", "kahdeksan kolmekymmentä", "yhdeksän"] },
+  { g: "time", tag: "Часы", prompt: "10:30", fi: "puoli yksitoista", sub: "пол-одиннадцатого", h: 10, m: 30, fakes: ["puoli kymmenen", "kymmenen kolmekymmentä", "yksitoista"] },
   { g: "time", tag: "Часы", prompt: "11:30", fi: "puoli kaksitoista", sub: "полдвенадцатого", h: 11, m: 30, fakes: ["puoli yksitoista", "yksitoista kolmekymmentä", "kaksitoista"] },
-  { g: "time", tag: "Часы", prompt: "3:15", fi: "varttia yli kolme", sub: "четверть четвёртого", h: 3, m: 15, fakes: ["viisitoista yli kolme", "varttia vaille kolme", "kolmevarttia"] },
-  { g: "time", tag: "Часы", prompt: "3:45", fi: "varttia vaille neljä", sub: "без четверти четыре", h: 3, m: 45, fakes: ["viisitoista vaille neljä", "varttia yli kolme", "neljävarttia"] },
-  { g: "time", tag: "Часы", prompt: "7:10", fi: "kymmenen yli seitsemän", sub: "десять минут восьмого", h: 7, m: 10, fakes: ["kymmenen vaille seitsemän", "seitsemän kymmenen", "puoli kahdeksan"] },
-  { g: "time", tag: "Часы", prompt: "9:50", fi: "kymmenen vaille kymmenen", sub: "без десяти десять", h: 9, m: 50, fakes: ["kymmenen yli yhdeksän", "yhdeksän viisikymmentä", "puoli kymmenen"] },
+
+  // Четверти (varttia yli / varttia vaille)
+  { g: "time", tag: "Часы", prompt: "3:15", fi: "varttia yli kolme", sub: "четверть четвёртого", h: 3, m: 15, fakes: ["varttia vaille kolme", "varttia yli neljä", "puoli kolme"] },
+  { g: "time", tag: "Часы", prompt: "5:15", fi: "varttia yli viisi", sub: "четверть шестого", h: 5, m: 15, fakes: ["varttia vaille viisi", "varttia yli kuusi", "puoli kuusi"] },
+  { g: "time", tag: "Часы", prompt: "9:15", fi: "varttia yli yhdeksän", sub: "четверть десятого", h: 9, m: 15, fakes: ["varttia vaille yhdeksän", "varttia yli kymmenen", "puoli kymmenen"] },
+  { g: "time", tag: "Часы", prompt: "12:15", fi: "varttia yli kaksitoista", sub: "четверть первого", h: 12, m: 15, fakes: ["varttia vaille kaksitoista", "varttia yli yksi", "puoli yksi"] },
+  { g: "time", tag: "Часы", prompt: "3:45", fi: "varttia vaille neljä", sub: "без четверти четыре", h: 3, m: 45, fakes: ["varttia vaille kolme", "varttia yli kolme", "puoli neljä"] },
+  { g: "time", tag: "Часы", prompt: "6:45", fi: "varttia vaille seitsemän", sub: "без четверти семь", h: 6, m: 45, fakes: ["varttia vaille kuusi", "varttia yli kuusi", "puoli seitsemän"] },
+  { g: "time", tag: "Часы", prompt: "10:45", fi: "varttia vaille yksitoista", sub: "без четверти одиннадцать", h: 10, m: 45, fakes: ["varttia vaille kymmenen", "varttia yli kymmenen", "puoli yksitoista"] },
+
+  // Минуты после (yli)
+  { g: "time", tag: "Часы", prompt: "2:05", fi: "viisi yli kaksi", sub: "пять минут третьего", h: 2, m: 5, fakes: ["viisi vaille kaksi", "kaksi yli viisi", "puoli kolme"] },
+  { g: "time", tag: "Часы", prompt: "4:10", fi: "kymmenen yli neljä", sub: "десять минут пятого", h: 4, m: 10, fakes: ["kymmenen vaille neljä", "kymmenen yli viisi", "puoli viisi"] },
+  { g: "time", tag: "Часы", prompt: "7:10", fi: "kymmenen yli seitsemän", sub: "десять минут восьмого", h: 7, m: 10, fakes: ["kymmenen vaille seitsemän", "kymmenen yli kahdeksan", "puoli kahdeksan"] },
+  { g: "time", tag: "Часы", prompt: "5:20", fi: "kaksikymmentä yli viisi", sub: "двадцать минут шестого", h: 5, m: 20, fakes: ["kaksikymmentä vaille viisi", "kaksikymmentä vaille kuusi", "puoli kuusi"] },
+  { g: "time", tag: "Часы", prompt: "8:20", fi: "kaksikymmentä yli kahdeksan", sub: "двадцать минут девятого", h: 8, m: 20, fakes: ["kaksikymmentä vaille kahdeksan", "kaksikymmentä vaille yhdeksän", "puoli yhdeksän"] },
+  { g: "time", tag: "Часы", prompt: "10:25", fi: "kaksikymmentäviisi yli kymmenen", sub: "двадцать пять минут одиннадцатого", h: 10, m: 25, fakes: ["kaksikymmentäviisi vaille yksitoista", "viisi yli puoli yksitoista", "puoli yksitoista"] },
+
+  // Минуты до (vaille)
+  { g: "time", tag: "Часы", prompt: "1:40", fi: "kaksikymmentä vaille kaksi", sub: "без двадцати два", h: 1, m: 40, fakes: ["kaksikymmentä vaille yksi", "kaksikymmentä yli yksi", "puoli kaksi"] },
+  { g: "time", tag: "Часы", prompt: "4:40", fi: "kaksikymmentä vaille viisi", sub: "без двадцати пять", h: 4, m: 40, fakes: ["kaksikymmentä vaille neljä", "kaksikymmentä yli neljä", "puoli viisi"] },
+  { g: "time", tag: "Часы", prompt: "6:50", fi: "kymmenen vaille seitsemän", sub: "без десяти семь", h: 6, m: 50, fakes: ["kymmenen vaille kuusi", "kymmenen yli kuusi", "puoli seitsemän"] },
+  { g: "time", tag: "Часы", prompt: "9:50", fi: "kymmenen vaille kymmenen", sub: "без десяти десять", h: 9, m: 50, fakes: ["kymmenen yli yhdeksän", "kymmenen vaille yhdeksän", "puoli kymmenen"] },
+  { g: "time", tag: "Часы", prompt: "8:55", fi: "viisi vaille yhdeksän", sub: "без пяти девять", h: 8, m: 55, fakes: ["viisi vaille kahdeksan", "viisi yli kahdeksan", "puoli yhdeksän"] },
+
 
   // === МЕСЯЦЫ ===
   { g: "month", tag: "Месяцы", prompt: "январь", fi: "tammikuu", sub: "tammikuu", fakes: ["helmikuu", "tammikuussa", "tammikuuta"] },
@@ -297,7 +330,9 @@ function normalizeAns(s) {
 const trainer = createTrainer({
   storageKey: 'sm1_numerot_learned_v1',
   singleCol: true,
+  hideQuizFeedback: true,
   db: numDB,
+
   getKey: item => item.g + '_' + item.prompt + '_' + direction,
   defaultTopics: new Set(['num', 'time', 'month', 'date']),
 
