@@ -29,15 +29,18 @@ const BAD_CIRCLE = '<svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke
 const SUN_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
 const MOON_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
 
-// --- Хранилище (работает с STORAGE_KEY и learnedSet/learnedTasks текущей страницы) ---
+// --- Хранилище (безопасное чтение глобальных настроек и прогресса) ---
 function loadStorage() {
   try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-    if (typeof learnedSet !== 'undefined') learnedSet = new Set(saved);
-    if (typeof learnedTasks !== 'undefined') learnedTasks = new Set(saved);
-    if (typeof learnedWords !== 'undefined') learnedWords = new Set(saved);
     isMuted = localStorage.getItem(MUTE_KEY) === '1';
     isDark = localStorage.getItem(THEME_KEY) !== 'light';
+
+    if (typeof STORAGE_KEY !== 'undefined' && STORAGE_KEY) {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      if (typeof learnedSet !== 'undefined') learnedSet = new Set(saved);
+      if (typeof learnedTasks !== 'undefined') learnedTasks = new Set(saved);
+      if (typeof learnedWords !== 'undefined') learnedWords = new Set(saved);
+    }
   } catch (e) {}
 }
 
@@ -47,9 +50,6 @@ function saveStorage() {
     localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
   } catch (e) {}
 }
-
-loadStorage();
-
 
 // --- Тема, звук и модальные окна ---
 function applyTheme() {
@@ -65,7 +65,11 @@ function applyTheme() {
   });
 }
 
-function toggleTheme() { isDark = !isDark; saveStorage(); applyTheme(); }
+function toggleTheme() {
+  isDark = !isDark;
+  saveStorage();
+  applyTheme();
+}
 
 function updateMuteBtn() {
   const b = $("muteBtn");
@@ -74,28 +78,39 @@ function updateMuteBtn() {
   b.classList.toggle('muted', isMuted);
 }
 
-function toggleMute() { isMuted = !isMuted; saveStorage(); updateMuteBtn(); }
-
-document.addEventListener('DOMContentLoaded', () => {
-  loadStorage();
+function toggleMute() {
+  isMuted = !isMuted;
+  saveStorage();
   updateMuteBtn();
-});
+}
+
+loadStorage();
+applyTheme();
+
+function syncUIState() {
+  loadStorage();
+  applyTheme();
+  updateMuteBtn();
+}
+
+document.addEventListener('DOMContentLoaded', syncUIState);
+window.addEventListener('pageshow', syncUIState);
 
 window.addEventListener('storage', (e) => {
   if (e.key === MUTE_KEY) {
     isMuted = e.newValue === '1';
     updateMuteBtn();
   }
+  if (e.key === THEME_KEY) {
+    isDark = e.newValue !== 'light';
+    applyTheme();
+  }
 });
 
-function toggleModal(id, show) { const el = $(id); if (el) el.classList.toggle('open', show); }
-
-
-
-
-
-function toggleModal(id, show) { const el = $(id); if (el) el.classList.toggle('open', show); }
-
+function toggleModal(id, show) {
+  const el = $(id);
+  if (el) el.classList.toggle('open', show);
+}
 // --- Аудио и озвучка ---
 document.addEventListener('touchstart', () => {
   try {
@@ -182,25 +197,15 @@ const hl = (full, ans) => full.replace(
   '$1<span style="color:var(--word-accent);font-weight:700">$2</span>'
 );
 
-window.addEventListener('pageshow', () => {
-  loadStorage();
-  applyTheme();
-  updateMuteBtn();
-});
-
-document.addEventListener('DOMContentLoaded', () => {
-  loadStorage();
-  updateMuteBtn();
-});
 function clearHintOnEdit() {
   clearHint();
-};
+}
 
 function showHint() {
   const item = pool.at(0);
   const ans = item.answer || item.form || item.fi;
   $("typeFeedback").innerHTML = `<div class="feedback-box correct" style="letter-spacing:1px;"><b>${makeMask(ans)}</b></div>`;
-};
+}
 
 // --- Автоматическая стрелка для кнопок «Дальше» ---
 const ARROW_SVG = '<svg style="position:absolute; right:12px; top:50%; transform:translateY(-50%); pointer-events:none;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
@@ -217,6 +222,9 @@ function markNextButtons() {
 }
 new MutationObserver(markNextButtons).observe(document.documentElement, { childList: true, subtree: true });
 document.addEventListener('DOMContentLoaded', markNextButtons);
+
+
+
 
 // ==================== УНИВЕРСАЛЬНЫЙ ДВИЖОК ТРЕНАЖЁРА ====================
 
@@ -615,8 +623,7 @@ const api = {
   init() {
     load();
     renderModesBar();
-    applyTheme();
-    updateMuteBtn();
+    syncUIState();
     onInit();
     resetSession();
     window.trainer = api;
