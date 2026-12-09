@@ -20,7 +20,7 @@
     })();
   </script>
 
-  <title>Suomen verbit — Спряжение глаголов</title>
+  <title>Suomen verbit  -  Спряжение глаголов</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap">
   <link rel="stylesheet" href="style.css">
 
@@ -124,7 +124,6 @@
  
 
 
-
 <div class="modal-overlay" id="rulesModal" onclick="if(event.target===this)toggleModal('rulesModal',false)">
   <div class="modal-box">
     <div class="modal-head">
@@ -132,166 +131,266 @@
       <button type="button" class="modal-close" onclick="toggleModal('rulesModal',false)">×</button>
     </div>
 
+    <div class="modal-body">
 
-
-
-<div class="modal-body">
-
-  <!-- Компактная шпаргалка -->
-  <div class="rules-note cheat-sheet">
-    <b>Окончания типов глаголов</b>
-    <div class="cheat-grid">
-      <span>1</span><span>−a/−ä · прямое</span>
-      <span>2</span><span>−da/−dä · почти нет</span>
-      <span>3</span><span>−2 буквы + −e · обратное</span>
-      <span>4</span><span>−t + −a/−ä · обратное</span>
-      <span>5</span><span>−ta/−tä + −tse · нет</span>
-    </div>
-  </div>
-
-  <!-- 1. Личные окончания -->
-  <div class="rules-acc">
-    <button class="rules-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
-      1. Личные окончания
-    </button>
-    <div class="rules-content">
-      <table class="rules-table">
-        <tr>
-          <th>Лицо</th>
-          <th>Окончание</th>
-          <th>Отрицание</th>
-          <th>Пример</th>
-        </tr>
-        <tr><td><b>minä</b></td><td><b>-n</b></td><td><b>en</b> + основа</td><td>puhun</td></tr>
-        <tr><td><b>sinä</b></td><td><b>-t</b></td><td><b>et</b> + основа</td><td>puhut</td></tr>
-        <tr><td><b>hän</b></td><td>удв. гласная</td><td><b>ei</b> + основа</td><td>puhuu</td></tr>
-        <tr><td><b>me</b></td><td><b>-mme</b></td><td><b>emme</b> + основа</td><td>puhumme</td></tr>
-        <tr><td><b>te</b></td><td><b>-tte</b></td><td><b>ette</b> + основа</td><td>puhutte</td></tr>
-        <tr><td><b>he</b></td><td><b>-vat / -vät</b></td><td><b>eivät</b> + основа</td><td>puhuvat</td></tr>
-      </table>
-    </div>
-  </div>
-
-  <!-- Тип 1 -->
-  <div class="rules-acc">
-    <button class="rules-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
-      Тип 1 — -a / -ä (после гласной)
-    </button>
-    <div class="rules-content">
-      <div class="type-memo">Убираем <b>-a/-ä</b> · чередование <span class="grade-weak">прямое</span></div>
-      <div class="stem-list">
-        <div><i>puhua</i> → <i>puhu-</i></div>
-        <div><i>ottaa</i> → <i>ota-</i></div>
-      </div>
-      <p>
-        <span class="grade-weak">Слабая</span> — minä, sinä, me, te и отрицания<br>
-        <span class="grade-strong">Сильная</span> — hän, he
-      </p>
-      <div class="example">minä puhun / hän puhuu<br>minä otan / hän ottaa</div>
-    </div>
-  </div>
-
-  <!-- Тип 2 -->
-  <div class="rules-acc">
-    <button class="rules-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
-      Тип 2 — -da / -dä
-    </button>
-    <div class="rules-content">
-      <div class="type-memo">Убираем <b>-da/-dä</b> · чередования почти нет</div>
-      <div class="stem-list">
-        <div><i>syödä</i> → <i>syö-</i></div>
-        <div><i>juoda</i> → <i>juo-</i></div>
-      </div>
-      <p>В <i>hän</i> окончание не добавляется: <i>hän syö</i></p>
-      <div class="example">minä syön / hän syö<br>minä juon / hän juo</div>
-      <div class="exceptions">
-        <b>Исключения:</b>
-        <div class="stem-list">
-          <div>tehdä → teen / hän tekee</div>
-          <div>nähdä → näen / hän näkee</div>
+      <!-- Компактная шпаргалка -->
+      <div class="rules-note cheat-sheet">
+        <b>Окончания типов глаголов</b>
+        <div class="cheat-grid">
+          <span>1</span><span>−a/−ä · прямое</span>
+          <span>2</span><span>−da/−dä · почти нет</span>
+          <span>3</span><span>−2 буквы + −e · обратное</span>
+          <span>4</span><span>−t + −a/−ä · обратное</span>
+          <span>5</span><span>−ta/−tä + −tse · нет</span>
         </div>
       </div>
-    </div>
-  </div>
 
-  <!-- Тип 3 -->
-  <div class="rules-acc">
-    <button class="rules-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
-      Тип 3 — -lla / -nna / -rra / -sta…
-    </button>
-    <div class="rules-content">
-      <div class="type-memo">Убираем 2 последние буквы + <b>-e-</b> · <span class="grade-strong">обратное</span></div>
-      <div class="stem-list">
-        <div><i>tulla</i> → <i>tule-</i></div>
-        <div><i>pestä</i> → <i>pese-</i></div>
-        <div><i>juosta</i> → <i>juokse-</i></div>
+      <!-- 1. Личные окончания -->
+      <div class="rules-acc">
+        <button class="rules-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
+          1. Личные окончания
+        </button>
+        <div class="rules-content">
+          <table class="rules-table">
+            <tr>
+              <th>Лицо</th>
+              <th>Окончание</th>
+              <th>Отрицание</th>
+              <th>Пример</th>
+            </tr>
+            <tr><td><b>minä</b></td><td><b>-n</b></td><td><b>en</b> + основа</td><td>puhun</td></tr>
+            <tr><td><b>sinä</b></td><td><b>-t</b></td><td><b>et</b> + основа</td><td>puhut</td></tr>
+            <tr><td><b>hän</b></td><td>удв. гласная</td><td><b>ei</b> + основа</td><td>puhuu</td></tr>
+            <tr><td><b>me</b></td><td><b>-mme</b></td><td><b>emme</b> + основа</td><td>puhumme</td></tr>
+            <tr><td><b>te</b></td><td><b>-tte</b></td><td><b>ette</b> + основа</td><td>puhutte</td></tr>
+            <tr><td><b>he</b></td><td><b>-vat / -vät</b></td><td><b>eivät</b> + основа</td><td>puhuvat</td></tr>
+          </table>
+        </div>
       </div>
-      <p>
-        В инфинитиве <span class="grade-weak">слабая</span>,<br>
-        во всех лицах и в отрицании — <span class="grade-strong">сильная</span>
-      </p>
-      <div class="example">ajatella → ajattelen<br>kuunnella → kuuntelen<br>ommella → ompelen</div>
-      <div class="exceptions"><b>Особый:</b> olla → ole- (но hän on, he ovat)</div>
-    </div>
-  </div>
 
-  <!-- Тип 4 -->
-  <div class="rules-acc">
-    <button class="rules-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
-      Тип 4 — -ata / -ätä / -ota / -uta…
-    </button>
-    <div class="rules-content">
-      <div class="type-memo">Убираем <b>-t-</b> + добавляем <b>-a/-ä</b> · <span class="grade-strong">обратное</span></div>
-      <div class="stem-list">
-        <div><i>haluta</i> → <i>halua-</i></div>
-        <div><i>avata</i> → <i>avaa-</i></div>
+      <!-- Тип 1 -->
+      <div class="rules-acc">
+        <button class="rules-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
+          Тип 1  -  -a / -ä (после гласной)
+        </button>
+        <div class="rules-content">
+          <div class="type-memo">Убираем <b>-a/-ä</b> · чередование <span class="grade-weak">прямое</span></div>
+          <div class="rules-grid-1">
+            <span class="rules-ex">puhua</span><span class="rules-arr">→</span><b>puhu-</b>
+            <span class="rules-ex">ottaa</span><span class="rules-arr">→</span><b>ota-</b>
+          </div>
+
+          <p style="margin:10px 0 8px;">
+            <span class="grade-weak">Слабая</span>  -  minä, sinä, me, te и отрицания<br>
+            <span class="grade-strong">Сильная</span>  -  hän, he
+          </p>
+
+          <div class="rules-grid-2 no-italic"" style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--border);">
+            <span class="rules-ex">minä</span><span class="rules-arr">→</span><b>puhun</b>
+            <span></span>
+            <span class="rules-ex">hän</span><span class="rules-arr">→</span><b>puhuu</b>
+
+            <span class="rules-ex">minä</span><span class="rules-arr">→</span><b>otan</b>
+            <span></span>
+            <span class="rules-ex">hän</span><span class="rules-arr">→</span><b>ottaa</b>
+          </div>
+        </div>
       </div>
-      <p>
-        В инфинитиве <span class="grade-weak">слабая</span>,<br>
-        во всех лицах и в отрицании — <span class="grade-strong">сильная</span>
-      </p>
-      <div class="example">tavata → tapaan<br>pakata → pakkaan<br>hypätä → hyppään<br>pudota → putoan</div>
-    </div>
-  </div>
 
-  <!-- Тип 5 -->
-  <div class="rules-acc">
-    <button class="rules-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
-      Тип 5 — -ita / -itä
-    </button>
-    <div class="rules-content">
-      <div class="type-memo">Убираем <b>-ta/-tä</b> + добавляем <b>-tse-</b> · чередования нет</div>
-      <div class="stem-list">
-        <div><i>tarvita</i> → <i>tarvitse-</i></div>
-        <div><i>valita</i> → <i>valitse-</i></div>
+      <!-- Тип 2 -->
+      <div class="rules-acc">
+        <button class="rules-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
+          Тип 2  -  -da / -dä
+        </button>
+        <div class="rules-content">
+          <div class="type-memo">Убираем <b>-da/-dä</b> · чередования почти нет</div>
+          <div class="rules-grid-1">
+            <span class="rules-ex">syödä</span><span class="rules-arr">→</span><b>syö-</b>
+            <span class="rules-ex">juoda</span><span class="rules-arr">→</span><b>juo-</b>
+          </div>
+
+          <p style="margin:10px 0 8px;">В <i>hän</i> окончание не добавляется: <i>hän syö</i></p>
+
+          <div class="rules-grid-2 no-italic"" style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--border);">
+            <span class="rules-ex">minä</span><span class="rules-arr">→</span><b>syön</b>
+            <span></span>
+            <span class="rules-ex">hän</span><span class="rules-arr">→</span><b>syö</b>
+
+            <span class="rules-ex">minä</span><span class="rules-arr">→</span><b>juon</b>
+            <span></span>
+            <span class="rules-ex">hän</span><span class="rules-arr">→</span><b>juo</b>
+          </div>
+
+          <div class="exceptions">
+            <b>Исключения:</b>
+            <div class="rules-grid-2 no-italic"" style="margin-top:4px;">
+              <span class="rules-ex">tehdä</span><span class="rules-arr">→</span><b>teen</b>
+              <span></span>
+              <span class="rules-ex">hän</span><span class="rules-arr">→</span><b>tekee</b>
+
+              <span class="rules-ex">nähdä</span><span class="rules-arr">→</span><b>näen</b>
+              <span></span>
+              <span class="rules-ex">hän</span><span class="rules-arr">→</span><b>näkee</b>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="example">tarvitsen / en tarvitse<br>valitsen / en valitse</div>
-    </div>
-  </div>
 
-  <!-- Чередования (таблица без изменений) -->
-  <div class="rules-acc">
-    <button class="rules-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
-      Основные чередования согласных
-    </button>
-    <div class="rules-content">
-      <table class="rules-table">
-        <tr><th>Сильная</th><th>Слабая</th><th>Пример</th></tr>
-        <tr><td><b>kk / pp / tt</b></td><td><b>k / p / t</b></td><td>nukkua → nukun<br>ottaa → otan</td></tr>
-        <tr><td><b>k</b></td><td><b>—</b></td><td>lukea → luen<br>tehdä → teen</td></tr>
-        <tr><td><b>p</b></td><td><b>v</b></td><td>tavata → tapaan</td></tr>
-        <tr><td><b>t</b></td><td><b>d</b></td><td>tietää → tiedän</td></tr>
-        <tr><td><b>nt</b></td><td><b>nn</b></td><td>antaa → annan<br>kuunnella → kuuntelen</td></tr>
-        <tr><td><b>lt</b></td><td><b>ll</b></td><td>kieltää → kiellän</td></tr>
-        <tr><td><b>rt</b></td><td><b>rr</b></td><td>ymmärtää → ymmärrän</td></tr>
-        <tr><td><b>mp</b></td><td><b>mm</b></td><td>ommella → ompelen</td></tr>
-      </table>
-    </div>
-  </div>
+      <!-- Тип 3 -->
+      <div class="rules-acc">
+        <button class="rules-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
+          Тип 3  -  -lla / -nna / -rra / -sta…
+        </button>
+        <div class="rules-content">
+          <div class="type-memo">Убираем 2 последние буквы + <b>-e-</b> · <span class="grade-strong">обратное</span></div>
+          <div class="rules-grid-1">
+            <span class="rules-ex">tulla</span><span class="rules-arr">→</span><b>tule-</b>
+            <span class="rules-ex">pestä</span><span class="rules-arr">→</span><b>pese-</b>
+            <span class="rules-ex">juosta</span><span class="rules-arr">→</span><b>juokse-</b>
+          </div>
 
+          <p style="margin:10px 0 8px;">
+            В инфинитиве <span class="grade-weak">слабая</span>, во всех лицах и в отрицании  -  <span class="grade-strong">сильная</span>
+          </p>
+
+          <div class="rules-grid-1" style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--border);">
+            <span class="rules-ex">ajatella</span><span class="rules-arr">→</span><b>ajattelen</b>
+            <span class="rules-ex">kuunnella</span><span class="rules-arr">→</span><b>kuuntelen</b>
+            <span class="rules-ex">ommella</span><span class="rules-arr">→</span><b>ompelen</b>
+          </div>
+
+          <div class="exceptions">
+            <b>Особый:</b>
+            <div class="rules-grid-1" style="margin-top:4px; margin-bottom:0;">
+              <span class="rules-ex">olla</span><span class="rules-arr">→</span><span><b>ole-</b> (но <b>hän on</b>, <b>he ovat</b>)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Тип 4 -->
+      <div class="rules-acc">
+        <button class="rules-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
+          Тип 4  -  -ata / -ätä / -ota / -uta…
+        </button>
+        <div class="rules-content">
+          <div class="type-memo">Убираем <b>-t-</b> + добавляем <b>-a/-ä</b> · <span class="grade-strong">обратное</span></div>
+          <div class="rules-grid-1">
+            <span class="rules-ex">haluta</span><span class="rules-arr">→</span><b>halua-</b>
+            <span class="rules-ex">avata</span><span class="rules-arr">→</span><b>avaa-</b>
+          </div>
+
+          <p style="margin:10px 0 8px;">
+            В инфинитиве <span class="grade-weak">слабая</span>, во всех лицах и в отрицании  -  <span class="grade-strong">сильная</span>
+          </p>
+
+          <div class="rules-grid-1" style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--border);">
+            <span class="rules-ex">tavata</span><span class="rules-arr">→</span><b>tapaan</b>
+            <span class="rules-ex">pakata</span><span class="rules-arr">→</span><b>pakkaan</b>
+            <span class="rules-ex">hypätä</span><span class="rules-arr">→</span><b>hyppään</b>
+            <span class="rules-ex">pudota</span><span class="rules-arr">→</span><b>putoan</b>
+          </div>
+        </div>
+      </div>
+
+      <!-- Тип 5 -->
+      <div class="rules-acc">
+        <button class="rules-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
+          Тип 5  -  -ita / -itä
+        </button>
+        <div class="rules-content">
+          <div class="type-memo">Убираем <b>-ta/-tä</b> + добавляем <b>-tse-</b> · чередования нет</div>
+          <div class="rules-grid-1">
+            <span class="rules-ex">tarvita</span><span class="rules-arr">→</span><b>tarvitse-</b>
+            <span class="rules-ex">valita</span><span class="rules-arr">→</span><b>valitse-</b>
+          </div>
+
+          <div class="rules-grid-2 no-italic"" style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--border);">
+            <span class="rules-ex">minä</span><span class="rules-arr">→</span><b>tarvitsen</b>
+            <span></span>
+            <span class="rules-ex">ei</span><span class="rules-arr">→</span><b>en tarvitse</b>
+
+            <span class="rules-ex">minä</span><span class="rules-arr">→</span><b>valitsen</b>
+            <span></span>
+            <span class="rules-ex">ei</span><span class="rules-arr">→</span><b>en valitse</b>
+          </div>
+        </div>
+      </div>
+
+      <!-- Чередования -->
+      <div class="rules-acc">
+        <button class="rules-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
+          Основные чередования согласных
+        </button>
+        <div class="rules-content">
+          <div class="rules-grid-2 no-italic"">
+            <b>kk / pp / tt</b><span class="rules-arr">→</span><b>k / p / t</b>
+            <span></span>
+            <span class="rules-ex">nukkua</span><span class="rules-arr">→</span><b>nukun</b>
+
+            <span></span><span></span><span></span>
+            <span></span>
+
+      <!-- Чередования -->
+      <div class="rules-acc">
+        <button class="rules-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
+          Основные чередования согласных
+        </button>
+        <div class="rules-content">
+          <div class="rules-grid-2 no-italic"">
+            <b>kk / pp / tt</b><span class="rules-arr">→</span><b>k / p / t</b>
+            <span></span>
+            <span class="rules-ex">nukkua</span><span class="rules-arr">→</span><b>nukun</b>
+
+            <span></span><span></span><span></span>
+            <span></span>
+            <span class="rules-ex">ottaa</span><span class="rules-arr">→</span><b>otan</b>
+
+            <b>k</b><span class="rules-arr">→</span><b> - </b>
+            <span></span>
+            <span class="rules-ex">lukea</span><span class="rules-arr">→</span><b>luen</b>
+
+            <span></span><span></span><span></span>
+            <span></span>
+            <span class="rules-ex">tehdä</span><span class="rules-arr">→</span><b>teen</b>
+
+            <b>p</b><span class="rules-arr">→</span><b>v</b>
+            <span></span>
+            <span class="rules-ex">tavata</span><span class="rules-arr">→</span><b>tapaan</b>
+
+            <b>t</b><span class="rules-arr">→</span><b>d</b>
+            <span></span>
+            <span class="rules-ex">tietää</span><span class="rules-arr">→</span><b>tiedän</b>
+
+            <b>nt</b><span class="rules-arr">→</span><b>nn</b>
+            <span></span>
+            <span class="rules-ex">antaa</span><span class="rules-arr">→</span><b>annan</b>
+
+            <span></span><span></span><span></span>
+            <span></span>
+            <span class="rules-ex">kuunnella</span><span class="rules-arr">→</span><b>kuuntelen</b>
+
+            <b>lt</b><span class="rules-arr">→</span><b>ll</b>
+            <span></span>
+            <span class="rules-ex">kieltää</span><span class="rules-arr">→</span><b>kiellän</b>
+
+            <b>rt</b><span class="rules-arr">→</span><b>rr</b>
+            <span></span>
+            <span class="rules-ex">ymmärtää</span><span class="rules-arr">→</span><b>ymmärrän</b>
+
+            <b>mp</b><span class="rules-arr">→</span><b>mm</b>
+            <span></span>
+            <span class="rules-ex">ommella</span><span class="rules-arr">→</span><b>ompelen</b>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <button type="button" class="btn-primary" style="width:100%; flex:none;" onclick="toggleModal('rulesModal',false)">Закрыть</button>
+  </div>
 </div>
-</div>
-</div>
+
 
 <div class="modal-overlay" id="helpModal" onclick="if(event.target===this)toggleModal('helpModal',false)">
   <div class="modal-box">
@@ -600,8 +699,8 @@ const RU_DATA = {
 
     
     function buildForm(v, p) {
-  // v — объект глагола из verbsDB
-  // p — объект лица из PERSONS
+  // v  -  объект глагола из verbsDB
+  // p  -  объект лица из PERSONS
 
   const isFront = /[äöy]/.test(v.inf) && !/[aou]/.test(v.inf); // гармония гласных
   const vat = isFront ? 'vät' : 'vat';
@@ -771,7 +870,7 @@ const RU_DATA = {
     .filter(f => f && f.toLowerCase() !== ansLow)
     .sort(() => Math.random() - 0.5);
 
-  // Если всё ещё мало — добиваем искусственными
+  // Если всё ещё мало  -  добиваем искусственными
   const extras = [
     ans + 'n', ans + 't', ans.slice(0, -1), 
     item.v.s1 + 'vat', item.v.s1 + 'vät',

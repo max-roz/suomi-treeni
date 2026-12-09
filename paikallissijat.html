@@ -18,7 +18,7 @@
   if (m) m.setAttribute('content', isLight ? '#EFEFEF' : '#111317');
 })();
 </script>
-<title>Paikallissijat — Местные падежи</title>
+<title>Paikallissijat  -  Местные падежи</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap
 ">
 
@@ -190,16 +190,16 @@
 
           <div class="type-memo">Исключение koti</div>
           <div class="stem-list">
-            <div>kotona — дома</div>
-            <div>kotoa — из дома</div>
-            <div>kotiin — домой</div>
+            <div>kotona  -  дома</div>
+            <div>kotoa  -  из дома</div>
+            <div>kotiin  -  домой</div>
           </div>
 
           <div class="type-memo">Исключение työ</div>
           <div class="stem-list">
-            <div>töissä — на работе</div>
-            <div>töistä — с работы</div>
-            <div>töihin — на работу</div>
+            <div>töissä  -  на работе</div>
+            <div>töistä  -  с работы</div>
+            <div>töihin  -  на работу</div>
           </div>
         </div>
       </div>
@@ -219,7 +219,7 @@
     </div>
     <div class="help-body">
       <ul>
-        <li><b>Разделы:</b> выберите один или несколько вопросов — <b>Missä?</b> (где), <b>Mistä?</b> (откуда), <b>Mihin?</b> (куда).</li>
+        <li><b>Разделы:</b> выберите один или несколько вопросов  -  <b>Missä?</b> (где), <b>Mistä?</b> (откуда), <b>Mihin?</b> (куда).</li>
         <li><b>Задание:</b> поставьте слово в нужный местный падеж с учётом внутреннего/внешнего значения и чередования.</li>
         <li><b>Режимы:</b> <b>Тест</b> (4 варианта) и <b>Ввод</b> с клавиатуры.</li>
         <li><b>Звук и прогресс:</b> озвучка предложений доступна на Android; таблица окончаний открывается в разделе <b>«Грамматика»</b>.</li>
@@ -232,7 +232,7 @@
 <script src="core.js"></script>
 <script>
 const placesDB = [
-  // === MISSÄ? (Где? — 20) ===
+  // === MISSÄ? (Где?  -  20) ===
   { g: "missa", tag: "Missä? · Внутри", sentence: "Asun [...] (Suomi).", answer: "Suomessa", full: "Asun Suomessa.", ru: "Я живу в Финляндии.", fakes: ["Suomesta", "Suomeen", "Suomella"] },
   { g: "missa", tag: "Missä? · Внутри", sentence: "Olemme nyt [...] (kauppa).", answer: "kaupassa", full: "Olemme nyt kaupassa.", ru: "Мы сейчас в магазине.", fakes: ["kauppaan", "kaupasta", "kaupalla"] },
   { g: "missa", tag: "Missä? · Внутри", sentence: "Hän opiskelee [...] (yliopisto).", answer: "yliopistossa", full: "Hän opiskelee yliopistossa.", ru: "Он/она учится в университете.", fakes: ["yliopistosta", "yliopistoon", "yliopistolla"] },
@@ -254,7 +254,7 @@ const placesDB = [
   { g: "missa", tag: "Missä? · Особое", sentence: "Olen nyt [...] (koti).", answer: "kotona", full: "Olen nyt kotona.", ru: "Я сейчас дома.", fakes: ["kodissa", "kotiin", "kotoa"] },
   { g: "missa", tag: "Missä? · Особое", sentence: "Isä on [...] (työ).", answer: "töissä", full: "Isä on töissä.", ru: "Папа на работе.", fakes: ["työssä", "töihin", "töistä"] },
 
-  // === MISTÄ? (Откуда? — 20) ===
+  // === MISTÄ? (Откуда?  -  20) ===
   { g: "mista", tag: "Mistä? · Изнутри", sentence: "Tulen [...] (Suomi).", answer: "Suomesta", full: "Tulen Suomesta.", ru: "Я приезжаю из Финляндии.", fakes: ["Suomessa", "Suomeen", "Suomelta"] },
   { g: "mista", tag: "Mistä? · Изнутри", sentence: "Ostin tämän [...] (kauppa).", answer: "kaupasta", full: "Ostin tämän kaupasta.", ru: "Я купил это в магазине.", fakes: ["kaupassa", "kauppaan", "kaupalta"] },
   { g: "mista", tag: "Mistä? · Изнутри", sentence: "Hän tulee [...] (yliopisto).", answer: "yliopistosta", full: "Hän tulee yliopistosta.", ru: "Он/она идёт из университета.", fakes: ["yliopistossa", "yliopistoon", "yliopistolta"] },
@@ -276,7 +276,7 @@ const placesDB = [
   { g: "mista", tag: "Mistä? · Особое", sentence: "Lähden aamulla [...] (koti).", answer: "kotoa", full: "Lähden aamulla kotoa.", ru: "Утром я выхожу из дома.", fakes: ["kodista", "kotona", "kotiin"] },
   { g: "mista", tag: "Mistä? · Особое", sentence: "Äiti tulee [...] (työ).", answer: "töistä", full: "Äiti tulee töistä.", ru: "Мама приходит с работы.", fakes: ["työstä", "töissä", "töihin"] },
 
-  // === MIHIN? (Куда? — 20) ===
+  // === MIHIN? (Куда?  -  20) ===
   { g: "mihin", tag: "Mihin? · Внутрь", sentence: "Menen nyt [...] (kauppa).", answer: "kauppaan", full: "Menen nyt kauppaan.", ru: "Я иду сейчас в магазин.", fakes: ["kaupassa", "kaupasta", "kaupalle"] },
   { g: "mihin", tag: "Mihin? · Внутрь", sentence: "Laitan puhelimen [...] (laukku).", answer: "laukkuun", full: "Laitan puhelimen laukkuun.", ru: "Я кладу телефон в сумку.", fakes: ["laukussa", "laukusta", "laukulle"] },
   { g: "mihin", tag: "Mihin? · Внутрь", sentence: "Matkustamme kesällä [...] (Suomi).", answer: "Suomeen", full: "Matkustamme kesällä Suomeen.", ru: "Летом мы поедем в Финляндию.", fakes: ["Suomessa", "Suomesta", "Suomelle"] },

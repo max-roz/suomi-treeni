@@ -18,7 +18,7 @@
   if (m) m.setAttribute('content', isLight ? '#EFEFEF' : '#111317');
 })();
 </script>
-<title>Imperatiivi — Повелительное наклонение</title>
+<title>Imperatiivi  -  Повелительное наклонение</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap
 ">
 
@@ -173,13 +173,13 @@
           3. Падеж объекта
         </button>
         <div class="rules-content">
-          <div class="type-memo">В утверждении (+) — номинатив</div>
+          <div class="type-memo">В утверждении (+)  -  номинатив</div>
           <div class="stem-list">
             <div>Ota kahvi!</div>
             <div>Avaa ovi!</div>
           </div>
 
-          <div class="type-memo">В отрицании (−) — партитив</div>
+          <div class="type-memo">В отрицании (−)  -  партитив</div>
           <div class="stem-list">
             <div>Älä ota kahvia!</div>
             <div>Älä avaa ovea!</div>
@@ -206,7 +206,7 @@
         <li><b>Разделы:</b> выберите утвердительные формы (<b>+</b>) или отрицательные запреты с <b>Älä</b> (<b>−</b>).</li>
         <li><b>Задание:</b> поставьте глагол из скобок в форму повелительного наклонения на «ты» (<i>sinä</i>).</li>
         <li><b>Режимы:</b> <b>Тест</b> (4 варианта) и <b>Ввод</b> с клавиатуры.</li>
-        <li><b>Звук и прогресс:</b> озвучка команд доступна на Android; таблица по всем типам глаголов — в разделе <b>«Грамматика»</b>.</li>
+        <li><b>Звук и прогресс:</b> озвучка команд доступна на Android; таблица по всем типам глаголов  -  в разделе <b>«Грамматика»</b>.</li>
       </ul>
     </div>
     <button type="button" class="btn-primary" style="width:100%; flex:none;" onclick="toggleModal('helpModal',false)">Понятно</button>
@@ -237,7 +237,7 @@ const impDB = [
   { g: "pos", tag: "Imperatiivi (+) · Тип 4", sentence: "[...] (vastata) puhelimeen!", answer: "Vastaa", full: "Vastaa puhelimeen!", ru: "Ответь на телефон!", fakes: ["Vastata", "Vasta", "Vastaan"] },
   { g: "pos", tag: "Imperatiivi (+) · Тип 5", sentence: "[...] (valita) yksi kirja!", answer: "Valitse", full: "Valitse yksi kirja!", ru: "Выбери одну книгу!", fakes: ["Valita", "Valit", "Valitsen"] },
 
-  // === ОТРИЦАТЕЛЬНЫЕ (Älä... — 18) ===
+  // === ОТРИЦАТЕЛЬНЫЕ (Älä...  -  18) ===
   { g: "neg", tag: "Imperatiivi (−) · Тип 1", sentence: "Älä [...] (puhua) niin kovaa!", answer: "puhu", full: "Älä puhu niin kovaa!", ru: "Не говори так громко!", fakes: ["puhua", "puhun", "puhuu"] },
   { g: "neg", tag: "Imperatiivi (−) · Тип 1", sentence: "Älä [...] (ottaa) tätä!", answer: "ota", full: "Älä ota tätä!", ru: "Не бери это!", fakes: ["otta", "ottaa", "otan"] },
   { g: "neg", tag: "Imperatiivi (−) · Тип 1", sentence: "Älä [...] (lukea) sitä viestiä!", answer: "lue", full: "Älä lue sitä viestiä!", ru: "Не читай то сообщение!", fakes: ["luke", "lukea", "luen"] },
@@ -288,7 +288,7 @@ const trainer = createTrainer({
   },
 
   formatFeedback(item) {
-    // hl — функция подсветки из core.js (если есть), иначе простой вариант
+    // hl  -  функция подсветки из core.js (если есть), иначе простой вариант
     const highlighted = typeof hl === 'function'
       ? hl(item.full, item.answer)
       : item.full.replace(

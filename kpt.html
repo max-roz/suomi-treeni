@@ -29,7 +29,7 @@
   </script>
 
 
-  <title>K-P-T-vaihtelu — Чередование согласных</title>
+  <title>K-P-T-vaihtelu  -  Чередование согласных</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap
 ">
   <link rel="stylesheet" href="style.css">
@@ -198,10 +198,18 @@
           kk / pp / tt
         </button>
         <div class="rules-content">
-          <div class="stem-list">
-            <div>kk → k · kukka → kukan</div>
-            <div>pp → p · lippu → lipun</div>
-            <div>tt → t · matto → matolla</div>
+          <div class=" rules-grid-2">
+            <b>kk</b><span class="rules-arr">→</span><b>k</b>
+            <span></span>
+            <span class="rules-ex">kukka</span><span class="rules-arr">→</span><span class="rules-ex">kukan</span>
+
+            <b>pp</b><span class="rules-arr">→</span><b>p</b>
+            <span></span>
+            <span class="rules-ex">lippu</span><span class="rules-arr">→</span><span class="rules-ex">lipun</span>
+
+            <b>tt</b><span class="rules-arr">→</span><b>t</b>
+            <span></span>
+            <span class="rules-ex">matto</span><span class="rules-arr">→</span><span class="rules-ex">matolla</span>
           </div>
         </div>
       </div>
@@ -212,10 +220,18 @@
           k / p / t
         </button>
         <div class="rules-content">
-          <div class="stem-list">
-            <div>k → — · jalka → jalan</div>
-            <div>p → v · kylpy → kylvyssä</div>
-            <div>t → d · koti → kodissa</div>
+          <div class=" rules-grid-2">
+            <b>k</b><span class="rules-arr">→</span><b> - </b>
+            <span></span>
+            <span class="rules-ex">jalka</span><span class="rules-arr">→</span><span class="rules-ex">jalan</span>
+
+            <b>p</b><span class="rules-arr">→</span><b>v</b>
+            <span></span>
+            <span class="rules-ex">kylpy</span><span class="rules-arr">→</span><span class="rules-ex">kylvyssä</span>
+
+            <b>t</b><span class="rules-arr">→</span><b>d</b>
+            <span></span>
+            <span class="rules-ex">koti</span><span class="rules-arr">→</span><span class="rules-ex">kodissa</span>
           </div>
         </div>
       </div>
@@ -226,10 +242,18 @@
           nk / nt / mp
         </button>
         <div class="rules-content">
-          <div class="stem-list">
-            <div>nk → ng · sänky → sängyssä</div>
-            <div>nt → nn · ranta → rannalla</div>
-            <div>mp → mm · kampa → kammalla</div>
+          <div class=" rules-grid-2">
+            <b>nk</b><span class="rules-arr">→</span><b>ng</b>
+            <span></span>
+            <span class="rules-ex">sänky</span><span class="rules-arr">→</span><span class="rules-ex">sängyssä</span>
+
+            <b>nt</b><span class="rules-arr">→</span><b>nn</b>
+            <span></span>
+            <span class="rules-ex">ranta</span><span class="rules-arr">→</span><span class="rules-ex">rannalla</span>
+
+            <b>mp</b><span class="rules-arr">→</span><b>mm</b>
+            <span></span>
+            <span class="rules-ex">kampa</span><span class="rules-arr">→</span><span class="rules-ex">kammalla</span>
           </div>
         </div>
       </div>
@@ -240,9 +264,14 @@
           lt / rt
         </button>
         <div class="rules-content">
-          <div class="stem-list">
-            <div>lt → ll · silta → sillalla</div>
-            <div>rt → rr · kerta → kerralla</div>
+          <div class=" rules-grid-2">
+            <b>lt</b><span class="rules-arr">→</span><b>ll</b>
+            <span></span>
+            <span class="rules-ex">silta</span><span class="rules-arr">→</span><span class="rules-ex">sillalla</span>
+
+            <b>rt</b><span class="rules-arr">→</span><b>rr</b>
+            <span></span>
+            <span class="rules-ex">kerta</span><span class="rules-arr">→</span><span class="rules-ex">kerralla</span>
           </div>
         </div>
       </div>
@@ -254,17 +283,17 @@
         </button>
         <div class="rules-content">
           <div class="type-memo">Сочетания согласных (hk, sk, st, tk)</div>
-          <div class="stem-list">
-            <div>tasku → taskussa</div>
-            <div>puisto → puistossa</div>
-            <div>hetki → hetkellä</div>
+          <div class=" rules-grid-2-simple">
+            <span class="rules-ex">tasku</span><span class="rules-arr">→</span><span class="rules-ex">taskussa</span>
+            <span class="rules-ex">puisto</span><span class="rules-arr">→</span><span class="rules-ex">puistossa</span>
+            <span class="rules-ex">hetki</span><span class="rules-arr">→</span><span class="rules-ex">hetkellä</span>
           </div>
 
           <div class="type-memo">Две гласные в основе</div>
-          <div class="stem-list">
-            <div>huone → huoneessa</div>
-            <div>perhe → perheellä</div>
-            <div>kirje → kirjeen</div>
+          <div class=" rules-grid-2-simple">
+            <span class="rules-ex">huone</span><span class="rules-arr">→</span><span class="rules-ex">huoneessa</span>
+            <span class="rules-ex">perhe</span><span class="rules-arr">→</span><span class="rules-ex">perheellä</span>
+            <span class="rules-ex">kirje</span><span class="rules-arr">→</span><span class="rules-ex">kirjeen</span>
           </div>
         </div>
       </div>
@@ -274,6 +303,7 @@
     <button type="button" class="btn-primary" style="width:100%; flex:none;" onclick="toggleModal('rulesModal',false)">Закрыть</button>
   </div>
 </div>
+
 
 
 <div class="help-modal" id="helpModal" onclick="if(event.target===this)toggleModal('helpModal',false)">
@@ -302,7 +332,7 @@ const kptDB = [
   // === 1. double: kk → k, pp → p, tt → t ===
   { g: "double", rule: "kk → k", base: "kukka", suf: "n", form: "kukan", ru: "цветок (цветка)" },
   { g: "double", rule: "kk → k", base: "takki", suf: "ssa", form: "takissa", ru: "куртка (в куртке)" },
-  { g: "double", rule: "kk → k", base: "pankki", suf: "in", form: "pankkiin", ru: "банк (в банк — сильная в illatiivi)" },
+  { g: "double", rule: "kk → k", base: "pankki", suf: "in", form: "pankkiin", ru: "банк (в банк  -  сильная в illatiivi)" },
   { g: "double", rule: "kk → k", base: "pankki", suf: "ssa", form: "pankissa", ru: "банк (в банке)" },
   { g: "double", rule: "kk → k", base: "luokka", suf: "ssa", form: "luokassa", ru: "класс (в классе)" },
   { g: "double", rule: "kk → k", base: "sukka", suf: "t", form: "sukat", ru: "носок (носки)" },
@@ -317,9 +347,9 @@ const kptDB = [
   { g: "double", rule: "tt → t", base: "setti", suf: "ssä", form: "setissä", ru: "набор (в наборе)" },
 
   // === 2. single: k / p / t ===
-  { g: "single", rule: "k → —", base: "jalka", suf: "n", form: "jalan", ru: "нога (ноги)" },
-  { g: "single", rule: "k → —", base: "ruoka", suf: "a", form: "ruokaa", ru: "еда (еду)" },
-  { g: "single", rule: "k → —", base: "paikka", suf: "ssa", form: "paikassa", ru: "место (в месте)" },
+  { g: "single", rule: "k →  - ", base: "jalka", suf: "n", form: "jalan", ru: "нога (ноги)" },
+  { g: "single", rule: "k →  - ", base: "ruoka", suf: "a", form: "ruokaa", ru: "еда (еду)" },
+  { g: "single", rule: "k →  - ", base: "paikka", suf: "ssa", form: "paikassa", ru: "место (в месте)" },
   { g: "single", rule: "p → v", base: "kylpy", suf: "ssä", form: "kylvyssä", ru: "ванна (в ванне)" },
   { g: "single", rule: "p → v", base: "leipä", suf: "ä", form: "leipää", ru: "хлеб (хлеба)" },
   { g: "single", rule: "p → v", base: "lupaus", suf: "n", form: "lupauksen", ru: "обещание (обещания)" },

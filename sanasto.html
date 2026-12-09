@@ -1309,7 +1309,7 @@ function renderCard() {
     const mArr = [...sessionMistakes.values()];
     const mHTML = mArr.length
       ? `<div class="mistakes-list"><div style="font-weight:700;margin-bottom:4px;"></div>` +
-        mArr.map(m => `<div><b>${m.fi}</b> — ${m.ru}</div>`).join('') + `</div>`
+        mArr.map(m => `<div><b>${m.fi}</b>  -  ${m.ru}</div>`).join('') + `</div>`
       : '';
     area.innerHTML =
       `<div class="word-box"><div style="color:var(--success-text)">${ICONS.trophy}</div>` +
