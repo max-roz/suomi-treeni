@@ -76,9 +76,15 @@ function updateMuteBtn() {
   b.classList.toggle('muted', isMuted);
 }
 
-function toggleMute() { isMuted = !isMuted; saveStorage(); updateMuteBtn(); }
+function toggleMute() {
+  isMuted = !isMuted;
+  saveStorage();
+  updateMuteBtn();
+  // Синхронизация между вкладками
+  localStorage.setItem(MUTE_KEY, isMuted ? '1' : '0');
+}
 
-// Синхронизация звука между страницами/вкладками
+// Слушаем изменения из других вкладок
 window.addEventListener('storage', (e) => {
   if (e.key === MUTE_KEY) {
     isMuted = e.newValue === '1';
@@ -86,8 +92,8 @@ window.addEventListener('storage', (e) => {
   }
 });
 
-// Гарантированное обновление кнопки после загрузки DOM
-document.addEventListener('DOMContentLoaded', () => {
+// Обновляем кнопку после полной загрузки
+window.addEventListener('load', () => {
   loadStorage();
   updateMuteBtn();
 });
