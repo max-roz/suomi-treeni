@@ -802,14 +802,15 @@ var direction = 'inf-to-form'; // inf-to-form | form-to-inf
 
     let currentDB = buildTasks();
 
-    // ====================== ТРЕНЕР ======================
+       // ====================== ТРЕНЕР ======================
     const trainer = createTrainer({
       enableFlashcards: true,
       storageKey: 'sm1_verbit_learned_v1',
       db: currentDB,
       getKey: item => `${item.inf}_${item.p.key}_${item.isNeg ? 'neg' : 'pos'}_${direction}`,
       defaultTopics: new Set(['1','2','3','4','5']),
-      defaultMode: 'quiz',
+      // defaultMode: 'quiz',
+
 
      renderPrompt(item) {
   const fiObj = item.v.obj ? ' ' + item.v.obj : '';
