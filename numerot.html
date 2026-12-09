@@ -220,9 +220,10 @@
 <script src="core.js"></script>
 <script>
 const numDB = [
-  // === ЧИСЛА ===
-  { g: "num", tag: "Числа", prompt: "1", fi: "yksi", sub: "один", fakes: ["ensimmäinen", "yhtä", "ykönen"] },
-  { g: "num", tag: "Числа", prompt: "2", fi: "kaksi", sub: "два", fakes: ["toinen", "kaks", "kakkonen"] },
+   // === ЧИСЛА (до 100 + сотни и 1000) ===
+  { g: "num", tag: "Числа", prompt: "0", fi: "nolla", sub: "ноль", fakes: ["nollaa", "nollas", "ensimmäinen"] },
+  { g: "num", tag: "Числа", prompt: "1", fi: "yksi", sub: "один", fakes: ["ensimmäinen", "yhtä", "ykkönen"] },
+  { g: "num", tag: "Числа", prompt: "2", fi: "kaksi", sub: "два", fakes: ["toinen", "kahta", "kakkonen"] },
   { g: "num", tag: "Числа", prompt: "3", fi: "kolme", sub: "три", fakes: ["kolmas", "kolmonen", "kolmea"] },
   { g: "num", tag: "Числа", prompt: "4", fi: "neljä", sub: "четыре", fakes: ["neljäs", "nelonen", "neljää"] },
   { g: "num", tag: "Числа", prompt: "5", fi: "viisi", sub: "пять", fakes: ["viides", "vitonen", "viittä"] },
@@ -231,10 +232,45 @@ const numDB = [
   { g: "num", tag: "Числа", prompt: "8", fi: "kahdeksan", sub: "восемь", fakes: ["kahdeksas", "kasi", "kahdeksaa"] },
   { g: "num", tag: "Числа", prompt: "9", fi: "yhdeksän", sub: "девять", fakes: ["yhdeksäs", "ysi", "yhdeksää"] },
   { g: "num", tag: "Числа", prompt: "10", fi: "kymmenen", sub: "десять", fakes: ["kymmenes", "kymppi", "kymmentä"] },
-  { g: "num", tag: "Числа", prompt: "11", fi: "yksitoista", sub: "одиннадцать", fakes: ["yhdestoista", "yksitoista", "toista"] },
-  { g: "num", tag: "Числа", prompt: "12", fi: "kaksitoista", sub: "двенадцать", fakes: ["kahdestoista", "kaksitoista", "toista"] },
-  { g: "num", tag: "Числа", prompt: "20", fi: "kaksikymmentä", sub: "двадцать", fakes: ["kahdeskymmenes", "kaksikymmentä", "kymmentä"] },
+
+  // 11–19 (-toista)
+  { g: "num", tag: "Числа", prompt: "11", fi: "yksitoista", sub: "одиннадцать", fakes: ["yhdestoista", "kymmenenyksi", "yksikymmentä"] },
+  { g: "num", tag: "Числа", prompt: "12", fi: "kaksitoista", sub: "двенадцать", fakes: ["kahdestoista", "kymmenenkaksi", "kaksikymmentä"] },
+  { g: "num", tag: "Числа", prompt: "13", fi: "kolmetoista", sub: "тринадцать", fakes: ["kolmastoista", "kolmekymmentä", "kymmenenkolme"] },
+  { g: "num", tag: "Числа", prompt: "14", fi: "neljätoista", sub: "четырнадцать", fakes: ["neljästoista", "neljäkymmentä", "kymmenenneljä"] },
+  { g: "num", tag: "Числа", prompt: "15", fi: "viisitoista", sub: "пятнадцать", fakes: ["viidestoista", "viisikymmentä", "kymmenenviisi"] },
+  { g: "num", tag: "Числа", prompt: "16", fi: "kuusitoista", sub: "шестнадцать", fakes: ["kuudestoista", "kuusikymmentä", "kymmenenkuusi"] },
+  { g: "num", tag: "Числа", prompt: "17", fi: "seitsemäntoista", sub: "семнадцать", fakes: ["seitsemästoista", "seitsemänkymmentä", "kymmenenseitsemän"] },
+  { g: "num", tag: "Числа", prompt: "18", fi: "kahdeksantoista", sub: "восемнадцать", fakes: ["kahdeksastoista", "kahdeksankymmentä", "kymmenenkahdeksan"] },
+  { g: "num", tag: "Числа", prompt: "19", fi: "yhdeksäntoista", sub: "девятнадцать", fakes: ["yhdeksästoista", "yhdeksänkymmentä", "kymmenenyhdeksän"] },
+
+  // Круглые десятки (20–90)
+  { g: "num", tag: "Числа", prompt: "20", fi: "kaksikymmentä", sub: "двадцать", fakes: ["kahdeskymmenes", "kaksitoista", "kaksikymmenen"] },
+  { g: "num", tag: "Числа", prompt: "30", fi: "kolmekymmentä", sub: "тридцать", fakes: ["kolmaskymmenes", "kolmetoista", "kolmekymmenen"] },
+  { g: "num", tag: "Числа", prompt: "40", fi: "neljäkymmentä", sub: "сорок", fakes: ["neljäskymmenes", "neljätoista", "neljäkymmenen"] },
+  { g: "num", tag: "Числа", prompt: "50", fi: "viisikymmentä", sub: "пятьдесят", fakes: ["viideskymmenes", "viisitoista", "viisikymmenen"] },
+  { g: "num", tag: "Числа", prompt: "60", fi: "kuusikymmentä", sub: "шестьдесят", fakes: ["kuudeskymmenes", "kuusitoista", "kuusikymmenen"] },
+  { g: "num", tag: "Числа", prompt: "70", fi: "seitsemänkymmentä", sub: "семьдесят", fakes: ["seitsemäskymmenes", "seitsemäntoista", "seitsemänkymmenen"] },
+  { g: "num", tag: "Числа", prompt: "80", fi: "kahdeksankymmentä", sub: "восемьдесят", fakes: ["kahdeksaskymmenes", "kahdeksantoista", "kahdeksankymmenen"] },
+  { g: "num", tag: "Числа", prompt: "90", fi: "yhdeksänkymmentä", sub: "девяносто", fakes: ["yhdeksäskymmenes", "yhdeksäntoista", "yhdeksänkymmenen"] },
+
+  // Составные двузначные (21–99)
+  { g: "num", tag: "Числа", prompt: "21", fi: "kaksikymmentäyksi", sub: "двадцать один", fakes: ["kaksikymmentäensimmäinen", "yksikymmentäkaksi", "kaksitoista"] },
+  { g: "num", tag: "Числа", prompt: "25", fi: "kaksikymmentäviisi", sub: "двадцать пять", fakes: ["viisikymmentäkaksi", "kaksikymmentäviides", "viisitoista"] },
+  { g: "num", tag: "Числа", prompt: "34", fi: "kolmekymmentäneljä", sub: "тридцать четыре", fakes: ["neljäkymmentäkolme", "kolmekymmentäneljäs", "neljätoista"] },
+  { g: "num", tag: "Числа", prompt: "42", fi: "neljäkymmentäkaksi", sub: "сорок два", fakes: ["kaksikymmentäneljä", "neljäkymmentätoinen", "kaksitoista"] },
+  { g: "num", tag: "Числа", prompt: "58", fi: "viisikymmentäkahdeksan", sub: "пятьдесят восемь", fakes: ["kahdeksankymmentäviisi", "viisikymmentäkahdeksas", "kahdeksantoista"] },
+  { g: "num", tag: "Числа", prompt: "63", fi: "kuusikymmentäkolme", sub: "шестьдесят три", fakes: ["kolmekymmentäkuusi", "kuusikymmentäkolmas", "kolmetoista"] },
+  { g: "num", tag: "Числа", prompt: "76", fi: "seitsemänkymmentäkuusi", sub: "семьдесят шесть", fakes: ["kuusikymmentäseitsemän", "seitsemänkymmentäkuudes", "kuusitoista"] },
+  { g: "num", tag: "Числа", prompt: "89", fi: "kahdeksankymmentäyhdeksän", sub: "восемьдесят девять", fakes: ["yhdeksänkymmentäkahdeksan", "kahdeksankymmentäyhdeksäs", "yhdeksäntoista"] },
+  { g: "num", tag: "Числа", prompt: "99", fi: "yhdeksänkymmentäyhdeksän", sub: "девяносто девять", fakes: ["yhdeksänkymmentäyhdeksäs", "yhdeksäntoista", "sata"] },
+
+  // Сотни и тысяча
   { g: "num", tag: "Числа", prompt: "100", fi: "sata", sub: "сто", fakes: ["sadas", "sataa", "satainen"] },
+  { g: "num", tag: "Числа", prompt: "150", fi: "sataviisikymmentä", sub: "сто пятьдесят", fakes: ["sataaviisikymmentä", "viisisataa", "sataviisitoista"] },
+  { g: "num", tag: "Числа", prompt: "200", fi: "kaksisataa", sub: "двести", fakes: ["kaksisata", "kahdessadas", "kaksikymmentä"] },
+  { g: "num", tag: "Числа", prompt: "300", fi: "kolmesataa", sub: "триста", fakes: ["kolmesata", "kolmassadas", "kolmekymmentä"] },
+  { g: "num", tag: "Числа", prompt: "500", fi: "viisisataa", sub: "пятьсот", fakes: ["viisisata", "viidessadas", "viisikymmentä"] },
   { g: "num", tag: "Числа", prompt: "1000", fi: "tuhat", sub: "тысяча", fakes: ["tuhannes", "tuhatta", "tuhatluku"] },
 
    // === ЧАСЫ (30 заданий) ===
@@ -293,10 +329,30 @@ const numDB = [
   { g: "month", tag: "Месяцы", prompt: "ноябрь", fi: "marraskuu", sub: "marraskuu", fakes: ["joulukuu", "marraskuussa", "marraskuuta"] },
   { g: "month", tag: "Месяцы", prompt: "декабрь", fi: "joulukuu", sub: "joulukuu", fakes: ["tammikuu", "joulukuussa", "joulukuuta"] },
 
-  // === ДАТЫ ===
-  { g: "date", tag: "Даты", prompt: "5.12", fi: "viides joulukuuta", sub: "5 декабря", fakes: ["viisi joulukuuta", "viides joulukuu", "kuudes joulukuuta"] },
-  { g: "date", tag: "Даты", prompt: "1.1", fi: "ensimmäinen tammikuuta", sub: "1 января", fakes: ["yksi tammikuuta", "ensimmäinen tammikuu", "toinen tammikuuta"] },
+   // === ДАТЫ (25 заданий) ===
+  { g: "date", tag: "Даты", prompt: "1.1", fi: "ensimmäinen tammikuuta", sub: "1 января (Новый год)", fakes: ["yksi tammikuuta", "ensimmäinen tammikuu", "toinen tammikuuta"] },
+  { g: "date", tag: "Даты", prompt: "6.1", fi: "kuudes tammikuuta", sub: "6 января (Крещение / Loppiainen)", fakes: ["kuusi tammikuuta", "kuudes tammikuu", "viides tammikuuta"] },
+  { g: "date", tag: "Даты", prompt: "5.2", fi: "viides helmikuuta", sub: "5 февраля (День Рунеберга)", fakes: ["viisi helmikuuta", "viides helmikuu", "neljäs helmikuuta"] },
+  { g: "date", tag: "Даты", prompt: "14.2", fi: "neljästoista helmikuuta", sub: "14 февраля (День друзей / Ystävänpäivä)", fakes: ["neljätoista helmikuuta", "neljäs helmikuuta", "neljästoista helmikuu"] },
+  { g: "date", tag: "Даты", prompt: "28.2", fi: "kahdeskymmeneskahdeksas helmikuuta", sub: "28 февраля (День Калевалы)", fakes: ["kaksikymmentäkahdeksan helmikuuta", "kahdeksastoista helmikuuta", "kahdeskymmeneskahdeksas helmikuu"] },
+  { g: "date", tag: "Даты", prompt: "8.3", fi: "kahdeksas maaliskuuta", sub: "8 марта", fakes: ["kahdeksan maaliskuuta", "kahdeksas maaliskuu", "seitsemäs maaliskuuta"] },
+  { g: "date", tag: "Даты", prompt: "19.3", fi: "yhdeksästoista maaliskuuta", sub: "19 марта (День Минны Кант)", fakes: ["yhdeksäntoista maaliskuuta", "yhdeksäs maaliskuuta", "yhdeksästoista maaliskuu"] },
+  { g: "date", tag: "Даты", prompt: "1.4", fi: "ensimmäinen huhtikuuta", sub: "1 апреля", fakes: ["yksi huhtikuuta", "ensimmäinen huhtikuu", "toinen huhtikuuta"] },
+  { g: "date", tag: "Даты", prompt: "9.4", fi: "yhdeksäs huhtikuuta", sub: "9 апреля (День Микаэля Агриколы)", fakes: ["yhdeksän huhtikuuta", "yhdeksäs huhtikuu", "kahdeksas huhtikuuta"] },
+  { g: "date", tag: "Даты", prompt: "1.5", fi: "ensimmäinen toukokuuta", sub: "1 мая (Vappu)", fakes: ["yksi toukokuuta", "ensimmäinen toukokuu", "toinen toukokuuta"] },
+  { g: "date", tag: "Даты", prompt: "12.5", fi: "kahdestoista toukokuuta", sub: "12 мая (День финскости)", fakes: ["kaksitoista toukokuuta", "toinen toukokuuta", "kahdestoista toukokuu"] },
+  { g: "date", tag: "Даты", prompt: "4.6", fi: "neljäs kesäkuuta", sub: "4 июня", fakes: ["neljä kesäkuuta", "neljäs kesäkuu", "kolmas kesäkuuta"] },
+  { g: "date", tag: "Даты", prompt: "20.6", fi: "kahdeskymmenes kesäkuuta", sub: "20 июня", fakes: ["kaksikymmentä kesäkuuta", "kahdestoista kesäkuuta", "kahdeskymmenes kesäkuu"] },
+  { g: "date", tag: "Даты", prompt: "7.7", fi: "seitsemäs heinäkuuta", sub: "7 июля", fakes: ["seitsemän heinäkuuta", "seitsemäs heinäkuu", "kuudes heinäkuuta"] },
+  { g: "date", tag: "Даты", prompt: "25.7", fi: "kahdeskymmenesviides heinäkuuta", sub: "25 июля", fakes: ["kaksikymmentäviisi heinäkuuta", "viidestoista heinäkuuta", "kahdeskymmenesviides heinäkuu"] },
+  { g: "date", tag: "Даты", prompt: "10.8", fi: "kymmenes elokuuta", sub: "10 августа", fakes: ["kymmenen elokuuta", "kymmenes elokuu", "yhdeksäs elokuuta"] },
   { g: "date", tag: "Даты", prompt: "15.8", fi: "viidestoista elokuuta", sub: "15 августа", fakes: ["viisitoista elokuuta", "viides elokuuta", "viidestoista elokuu"] },
+  { g: "date", tag: "Даты", prompt: "3.9", fi: "kolmas syyskuuta", sub: "3 сентября", fakes: ["kolme syyskuuta", "kolmas syyskuu", "toinen syyskuuta"] },
+  { g: "date", tag: "Даты", prompt: "21.9", fi: "kahdeskymmenesensimmäinen syyskuuta", sub: "21 сентября", fakes: ["kaksikymmentäyksi syyskuuta", "yhdestoista syyskuuta", "kahdeskymmenesensimmäinen syyskuu"] },
+  { g: "date", tag: "Даты", prompt: "10.10", fi: "kymmenes lokakuuta", sub: "10 октября (День Алексиса Киви)", fakes: ["kymmenen lokakuuta", "kymmenes lokakuu", "yhdestoista lokakuuta"] },
+  { g: "date", tag: "Даты", prompt: "24.10", fi: "kahdeskymmenesneljäs lokakuuta", sub: "24 октября", fakes: ["kaksikymmentäneljä lokakuuta", "neljästoista lokakuuta", "kahdeskymmenesneljäs lokakuu"] },
+  { g: "date", tag: "Даты", prompt: "11.11", fi: "yhdestoista marraskuuta", sub: "11 ноября", fakes: ["yksitoista marraskuuta", "ensimmäinen marraskuuta", "yhdestoista marraskuu"] },
+  { g: "date", tag: "Даты", prompt: "5.12", fi: "viides joulukuuta", sub: "5 декабря", fakes: ["viisi joulukuuta", "viides joulukuu", "kuudes joulukuuta"] },
   { g: "date", tag: "Даты", prompt: "6.12", fi: "kuudes joulukuuta", sub: "6 декабря (День независимости)", fakes: ["kuusi joulukuuta", "kuudes joulukuu", "viides joulukuuta"] },
   { g: "date", tag: "Даты", prompt: "24.12", fi: "kahdeskymmenesneljäs joulukuuta", sub: "24 декабря (Сочельник)", fakes: ["kaksikymmentäneljä joulukuuta", "neljästoista joulukuuta", "kahdeskymmenesneljäs joulukuu"] },
   { g: "date", tag: "Даты", prompt: "31.12", fi: "kolmaskymmenesensimmäinen joulukuuta", sub: "31 декабря", fakes: ["kolmekymmentäyksi joulukuuta", "kolmastoista joulukuuta", "kolmaskymmenesensimmäinen joulukuu"] }
