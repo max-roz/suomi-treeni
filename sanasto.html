@@ -66,17 +66,14 @@
     </button>
   </div>
 
-  <div class="modes-row" id="modesBar"></div>
-
-  <div class="settings-row">
-    <button class="mini-btn" id="dirBtn" onclick="toggleDirection()">
-      <svg width="18" height="12" viewBox="0 0 18 11" style="border-radius:2px;"><rect width="18" height="11" fill="#fff"/><rect x="5" width="3" height="11" fill="#003580"/><rect y="4" width="18" height="3" fill="#003580"/></svg>
-      <span>Фин. → Рус.</span>
-      <svg width="18" height="12" viewBox="0 0 18 12" style="border-radius:2px;"><rect width="18" height="4" fill="#fff"/><rect y="4" width="18" height="4" fill="#0039a6"/><rect y="8" width="18" height="4" fill="#d52b1e"/></svg>
+  <div class="modes-wrap">
+    <div class="modes-row" id="modesBar"></div>
+    <button type="button" class="dir-swap-btn" id="dirBtn" onclick="toggleDirection()" aria-label="Сменить направление" title="Сменить направление">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17 2l4 4-4 4"/><path d="M3 6h18"/>
+        <path d="M7 22l-4-4 4-4"/><path d="M21 18H3"/>
+      </svg>
     </button>
-    <button class="mini-btn" id="muteBtn" onclick="toggleMute()"></button>
-
-    <button class="mini-btn" id="sizeBtn" onclick="toggleRoundSize()">10 слов</button>
   </div>
 </div>
 
@@ -88,16 +85,19 @@
       <span id="learnedText"></span>
     </div>
         <div class="footer-bar footer-landscape">
-      <button type="button" class="link-btn footer-icon-btn" id="themeBtnLand" onclick="toggleTheme()" aria-label="Сменить тему" title="Сменить тему">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            <button type="button" class="link-btn footer-icon-btn mute-btn-icon" onclick="toggleMute()" aria-label="Звук" title="Выключить звук">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
       </button>
+
       <button type="button" class="link-btn footer-rules-btn" onclick="toggleModal('rulesModal', true)">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
         <span>Темы</span>
       </button>
-      <button type="button" class="link-btn footer-icon-btn" onclick="toggleModal('helpModal', true)" aria-label="Справка" title="Справка">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                  <button type="button" class="link-btn footer-icon-btn mute-btn-icon" onclick="toggleMute()" aria-label="Звук" title="Выключить звук">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
       </button>
+
+
     </div>
   </div>
 
@@ -109,9 +109,10 @@
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
       <span>Темы</span>
     </button>
-    <button type="button" class="link-btn footer-icon-btn" onclick="toggleModal('helpModal', true)" aria-label="Справка" title="Справка">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-    </button>
+          <button type="button" class="link-btn footer-icon-btn mute-btn-icon" onclick="toggleMute()" aria-label="Звук" title="Выключить звук">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+      </button>
+
   </div>
 
 
@@ -143,22 +144,7 @@
 </div>
 </div>
 
-<div class="modal-overlay" id="helpModal" onclick="if(event.target===this)toggleModal('helpModal',false)">
-  <div class="modal-box">
-    <div class="modal-head">
-      <h2>Как работать с тренажером</h2>
-      <button type="button" class="modal-close" onclick="toggleModal('helpModal',false)">×</button>
-    </div>
-    <div class="modal-body">
-      <ul style="margin:0; padding-left:18px; line-height:1.55;">
-        <li><b>Разделы:</b> выберите одну или несколько тем словаря (<b>1–9</b>) и направление перевода.</li>
-        <li><b>Задание:</b> переведите слово или фразу с финского на русский или наоборот.</li>
-        <li><b>Режимы:</b> <b>Карточки</b> (знакомство со словами), <b>Тест</b> (4 варианта) и <b>Ввод</b> с клавиатуры.</li>
-        <li><b>Звук и прогресс:</b> на Android доступна озвучка (кнопка «Звук» и иконка в карточке); выученные слова сохраняются автоматически.</li>
-      </ul>
-    </div>
-    <button type="button" class="btn-primary" style="width:100%; flex:none;" onclick="toggleModal('helpModal',false)">Понятно</button>
-  </div>
+
 </div>
 
 
@@ -1218,9 +1204,6 @@ function toggleRoundSize() {
 
 function toggleDirection() {
   direction = direction === 'fi-ru' ? 'ru-fi' : 'fi-ru';
-  const fi = '<svg width="18" height="12" viewBox="0 0 18 11" style="border-radius:2px;"><rect width="18" height="11" fill="#fff"/><rect x="5" width="3" height="11" fill="#003580"/><rect y="4" width="18" height="3" fill="#003580"/></svg>';
-  const ru = '<svg width="18" height="12" viewBox="0 0 18 12" style="border-radius:2px;"><rect width="18" height="4" fill="#fff"/><rect y="4" width="18" height="4" fill="#0039a6"/><rect y="8" width="18" height="4" fill="#d52b1e"/></svg>';
-  $("dirBtn").innerHTML = direction === 'fi-ru' ? `${fi}<span>Фин. → Рус.</span>${ru}` : `${ru}<span>Рус. → Фин.</span>${fi}`;
   resetSession();
 }
 
@@ -1229,12 +1212,9 @@ function setMode(m, btn) {
   cardsStarted = false;
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
-  const isCards = m === 'flashcards';
-  $("sizeBtn").disabled = isCards;
-  $("sizeBtn").style.opacity = isCards ? '0.45' : '1';
-  $("sizeBtn").style.cursor = isCards ? 'default' : 'pointer';
   resetSession();
 }
+
 
 const TOPICS = [
   ['понедельник','вторник','среда','четверг','пятница','суббота','воскресенье'],

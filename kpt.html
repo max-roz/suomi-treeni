@@ -90,17 +90,16 @@
         </button>
       </div>
 
-      <div class="modes-row-2" id="modesBar"></div>
-
-      <div class="settings-row">
-        <button class="mini-btn" id="dirBtn" onclick="toggleDirection()">Сильн.<svg width="10" height="11"
-            viewBox="7 4 10 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-            stroke-linejoin="round">
-            <polyline points="9 18 15 12 9 6" />
-          </svg>Слаб.</button>
-        <button class="mini-btn" id="muteBtn" onclick="toggleMute()"></button>
-        <button class="mini-btn" id="sizeBtn" onclick="toggleRoundSize()">10 слов</button>
+      <div class="modes-wrap">
+        <div class="modes-row-2" id="modesBar"></div>
+        <button type="button" class="dir-swap-btn" id="dirBtn" onclick="toggleDirection()" aria-label="Сменить направление" title="Сменить направление">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 2l4 4-4 4"/><path d="M3 6h18"/>
+            <path d="M7 22l-4-4 4-4"/><path d="M21 18H3"/>
+          </svg>
+        </button>
       </div>
+
     </div>
 
     <div class="panel-main">
@@ -110,6 +109,7 @@
         <span id="errorsText" style="display:none"></span>
         <span id="learnedText"></span>
       </div>
+      
       <div class="footer-bar footer-landscape">
         <button type="button" class="link-btn footer-icon-btn" id="themeBtnLand" onclick="toggleTheme()"
           aria-label="Сменить тему" title="Сменить тему">
@@ -134,13 +134,12 @@
           </svg>
           <span>Грамматика</span>
         </button>
-        <button type="button" class="link-btn footer-icon-btn" onclick="toggleModal('helpModal', true)"
-          aria-label="Справка" title="Справка">
+        <button type="button" class="link-btn footer-icon-btn mute-btn-icon" onclick="toggleMute()"
+          aria-label="Звук" title="Выключить звук">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10" />
-            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
-            <line x1="12" y1="17" x2="12.01" y2="17" />
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
           </svg>
         </button>
       </div>
@@ -170,17 +169,18 @@
         </svg>
         <span>Грамматика</span>
       </button>
-      <button type="button" class="link-btn footer-icon-btn" onclick="toggleModal('helpModal', true)"
-        aria-label="Справка" title="Справка">
+      <button type="button" class="link-btn footer-icon-btn mute-btn-icon" onclick="toggleMute()"
+        aria-label="Звук" title="Выключить звук">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
           stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="10" />
-          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
-          <line x1="12" y1="17" x2="12.01" y2="17" />
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
         </svg>
       </button>
     </div>
   </div>
+
+
 
   
 <div class="modal-overlay" id="rulesModal" onclick="if(event.target===this)toggleModal('rulesModal',false)">
@@ -276,21 +276,22 @@
         </div>
       </div>
 
-      <!-- Без чередования -->
+         <!-- Без чередования -->
       <div class="rules-acc">
         <button class="rules-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
           Когда чередования нет
         </button>
         <div class="rules-content">
           <div class="type-memo">Сочетания согласных (hk, sk, st, tk)</div>
-          <div class=" rules-grid-2-simple">
+          <div class="rules-grid-1">
             <span class="rules-ex">tasku</span><span class="rules-arr">→</span><span class="rules-ex">taskussa</span>
             <span class="rules-ex">puisto</span><span class="rules-arr">→</span><span class="rules-ex">puistossa</span>
             <span class="rules-ex">hetki</span><span class="rules-arr">→</span><span class="rules-ex">hetkellä</span>
           </div>
 
           <div class="type-memo">Две гласные в основе</div>
-          <div class=" rules-grid-2-simple">
+          <div class="rules-grid-1">
+
             <span class="rules-ex">huone</span><span class="rules-arr">→</span><span class="rules-ex">huoneessa</span>
             <span class="rules-ex">perhe</span><span class="rules-arr">→</span><span class="rules-ex">perheellä</span>
             <span class="rules-ex">kirje</span><span class="rules-arr">→</span><span class="rules-ex">kirjeen</span>
@@ -306,28 +307,9 @@
 
 
 
-<div class="help-modal" id="helpModal" onclick="if(event.target===this)toggleModal('helpModal',false)">
-  <div class="help-box">
-    <div class="help-head">
-      <h2>Как работать с тренажером</h2>
-      <button type="button" class="help-close" onclick="toggleModal('helpModal',false)">×</button>
-    </div>
-    <div class="help-body">
-      <ul>
-        <li><b>Разделы:</b> выберите группы чередования согласных (<b>kk/pp/tt</b>, <b>k/p/t</b>, <b>nk/nt/mp</b>, <b>lt/rt</b>, <b>Без KPT</b>) и направление (сильная → слабая ступень или наоборот).</li>
-        <li><b>Задание:</b> добавьте окончание к основе с учётом чередования согласных или восстановите начальную форму слова.</li>
-        <li><b>Режимы:</b> <b>Тест</b> (4 варианта) и <b>Ввод</b> с клавиатуры.</li>
-        <li><b>Звук и прогресс:</b> озвучка слов доступна на Android; шпаргалка по правилам открывается по кнопке <b>«Грамматика»</b>.</li>
-      </ul>
-    </div>
-    <button type="button" class="btn-primary" style="width:100%; flex:none;" onclick="toggleModal('helpModal',false)">Понятно</button>
-  </div>
-</div>
-
-
-
   <script src="core.js"></script>
 <script>
+
 const kptDB = [
   // === 1. double: kk → k, pp → p, tt → t ===
   { g: "double", rule: "kk → k", base: "kukka", suf: "n", form: "kukan", ru: "цветок (цветка)" },
@@ -490,15 +472,9 @@ const trainer = createTrainer({
 // Переключение направления
 function toggleDirection() {
   direction = direction === 'strong-to-weak' ? 'weak-to-strong' : 'strong-to-weak';
-  const chev = `<svg width="10" height="11" viewBox="7 4 10 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>`;
-  const btn = $('dirBtn');
-  if (btn) {
-    btn.innerHTML = direction === 'strong-to-weak'
-      ? `Сильн.${chev}Слаб.`
-      : `Слаб.${chev}Сильн.`;
-  }
   trainer.resetSession();
 }
+
 
 // Глобальные функции
 function toggleTopic(g, el) { trainer.toggleTopic(g, el); }

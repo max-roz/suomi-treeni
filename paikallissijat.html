@@ -70,10 +70,6 @@
 
     <div class="modes-row-2" id="modesBar"></div>
 
-    <div class="settings-row" style="grid-template-columns: 1fr 1fr;">
-      <button class="mini-btn" id="muteBtn" onclick="toggleMute()"></button>
-      <button class="mini-btn" id="sizeBtn" onclick="toggleRoundSize()">10 слов</button>
-    </div>
   </div>
 
   <div class="panel-main">
@@ -87,12 +83,12 @@
       <button type="button" class="link-btn footer-icon-btn" id="themeBtnLand" onclick="toggleTheme()" aria-label="Сменить тему" title="Сменить тему">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
       </button>
-      <button type="button" class="link-btn footer-rules-btn" onclick="toggleModal('rulesModal', true)">
+           <button type="button" class="link-btn footer-rules-btn" onclick="toggleModal('rulesModal', true)">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
         <span>Грамматика</span>
       </button>
-      <button type="button" class="link-btn footer-icon-btn" onclick="toggleModal('helpModal', true)" aria-label="Справка" title="Справка">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <button type="button" class="link-btn footer-icon-btn mute-btn-icon" onclick="toggleMute()" aria-label="Звук" title="Выключить звук">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
       </button>
     </div>
   </div>
@@ -105,10 +101,11 @@
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
       <span>Грамматика</span>
     </button>
-    <button type="button" class="link-btn footer-icon-btn" onclick="toggleModal('helpModal', true)" aria-label="Справка" title="Справка">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    <button type="button" class="link-btn footer-icon-btn mute-btn-icon" onclick="toggleMute()" aria-label="Звук" title="Выключить звук">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
     </button>
   </div>
+
 
 </div>
 
@@ -211,26 +208,9 @@
 </div>
 
 
-<div class="help-modal" id="helpModal" onclick="if(event.target===this)toggleModal('helpModal',false)">
-  <div class="help-box">
-    <div class="help-head">
-      <h2>Как работать с тренажером</h2>
-      <button type="button" class="help-close" onclick="toggleModal('helpModal',false)">×</button>
-    </div>
-    <div class="help-body">
-      <ul>
-        <li><b>Разделы:</b> выберите один или несколько вопросов  -  <b>Missä?</b> (где), <b>Mistä?</b> (откуда), <b>Mihin?</b> (куда).</li>
-        <li><b>Задание:</b> поставьте слово в нужный местный падеж с учётом внутреннего/внешнего значения и чередования.</li>
-        <li><b>Режимы:</b> <b>Тест</b> (4 варианта) и <b>Ввод</b> с клавиатуры.</li>
-        <li><b>Звук и прогресс:</b> озвучка предложений доступна на Android; таблица окончаний открывается в разделе <b>«Грамматика»</b>.</li>
-      </ul>
-    </div>
-    <button type="button" class="btn-primary" style="width:100%; flex:none;" onclick="toggleModal('helpModal',false)">Понятно</button>
-  </div>
-</div>
-
 <script src="core.js"></script>
 <script>
+
 const placesDB = [
   // === MISSÄ? (Где?  -  20) ===
   { g: "missa", tag: "Missä? · Внутри", sentence: "Asun [...] (Suomi).", answer: "Suomessa", full: "Asun Suomessa.", ru: "Я живу в Финляндии.", fakes: ["Suomesta", "Suomeen", "Suomella"] },
