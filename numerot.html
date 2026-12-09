@@ -333,17 +333,40 @@ const trainer = createTrainer({
     };
   },
 
-  getQuizOptions(item) {
+    getQuizOptions(item) {
     if (direction === 'to-fi') {
-      const fakes = item.fakes.filter(f => f.toLowerCase() !== item.fi.toLowerCase()).slice(0, 3);
-      return [item.fi, ...fakes].sort(() => Math.random() - 0.5);
+      const correctLow = item.fi.toLowerCase();
+      const uniqueFakes = [...new Set(
+        (item.fakes || []).filter(f => f && f.toLowerCase() !== correctLow)
+      )];
+
+      if (uniqueFakes.length < 3) {
+        const extra = numDB
+          .filter(x => x.g === item.g && x.fi.toLowerCase() !== correctLow)
+          .map(x => x.fi)
+          .sort(() => Math.random() - 0.5);
+
+        for (const cand of extra) {
+          if (uniqueFakes.length >= 3) break;
+          if (!uniqueFakes.some(u => u.toLowerCase() === cand.toLowerCase())) {
+            uniqueFakes.push(cand);
+          }
+        }
+      }
+
+      return [item.fi, ...uniqueFakes.slice(0, 3)].sort(() => Math.random() - 0.5);
     } else {
-      const sameG = numDB.filter(x => x.g === item.g && x.prompt !== item.prompt)
-                         .sort(() => Math.random() - 0.5);
-      const fakes = sameG.slice(0, 3).map(x => x.prompt);
-      return [item.prompt, ...fakes].sort(() => Math.random() - 0.5);
+      const correctLow = item.prompt.toLowerCase();
+      const uniquePrompts = [...new Set(
+        numDB
+          .filter(x => x.g === item.g && x.prompt && x.prompt.toLowerCase() !== correctLow)
+          .map(x => x.prompt)
+      )].sort(() => Math.random() - 0.5);
+
+      return [item.prompt, ...uniquePrompts.slice(0, 3)].sort(() => Math.random() - 0.5);
     }
   },
+
 
   checkAnswer(item, user) {
     const expected = direction === 'to-fi' ? item.fi : item.prompt;

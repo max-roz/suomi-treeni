@@ -298,19 +298,20 @@ function createTrainer(config) {
     resetSession();
   }
 
-  function selectAllTopics(all) {
+   function selectAllTopics(all) {
     const chips = document.querySelectorAll('#topicBar .chip, #lessonsContainer .chip');
+    const allTopicIds = [...new Set(db.map(x => x.g || x.type || x.k).filter(Boolean))];
     if (all) {
-      selectedTopics = new Set(db.map(x => x.g || x.type || x.k).filter(Boolean));
+      selectedTopics = new Set(allTopicIds);
       chips.forEach(c => c.classList.add('active'));
     } else {
-      const first = chips[0];
-      const firstId = first?.dataset?.id || first?.textContent?.trim();
-      selectedTopics = new Set([firstId]);
+      const firstId = allTopicIds[0];
+      selectedTopics = new Set(firstId ? [firstId] : []);
       chips.forEach((c, i) => c.classList.toggle('active', i === 0));
     }
     resetSession();
   }
+
 
  function setMode(m) {
   currentMode = m;
