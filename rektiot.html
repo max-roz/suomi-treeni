@@ -310,11 +310,7 @@ const trainer = createTrainer({
 function toggleTopic(g, el) { trainer.toggleTopic(g, el); }
 function selectAllTopic(all) { trainer.selectAllTopics(all); }
 function clearProgress() { trainer.clearProgress(); }
-function toggleMute() {
-  isMuted = !isMuted;
-  saveStorage();
-  updateMuteBtn();
-}
+
 function toggleRoundSize() { trainer.toggleRoundSize(); }
 
 trainer.init();
