@@ -281,9 +281,12 @@ const trainer = createTrainer({
     return `${highlighted}<span class="fb-trans">${item.translation}</span>`;
   },
 
-  showHint(item) {
-    $('typeFeedback').innerHTML = `<div class="feedback-box correct">💡 ${item.hint}</div>`;
+    showHint(item) {
+    const ans = item.answer;
+    const masked = ans.length <= 2 ? ans : [ans[0], ...Array(ans.length - 2).fill('_'), ans.at(-1)].join(' ');
+    $('typeFeedback').innerHTML = `<div class="feedback-box correct" style="letter-spacing:1px;"><b>${masked}</b></div>`;
   }
+
 });
 
 // Глобальные функции

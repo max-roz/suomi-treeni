@@ -399,7 +399,7 @@ const trainer = createTrainer({
   db: kptDB,
   getKey: item => item.base + '_' + item.suf + '_' + direction,
   defaultTopics: new Set(['double', 'single', 'son', 'liq', 'none']),
-  defaultMode: 'typing',
+  // defaultMode: 'typing',
 
   renderPrompt(item) {
     if (direction === 'strong-to-weak') {
@@ -479,11 +479,12 @@ const trainer = createTrainer({
     return `${pair}<span class="fb-trans">${ru}</span>`;
   },
 
-  showHint(item) {
+    showHint(item) {
     const ans = direction === 'strong-to-weak' ? item.form : item.base;
     const masked = ans.length <= 2 ? ans : [ans[0], ...Array(ans.length - 2).fill('_'), ans.at(-1)].join(' ');
-    $('typeFeedback').innerHTML = `<div class="feedback-box correct" style="letter-spacing:1px;">${masked} (${item.rule})</div>`;
+    $('typeFeedback').innerHTML = `<div class="feedback-box correct" style="letter-spacing:1px;"><b>${masked}</b></div>`;
   }
+
 });
 
 // Переключение направления
