@@ -48,6 +48,8 @@ function saveStorage() {
   } catch (e) {}
 }
 
+// Загружаем состояние сразу при старте скрипта
+loadStorage();
 
 // --- Тема, звук и модальные окна ---
 function applyTheme() {
@@ -189,6 +191,10 @@ window.addEventListener('pageshow', () => {
   updateMuteBtn();
 });
 
+document.addEventListener('DOMContentLoaded', () => {
+  loadStorage();
+  updateMuteBtn();
+});
 function clearHintOnEdit() {
   clearHint();
 };
