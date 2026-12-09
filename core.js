@@ -245,9 +245,9 @@ function createTrainer(config) {
     db,
     getKey,                 // (item) => string
     getTopics = () => [],   // () => [{id, label}]
-    defaultTopics = null,   // Set или null (все)
-    defaultMode = 'quiz',
+      defaultTopics = null,   // Set или null (все)
     enableFlashcards = false,
+    defaultMode = enableFlashcards ? 'flashcards' : 'quiz',
     defaultRoundLimit = 10,
     renderPrompt,           // (item, direction?) => { html, speakText, sub? }
     getQuizOptions,         // (item) => string[]
