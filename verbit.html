@@ -816,7 +816,7 @@ const RU_DATA = {
     ? `${item.p.neg} ${item.v.s1}${fiObj}`
     : `${item.p.key} ${item.form}${fiObj}`;
 
-  if (direction === 'inf-to-form') {
+    if (direction === 'inf-to-form') {
     const person = item.isNeg
       ? item.p.neg
       : item.p.key.charAt(0).toUpperCase() + item.p.key.slice(1);
@@ -824,16 +824,17 @@ const RU_DATA = {
     const promptText = `${person} <span style="color:var(--word-accent)">(${item.inf})</span>${fiObj}.`;
 
     return {
-      html: `<div class="word-main" style="font-size:1.35em;">${promptText}</div>`,
+      html: promptText,
       speakText: fullFi
     };
   }
 
   return {
-    html: `<div class="word-main">${fullFi}</div>
-           <div class="word-sub">Напишите инфинитив</div>`,
+    html: fullFi,
+    sub: 'Напишите инфинитив',
     speakText: fullFi
   };
+
 },
 
    getQuizOptions(item) {

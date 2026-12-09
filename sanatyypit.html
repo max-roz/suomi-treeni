@@ -307,8 +307,7 @@ const trainer = createTrainer({
   renderPrompt(item) {
     return {
       html: `${item.base} <span style="color:var(--word-accent)">+ -${item.suf}</span>`,
-      sub: item.ru,
-      speakText: item.form
+            speakText: item.form
     };
   },
 
