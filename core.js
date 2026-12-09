@@ -149,20 +149,23 @@ function playTone(ok) {
     if (ok) {
       osc.frequency.setValueAtTime(523.25, now);
       osc.frequency.setValueAtTime(659.25, now + 0.11);
-      gain.gain.setValueAtTime(0.75, now);
-      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.32);
-      osc.start(now); osc.stop(now + 0.32);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.65, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.32);
+      osc.start(now);
+      osc.stop(now + 0.34);
     } else {
       osc.frequency.setValueAtTime(165, now);
-      osc.frequency.setValueAtTime(145, now + 0.11);
-      gain.gain.setValueAtTime(0.55, now);
-      gain.gain.exponentialRampToValueAtTime(0.08, now + 0.09);
-      gain.gain.setValueAtTime(0.5, now + 0.11);
-      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.24);
-      osc.start(now); osc.stop(now + 0.24);
+      osc.frequency.linearRampToValueAtTime(135, now + 0.22);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.45, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
+      osc.start(now);
+      osc.stop(now + 0.26);
     }
   } catch (e) {}
 }
+
 
 function speak(text, manual = false, onDone = null) {
   const finish = () => { if (onDone) { const cb = onDone; onDone = null; cb(); } };
