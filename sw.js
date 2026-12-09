@@ -1,4 +1,4 @@
-const CACHE_NAME = 'suomi-treeni-v111';
+const CACHE_NAME = 'suomi-treeni-v112';
 const ASSETS = [
   './',
   './index.html',
