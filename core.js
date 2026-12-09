@@ -73,10 +73,21 @@ function toggleTheme() {
 
 function updateMuteBtn() {
   const b = $("muteBtn");
-  if (!b) return;
-  b.innerHTML = (isMuted ? ICONS.volOff : ICONS.volOn) + ' Звук';
-  b.classList.toggle('muted', isMuted);
+  if (b) {
+    b.innerHTML = (isMuted ? ICONS.volOff : ICONS.volOn) + ' Звук';
+    b.classList.toggle('muted', isMuted);
+  }
+  const iconBtn = $("muteBtnIcon");
+  if (iconBtn) {
+    iconBtn.innerHTML = isMuted
+      ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>'
+      : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
+    iconBtn.title = isMuted ? 'Включить звук' : 'Выключить звук';
+    iconBtn.style.opacity = isMuted ? '0.45' : '1';
+  }
 }
+
+
 
 function toggleMute() {
   isMuted = !isMuted;
