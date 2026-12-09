@@ -77,6 +77,22 @@ function updateMuteBtn() {
 }
 
 function toggleMute() { isMuted = !isMuted; saveStorage(); updateMuteBtn(); }
+
+// Синхронизация звука между страницами/вкладками
+window.addEventListener('storage', (e) => {
+  if (e.key === MUTE_KEY) {
+    isMuted = e.newValue === '1';
+    updateMuteBtn();
+  }
+});
+
+// Гарантированное обновление кнопки после загрузки DOM
+document.addEventListener('DOMContentLoaded', () => {
+  loadStorage();
+  updateMuteBtn();
+});
+
+
 function toggleModal(id, show) { const el = $(id); if (el) el.classList.toggle('open', show); }
 
 // --- Аудио и озвучка ---
