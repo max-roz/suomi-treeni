@@ -1226,6 +1226,7 @@ function toggleDirection() {
 
 function setMode(m, btn) {
   currentMode = m;
+  cardsStarted = false;
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   const isCards = m === 'flashcards';
@@ -1234,6 +1235,7 @@ function setMode(m, btn) {
   $("sizeBtn").style.cursor = isCards ? 'default' : 'pointer';
   resetSession();
 }
+
 const TOPICS = [
   ['понедельник','вторник','среда','четверг','пятница','суббота','воскресенье'],
   ['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь','зима','весна','лето','осень'],
@@ -1279,7 +1281,8 @@ function resetSession(onlyM = false, all = false) {
   totalInRound = pool.length; learnedCount = 0; errorCount = 0; sessionMistakes.clear(); isFlipped = false;
   renderCard();
 }
-let skipFirstAutoSpeak = true;
+let cardsStarted = false;
+
 
 function renderCard() {
   const inL = dictionary.filter(w => selectedLessons.has(w.k));
@@ -1329,14 +1332,21 @@ function renderCard() {
     ? `<div class="umlauts"><button type="button" class="umlaut-btn" onclick="addChar('ä')">ä</button><button type="button" class="umlaut-btn" onclick="addChar('ö')">ö</button><button type="button" class="umlaut-btn" onclick="addChar('å')">å</button></div>` : '';
   const hdr = `<div class="header-row"><span class="tag">Тема ${w.k}</span>${umlautHTML}${speakBtnHTML}</div>`;
 
-  if (currentMode === 'flashcards') {
+    if (currentMode === 'flashcards') {
     const f = isFi ? w.fi : w.ru, b = isFi ? w.ru : w.fi;
-    area.innerHTML = hdr + '<div class="word-box fixed-card"><div class="word-main">' + f + '</div><div class="word-trans">' + (isFlipped ? b : '') + '</div></div><div class="buttons">' +
-      (!isFlipped ? '<button class="btn-primary" onclick="isFlipped=true;renderCard()">Показать перевод</button>' : '<button class="btn-primary" onclick="nextCard(false, true)">Следующее слово</button>') + '</div>';
-    if ((isFi && !isFlipped) || (!isFi && isFlipped)) {
-      if (skipFirstAutoSpeak) skipFirstAutoSpeak = false;
-      else speak(w.fi, false);
+    let btnHTML = '';
+    if (!cardsStarted) {
+      btnHTML = '<button class="btn-primary" onclick="cardsStarted=true;renderCard()">Начать</button>';
+    } else if (!isFlipped) {
+      btnHTML = '<button class="btn-primary" onclick="isFlipped=true;renderCard()">Показать перевод</button>';
+    } else {
+      btnHTML = '<button class="btn-primary" onclick="nextCard(false, true)">Следующее слово</button>';
     }
+    area.innerHTML = hdr + '<div class="word-box fixed-card"><div class="word-main">' + f + '</div><div class="word-trans">' + (isFlipped ? b : '') + '</div></div><div class="buttons">' + btnHTML + '</div>';
+    if (cardsStarted && ((isFi && !isFlipped) || (!isFi && isFlipped))) {
+      speak(w.fi, false);
+    }
+
    } else if (currentMode === 'quiz') {
     const opts = getSmartOptions(w);
     const optLang = isFi ? 'ru' : 'fi';

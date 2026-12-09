@@ -327,22 +327,39 @@ function createTrainer(config) {
   }
 
 
- function setMode(m) {
-  currentMode = m;
-  window.__flashFlipped = false;
+  let cardsStarted = false;
 
-  const buttons = {
-    flashcards: $('btnFlash'),
-    quiz: $('btnQuiz'),
-    typing: $('btnTyping')
-  };
+  function setMode(m) {
+    currentMode = m;
+    window.__flashFlipped = false;
+    cardsStarted = false;
 
-  Object.entries(buttons).forEach(([mode, btn]) => {
-    if (btn) btn.classList.toggle('active', mode === m);
-  });
+    const buttons = {
+      flashcards: $('btnFlash'),
+      quiz: $('btnQuiz'),
+      typing: $('btnTyping')
+    };
 
-  resetSession();
-}
+    Object.entries(buttons).forEach(([mode, btn]) => {
+      if (btn) btn.classList.toggle('active', mode === m);
+    });
+
+    const isCards = m === 'flashcards';
+    const sizeBtn = $('sizeBtn');
+    if (sizeBtn) {
+      sizeBtn.disabled = isCards;
+      sizeBtn.style.opacity = isCards ? '0.45' : '1';
+      sizeBtn.style.cursor = isCards ? 'default' : 'pointer';
+    }
+
+    if (typeof window.onModeChange === 'function') {
+      window.onModeChange(m);
+    }
+
+    resetSession();
+  }
+
+
 
   function toggleRoundSize() {
     roundLimit = roundLimit === 10 ? 20 : roundLimit === 20 ? 0 : 10;
@@ -351,17 +368,33 @@ function createTrainer(config) {
     resetSession();
   }
 
-  function resetSession(onlyMistakes = false, all = false) {
+    function resetSession(onlyMistakes = false, all = false) {
     if (onlyMistakes && sessionMistakes.size > 0) {
       pool = [...sessionMistakes.values()].sort(() => Math.random() - 0.5);
     } else {
-      const inTopics = db.filter(item => {
+      let inTopics = db.filter(item => {
         const topic = item.g || item.type || item.k;
         return selectedTopics.has(topic);
       });
-      const unlearned = all ? inTopics : inTopics.filter(item => !learnedSet.has(getKey(item)));
+
+      // В режиме карточек оставляем по 1 карточке на каждый уникальный глагол (инфинитив)
+      if (currentMode === 'flashcards') {
+        const seenInf = new Set();
+        inTopics = inTopics.filter(item => {
+          if (!item.inf) return true;
+          if (seenInf.has(item.inf)) return false;
+          seenInf.add(item.inf);
+          return true;
+        });
+      }
+
+      const unlearned = (all || currentMode === 'flashcards')
+        ? inTopics
+        : inTopics.filter(item => !learnedSet.has(getKey(item)));
       const shuffled = unlearned.sort(() => Math.random() - 0.5);
-      pool = roundLimit ? shuffled.slice(0, roundLimit) : shuffled;
+      const limit = currentMode === 'flashcards' ? 0 : roundLimit;
+      pool = limit ? shuffled.slice(0, limit) : shuffled;
+
     }
     totalInRound = pool.length;
     learnedCount = 0;
@@ -370,6 +403,7 @@ function createTrainer(config) {
     answered = false;
     renderCard();
   }
+
 
   function renderCard() {
     const inTopics = db.filter(item => {
@@ -414,49 +448,61 @@ if (currentMode === 'flashcards') {
     area.innerHTML = `
       <div class="word-box">
         <div style="color:var(--success-text)">${ICONS.trophy || '🏆'}</div>
-        <div class="word-main" style="color:var(--success-text)">Все формы просмотрены!</div>
+        <div class="word-main" style="color:var(--success-text)">Hyvää työtä!</div>
+        <div class="word-trans" style="border:none">Все карточки просмотрены!</div>
       </div>
       <div class="buttons">
-        <button class="btn-primary" onclick="trainer.resetSession(false, true)">Сначала</button>
+        <button class="btn-primary" onclick="trainer.resetSession(false, true)">Дальше</button>
       </div>`;
     return;
   }
 
-        const item = pool[0];
-      const isFlipped = window.__flashFlipped || false;
+  const item = pool[0];
+  const isFlipped = window.__flashFlipped || false;
 
-      const dir = (typeof direction !== 'undefined' && direction) ? direction : (window.direction || null);
-      const front = (dir === 'inf-to-form')
-        ? (item.inf || item.base || item.prompt || '')
-        : (item.fullSentence || item.form || item.answer || '');
+  const dir = (typeof direction !== 'undefined' && direction) ? direction : (window.direction || null);
+  const isFi = dir !== 'form-to-inf';
 
-      const back = (dir === 'inf-to-form')
-        ? (item.fullSentence || item.form || item.answer || '')
-        : (item.inf || item.base || '');
+  const fiWord = item.inf || item.base || item.prompt || '';
+  const ruWord = item.v?.ru || item.ru || item.fullSentence || item.form || '';
 
-      const speakText = (item.fullSentence || item.form || item.answer || item.inf || '').replace(/'/g, "\\'");
-      const speakBtn = isAndroid
-        ? `<button type="button" class="btn-speak" id="speakBtn" onclick="speak('${speakText}', true)" title="Произнести">${ICONS.speak}</button>`
-        : '';
+  const front = isFi ? fiWord : ruWord;
+  const back = isFi ? ruWord : fiWord;
 
-      area.innerHTML = `
-        <div class="header-row">
-          <span class="tag">${item.tag || ''}</span>
-          ${speakBtn}
-        </div>
-        <div class="word-box fixed-card">
-          <div class="word-main">${isFlipped ? back : front}</div>
-          ${isFlipped && item.v ? `<div class="word-trans">${item.v.ru || ''}</div>` : ''}
-        </div>
-        <div class="buttons">
-          ${!isFlipped
-            ? `<button class="btn-primary" onclick="window.__flashFlipped=true; trainer.renderCard(); speak('${speakText}', false)">Показать</button>`
-            : `<button class="btn-primary" onclick="window.__flashFlipped=false; trainer.nextItem(true)">Дальше</button>`
-          }
-        </div>`;
-      return;
+  const rawSpeak = item.inf || item.fullSentence || item.form || '';
+  const speakText = rawSpeak.replace(/'/g, "\\'");
+  const speakBtn = isAndroid
+    ? `<button type="button" class="btn-speak" id="speakBtn" onclick="speak('${speakText}', true)" title="Произнести">${ICONS.speak}</button>`
+    : '';
 
+  const tagText = item.v ? `Тип ${item.v.t}` : (item.tag || '');
+
+  let btnHTML = '';
+  if (!cardsStarted) {
+    btnHTML = `<button class="btn-primary" onclick="trainer.startCards()">Начать</button>`;
+  } else if (!isFlipped) {
+    btnHTML = `<button class="btn-primary" onclick="window.__flashFlipped=true; trainer.renderCard()">Показать перевод</button>`;
+  } else {
+    btnHTML = `<button class="btn-primary" onclick="window.__flashFlipped=false; trainer.nextItem(true, true)">Следующее слово</button>`;
+  }
+
+  area.innerHTML = `
+    <div class="header-row">
+      <span class="tag">${tagText}</span>
+      ${speakBtn}
+    </div>
+    <div class="word-box fixed-card">
+      <div class="word-main">${front}</div>
+      <div class="word-trans">${isFlipped ? back : ''}</div>
+    </div>
+    <div class="buttons">${btnHTML}</div>`;
+
+  if (cardsStarted && ((isFi && !isFlipped) || (!isFi && isFlipped))) {
+    speak(rawSpeak, false);
+  }
+  return;
 }
+
 
     // Конец раунда
     if (!pool.length) {
@@ -601,10 +647,12 @@ if (currentMode === 'flashcards') {
     setTimeout(() => speak(item.form || item.answer || item.fi || item.full, false), isAndroid && !isMuted ? 120 : 0);
   }
 
- function nextItem(ok) {
-  window.__flashFlipped = false;  
-  const c = pool.shift();
-    if (ok) {
+   function nextItem(ok, studyOnly = false) {
+    window.__flashFlipped = false;
+    const c = pool.shift();
+    if (studyOnly) {
+      learnedCount++;
+    } else if (ok) {
       learnedCount++;
       learnedSet.add(getKey(c));
       save();
@@ -646,8 +694,12 @@ const api = {
     renderModesBar();
     syncUIState();
     onInit();
-    resetSession();
     window.trainer = api;
+    setMode(currentMode);
+  },
+  startCards() {
+    cardsStarted = true;
+    renderCard();
   },
   resetSession,
   clearProgress,
@@ -663,6 +715,7 @@ const api = {
   get answered() { return answered; },
   get currentMode() { return currentMode; },
 };
+
 
   return api;
 }

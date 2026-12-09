@@ -957,12 +957,33 @@ const RU_DATA = {
       trainer.resetSession();
     }
 
+        function updateDirBtn() {
+      const chev = `<svg width="10" height="11" viewBox="7 4 10 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>`;
+      const btn = $('dirBtn');
+      if (!btn) return;
+
+      const isCards = typeof trainer !== 'undefined' && trainer.currentMode === 'flashcards';
+      if (isCards) {
+        btn.innerHTML = direction === 'inf-to-form'
+          ? `Фин.${chev}Рус.`
+          : `Рус.${chev}Фин.`;
+      } else {
+        btn.innerHTML = direction === 'inf-to-form'
+          ? `Инф.${chev}Форма`
+          : `Форма${chev}Инф.`;
+      }
+    }
+
     function toggleDirection() {
       direction = direction === 'inf-to-form' ? 'form-to-inf' : 'inf-to-form';
-      const chev = `<svg width="10" height="11" viewBox="7 4 10 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>`;
-      $('dirBtn').innerHTML = direction === 'inf-to-form' ? `Инф.${chev}Форма` : `Форма${chev}Инф.`;
+      updateDirBtn();
       trainer.resetSession();
     }
+
+    window.onModeChange = function() {
+      updateDirBtn();
+    };
+
 
     function togglePolarity() {
       polarity = polarity === 'pos' ? 'neg' : polarity === 'neg' ? 'both' : 'pos';
