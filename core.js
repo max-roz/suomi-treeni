@@ -460,7 +460,8 @@ if (currentMode === 'flashcards') {
   const item = pool[0];
   const isFlipped = window.__flashFlipped || false;
 
-  const dir = (typeof direction !== 'undefined' && direction) ? direction : (window.direction || null);
+        const dir = window.direction || direction || null;
+
   const isFi = dir !== 'form-to-inf';
 
   const fiWord = item.inf || item.base || item.prompt || '';

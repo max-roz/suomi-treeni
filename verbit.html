@@ -693,7 +693,8 @@ const RU_DATA = {
 
 
     // ====================== СОСТОЯНИЕ ======================
-    let direction = 'inf-to-form'; // inf-to-form | form-to-inf
+var direction = 'inf-to-form'; // inf-to-form | form-to-inf
+
     let polarity = 'pos';         // pos | neg | both
     let selectedTypes = new Set([1, 2, 3, 4, 5]);
 
@@ -975,10 +976,16 @@ const RU_DATA = {
     }
 
     function toggleDirection() {
-      direction = direction === 'inf-to-form' ? 'form-to-inf' : 'inf-to-form';
-      updateDirBtn();
-      trainer.resetSession();
-    }
+  direction = direction === 'inf-to-form' ? 'form-to-inf' : 'inf-to-form';
+  updateDirBtn();
+  if (typeof trainer !== 'undefined' && trainer.currentMode === 'flashcards') {
+    window.__flashFlipped = false;
+    trainer.renderCard();
+  } else {
+    trainer.resetSession();
+  }
+}
+
 
     window.onModeChange = function() {
       updateDirBtn();
