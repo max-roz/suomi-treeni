@@ -48,8 +48,8 @@ function saveStorage() {
   } catch (e) {}
 }
 
-// Загружаем состояние сразу при старте скрипта
 loadStorage();
+
 
 // --- Тема, звук и модальные окна ---
 function applyTheme() {
@@ -74,15 +74,13 @@ function updateMuteBtn() {
   b.classList.toggle('muted', isMuted);
 }
 
-function toggleMute() {
-  isMuted = !isMuted;
-  saveStorage();
-  updateMuteBtn();
-  // Синхронизация между вкладками
-  localStorage.setItem(MUTE_KEY, isMuted ? '1' : '0');
-}
+function toggleMute() { isMuted = !isMuted; saveStorage(); updateMuteBtn(); }
 
-// Слушаем изменения из других вкладок
+document.addEventListener('DOMContentLoaded', () => {
+  loadStorage();
+  updateMuteBtn();
+});
+
 window.addEventListener('storage', (e) => {
   if (e.key === MUTE_KEY) {
     isMuted = e.newValue === '1';
@@ -90,11 +88,10 @@ window.addEventListener('storage', (e) => {
   }
 });
 
-// Обновляем кнопку после полной загрузки
-window.addEventListener('load', () => {
-  loadStorage();
-  updateMuteBtn();
-});
+function toggleModal(id, show) { const el = $(id); if (el) el.classList.toggle('open', show); }
+
+
+
 
 
 function toggleModal(id, show) { const el = $(id); if (el) el.classList.toggle('open', show); }
