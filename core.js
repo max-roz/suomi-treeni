@@ -31,21 +31,24 @@ const MOON_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" s
 
 // --- Хранилище (работает с STORAGE_KEY и learnedSet/learnedTasks текущей страницы) ---
 function loadStorage() {
+  // 1) Прогресс — только для старых страниц, где есть глобальный STORAGE_KEY
   try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-    if (typeof learnedSet !== 'undefined') learnedSet = new Set(saved);
-    if (typeof learnedTasks !== 'undefined') learnedTasks = new Set(saved);
-    if (typeof learnedWords !== 'undefined') learnedWords = new Set(saved);
-    isMuted = localStorage.getItem(MUTE_KEY) === '1';
-    isDark = localStorage.getItem(THEME_KEY) !== 'light';
+    if (typeof STORAGE_KEY !== 'undefined') {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      if (typeof learnedSet   !== 'undefined') learnedSet   = new Set(saved);
+      if (typeof learnedTasks !== 'undefined') learnedTasks = new Set(saved);
+      if (typeof learnedWords !== 'undefined') learnedWords = new Set(saved);
+    }
   } catch (e) {}
-}
 
-function saveStorage() {
+  // 2) Глобальные настройки — читаем ВСЕГДА, отдельным try
   try {
-    localStorage.setItem(MUTE_KEY, isMuted ? '1' : '0');
-    localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
-  } catch (e) {}
+    isMuted = localStorage.getItem(MUTE_KEY) === '1';
+  } catch (e) { isMuted = false; }
+
+  try {
+    isDark = localStorage.getItem(THEME_KEY) !== 'light';
+  } catch (e) { isDark = true; }
 }
 
 loadStorage();
