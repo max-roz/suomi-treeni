@@ -43,10 +43,6 @@ function loadStorage() {
 
 function saveStorage() {
   try {
-    const set = typeof learnedSet !== 'undefined' ? learnedSet :
-                (typeof learnedTasks !== 'undefined' ? learnedTasks :
-                (typeof learnedWords !== 'undefined' ? learnedWords : null));
-    if (set) localStorage.setItem(STORAGE_KEY, JSON.stringify([...set]));
     localStorage.setItem(MUTE_KEY, isMuted ? '1' : '0');
     localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
   } catch (e) {}
