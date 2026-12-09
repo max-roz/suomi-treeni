@@ -422,34 +422,40 @@ if (currentMode === 'flashcards') {
     return;
   }
 
-  const item = pool[0];
-  const isFlipped = window.__flashFlipped || false;
+        const item = pool[0];
+      const isFlipped = window.__flashFlipped || false;
 
-  // Берём direction из замыкания или из глобальной переменной (verbit.html)
-  const dir = (typeof direction !== 'undefined' && direction) ? direction : (window.direction || null);
-  const front = (dir === 'inf-to-form')
-    ? (item.inf || item.base || item.prompt || '')
-    : (item.fullSentence || item.form || item.answer || '');
+      const dir = (typeof direction !== 'undefined' && direction) ? direction : (window.direction || null);
+      const front = (dir === 'inf-to-form')
+        ? (item.inf || item.base || item.prompt || '')
+        : (item.fullSentence || item.form || item.answer || '');
 
-  const back = (dir === 'inf-to-form')
-    ? (item.fullSentence || item.form || item.answer || '')
-    : (item.inf || item.base || '');
+      const back = (dir === 'inf-to-form')
+        ? (item.fullSentence || item.form || item.answer || '')
+        : (item.inf || item.base || '');
 
-  area.innerHTML = `
-    <div class="header-row">
-      <span class="tag">${item.tag || ''}</span>
-    </div>
-    <div class="word-box fixed-card">
-      <div class="word-main">${isFlipped ? back : front}</div>
-      ${isFlipped && item.v ? `<div class="word-trans">${item.v.ru || ''}</div>` : ''}
-    </div>
-    <div class="buttons">
-      ${!isFlipped
-        ? `<button class="btn-primary" onclick="window.__flashFlipped=true; trainer.renderCard()">Показать</button>`
-        : `<button class="btn-primary" onclick="window.__flashFlipped=false; trainer.nextItem(true)">Дальше</button>`
-      }
-    </div>`;
-  return;
+      const speakText = (item.fullSentence || item.form || item.answer || item.inf || '').replace(/'/g, "\\'");
+      const speakBtn = isAndroid
+        ? `<button type="button" class="btn-speak" id="speakBtn" onclick="speak('${speakText}', true)" title="Произнести">${ICONS.speak}</button>`
+        : '';
+
+      area.innerHTML = `
+        <div class="header-row">
+          <span class="tag">${item.tag || ''}</span>
+          ${speakBtn}
+        </div>
+        <div class="word-box fixed-card">
+          <div class="word-main">${isFlipped ? back : front}</div>
+          ${isFlipped && item.v ? `<div class="word-trans">${item.v.ru || ''}</div>` : ''}
+        </div>
+        <div class="buttons">
+          ${!isFlipped
+            ? `<button class="btn-primary" onclick="window.__flashFlipped=true; trainer.renderCard(); speak('${speakText}', false)">Показать</button>`
+            : `<button class="btn-primary" onclick="window.__flashFlipped=false; trainer.nextItem(true)">Дальше</button>`
+          }
+        </div>`;
+      return;
+
 }
 
     // Конец раунда
