@@ -47,16 +47,11 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
         МЕНЮ
       </a>
-      <span>РАЗДЕЛЫ:</span>
-      <div>
-        <button class="link-btn" onclick="selectAllTopic(true)">Все</button> ·
-        <button class="link-btn" onclick="selectAllTopic(false)">Сброс</button>
-      </div>
-    </div>
+      <span>РАЗДЕЛЫ:</span>    </div>
 
     <div class="modes-row-2" id="topicBar" style="display:grid; grid-template-columns:repeat(4,1fr); background:none; border:none; padding:0; gap:5px;">
       <div class="chip active" onclick="toggleTopic('num', this)">Числа</div>
-      <div class="chip active" onclick="toggleTopic('time', this)">Часы</div>
+      <div class="chip active" onclick="toggleTopic('time', this)">Время</div>
       <div class="chip active" onclick="toggleTopic('month', this)">Месяцы</div>
       <div class="chip active" onclick="toggleTopic('date', this)">Даты</div>
     </div>
@@ -159,9 +154,11 @@
       <!-- Время -->
       <div class="rules-acc">
         <button class="rules-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
-          2. Время (Mitä kello on?)
+          2. Время 
         </button>
         <div class="rules-content">
+       <div class="type-memo">Который сейчас час? (Mitä kello on?)</div>
+          
           <div class="type-memo">Ровный час</div>
           <div class="stem-list">
             <div>3:00 → <i>kello on kolme</i></div>
@@ -179,13 +176,48 @@
             <div>3:15 → <i>viisitoista yli kolme</i></div>
           </div>
 
-          <div class="type-memo">31–59 минут: vaille (до)</div>
+                    <div class="type-memo">31–59 минут: vaille (до)</div>
           <div class="stem-list">
             <div>3:45 → <i>varttia vaille neljä</i></div>
             <div>3:45 → <i>viisitoista vaille neljä</i></div>
           </div>
+
+              <div class="type-memo" style="margin-top:12px;">Во сколько? (Mihin aikaan? / Monelta?) → −lta / −ltä</div>
+          <div class="rules-grid-1 no-italic">
+            <span class="rules-ex">kello yksi</span><span class="rules-arr">→</span><b>yhdeltä</b>
+            <span class="rules-ex">kello kaksi</span><span class="rules-arr">→</span><b>kahdelta</b>
+            <span class="rules-ex">kello kolme</span><span class="rules-arr">→</span><b>kolmelta</b>
+            <span class="rules-ex">kello neljä</span><span class="rules-arr">→</span><b>neljältä</b>
+            <span class="rules-ex">kello viisi</span><span class="rules-arr">→</span><b>viideltä</b>
+            <span class="rules-ex">kello kuusi</span><span class="rules-arr">→</span><b>kuudelta</b>
+            <span class="rules-ex">kello seitsemän</span><span class="rules-arr">→</span><b>seitsemältä</b>
+            <span class="rules-ex">kello kahdeksan</span><span class="rules-arr">→</span><b>kahdeksalta</b>
+            <span class="rules-ex">kello yhdeksän</span><span class="rules-arr">→</span><b>yhdeksältä</b>
+            <span class="rules-ex">kello kymmenen</span><span class="rules-arr">→</span><b>kymmeneltä</b>
+            <span class="rules-ex">kello yksitoista</span><span class="rules-arr">→</span><b>yhdeltätoista</b>
+            <span class="rules-ex">kello kaksitoista</span><span class="rules-arr">→</span><b>kahdeltatoista</b>
+          </div>
+          <div class="stem-list" style="margin-top:4px;">
+            <div>Половина: <i>puoli kuudelta</i> (в полшестого)</div>
+          </div>
+                   <div class="type-memo" style="margin-top:12px;">Время суток (Milloin? - Когда?)</div>
+          <div class="rules-grid-1 no-italic">
+            <span class="rules-ex">aamu</span><span class="rules-arr">→</span><b>aamulla</b>
+            <span class="rules-ex">aamupäivä</span><span class="rules-arr">→</span><b>aamupäivällä</b>
+            <span class="rules-ex">päivä</span><span class="rules-arr">→</span><b>päivällä</b>
+            <span class="rules-ex">iltapäivä</span><span class="rules-arr">→</span><b>iltapäivällä</b>
+            <span class="rules-ex">ilta</span><span class="rules-arr">→</span><b>illalla</b>
+            <span class="rules-ex">yö</span><span class="rules-arr">→</span><b>yöllä</b>
+          </div>
+          <div class="stem-list" style="margin-top:4px;">
+            <div>8:00 → <i>kello on kahdeksan aamulla</i></div>
+            <div>20:00 → <i>kello on kahdeksan illalla</i></div>
+          </div>
+
         </div>
+        
       </div>
+
 
       <!-- Месяцы и даты -->
       <div class="rules-acc">
@@ -314,6 +346,34 @@ const numDB = [
   { g: "time", tag: "Часы", prompt: "9:50", fi: "kymmenen vaille kymmenen", sub: "без десяти десять", h: 9, m: 50, fakes: ["kymmenen yli yhdeksän", "kymmenen vaille yhdeksän", "puoli kymmenen"] },
   { g: "time", tag: "Часы", prompt: "8:55", fi: "viisi vaille yhdeksän", sub: "без пяти девять", h: 8, m: 55, fakes: ["viisi vaille kahdeksan", "viisi yli kahdeksan", "puoli yhdeksän"] },
 
+    // === ВО СКОЛЬКО? (Mihin aikaan? -lta / -ltä) ===
+  { g: "time", tag: "Часы · Во сколько?", prompt: "В 1:00", fi: "yhdeltä", sub: "в час (Mihin aikaan?)", h: 1, m: 0, fakes: ["yksi", "yksiltä", "kello on yksi"] },
+  { g: "time", tag: "Часы · Во сколько?", prompt: "В 2:00", fi: "kahdelta", sub: "в два (Mihin aikaan?)", h: 2, m: 0, fakes: ["kaksi", "kaksilta", "kello on kaksi"] },
+  { g: "time", tag: "Часы · Во сколько?", prompt: "В 3:00", fi: "kolmelta", sub: "в три (Mihin aikaan?)", h: 3, m: 0, fakes: ["kolme", "kolmilta", "kello on kolme"] },
+  { g: "time", tag: "Часы · Во сколько?", prompt: "В 4:00", fi: "neljältä", sub: "в четыре (Mihin aikaan?)", h: 4, m: 0, fakes: ["neljä", "neljiltä", "kello on neljä"] },
+  { g: "time", tag: "Часы · Во сколько?", prompt: "В 5:00", fi: "viideltä", sub: "в пять (Mihin aikaan?)", h: 5, m: 0, fakes: ["viisi", "viisiltä", "kello on viisi"] },
+  { g: "time", tag: "Часы · Во сколько?", prompt: "В 6:00", fi: "kuudelta", sub: "в шесть (Mihin aikaan?)", h: 6, m: 0, fakes: ["kuusi", "kuusilta", "kello on kuusi"] },
+  { g: "time", tag: "Часы · Во сколько?", prompt: "В 7:00", fi: "seitsemältä", sub: "в семь (Mihin aikaan?)", h: 7, m: 0, fakes: ["seitsemän", "seitsemänltä", "kello on seitsemän"] },
+  { g: "time", tag: "Часы · Во сколько?", prompt: "В 8:00", fi: "kahdeksalta", sub: "в восемь (Mihin aikaan?)", h: 8, m: 0, fakes: ["kahdeksan", "kahdeksanlta", "kello on kahdeksan"] },
+  { g: "time", tag: "Часы · Во сколько?", prompt: "В 9:00", fi: "yhdeksältä", sub: "в девять (Mihin aikaan?)", h: 9, m: 0, fakes: ["yhdeksän", "yhdeksänltä", "kello on yhdeksän"] },
+  { g: "time", tag: "Часы · Во сколько?", prompt: "В 10:00", fi: "kymmeneltä", sub: "в десять (Mihin aikaan?)", h: 10, m: 0, fakes: ["kymmenen", "kymmenenltä", "kello on kymmenen"] },
+  { g: "time", tag: "Часы · Во сколько?", prompt: "В 11:00", fi: "yhdeltätoista", sub: "в одиннадцать (Mihin aikaan?)", h: 11, m: 0, fakes: ["yksitoista", "yhdeltätoistalta", "kello on yksitoista"] },
+  { g: "time", tag: "Часы · Во сколько?", prompt: "В 12:00", fi: "kahdeltatoista", sub: "в двенадцать (Mihin aikaan?)", h: 12, m: 0, fakes: ["kaksitoista", "kahdeltatoistalta", "kello on kaksitoista"] },
+  { g: "time", tag: "Часы · Во сколько?", prompt: "В 5:30", fi: "puoli kuudelta", sub: "в полшестого", h: 5, m: 30, fakes: ["puoli viideltä", "puoli kuusi", "puoli viisi"] },
+  { g: "time", tag: "Часы · Во сколько?", prompt: "В 8:30", fi: "puoli yhdeksältä", sub: "в полдевятого", h: 8, m: 30, fakes: ["puoli kahdeksalta", "puoli yhdeksän", "puoli kahdeksan"] },
+
+  // === ВРЕМЯ СУТОК (aamulla ... yöllä) ===
+  { g: "time", tag: "Часы · Время суток", prompt: "утром", fi: "aamulla", sub: "утром (aamu)", fakes: ["aamupäivällä", "illalla", "aamusta"] },
+  { g: "time", tag: "Часы · Время суток", prompt: "в первой половине дня", fi: "aamupäivällä", sub: "до обеда (aamupäivä)", fakes: ["aamulla", "iltapäivällä", "päivällä"] },
+  { g: "time", tag: "Часы · Время суток", prompt: "днём", fi: "päivällä", sub: "днём (päivä)", fakes: ["iltapäivällä", "aamupäivällä", "yöllä"] },
+  { g: "time", tag: "Часы · Время суток", prompt: "во второй половине дня", fi: "iltapäivällä", sub: "после обеда (iltapäivä)", fakes: ["aamupäivällä", "illalla", "päivällä"] },
+ { g: "time", tag: "Часы · Время суток", prompt: "вечером", fi: "illalla", sub: "вечером (ilta)", fakes: ["iltapäivällä", "yöllä", "aamulla"] },
+  { g: "time", tag: "Часы · Время суток", prompt: "ночью", fi: "yöllä", sub: "ночью (yö)", fakes: ["illalla", "aamulla", "yöstä"] },
+  { g: "time", tag: "Часы · Время суток", prompt: "8:00 (утра)", fi: "kahdeksan aamulla", sub: "8:00 утра", h: 8, m: 0, fakes: ["kahdeksan illalla", "kahdeksan yöllä", "kahdeksan päivällä"] },
+  { g: "time", tag: "Часы · Время суток", prompt: "14:00 (дня)", fi: "kaksi iltapäivällä", sub: "2 часа дня", h: 2, m: 0, fakes: ["kaksi yöllä", "kaksi aamulla", "neljätoista illalla"] },
+  { g: "time", tag: "Часы · Время суток", prompt: "20:00 (вечера)", fi: "kahdeksan illalla", sub: "8 часов вечера", h: 8, m: 0, fakes: ["kahdeksan aamulla", "kahdeksan yöllä", "kahdeksan aamupäivällä"] },
+  { g: "time", tag: "Часы · Время суток", prompt: "2:00 (ночи)", fi: "kaksi yöllä", sub: "2 часа ночи", h: 2, m: 0, fakes: ["kaksi iltapäivällä", "kaksi päivällä", "kaksi illalla"] },
+
 
   // === МЕСЯЦЫ ===
   { g: "month", tag: "Месяцы", prompt: "январь", fi: "tammikuu", sub: "tammikuu", fakes: ["helmikuu", "tammikuussa", "tammikuuta"] },
@@ -393,26 +453,32 @@ const trainer = createTrainer({
   defaultTopics: new Set(['num', 'time', 'month', 'date']),
 
   renderPrompt(item) {
-    const isClock = item.g === 'time' && direction === 'to-fi';
+    const isClock = item.g === 'time' && direction === 'to-fi' && typeof item.h === 'number';
     const mainText = direction === 'to-fi' ? item.prompt : item.fi;
     const subText = (direction === 'from-fi') ? 'Напишите значение' : '';
 
+    // Подбираем размер шрифта под длину текста, чтобы не было переноса на 2-ю строку
+    const len = mainText.length;
+    const clockFontSize = len > 11 ? '21px' : len > 7 ? '25px' : '32px';
+    const plainFontSize = len > 24 ? '18px' : len > 16 ? '22px' : (direction === 'from-fi' ? '24px' : '');
+
     if (isClock) {
       return {
-        html: `<div style="display:flex; align-items:center; justify-content:center; gap:14px;">
+        html: `<div style="display:flex; align-items:center; gap:12px; padding:0 10px; text-align:left; min-height:56px;">
                  ${renderAnalogClock(item.h, item.m)}
-                 <div class="word-main">${mainText}</div>
+                 <div class="word-main" style="flex:1; text-align:center; font-size:${clockFontSize}; white-space:nowrap;">${mainText}</div>
                </div>`,
         speakText: item.fi
       };
     }
 
     return {
-      html: `<div class="word-main" style="${direction === 'from-fi' ? 'font-size:24px;' : ''}">${mainText}</div>`,
+      html: `<div class="word-main" style="min-height:56px; display:flex; align-items:center; justify-content:center; ${plainFontSize ? `font-size:${plainFontSize};` : ''}">${mainText}</div>`,
       sub: subText,
       speakText: item.fi
     };
   },
+
 
     getQuizOptions(item) {
     if (direction === 'to-fi') {
