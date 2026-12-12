@@ -1088,7 +1088,7 @@ const  dictionary = [
   { k: 9, fi: "maanviljelijä", ru: "фермер" },
   { k: 9, fi: "laulaja", ru: "певец" },
   { k: 9, fi: "kirjailija", ru: "писатель" },
-  { k: 9, fi: "näyttelijä", ru: "артист" },
+    { k: 9, fi: "näyttelijä", ru: "актёр" },
   { k: 9, fi: "urheilija", ru: "спортсмен" },
   { k: 9, fi: "poliisi", ru: "полицейский" },
   { k: 9, fi: "palomies", ru: "пожарный" },
@@ -1149,10 +1149,10 @@ function init() {
     $("gameArea").innerHTML = '<div class="word-box">Словарь не найден.</div>';
     return;
   }
-  dictionary.forEach(w => {
+    dictionary.forEach(w => {
     w.fi = w.fi.replace(/!/g, '').replace(/\.$/, '').trim();
     if (!w.fi.includes(' ') && w.fi !== 'Brasilia') w.fi = w.fi.toLowerCase();
-    w.ru = w.ru.replace(/!/g, '').replace(/\.$/, '').trim().toLowerCase();
+    w.ru = w.ru.replace(/!/g, '').replace(/\.$/, '').trim();
   });
   loadStorage();
   applyTheme();
@@ -1334,6 +1334,7 @@ function renderCard() {
 
 function nextCard(k, studyOnly = false) {
   const c = pool.shift();
+  if (!c) { isFlipped = false; renderCard(); return; }
   if (studyOnly) learnedCount++;
   else if (k) { learnedCount++; learnedWords.add(c.fi); saveStorage(); }
   else { errorCount++; sessionMistakes.set(c.fi, c); }
@@ -1367,8 +1368,8 @@ function checkTyping() {
   inp.blur(); inp.disabled = true;
   const w = pool.at(0), isFi = direction === 'fi-ru';
   let ok = false, rightText = w.fi;
-  if (isFi) {
-    const cleanRu = w.ru.toLowerCase().replace(/\([^)]*\)/g, '');
+   if (isFi) {
+    const cleanRu = w.ru.toLowerCase().replace(/\([^)]*\)/g, '').replace(/\.\.\./g, '');
     const variants = cleanRu.split(/[,/]/).map(s => norm(s)).filter(Boolean);
     ok = variants.includes(val);
     rightText = w.ru;

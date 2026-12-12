@@ -145,7 +145,7 @@
 
   </div>
 
-  <div class="footer-bar home-footer">
+    <div class="footer-bar home-footer">
   <!-- Слева: смена темы -->
   <button type="button" class="link-btn footer-icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Сменить тему" title="Сменить тему"></button>
 
@@ -163,56 +163,27 @@
 </div>
 
 <script>
-const THEME_KEY = 'sm1_new_theme_v1';
-let isDark = true;
-
-const SUN_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
-const MOON_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
-
-function syncTheme() {
-  try {
-    isDark = localStorage.getItem(THEME_KEY) !== 'light';
-  } catch (e) {}
-  document.documentElement.classList.toggle('light', !isDark);
-  document.body.classList.toggle('light', !isDark);
-    const metaTheme = document.querySelector('meta[name="theme-color"]');
-  if (metaTheme) metaTheme.setAttribute('content', isDark ? '#111317' : '#EFEFEF');
-  const btn = document.getElementById('themeBtn');
-  if (btn) {
-    btn.innerHTML = isDark ? SUN_ICON : MOON_ICON;
-    btn.title = isDark ? 'Включить светлую тему' : 'Включить тёмную тему';
-  }
-}
-
-
-
-function toggleTheme() {
-  isDark = !isDark;
-  try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
-  syncTheme();
-}
-
-syncTheme();
-if (typeof updateMuteBtn === 'function') updateMuteBtn();
+// Тема и звук — из core.js (applyTheme, toggleTheme, updateMuteBtn).
+// Здесь только то, чего нет в core.js.
 
 window.addEventListener('pageshow', () => {
   if (document.activeElement) document.activeElement.blur();
   window.scrollTo(0, 0);
-  syncTheme();
+  if (typeof applyTheme === 'function') applyTheme();
   if (typeof updateMuteBtn === 'function') updateMuteBtn();
 });
 
 window.addEventListener('focus', () => {
-  syncTheme();
+  if (typeof applyTheme === 'function') applyTheme();
   if (typeof updateMuteBtn === 'function') updateMuteBtn();
 });
+
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden) {
-    syncTheme();
+    if (typeof applyTheme === 'function') applyTheme();
     if (typeof updateMuteBtn === 'function') updateMuteBtn();
   }
 });
-
 
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js').catch(() => {});

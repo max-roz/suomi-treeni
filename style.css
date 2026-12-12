@@ -370,7 +370,7 @@ button { font-family: inherit; border: none; cursor: pointer; background: none; 
   .panel-main .answer-input { height: 38px; font-size: 15px; }
   .panel-main .buttons { margin-top: 8px; padding-top: 6px; }
   .panel-main .btn-primary, .panel-main .btn-success, .panel-main .btn-wrong, .panel-main .btn-secondary { height: 40px; font-size: 14px; }
-  .footer-bar { display: none; }
+  .footer-bar:not(.home-footer) { display: none; }
   .footer-landscape { display: flex; margin-top: 6px; }
 }
 
