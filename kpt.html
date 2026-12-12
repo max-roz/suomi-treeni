@@ -187,13 +187,16 @@
 
     <div class="modal-body">
 
+      <p style="margin:0 0 10px;">Чередование идёт по направлению <b>сильная ступень → слабая</b>. Сильная — в начале слова (номинатив, инфинитив), слабая — при добавлении окончания. Ниже — пары «сильная → слабая» и пример.</p>
+
       <!-- Удвоенные -->
       <div class="rules-acc">
         <button class="rules-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
-          kk / pp / tt
+          kk / pp / tt  →  k / p / t
         </button>
         <div class="rules-content">
-          <div class=" rules-grid-2">
+          <div class="type-memo">Удвоенная согласная сокращается до одной</div>
+          <div class="rules-grid-2">
             <b>kk</b><span class="rules-arr">→</span><b>k</b>
             <span></span>
             <span class="rules-ex">kukka</span><span class="rules-arr">→</span><span class="rules-ex">kukan</span>
@@ -212,10 +215,11 @@
       <!-- Одиночные -->
       <div class="rules-acc">
         <button class="rules-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
-          k / p / t
+          k / p / t  →  − / v / d
         </button>
         <div class="rules-content">
-          <div class=" rules-grid-2">
+          <div class="type-memo">k исчезает, p → v, t → d</div>
+          <div class="rules-grid-2">
             <b>k</b><span class="rules-arr">→</span><b> - </b>
             <span></span>
             <span class="rules-ex">jalka</span><span class="rules-arr">→</span><span class="rules-ex">jalan</span>
@@ -234,10 +238,11 @@
       <!-- Сонорные -->
       <div class="rules-acc">
         <button class="rules-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
-          nk / nt / mp
+          nk / nt / mp  →  ng / nn / mm
         </button>
         <div class="rules-content">
-          <div class=" rules-grid-2">
+          <div class="type-memo">Носовой + согласная: вторая буква уподобляется первой</div>
+          <div class="rules-grid-2">
             <b>nk</b><span class="rules-arr">→</span><b>ng</b>
             <span></span>
             <span class="rules-ex">sänky</span><span class="rules-arr">→</span><span class="rules-ex">sängyssä</span>
@@ -256,10 +261,11 @@
       <!-- Жидкие -->
       <div class="rules-acc">
         <button class="rules-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
-          lt / rt
+          lt / rt  →  ll / rr
         </button>
         <div class="rules-content">
-          <div class=" rules-grid-2">
+          <div class="type-memo">l/r + t: t уподобляется плавной согласной</div>
+          <div class="rules-grid-2">
             <b>lt</b><span class="rules-arr">→</span><b>ll</b>
             <span></span>
             <span class="rules-ex">silta</span><span class="rules-arr">→</span><span class="rules-ex">sillalla</span>
@@ -271,22 +277,21 @@
         </div>
       </div>
 
-         <!-- Без чередования -->
+      <!-- Без чередования -->
       <div class="rules-acc">
         <button class="rules-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
           Когда чередования нет
         </button>
         <div class="rules-content">
-          <div class="type-memo">Сочетания согласных (hk, sk, st, tk)</div>
+          <div class="type-memo">Сочетания согласных (hk, sk, st, tk) не чередуются</div>
           <div class="rules-grid-1">
             <span class="rules-ex">tasku</span><span class="rules-arr">→</span><span class="rules-ex">taskussa</span>
             <span class="rules-ex">puisto</span><span class="rules-arr">→</span><span class="rules-ex">puistossa</span>
             <span class="rules-ex">hetki</span><span class="rules-arr">→</span><span class="rules-ex">hetkellä</span>
           </div>
 
-          <div class="type-memo">Две гласные в основе</div>
+          <div class="type-memo">Если перед k/p/t нет подходящей пары (или основа на две гласные) — чередования нет</div>
           <div class="rules-grid-1">
-
             <span class="rules-ex">huone</span><span class="rules-arr">→</span><span class="rules-ex">huoneessa</span>
             <span class="rules-ex">perhe</span><span class="rules-arr">→</span><span class="rules-ex">perheellä</span>
             <span class="rules-ex">kirje</span><span class="rules-arr">→</span><span class="rules-ex">kirjeen</span>
@@ -315,7 +320,7 @@ const kptDB = [
   { g: "double", rule: "pp → p", base: "lippu", suf: "n", form: "lipun", ru: "билет (билета)" },
   { g: "double", rule: "pp → p", base: "kauppa", suf: "ssa", form: "kaupassa", ru: "магазин (в магазине)" },
   { g: "double", rule: "pp → p", base: "pappa", suf: "lla", form: "papalla", ru: "дедушка (у дедушки)" },
-  { g: "double", rule: "pp → p", base: "nappi", suf: "a", form: "nappia", ru: "пуговица (пуговицу)" },
+   { g: "double", rule: "pp → p", base: "nappi", suf: "n", form: "napin", ru: "пуговица (пуговицы)" },
   { g: "double", rule: "tt → t", base: "matto", suf: "lla", form: "matolla", ru: "ковёр (на ковре)" },
   { g: "double", rule: "tt → t", base: "tyttö", suf: "n", form: "tytön", ru: "девочка (девочки)" },
   { g: "double", rule: "tt → t", base: "katto", suf: "lla", form: "katolla", ru: "крыша (на крыше)" },
@@ -325,10 +330,10 @@ const kptDB = [
   // === 2. single: k / p / t ===
   { g: "single", rule: "k →  - ", base: "jalka", suf: "n", form: "jalan", ru: "нога (ноги)" },
   { g: "single", rule: "k →  - ", base: "ruoka", suf: "n", form: "ruoan", ru: "еда (еды)" },
-  { g: "single", rule: "k → j", base: "poika", suf: "n", form: "pojan", ru: "мальчик (мальчика)" },
+   { g: "single", rule: "k →  -  (+ j)", base: "poika", suf: "n", form: "pojan", ru: "мальчик (мальчика)" },
   { g: "single", rule: "p → v", base: "kylpy", suf: "ssä", form: "kylvyssä", ru: "ванна (в ванне)" },
   { g: "single", rule: "p → v", base: "leipä", suf: "n", form: "leivän", ru: "хлеб (хлеба)" },
-  { g: "single", rule: "p → v", base: "lupaus", suf: "n", form: "lupauksen", ru: "обещание (обещания)" },
+   { g: "single", rule: "p → v", base: "kaupunki", suf: "ssa", form: "kaupungissa", ru: "город (в городе)" },
   { g: "single", rule: "t → d", base: "koti", suf: "ssa", form: "kodissa", ru: "дом (дома)" },
   { g: "single", rule: "t → d", base: "äiti", suf: "n", form: "äidin", ru: "мама (мамы)" },
   { g: "single", rule: "t → d", base: "pöytä", suf: "llä", form: "pöydällä", ru: "стол (на столе)" },
@@ -339,7 +344,7 @@ const kptDB = [
   { g: "son", rule: "nt → nn", base: "ranta", suf: "lla", form: "rannalla", ru: "берег (на берегу)" },
   { g: "son", rule: "nt → nn", base: "lintu", suf: "n", form: "linnun", ru: "птица (птицы)" },
   { g: "son", rule: "mp → mm", base: "kampa", suf: "lla", form: "kammalla", ru: "расчёска (расчёской)" },
-  { g: "son", rule: "mp → mm", base: "lammas", suf: "n", form: "lampaan", ru: "овца (овцы)" },
+   { g: "son", rule: "mm → mp (в словах на -as)", base: "lammas", suf: "n", form: "lampaan", ru: "овца (овцы)" },
 
   // === 4. liq: lt / rt ===
   { g: "liq", rule: "lt → ll", base: "silta", suf: "lla", form: "sillalla", ru: "мост (на мосту)" },

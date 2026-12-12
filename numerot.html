@@ -130,7 +130,7 @@
           1. Числительные
         </button>
         <div class="rules-content">
-          <div class="type-memo">Количественные и порядковые</div>
+          <div class="type-memo">Количественные (сколько?) и порядковые (который?)</div>
           <table class="rules-table">
             <tr><th></th><th>Колич.</th><th>Порядк.</th></tr>
             <tr><td><b>1</b></td><td>yksi</td><td>ensimmäinen</td></tr>
@@ -148,41 +148,42 @@
             <tr><td><b>100</b></td><td>sata<br>kaksi<b>sataa</b></td><td>sadas<br>kahdessadas</td></tr>
             <tr><td><b>1000</b></td><td>tuhat<br>kaksi<b>tuhatta</b></td><td>tuhannes<br>kahdestuhannes</td></tr>
           </table>
+          <p style="margin:8px 0 0;">В составных числах склоняется только последняя часть: <i>kahdeskymmenes viides</i> (25-й).</p>
         </div>
       </div>
 
       <!-- Время -->
       <div class="rules-acc">
         <button class="rules-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
-          2. Время 
+          2. Время
         </button>
         <div class="rules-content">
-       <div class="type-memo">Который сейчас час? (Mitä kello on?)</div>
-          
+          <div class="type-memo">Который час? (Mitä kello on?)</div>
+
           <div class="type-memo">Ровный час</div>
           <div class="stem-list">
             <div>3:00 → <i>kello on kolme</i></div>
           </div>
 
-          <div class="type-memo">Половина (к следующему часу)</div>
+          <div class="type-memo">Половина — называется <b>следующий</b> час</div>
           <div class="stem-list">
-            <div>4:30 → <i>puoli viisi</i></div>
+            <div>4:30 → <i>puoli viisi</i> (букв. «половина пятого»)</div>
             <div>11:30 → <i>puoli kaksitoista</i></div>
           </div>
 
-          <div class="type-memo">1–29 минут: yli (после)</div>
+          <div class="type-memo">1–29 минут: yli (после) — считаем от прошедшего часа</div>
           <div class="stem-list">
             <div>3:15 → <i>varttia yli kolme</i></div>
             <div>3:15 → <i>viisitoista yli kolme</i></div>
           </div>
 
-                    <div class="type-memo">31–59 минут: vaille (до)</div>
+          <div class="type-memo">31–59 минут: vaille (до) — считаем от следующего часа</div>
           <div class="stem-list">
             <div>3:45 → <i>varttia vaille neljä</i></div>
             <div>3:45 → <i>viisitoista vaille neljä</i></div>
           </div>
 
-              <div class="type-memo" style="margin-top:12px;">Во сколько? (Mihin aikaan? / Monelta?) → −lta / −ltä</div>
+          <div class="type-memo" style="margin-top:12px;">Во сколько? (Mihin aikaan? / Monelta?) → окончание <b>−lta / −ltä</b></div>
           <div class="rules-grid-1 no-italic">
             <span class="rules-ex">kello yksi</span><span class="rules-arr">→</span><b>yhdeltä</b>
             <span class="rules-ex">kello kaksi</span><span class="rules-arr">→</span><b>kahdelta</b>
@@ -198,9 +199,10 @@
             <span class="rules-ex">kello kaksitoista</span><span class="rules-arr">→</span><b>kahdeltatoista</b>
           </div>
           <div class="stem-list" style="margin-top:4px;">
-            <div>Половина: <i>puoli kuudelta</i> (в полшестого)</div>
+            <div>Половина: <i>puoli kuudelta</i> (в полшестого) — окончание −lta идёт к <b>следующему</b> часу</div>
           </div>
-                   <div class="type-memo" style="margin-top:12px;">Время суток (Milloin? - Когда?)</div>
+
+          <div class="type-memo" style="margin-top:12px;">Время суток (Milloin? — Когда?) → окончание <b>−lla / −llä</b></div>
           <div class="rules-grid-1 no-italic">
             <span class="rules-ex">aamu</span><span class="rules-arr">→</span><b>aamulla</b>
             <span class="rules-ex">aamupäivä</span><span class="rules-arr">→</span><b>aamupäivällä</b>
@@ -215,7 +217,6 @@
           </div>
 
         </div>
-        
       </div>
 
 
@@ -225,15 +226,17 @@
           3. Месяцы и даты
         </button>
         <div class="rules-content">
-          <div class="type-memo">В каком месяце? (Missä kuussa?)</div>
+          <div class="type-memo">В каком месяце? (Missä kuussa?) → окончание <b>−ssa / −ssä</b></div>
           <div class="stem-list">
-            <div>tammikuu → <i>tammikuussa</i> (−ssa)</div>
+            <div>tammikuu → <i>tammikuussa</i></div>
+            <div>maaliskuu → <i>maaliskuussa</i></div>
           </div>
 
-          <div class="type-memo">Какое число? (Monesko päivä?)</div>
+          <div class="type-memo">Какое число? (Monesko päivä?) — порядковое + партитив месяца (<b>−ta / −tä</b>)</div>
           <div class="stem-list">
             <div>5.12 → <i>viides joulukuuta</i></div>
-            <div>порядковое + партитив месяца (−ta)</div>
+            <div>1.1 → <i>ensimmäinen tammikuuta</i></div>
+            <div>Порядковое число не склоняется, месяц стоит в partitiivi.</div>
           </div>
         </div>
       </div>
@@ -266,26 +269,24 @@ const numDB = [
   { g: "num", tag: "Числа", prompt: "10", fi: "kymmenen", sub: "десять", fakes: ["kymmenes", "kymppi", "kymmentä"] },
 
   // 11–19 (-toista)
-  { g: "num", tag: "Числа", prompt: "11", fi: "yksitoista", sub: "одиннадцать", fakes: ["yhdestoista", "kymmenenyksi", "yksikymmentä"] },
-  { g: "num", tag: "Числа", prompt: "12", fi: "kaksitoista", sub: "двенадцать", fakes: ["kahdestoista", "kymmenenkaksi", "kaksikymmentä"] },
-  { g: "num", tag: "Числа", prompt: "13", fi: "kolmetoista", sub: "тринадцать", fakes: ["kolmastoista", "kolmekymmentä", "kymmenenkolme"] },
-  { g: "num", tag: "Числа", prompt: "14", fi: "neljätoista", sub: "четырнадцать", fakes: ["neljästoista", "neljäkymmentä", "kymmenenneljä"] },
-  { g: "num", tag: "Числа", prompt: "15", fi: "viisitoista", sub: "пятнадцать", fakes: ["viidestoista", "viisikymmentä", "kymmenenviisi"] },
-  { g: "num", tag: "Числа", prompt: "16", fi: "kuusitoista", sub: "шестнадцать", fakes: ["kuudestoista", "kuusikymmentä", "kymmenenkuusi"] },
-  { g: "num", tag: "Числа", prompt: "17", fi: "seitsemäntoista", sub: "семнадцать", fakes: ["seitsemästoista", "seitsemänkymmentä", "kymmenenseitsemän"] },
-  { g: "num", tag: "Числа", prompt: "18", fi: "kahdeksantoista", sub: "восемнадцать", fakes: ["kahdeksastoista", "kahdeksankymmentä", "kymmenenkahdeksan"] },
-  { g: "num", tag: "Числа", prompt: "19", fi: "yhdeksäntoista", sub: "девятнадцать", fakes: ["yhdeksästoista", "yhdeksänkymmentä", "kymmenenyhdeksän"] },
-
+   { g: "num", tag: "Числа", prompt: "11", fi: "yksitoista", sub: "одиннадцать", fakes: ["yhdestoista", "yksikymmentä", "kaksitoista"] },
+  { g: "num", tag: "Числа", prompt: "12", fi: "kaksitoista", sub: "двенадцать", fakes: ["kahdestoista", "kaksikymmentä", "yksitoista"] },
+  { g: "num", tag: "Числа", prompt: "13", fi: "kolmetoista", sub: "тринадцать", fakes: ["kolmastoista", "kolmekymmentä", "kaksitoista"] },
+  { g: "num", tag: "Числа", prompt: "14", fi: "neljätoista", sub: "четырнадцать", fakes: ["neljästoista", "neljäkymmentä", "kolmetoista"] },
+  { g: "num", tag: "Числа", prompt: "15", fi: "viisitoista", sub: "пятнадцать", fakes: ["viidestoista", "viisikymmentä", "neljätoista"] },
+  { g: "num", tag: "Числа", prompt: "16", fi: "kuusitoista", sub: "шестнадцать", fakes: ["kuudestoista", "kuusikymmentä", "viisitoista"] },
+  { g: "num", tag: "Числа", prompt: "17", fi: "seitsemäntoista", sub: "семнадцать", fakes: ["seitsemästoista", "seitsemänkymmentä", "kuusitoista"] },
+  { g: "num", tag: "Числа", prompt: "18", fi: "kahdeksantoista", sub: "восемнадцать", fakes: ["kahdeksastoista", "kahdeksankymmentä", "seitsemäntoista"] },
+  { g: "num", tag: "Числа", prompt: "19", fi: "yhdeksäntoista", sub: "девятнадцать", fakes: ["yhdeksästoista", "yhdeksänkymmentä", "kahdeksantoista"] },
   // Круглые десятки (20–90)
-  { g: "num", tag: "Числа", prompt: "20", fi: "kaksikymmentä", sub: "двадцать", fakes: ["kahdeskymmenes", "kaksitoista", "kaksikymmenen"] },
-  { g: "num", tag: "Числа", prompt: "30", fi: "kolmekymmentä", sub: "тридцать", fakes: ["kolmaskymmenes", "kolmetoista", "kolmekymmenen"] },
-  { g: "num", tag: "Числа", prompt: "40", fi: "neljäkymmentä", sub: "сорок", fakes: ["neljäskymmenes", "neljätoista", "neljäkymmenen"] },
-  { g: "num", tag: "Числа", prompt: "50", fi: "viisikymmentä", sub: "пятьдесят", fakes: ["viideskymmenes", "viisitoista", "viisikymmenen"] },
-  { g: "num", tag: "Числа", prompt: "60", fi: "kuusikymmentä", sub: "шестьдесят", fakes: ["kuudeskymmenes", "kuusitoista", "kuusikymmenen"] },
+   { g: "num", tag: "Числа", prompt: "20", fi: "kaksikymmentä", sub: "двадцать", fakes: ["kahdeskymmenes", "kaksitoista", "kahdenkymmenen"] },
+  { g: "num", tag: "Числа", prompt: "30", fi: "kolmekymmentä", sub: "тридцать", fakes: ["kolmaskymmenes", "kolmetoista", "kolmenkymmenen"] },
+  { g: "num", tag: "Числа", prompt: "40", fi: "neljäkymmentä", sub: "сорок", fakes: ["neljäskymmenes", "neljätoista", "neljänkymmenen"] },
+  { g: "num", tag: "Числа", prompt: "50", fi: "viisikymmentä", sub: "пятьдесят", fakes: ["viideskymmenes", "viisitoista", "viidenkymmenen"] },
+  { g: "num", tag: "Числа", prompt: "60", fi: "kuusikymmentä", sub: "шестьдесят", fakes: ["kuudeskymmenes", "kuusitoista", "kuudenkymmenen"] },
   { g: "num", tag: "Числа", prompt: "70", fi: "seitsemänkymmentä", sub: "семьдесят", fakes: ["seitsemäskymmenes", "seitsemäntoista", "seitsemänkymmenen"] },
   { g: "num", tag: "Числа", prompt: "80", fi: "kahdeksankymmentä", sub: "восемьдесят", fakes: ["kahdeksaskymmenes", "kahdeksantoista", "kahdeksankymmenen"] },
   { g: "num", tag: "Числа", prompt: "90", fi: "yhdeksänkymmentä", sub: "девяносто", fakes: ["yhdeksäskymmenes", "yhdeksäntoista", "yhdeksänkymmenen"] },
-
   // Составные двузначные (21–99)
   { g: "num", tag: "Числа", prompt: "21", fi: "kaksikymmentäyksi", sub: "двадцать один", fakes: ["kaksikymmentäensimmäinen", "yksikymmentäkaksi", "kaksitoista"] },
   { g: "num", tag: "Числа", prompt: "25", fi: "kaksikymmentäviisi", sub: "двадцать пять", fakes: ["viisikymmentäkaksi", "kaksikymmentäviides", "viisitoista"] },
@@ -298,12 +299,12 @@ const numDB = [
   { g: "num", tag: "Числа", prompt: "99", fi: "yhdeksänkymmentäyhdeksän", sub: "девяносто девять", fakes: ["yhdeksänkymmentäyhdeksäs", "yhdeksäntoista", "sata"] },
 
   // Сотни и тысяча
-  { g: "num", tag: "Числа", prompt: "100", fi: "sata", sub: "сто", fakes: ["sadas", "sataa", "satainen"] },
+ { g: "num", tag: "Числа", prompt: "100", fi: "sata", sub: "сто", fakes: ["sadas", "sataa", "satakunta"] },
   { g: "num", tag: "Числа", prompt: "150", fi: "sataviisikymmentä", sub: "сто пятьдесят", fakes: ["sataaviisikymmentä", "viisisataa", "sataviisitoista"] },
   { g: "num", tag: "Числа", prompt: "200", fi: "kaksisataa", sub: "двести", fakes: ["kaksisata", "kahdessadas", "kaksikymmentä"] },
   { g: "num", tag: "Числа", prompt: "300", fi: "kolmesataa", sub: "триста", fakes: ["kolmesata", "kolmassadas", "kolmekymmentä"] },
   { g: "num", tag: "Числа", prompt: "500", fi: "viisisataa", sub: "пятьсот", fakes: ["viisisata", "viidessadas", "viisikymmentä"] },
-  { g: "num", tag: "Числа", prompt: "1000", fi: "tuhat", sub: "тысяча", fakes: ["tuhannes", "tuhatta", "tuhatluku"] },
+  { g: "num", tag: "Числа", prompt: "1000", fi: "tuhat", sub: "тысяча", fakes: ["tuhannes", "tuhatta", "tuhansia"] },
 
    // === ЧАСЫ (30 заданий) ===
   // Ровные часы
@@ -376,19 +377,18 @@ const numDB = [
 
 
   // === МЕСЯЦЫ ===
-  { g: "month", tag: "Месяцы", prompt: "январь", fi: "tammikuu", sub: "tammikuu", fakes: ["helmikuu", "tammikuussa", "tammikuuta"] },
-  { g: "month", tag: "Месяцы", prompt: "февраль", fi: "helmikuu", sub: "helmikuu", fakes: ["maaliskuu", "helmikuussa", "helmikuuta"] },
-  { g: "month", tag: "Месяцы", prompt: "март", fi: "maaliskuu", sub: "maaliskuu", fakes: ["huhtikuu", "maaliskuussa", "maaliskuuta"] },
-  { g: "month", tag: "Месяцы", prompt: "апрель", fi: "huhtikuu", sub: "huhtikuu", fakes: ["toukokuu", "huhtikuussa", "huhtikuuta"] },
-  { g: "month", tag: "Месяцы", prompt: "май", fi: "toukokuu", sub: "toukokuu", fakes: ["kesäkuu", "toukokuussa", "toukokuuta"] },
-  { g: "month", tag: "Месяцы", prompt: "июнь", fi: "kesäkuu", sub: "kesäkuu", fakes: ["heinäkuu", "kesäkuussa", "kesäkuuta"] },
-  { g: "month", tag: "Месяцы", prompt: "июль", fi: "heinäkuu", sub: "heinäkuu", fakes: ["elokuu", "heinäkuussa", "heinäkuuta"] },
-  { g: "month", tag: "Месяцы", prompt: "август", fi: "elokuu", sub: "elokuu", fakes: ["syyskuu", "elokuussa", "elokuuta"] },
-  { g: "month", tag: "Месяцы", prompt: "сентябрь", fi: "syyskuu", sub: "syyskuu", fakes: ["lokakuu", "syyskuussa", "syyskuuta"] },
-  { g: "month", tag: "Месяцы", prompt: "октябрь", fi: "lokakuu", sub: "lokakuu", fakes: ["marraskuu", "lokakuussa", "lokakuuta"] },
-  { g: "month", tag: "Месяцы", prompt: "ноябрь", fi: "marraskuu", sub: "marraskuu", fakes: ["joulukuu", "marraskuussa", "marraskuuta"] },
-  { g: "month", tag: "Месяцы", prompt: "декабрь", fi: "joulukuu", sub: "joulukuu", fakes: ["tammikuu", "joulukuussa", "joulukuuta"] },
-
+   { g: "month", tag: "Месяцы", prompt: "январь", fi: "tammikuu", sub: "1-й месяц", fakes: ["helmikuu", "tammikuussa", "tammikuuta"] },
+  { g: "month", tag: "Месяцы", prompt: "февраль", fi: "helmikuu", sub: "2-й месяц", fakes: ["maaliskuu", "helmikuussa", "helmikuuta"] },
+  { g: "month", tag: "Месяцы", prompt: "март", fi: "maaliskuu", sub: "3-й месяц", fakes: ["huhtikuu", "maaliskuussa", "maaliskuuta"] },
+  { g: "month", tag: "Месяцы", prompt: "апрель", fi: "huhtikuu", sub: "4-й месяц", fakes: ["toukokuu", "huhtikuussa", "huhtikuuta"] },
+  { g: "month", tag: "Месяцы", prompt: "май", fi: "toukokuu", sub: "5-й месяц", fakes: ["kesäkuu", "toukokuussa", "toukokuuta"] },
+  { g: "month", tag: "Месяцы", prompt: "июнь", fi: "kesäkuu", sub: "6-й месяц", fakes: ["heinäkuu", "kesäkuussa", "kesäkuuta"] },
+  { g: "month", tag: "Месяцы", prompt: "июль", fi: "heinäkuu", sub: "7-й месяц", fakes: ["elokuu", "heinäkuussa", "heinäkuuta"] },
+  { g: "month", tag: "Месяцы", prompt: "август", fi: "elokuu", sub: "8-й месяц", fakes: ["syyskuu", "elokuussa", "elokuuta"] },
+  { g: "month", tag: "Месяцы", prompt: "сентябрь", fi: "syyskuu", sub: "9-й месяц", fakes: ["lokakuu", "syyskuussa", "syyskuuta"] },
+  { g: "month", tag: "Месяцы", prompt: "октябрь", fi: "lokakuu", sub: "10-й месяц", fakes: ["marraskuu", "lokakuussa", "lokakuuta"] },
+  { g: "month", tag: "Месяцы", prompt: "ноябрь", fi: "marraskuu", sub: "11-й месяц", fakes: ["joulukuu", "marraskuussa", "marraskuuta"] },
+  { g: "month", tag: "Месяцы", prompt: "декабрь", fi: "joulukuu", sub: "12-й месяц", fakes: ["tammikuu", "joulukuussa", "joulukuuta"] },
    // === ДАТЫ (25 заданий) ===
   { g: "date", tag: "Даты", prompt: "1.1", fi: "ensimmäinen tammikuuta", sub: "1 января (Новый год)", fakes: ["yksi tammikuuta", "ensimmäinen tammikuu", "toinen tammikuuta"] },
   { g: "date", tag: "Даты", prompt: "6.1", fi: "kuudes tammikuuta", sub: "6 января (Крещение / Loppiainen)", fakes: ["kuusi tammikuuta", "kuudes tammikuu", "viides tammikuuta"] },
@@ -510,11 +510,12 @@ const trainer = createTrainer({
       }
 
       return [item.fi, ...uniqueFakes.slice(0, 3)].sort(() => Math.random() - 0.5);
-    } else {
+     } else {
       const correctLow = item.prompt.toLowerCase();
+      const sameFormat = p => /^в\s/i.test(p) === /^в\s/i.test(item.prompt);
       const uniquePrompts = [...new Set(
         numDB
-          .filter(x => x.g === item.g && x.prompt && x.prompt.toLowerCase() !== correctLow)
+          .filter(x => x.g === item.g && x.prompt && x.prompt.toLowerCase() !== correctLow && sameFormat(x.prompt))
           .map(x => x.prompt)
       )].sort(() => Math.random() - 0.5);
 

@@ -115,13 +115,15 @@
 
     <div class="modal-body">
 
+      <p style="margin:0 0 10px;">Основа — это часть слова, к которой присоединяются падежные окончания. Тип слова определяет, как меняется основа.</p>
+
       <!-- -nen -->
       <div class="rules-acc">
         <button class="rules-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
           Тип −nen
         </button>
         <div class="rules-content">
-          <div class="type-memo">Основа: −se−</div>
+          <div class="type-memo">Основа: −se− (−nen отсекается, вместо него −se−)</div>
           <div class="stem-list">
             <div>nainen → naise−</div>
             <div>naisen, naisella, naisessa</div>
@@ -140,7 +142,7 @@
           Тип −e
         </button>
         <div class="rules-content">
-          <div class="type-memo">Основа: −ee− (удвоение)</div>
+          <div class="type-memo">Основа: −ee− (конечная e удваивается)</div>
           <div class="stem-list">
             <div>huone → huonee−</div>
             <div>huoneen, huoneessa, huoneella</div>
@@ -150,7 +152,7 @@
             <div>huone → <i>huonetta</i></div>
             <div>perhe → <i>perhettä</i></div>
           </div>
-          <div class="type-memo">Сильная ступень в основе</div>
+          <div class="type-memo">KPT-чередование: основа в сильной ступени</div>
           <div class="stem-list">
             <div>parveke → <i>parvekkeella</i></div>
             <div>osoite → <i>osoitteessa</i></div>
@@ -164,9 +166,9 @@
           Тип −i (новые)
         </button>
         <div class="rules-content">
-          <div class="type-memo">Основа: −i− (без изменений)</div>
+          <div class="type-memo">Основа: −i− (не меняется) — заимствования и новые слова</div>
           <div class="stem-list">
-            <div>pankki → panki−</div>
+            <div>pankki → pankki−</div>
             <div>pankissa, bussilla, hotellissa</div>
           </div>
           <div class="type-memo">Партитив: −a / −ä</div>
@@ -183,7 +185,7 @@
           Тип −i (старые)
         </button>
         <div class="rules-content">
-          <div class="type-memo">Основа: −e−</div>
+          <div class="type-memo">Основа: −e− (i меняется на e) — исконные слова</div>
           <div class="stem-list">
             <div>ovi → ove−</div>
             <div>oven, suomea, pienessä</div>
@@ -194,7 +196,7 @@
             <div>pieni → <i>pientä</i></div>
             <div>kieli → <i>kieltä</i></div>
           </div>
-          <div class="type-memo">Слова на −si → −de−</div>
+          <div class="type-memo">Слова на −si → основа −de−</div>
           <div class="stem-list">
             <div>uusi → uude− (uudessa, uutta)</div>
             <div>vesi → vede− (vedessä, vettä)</div>
@@ -209,7 +211,6 @@
     <button type="button" class="btn-primary" style="width:100%; flex:none;" onclick="toggleModal('rulesModal',false)">Закрыть</button>
   </div>
 </div>
-
 
 <script src="core.js"></script>
 <script>

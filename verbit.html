@@ -117,7 +117,6 @@
 
  
 
-
 <div class="modal-overlay" id="rulesModal" onclick="if(event.target===this)toggleModal('rulesModal',false)">
   <div class="modal-box">
     <div class="modal-head">
@@ -127,7 +126,7 @@
 
     <div class="modal-body">
 
-            <!-- Компактная шпаргалка -->
+      <!-- Компактная шпаргалка -->
       <div class="rules-note cheat-sheet">
         <div class="cheat-grid">
           <b class="cheat-head-left">Окончания типов</b><b class="cheat-head-right">Чередование</b>
@@ -146,6 +145,7 @@
           1. Личные окончания
         </button>
         <div class="rules-content">
+          <p style="margin:0 0 8px;">Окончание добавляется к <b>основе глагола</b> (инфинитив без типового окончания). В отрицании после <b>en/et/ei…</b> идёт та же основа, но без личного окончания.</p>
           <table class="rules-table">
             <tr>
               <th>Лицо</th>
@@ -169,19 +169,19 @@
           Тип 1  -  -a / -ä (после гласной)
         </button>
         <div class="rules-content">
-          <div class="type-memo">Убираем <b>-a/-ä</b> · чередование <span class="grade-weak">прямое</span></div>
+          <div class="type-memo">Отсекаем <b>-a/-ä</b> — получаем основу · чередование <span class="grade-weak">прямое</span></div>
           <div class="rules-grid-1">
             <span class="rules-ex">puhua</span><span class="rules-arr">→</span><b>puhu-</b>
             <span class="rules-ex">ottaa</span><span class="rules-arr">→</span><b>ota-</b>
           </div>
 
           <p style="margin:10px 0 8px;">
-            <span class="grade-weak">Слабая</span>  -  minä, sinä, me, te и отрицания<br>
-            <span class="grade-strong">Сильная</span>  -  hän, he
+            <span class="grade-weak">Слабая</span> ступень  -  minä, sinä, me, te и все отрицания<br>
+            <span class="grade-strong">Сильная</span> ступень  -  hän, he
           </p>
 
-       <div class="rules-grid-2 no-italic" style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--border);">
-      <span class="rules-ex">minä</span><span class="rules-arr">→</span><b>puhun</b>
+          <div class="rules-grid-2 no-italic" style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--border);">
+            <span class="rules-ex">minä</span><span class="rules-arr">→</span><b>puhun</b>
             <span></span>
             <span class="rules-ex">hän</span><span class="rules-arr">→</span><b>puhuu</b>
 
@@ -198,17 +198,16 @@
           Тип 2  -  -da / -dä
         </button>
         <div class="rules-content">
-          <div class="type-memo">Убираем <b>-da/-dä</b> · чередования почти нет</div>
+          <div class="type-memo">Отсекаем <b>-da/-dä</b> — получаем основу · чередования почти нет</div>
           <div class="rules-grid-1">
             <span class="rules-ex">syödä</span><span class="rules-arr">→</span><b>syö-</b>
             <span class="rules-ex">juoda</span><span class="rules-arr">→</span><b>juo-</b>
           </div>
 
-          <p style="margin:10px 0 8px;">В <i>hän</i> окончание не добавляется: <i>hän syö</i></p>
+          <p style="margin:10px 0 8px;">В 3-м лице (<i>hän</i>) личное окончание не добавляется — основа совпадает с формой: <i>hän syö</i>.</p>
 
-                 <div class="rules-grid-2 no-italic" style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--border);">
+          <div class="rules-grid-2 no-italic" style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--border);">
             <span class="rules-ex">minä</span><span class="rules-arr">→</span><b>syön</b>
-
             <span></span>
             <span class="rules-ex">hän</span><span class="rules-arr">→</span><b>syö</b>
 
@@ -218,9 +217,8 @@
           </div>
 
           <div class="exceptions">
-            <b>Исключения:</b>
-           <div class="rules-grid-2 no-italic" style="margin-top:4px;">
-
+            <b>Исключения</b> (основа меняется, добавляется <b>-e-</b>):
+            <div class="rules-grid-2 no-italic" style="margin-top:4px;">
               <span class="rules-ex">tehdä</span><span class="rules-arr">→</span><b>teen</b>
               <span></span>
               <span class="rules-ex">hän</span><span class="rules-arr">→</span><b>tekee</b>
@@ -239,7 +237,7 @@
           Тип 3  -  -lla / -nna / -rra / -sta…
         </button>
         <div class="rules-content">
-          <div class="type-memo">Убираем 2 последние буквы + <b>-e-</b> · <span class="grade-strong">обратное</span></div>
+          <div class="type-memo">Отсекаем 2 последние буквы и добавляем <b>-e-</b> · <span class="grade-strong">обратное</span> чередование</div>
           <div class="rules-grid-1">
             <span class="rules-ex">tulla</span><span class="rules-arr">→</span><b>tule-</b>
             <span class="rules-ex">pestä</span><span class="rules-arr">→</span><b>pese-</b>
@@ -247,7 +245,7 @@
           </div>
 
           <p style="margin:10px 0 8px;">
-            В инфинитиве <span class="grade-weak">слабая</span>, во всех лицах и в отрицании  -  <span class="grade-strong">сильная</span>
+            В инфинитиве — <span class="grade-weak">слабая</span> ступень, во всех личных формах и в отрицании — <span class="grade-strong">сильная</span>.
           </p>
 
           <div class="rules-grid-1" style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--border);">
@@ -257,7 +255,7 @@
           </div>
 
           <div class="exceptions">
-            <b>Особый:</b>
+            <b>Особый случай:</b>
             <div class="rules-grid-1" style="margin-top:4px; margin-bottom:0;">
               <span class="rules-ex">olla</span><span class="rules-arr">→</span><span><b>ole-</b> (но <b>hän on</b>, <b>he ovat</b>)</span>
             </div>
@@ -271,14 +269,14 @@
           Тип 4  -  -ata / -ätä / -ota / -uta…
         </button>
         <div class="rules-content">
-          <div class="type-memo">Убираем <b>-t-</b> + добавляем <b>-a/-ä</b> · <span class="grade-strong">обратное</span></div>
+          <div class="type-memo">Отсекаем <b>-t-</b> и добавляем <b>-a/-ä</b> · <span class="grade-strong">обратное</span> чередование</div>
           <div class="rules-grid-1">
             <span class="rules-ex">haluta</span><span class="rules-arr">→</span><b>halua-</b>
             <span class="rules-ex">avata</span><span class="rules-arr">→</span><b>avaa-</b>
           </div>
 
           <p style="margin:10px 0 8px;">
-            В инфинитиве <span class="grade-weak">слабая</span>, во всех лицах и в отрицании  -  <span class="grade-strong">сильная</span>
+            В инфинитиве — <span class="grade-weak">слабая</span> ступень, во всех личных формах и в отрицании — <span class="grade-strong">сильная</span>.
           </p>
 
           <div class="rules-grid-1" style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--border);">
@@ -296,15 +294,17 @@
           Тип 5  -  -ita / -itä
         </button>
         <div class="rules-content">
-          <div class="type-memo">Убираем <b>-ta/-tä</b> + добавляем <b>-tse-</b> · чередования нет</div>
+          <div class="type-memo">Отсекаем <b>-ta/-tä</b> и добавляем <b>-tse-</b> · чередования нет</div>
           <div class="rules-grid-1">
             <span class="rules-ex">tarvita</span><span class="rules-arr">→</span><b>tarvitse-</b>
             <span class="rules-ex">valita</span><span class="rules-arr">→</span><b>valitse-</b>
           </div>
 
-                <div class="rules-grid-2 no-italic" style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--border);">
+          <p style="margin:10px 0 8px;">Основа на <b>-tse-</b> одинакова во всех лицах и в отрицании.</p>
+
+          <div class="rules-grid-2 no-italic" style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--border);">
             <span class="rules-ex">minä</span><span class="rules-arr">→</span><b>tarvitsen</b>
-       <span></span>
+            <span></span>
             <span class="rules-ex">ei</span><span class="rules-arr">→</span><b>en tarvitse</b>
 
             <span class="rules-ex">minä</span><span class="rules-arr">→</span><b>valitsen</b>
@@ -314,18 +314,19 @@
         </div>
       </div>
 
-            <!-- Чередования -->
+      <!-- Чередования -->
       <div class="rules-acc">
         <button class="rules-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
           Основные чередования согласных
         </button>
         <div class="rules-content">
+          <p style="margin:0 0 8px;">Сильная ступень → слабая ступень. В формах <i>minä, sinä, me, te</i> и в отрицании обычно слабая; в <i>hän, he</i> — сильная (в типах 1 и 2).</p>
           <div class="rules-grid-2 no-italic">
-            
-<span class="grid-th">силн.</span><span></span><span class="grid-th">слаб.</span>
+
+            <span class="grid-th">сильн.</span><span></span><span class="grid-th">слаб.</span>
             <span></span>
             <span class="grid-th grid-th-ex">пример</span>
-                      <b>kk</b><span class="rules-arr">→</span><b>k</b>
+            <b>kk</b><span class="rules-arr">→</span><b>k</b>
             <span></span>
             <span class="rules-ex">nukkua</span><span class="rules-arr">→</span><b>nukun</b>
 
@@ -336,7 +337,6 @@
             <b>tt</b><span class="rules-arr">→</span><b>t</b>
             <span></span>
             <span class="rules-ex">ottaa</span><span class="rules-arr">→</span><b>otan</b>
-
 
             <b>k</b><span class="rules-arr">→</span><b> - </b>
             <span></span>
@@ -384,6 +384,8 @@
 </div>
 
 
+
+
   <script src="core.js"></script>
   <script>
 
@@ -408,7 +410,7 @@ const verbsDB = [
         { t: 1, inf: "odottaa", ru: "ждать", s1: "odota", v3: "odottaa", v6: "odottavat", obj: "bussia" },
         { t: 1, inf: "tietää", ru: "знать", s1: "tiedä", v3: "tietää", v6: "tietävät", obj: "vastauksen" },
         { t: 1, inf: "antaa", ru: "давать", s1: "anna", v3: "antaa", v6: "antavat", obj: "lahjan" },
-        { t: 1, inf: "ymmärtää", ru: "понимать", s1: "ymmärrä", v3: "ymmärtää", v6: "ymmärtävät", obj: "kaiken" },
+        { t: 1, inf: "ymmärtää", ru: "понимать", s1: "ymmärrä", v3: "ymmärtää", v6: "ymmärtävät", obj: "kaikkea" },
         { t: 1, inf: "lähteä", ru: "отправляться / уходить", s1: "lähde", v3: "lähtee", v6: "lähtevät", obj: "kotiin" },
         { t: 1, inf: "ajaa", ru: "водить машину / ехать", s1: "aja", v3: "ajaa", v6: "ajavat", obj: "autoa" },
         { t: 1, inf: "hiihtää", ru: "ходить на лыжах", s1: "hiihdä", v3: "hiihtää", v6: "hiihtävät", obj: "talvella" },
@@ -461,7 +463,7 @@ const verbsDB = [
         { t: 3, inf: "pestä", ru: "мыть / стирать", s1: "pese", v3: "pesee", v6: "pesevät", obj: "hampaat" },
         { t: 3, inf: "nousta", ru: "вставать / подниматься", s1: "nouse", v3: "nousee", v6: "nousevat", obj: "aikaisin" },
         { t: 3, inf: "juosta", ru: "бежать / бегать", s1: "juokse", v3: "juoksee", v6: "juoksevat", obj: "nopeasti" },
-        { t: 3, inf: "panna", ru: "класть / ставить", s1: "pane", v3: "panee", v6: "panevat", obj: "kirjan pöydälle" },
+              { t: 3, inf: "laittaa", ru: "класть / ставить", s1: "laitta", v3: "laittaa", v6: "laittavat", obj: "kirjan pöydälle" },
         { t: 3, inf: "purra", ru: "кусать", s1: "pure", v3: "puree", v6: "purevat", obj: "omenan" },
         { t: 3, inf: "surra", ru: "переживать / печалиться", s1: "sure", v3: "suree", v6: "surevat", obj: "asiaa" },
         { t: 3, inf: "ommella", ru: "шить", s1: "ompele", v3: "ompelee", v6: "ompelevat", obj: "mekkoa" },
@@ -488,6 +490,7 @@ const verbsDB = [
         { t: 4, inf: "pudota", ru: "падать", s1: "putoa", v3: "putoaa", v6: "putoavat", obj: "tuolilta" },
         { t: 4, inf: "kadota", ru: "исчезать / пропадать", s1: "katoa", v3: "katoaa", v6: "katoavat", obj: "nopeasti" },
         { t: 4, inf: "luvata", ru: "обещать", s1: "lupaa", v3: "lupaa", v6: "lupaavat", obj: "auttaa" },
+                { t: 4, inf: "selvitä", ru: "справляться", s1: "selviä", v3: "selviää", v6: "selviävät", obj: "hyvin" },
 
         // === ТИП 5 (-ita / -itä) ===
         { t: 5, inf: "tarvita", ru: "нуждаться", s1: "tarvitse", v3: "tarvitsee", v6: "tarvitsevat", obj: "apua" },
@@ -499,11 +502,10 @@ const verbsDB = [
         { t: 5, inf: "mainita", ru: "упоминать", s1: "mainitse", v3: "mainitsee", v6: "mainitsevat", obj: "nimen" },
         { t: 5, inf: "harkita", ru: "обдумывать / взвешивать", s1: "harkitse", v3: "harkitsee", v6: "harkitsevat", obj: "asiaa" },
         { t: 5, inf: "hallita", ru: "владеть / управлять", s1: "hallitse", v3: "hallitsee", v6: "hallitsevat", obj: "kieltä" },
-        { t: 5, inf: "selvitä", ru: "справляться", s1: "selvitse", v3: "selvitsee", v6: "selvitsevät", obj: "hyvin" },
         { t: 5, inf: "ansaita", ru: "зарабатывать / заслуживать", s1: "ansaitse", v3: "ansaitsee", v6: "ansaitsevat", obj: "rahaa" },
         { t: 5, inf: "havaita", ru: "замечать / обнаруживать", s1: "havaitse", v3: "havaitsee", v6: "havaitsevat", obj: "virheen" },
         { t: 5, inf: "punnita", ru: "взвешивать", s1: "punnitse", v3: "punnitsee", v6: "punnitsevat", obj: "omenat" },
-        { t: 5, inf: "rohjeta", ru: "решаться / осмеливаться", s1: "rohjetse", v3: "rohjetsee", v6: "rohjetsevat", obj: "kysyä" },
+               { t: 5, inf: "rohjeta", ru: "решаться / осмеливаться", s1: "rohkene", v3: "rohkenee", v6: "rohkenevat", obj: "kysyä" },
         { t: 5, inf: "lukita", ru: "запирать на замок", s1: "lukitse", v3: "lukitsee", v6: "lukitsevat", obj: "oven" },
         { t: 5, inf: "tuomita", ru: "осуждать / судить", s1: "tuomitse", v3: "tuomitsee", v6: "tuomitsevat", obj: "teon" },
         { t: 5, inf: "hillitä", ru: "сдерживать", s1: "hillitse", v3: "hillitsee", v6: "hillitsevät", obj: "tunteet" },
@@ -551,7 +553,7 @@ const RU_DATA = {
         odottaa: { f: ["жду", "ждёшь", "ждёт", "ждём", "ждёте", "ждут"], o: "автобус", oneg: "автобуса" },
         tietää: { f: ["знаю", "знаешь", "знает", "знаем", "знаете", "знают"], o: "ответ", oneg: "ответа" },
         antaa: { f: ["дарю", "даришь", "дарит", "дарим", "дарите", "дарят"], o: "подарок", oneg: "подарка" },
-        ymmärtää: { f: ["понимаю", "понимаешь", "понимает", "понимаем", "понимаете", "понимают"], o: "всё", oneg: "ничего" },
+        ymmärtää: { f: ["понимаю", "понимаешь", "понимает", "понимаем", "понимаете", "понимают"], o: "всё (kaikkea)", oneg: "ничего" },
         lähteä: { f: ["ухожу", "уходишь", "уходит", "уходим", "уходите", "уходят"], o: "домой" },
         ajaa: { f: ["вожу", "водишь", "водит", "водим", "водите", "водят"], o: "машину" },
         hiihtää: { f: ["хожу на лыжах", "ходишь на лыжах", "ходит на лыжах", "ходим на лыжах", "ходите на лыжах", "ходят на лыжах"], o: "зимой" },
@@ -711,9 +713,10 @@ var direction = 'inf-to-form'; // inf-to-form | form-to-inf
       if (p.key === 'he')  return 'ovat';
       return 'ole' + p.end;
     }
-    if (p.key === 'hän') return v.s1 + 'e';      // tulee, menee, opiskelee...
-    if (p.key === 'he')  return v.s1 + 'e' + vat;
-    return v.s1 + 'e' + p.end;                  // tulen, tulet, tulemme...
+    // s1 уже содержит конечную -e- (tule-, mene-, opiskele-)
+    if (p.key === 'hän') return v.s1 + 'e';     // tule + e = tulee
+    if (p.key === 'he')  return v.s1 + vat;     // tule + vat = tulevat
+    return v.s1 + p.end;                        // tule + n = tulen, tule + tte = tulette
   }
 
   // ========== ТИП 4 (-ata / -ätä, -ota...) ==========

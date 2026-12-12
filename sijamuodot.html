@@ -48,7 +48,8 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
         МЕНЮ
       </a>
-      <span>ПАДЕЖИ:</span>    </div>
+      <span>ПАДЕЖИ:</span>
+    </div>
 
     <div class="modes-row-2" id="topicBar" style="background:none; border:none; padding:0; gap:6px;">
       <div class="chip active" onclick="toggleTopic('gen', this)">Genetiivi</div>
@@ -63,7 +64,7 @@
       </button>
     </div>
 
-        <div class="modes-row-2" id="modesBar"></div>
+    <div class="modes-row-2" id="modesBar"></div>
 
   </div>
 
@@ -74,11 +75,11 @@
       <span id="errorsText" style="display:none"></span>
       <span id="learnedText"></span>
     </div>
-        <div class="footer-bar footer-landscape">
+    <div class="footer-bar footer-landscape">
       <button type="button" class="link-btn footer-icon-btn" id="themeBtnLand" onclick="toggleTheme()" aria-label="Сменить тему" title="Сменить тему">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
       </button>
-            <button type="button" class="link-btn footer-rules-btn" onclick="toggleModal('rulesModal', true)">
+      <button type="button" class="link-btn footer-rules-btn" onclick="toggleModal('rulesModal', true)">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
         <span>Грамматика</span>
       </button>
@@ -106,7 +107,7 @@
  onclick="if(event.target===this)toggleModal('rulesModal',false)">
   <div class="modal-box">
     <div class="modal-head">
-      <h2>Правила применения</h2>
+      <h2>Грамматика</h2>
       <button type="button" class="modal-close" onclick="toggleModal('rulesModal',false)">×</button>
     </div>
     <div class="modal-body" id="rulesContainer"></div>
@@ -290,13 +291,13 @@ const RULES_HTML = `
       Genetiivi  -  когда и как
     </button>
     <div class="rules-content">
-      <div class="type-memo">Принадлежность и послелоги</div>
+      <div class="type-memo">Чей? Кого? Чего? — принадлежность и послелоги</div>
       <div class="stem-list">
         <div><i>kenen?</i>  -  чей? · <i>minkä?</i>  -  чего?</div>
-        <div><b>Послелоги:</b> kanssa, luona, edessä…</div>
+        <div><b>Послелоги</b> требуют genetiivi: kanssa, luona, edessä…</div>
       </div>
 
-      <div class="type-memo" style="margin-top:12px;">Образование (слабая ступень + -n)</div>
+      <div class="type-memo" style="margin-top:12px;">Образование: основа в слабой ступени + <b>-n</b></div>
       <div class="rules-grid-1">
         <span class="rules-ex">talo</span><span class="rules-arr">→</span><b>talon</b>
         <span class="rules-ex">nainen</span><span class="rules-arr">→</span><b>naisen</b>
@@ -306,6 +307,7 @@ const RULES_HTML = `
         <span class="rules-ex">poika</span><span class="rules-arr">→</span><b>pojan</b>
         <span class="rules-ex">veli</span><span class="rules-arr">→</span><b>veljen</b>
       </div>
+      <p style="margin:8px 0 0;">Если в основе есть k/p/t — сначала чередование (слабая ступень), затем <b>-n</b>: <i>poika → pojan</i>.</p>
 
       <div class="type-memo" style="margin-top:12px;">Местоимения</div>
       <div class="rules-grid-2 no-italic">
@@ -333,10 +335,10 @@ const RULES_HTML = `
       <div class="stem-list">
         <div>• Отрицание: <i>En näe koiraa</i></div>
         <div>• Числа &gt; 1, paljon, vähän: <i>kaksi taloa</i></div>
-        <div>• Глаголы процесса: auttaa, etsiä, katsoa, odottaa, puhua, rakastaa, soittaa…</div>
+        <div>• Глаголы процесса (действие не завершено): auttaa, etsiä, katsoa, odottaa, puhua, rakastaa, soittaa…</div>
       </div>
 
-            <div class="type-memo" style="margin-top:12px;">Образование (без KPT)</div>
+      <div class="type-memo" style="margin-top:12px;">Окончание зависит от конца основы (<b>KPT не чередуется</b>)</div>
       <div class="rules-grid-2 no-italic">
 
         <span class="rules-ex">1 гласная (не e)</span><span></span><span></span>
@@ -359,13 +361,14 @@ const RULES_HTML = `
         <span></span>
         <span class="rules-ex">nainen</span><span class="rules-arr">→</span><b>naista</b>
       </div>
+      <p style="margin:8px 0 0;">Выбор: <b>-a/-ä</b> после 1 гласной; <b>-ta/-tä</b> после 2 гласных или согласной; <b>-tta/-ttä</b> на -e; <b>-sta/-stä</b> на -nen.</p>
 
       <div class="type-memo" style="margin-top:12px;">Устойчивые выражения (nominatiivi)</div>
       <div class="stem-list">
-        <div>Minulla on <b>nälkä, jano, kiire, kylmä, kuuma</b></div>
+        <div>Minulla on <b>nälkä, jano, kiire, kylmä, kuuma</b> — здесь partitiivi не нужен</div>
       </div>
 
-            <div class="type-memo" style="margin-top:12px;">Местоимения</div>
+      <div class="type-memo" style="margin-top:12px;">Местоимения</div>
       <div class="rules-grid-2 no-italic">
 
         <span class="rules-ex">minä</span><span class="rules-arr">→</span><b>minua</b>
