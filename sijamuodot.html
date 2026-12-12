@@ -143,19 +143,17 @@ const questions = [
   { type: "part", sentence: "Ymmärrätkö [...] (englanti)?", answer: "englantia", hint: "Глагол ymmärtää (понимать) требует partitiivi", fullSentence: "Ymmärrätkö englantia?", translation: "Ты понимаешь английский?" },
   { type: "part", sentence: "Lapset pelaavat [...] (jalkapallo).", answer: "jalkapalloa", hint: "Глагол pelata (играть в спорт) требует partitiivi", fullSentence: "Lapset pelaavat jalkapalloa.", translation: "Дети играют в футбол." },
   { type: "part", sentence: "Odotan [...] (sinä).", answer: "sinua", hint: "Глагол odottaa + местоимение в partitiivi", fullSentence: "Odotan sinua.", translation: "Я жду тебя." },
-  { type: "part", sentence: "Minulla on [...] (monta) ystävää.", answer: "monta", hint: "Слово monta (много) стоит в nominatiivi", fullSentence: "Minulla on monta ystävää.", translation: "У меня много друзей." },
-  { type: "part", sentence: "Ostan [...] (vähän) maitoa.", answer: "vähän", hint: "Слово vähän (мало/немного) не склоняется", fullSentence: "Ostan vähän maitoa.", translation: "Я куплю немного молока." },
+   { type: "part", sentence: "Minulla on [...] (monta) ystävää.", answer: "monta", hint: "monta — партитив от moni (много); слово уже в нужной форме", fullSentence: "Minulla on monta ystävää.", translation: "У меня много друзей." },  { type: "part", sentence: "Ostan [...] (vähän) maitoa.", answer: "vähän", hint: "Слово vähän (мало/немного) не склоняется", fullSentence: "Ostan vähän maitoa.", translation: "Я куплю немного молока." },
   { type: "part", sentence: "Haluan [...] (puoli) kiloa.", answer: "puoli", hint: "Слово puoli (половина) не изменяется", fullSentence: "Haluan puoli kiloa.", translation: "Я хочу полкило." },
   { type: "gen", sentence: "Mikä [...] (sinä) nimi on?", answer: "sinun", hint: "Genetiivi местоимения sinä (твой)", fullSentence: "Mikä sinun nimi on?", translation: "Как тебя зовут?" },
-  { type: "gen", sentence: "[...] (Minä) kotimaa on Venäjä.", answer: "Minun", hint: "Genetiivi местоимения minä (мой)", fullSentence: "Minun kotimaa on Venäjä.", translation: "Моя родина  -  Россия." },
-  { type: "part", sentence: "Opiskelen [...] (suomi) kurssilla.", answer: "suomea", hint: "Глагол opiskella + partitiivi (suomi → suomea)", fullSentence: "Opiskelen suomea kurssilla.", translation: "Я изучаю финский язык на курсе." },
+    { type: "gen", sentence: "[...] (Minä) kotimaa on Venäjä.", answer: "Minun", hint: "Genetiivi местоимения minä (мой); в полной форме — minun kotimaani", fullSentence: "Minun kotimaani on Venäjä.", translation: "Моя родина  -  Россия." },  { type: "part", sentence: "Opiskelen [...] (suomi) kurssilla.", answer: "suomea", hint: "Глагол opiskella + partitiivi (suomi → suomea)", fullSentence: "Opiskelen suomea kurssilla.", translation: "Я изучаю финский язык на курсе." },
   { type: "part", sentence: "Opettaja auttaa [...] (me) paljon.", answer: "meitä", hint: "Глагол auttaa + местоимение me в partitiivi", fullSentence: "Opettaja auttaa meitä paljon.", translation: "Учитель много нам помогает." },
   { type: "gen", sentence: "[...] (Suomi) lippu on sininen ja valkoinen.", answer: "Suomen", hint: "Genetiivi: «флаг Финляндии» (Suomi → Suome-)", fullSentence: "Suomen lippu on sininen ja valkoinen.", translation: "Флаг Финляндии сине-белый." },
   { type: "part", sentence: "En puhu [...] (ranska).", answer: "ranskaa", hint: "Отрицание + язык → partitiivi", fullSentence: "En puhu ranskaa.", translation: "Я не говорю по-французски." },
   { type: "part", sentence: "Kesällä on usein [...] (kuuma).", answer: "kuumaa", hint: "Погода: летом часто жарко (partitiivi)", fullSentence: "Kesällä on usein kuumaa.", translation: "Летом часто жарко." },
   { type: "part", sentence: "Syksyllä syön aamulla usein [...] (puuro).", answer: "puuroa", hint: "Долгая гласная (oo) + a → partitiivi", fullSentence: "Syksyllä syön aamulla usein puuroa.", translation: "Осенью я часто ем кашу по утрам." },
-  { type: "part", sentence: "Minulla ei ole [...] (kiire).", answer: "kiire", hint: "Исключение: Minulla ei ole kiire (БЕЗ partitiivi)", fullSentence: "Minulla ei ole kiire.", translation: "Я не тороплюсь." }
-];
+    { type: "part", sentence: "Minulla ei ole [...] (kiire).", answer: "kiire", hint: "Устойчивое выражение, как nälkä: Minulla ei ole kiire (без partitiivi)", fullSentence: "Minulla ei ole kiire.", translation: "Я не тороплюсь." }
+  ];
 
 // Специальные формы для генерации вариантов
 const SPECIAL_FORMS = {
@@ -245,15 +243,25 @@ const trainer = createTrainer({
       }
     }
 
-    const ansLow = q.answer.toLowerCase();
-    const distractors = [...candidates]
+     const ansLow = q.answer.toLowerCase();
+    let distractors = [...candidates]
       .filter(w => w.toLowerCase() !== ansLow)
       .sort(() => Math.random() - 0.5)
       .slice(0, 3);
 
-    return [q.answer, ...distractors].sort(() => Math.random() - 0.5);
-  },
+    // добиваем до 3, если кандидатов мало
+    const allAnswers = taggedQuestions
+      .map(x => x.answer)
+      .filter(a => a.toLowerCase() !== ansLow && !distractors.some(d => d.toLowerCase() === a.toLowerCase()))
+      .sort(() => Math.random() - 0.5);
 
+    for (const a of allAnswers) {
+      if (distractors.length >= 3) break;
+      distractors.push(a);
+    }
+
+    return [q.answer, ...distractors].sort(() => Math.random() - 0.5);
+},
   checkAnswer(item, user) {
     return user.trim().toLowerCase() === item.answer.toLowerCase();
   },

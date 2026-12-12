@@ -35,6 +35,9 @@ function loadStorage() {
     isMuted = localStorage.getItem(MUTE_KEY) === '1';
     isDark = localStorage.getItem(THEME_KEY) !== 'light';
 
+    // Совместимость со старыми страницами, где STORAGE_KEY был глобальным.
+    // В новом ядре прогресс хранится внутри createTrainer, поэтому эта ветка
+    // обычно не срабатывает — она защищена typeof.
     if (typeof STORAGE_KEY !== 'undefined' && STORAGE_KEY) {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
       if (typeof learnedSet !== 'undefined') learnedSet = new Set(saved);
@@ -73,8 +76,8 @@ function toggleTheme() {
 
 function updateMuteBtn() {
   const svgHtml = isMuted
-    ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>'
-    : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
+    ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>'
+    : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
 
   document.querySelectorAll('#muteBtnIcon, .mute-btn-icon').forEach(btn => {
     btn.innerHTML = svgHtml;
@@ -82,7 +85,6 @@ function updateMuteBtn() {
     btn.style.opacity = isMuted ? '0.45' : '1';
   });
 }
-
 
 
 
@@ -213,9 +215,10 @@ function clearHintOnEdit() {
 }
 
 function showHint() {
-  const item = pool.at(0);
-  const ans = item.answer || item.form || item.fi;
-  $("typeFeedback").innerHTML = `<div class="feedback-box correct" style="letter-spacing:1px;"><b>${makeMask(ans)}</b></div>`;
+  // Глобальная заглушка: если есть trainer — делегируем ему.
+  if (window.trainer && typeof window.trainer.showHint === 'function') {
+    return window.trainer.showHint();
+  }
 }
 
 // --- Автоматическая стрелка для кнопок «Дальше» ---
@@ -657,9 +660,10 @@ if (currentMode === 'flashcards') {
   }
 
 
-   function nextItem(ok, studyOnly = false) {
+    function nextItem(ok, studyOnly = false) {
     window.__flashFlipped = false;
     const c = pool.shift();
+    if (!c) { answered = false; renderCard(); return; }
     if (studyOnly) {
       learnedCount++;
     } else if (ok) {

@@ -215,7 +215,7 @@
 <script src="core.js"></script>
 <script>
 
-const  typesDB = [
+const typesDB = [
   // === ТИП -NEN (12) ===
   { g: "nen", tag: "Тип -nen (-se-)", base: "nainen", suf: "n", form: "naisen", ru: "женщина → женщины", fakes: ["nainen", "naise", "naista"] },
   { g: "nen", tag: "Тип -nen (-se-)", base: "nainen", suf: "lla", form: "naisella", ru: "женщина → у женщины", fakes: ["nainenlla", "naissalla", "naistalla"] },
@@ -223,7 +223,7 @@ const  typesDB = [
   { g: "nen", tag: "Тип -nen (-se-)", base: "suomalainen", suf: "n", form: "suomalaisen", ru: "финн → финна", fakes: ["suomalainen", "suomalaista", "suomalaisella"] },
   { g: "nen", tag: "Тип -nen (-se-)", base: "suomalainen", suf: "ta", form: "suomalaista", ru: "финн → финна (кого?)", fakes: ["suomalainenta", "suomalaisea", "suomalaisetta"] },
   { g: "nen", tag: "Тип -nen (-se-)", base: "venäläinen", suf: "lle", form: "venäläiselle", ru: "русский → русскому", fakes: ["venäläinenlle", "venäläisälle", "venäläiställe"] },
-  { g: "nen", tag: "Тип -nen (-se-)", base: "ihminen", suf: "n", form: "ihmisen", ru: "человек → человека", fakes: ["ihminen", "ihmistä", "ihmisellä"] },
+  { g: "nen", tag: "Тип -nen (-se-)", base: "ihminen", suf: "n", form: "ihmisen", ru: "человек → человека", fakes: ["ihminen", "ihmisä", "ihmisettä"] },
   { g: "nen", tag: "Тип -nen (-se-)", base: "ihminen", suf: "tä", form: "ihmistä", ru: "человек → человека (кого?)", fakes: ["ihminentä", "ihmiseä", "ihmisettä"] },
   { g: "nen", tag: "Тип -nen (-se-)", base: "iloinen", suf: "lla", form: "iloisella", ru: "радостный → у радостного", fakes: ["iloinenlla", "iloisalla", "iloistalla"] },
   { g: "nen", tag: "Тип -nen (-se-)", base: "valkoinen", suf: "ssa", form: "valkoisessa", ru: "белый → в белом", fakes: ["valkoinenssa", "valkoisassa", "valkoistassa"] },
@@ -238,41 +238,40 @@ const  typesDB = [
   { g: "e", tag: "Тип -e (-ee-)", base: "osoite", suf: "ssa", form: "osoitteessa", ru: "адрес → по адресу", fakes: ["osoitessa", "osoiteessa", "osoitetta"] },
   { g: "e", tag: "Тип -e (-ee-)", base: "parveke", suf: "lla", form: "parvekkeella", ru: "балкон → на балконе", fakes: ["parvekella", "parvekeella", "parveketta"] },
   { g: "e", tag: "Тип -e (-ee-)", base: "tietokone", suf: "lla", form: "tietokoneella", ru: "компьютер → на компьютере", fakes: ["tietokonella", "tietokonetta", "tietokoneessa"] },
-  { g: "e", tag: "Тип -e (-ee-)", base: "vaate", suf: "tta", form: "vaatetta", ru: "одежда → одежду", fakes: ["vaateta", "vaatteea", "vaatteessa"] },
+  { g: "e", tag: "Тип -e (-ee-)", base: "vaate", suf: "tta", form: "vaatetta", ru: "одежда → одежду", fakes: ["vaateta", "vaatteea", "vaatettaa"] },
   { g: "e", tag: "Тип -e (-ee-)", base: "kirje", suf: "n", form: "kirjeen", ru: "письмо → письма", fakes: ["kirjen", "kirjettä", "kirjeellä"] },
-  { g: "e", tag: "Тип -e (-ee-)", base: "terve", suf: "ttä", form: "tervettä", ru: "здоровый → здорового", fakes: ["tervetä", "terveä", "terveessä"] },
-  { g: "e", tag: "Тип -e (-ee-)", base: "kappale", suf: "tta", form: "kappaletta", ru: "глава / штука → главу / штуку", fakes: ["kappaleta", "kappaleea", "kappaleessa"] },
-  { g: "e", tag: "Тип -e (-ee-)", base: "liikenne", suf: "ssä", form: "liikenteessä", ru: "движение → в движении", fakes: ["liikennessä", "liikeneessä", "liikennettä"] },
+  { g: "e", tag: "Тип -e (-ee-)", base: "terve", suf: "ttä", form: "tervettä", ru: "здоровый → здорового", fakes: ["tervetä", "terveä", "terveettä"] },
+  { g: "e", tag: "Тип -e (-ee-)", base: "kappale", suf: "tta", form: "kappaletta", ru: "глава / штука → главу / штуку", fakes: ["kappaleta", "kappaleea", "kappaleetta"] },
+  { g: "e", tag: "Тип -e (-ee-)", base: "liikenne", suf: "ssä", form: "liikenteessä", ru: "движение → в движении", fakes: ["liikennessä", "liikeneessä", "liikenteettä"] },
 
   // === ТИП -I НОВЫЕ (12) ===
-  { g: "inew", tag: "Тип -i (новые)", base: "pankki", suf: "ssa", form: "pankissa", ru: "банк → в банке", fakes: ["pankkissa", "pankessa", "pankkia"] },
+  { g: "inew", tag: "Тип -i (новые)", base: "pankki", suf: "ssa", form: "pankissa", ru: "банк → в банке", fakes: ["pankkissa", "pankessa", "pankitta"] },
   { g: "inew", tag: "Тип -i (новые)", base: "pankki", suf: "a", form: "pankkia", ru: "банк → банк (кого/что?)", fakes: ["pankia", "pankkea", "pankitta"] },
-  { g: "inew", tag: "Тип -i (новые)", base: "bussi", suf: "lla", form: "bussilla", ru: "автобус → на автобусе", fakes: ["bussella", "bussia", "bussilta"] },
-  { g: "inew", tag: "Тип -i (новые)", base: "hotelli", suf: "ssa", form: "hotellissa", ru: "отель → в отеле", fakes: ["hotellessa", "hotellia", "hotellilta"] },
-  { g: "inew", tag: "Тип -i (новые)", base: "kahvi", suf: "a", form: "kahvia", ru: "кофе → кофе (чашку кофе)", fakes: ["kahvea", "kahvita", "kahvissa"] },
-  { g: "inew", tag: "Тип -i (новые)", base: "tuoli", suf: "lla", form: "tuolilla", ru: "стул → на стуле", fakes: ["tuolella", "tuolia", "tuolissa"] },
-  { g: "inew", tag: "Тип -i (новые)", base: "lasi", suf: "ssa", form: "lasissa", ru: "стакан → в стакане", fakes: ["lasessa", "ladessa", "lasia"] },
-  { g: "inew", tag: "Тип -i (новые)", base: "posti", suf: "sta", form: "postista", ru: "почта → с почты", fakes: ["postesta", "postia", "postilta"] },
-  { g: "inew", tag: "Тип -i (новые)", base: "äiti", suf: "lle", form: "äidille", ru: "мама → маме", fakes: ["äitille", "äidelle", "äitiä"] },
-  { g: "inew", tag: "Тип -i (новые)", base: "tori", suf: "lla", form: "torilla", ru: "рынок → на рынке", fakes: ["torella", "toria", "torissa"] },
-  { g: "inew", tag: "Тип -i (новые)", base: "kaupunki", suf: "ssa", form: "kaupungissa", ru: "город → в городе", fakes: ["kaupunkissa", "kaupungessa", "kaupunkia"] },
-  { g: "inew", tag: "Тип -i (новые)", base: "teatteri", suf: "ssa", form: "teatterissa", ru: "театр → в театре", fakes: ["teatteressa", "teatteria", "teatterilla"] },
+  { g: "inew", tag: "Тип -i (новые)", base: "bussi", suf: "lla", form: "bussilla", ru: "автобус → на автобусе", fakes: ["bussella", "bussitta", "bussilta"] },
+  { g: "inew", tag: "Тип -i (новые)", base: "hotelli", suf: "ssa", form: "hotellissa", ru: "отель → в отеле", fakes: ["hotellessa", "hotellitta", "hotellilta"] },
+  { g: "inew", tag: "Тип -i (новые)", base: "kahvi", suf: "a", form: "kahvia", ru: "кофе → кофе (чашку кофе)", fakes: ["kahvea", "kahvita", "kahvilta"] },
+  { g: "inew", tag: "Тип -i (новые)", base: "tuoli", suf: "lla", form: "tuolilla", ru: "стул → на стуле", fakes: ["tuolella", "tuolitta", "tuolissa"] },
+  { g: "inew", tag: "Тип -i (новые)", base: "lasi", suf: "ssa", form: "lasissa", ru: "стакан → в стакане", fakes: ["lasessa", "ladessa", "lasitta"] },
+  { g: "inew", tag: "Тип -i (новые)", base: "posti", suf: "sta", form: "postista", ru: "почта → с почты", fakes: ["postesta", "postitta", "postilta"] },
+  { g: "inew", tag: "Тип -i (новые)", base: "äiti", suf: "lle", form: "äidille", ru: "мама → маме", fakes: ["äitille", "äidelle", "äitiltä"] },
+  { g: "inew", tag: "Тип -i (новые)", base: "tori", suf: "lla", form: "torilla", ru: "рынок → на рынке", fakes: ["torella", "toritta", "torissa"] },
+  { g: "inew", tag: "Тип -i (новые)", base: "kaupunki", suf: "ssa", form: "kaupungissa", ru: "город → в городе", fakes: ["kaupunkissa", "kaupungessa", "kaupunkitta"] },
+  { g: "inew", tag: "Тип -i (новые)", base: "teatteri", suf: "ssa", form: "teatterissa", ru: "театр → в театре", fakes: ["teatteressa", "teatteritta", "teatterilta"] },
 
   // === ТИП -I СТАРЫЕ (12) ===
-  { g: "iold", tag: "Тип -i (старые)", base: "ovi", suf: "n", form: "oven", ru: "дверь → двери", fakes: ["ovin", "ovea", "ovella"] },
-  { g: "iold", tag: "Тип -i (старые)", base: "ovi", suf: "a", form: "ovea", ru: "дверь → дверь (кого/что?)", fakes: ["ovia", "ovetta", "oven"] },
-  { g: "iold", tag: "Тип -i (старые)", base: "Suomi", suf: "a", form: "suomea", ru: "финский язык → финского языка", fakes: ["suomia", "suometta", "Suomessa"] },
-  { g: "iold", tag: "Тип -i (старые)", base: "nimi", suf: "n", form: "nimen", ru: "имя → имени", fakes: ["nimin", "nimeä", "nimellä"] },
-  { g: "iold", tag: "Тип -i (старые)", base: "pieni", suf: "ssä", form: "pienessä", ru: "маленький → в маленьком", fakes: ["pienissä", "pientä", "pienellä"] },
-  { g: "iold", tag: "Тип -i (старые)", base: "pieni", suf: "tä", form: "pientä", ru: "маленький → маленького", fakes: ["pieniä", "pieneä", "pienettä"] },
-  { g: "iold", tag: "Тип -i (старые)", base: "kieli", suf: "tä", form: "kieltä", ru: "язык → языка", fakes: ["kieliä", "kieleä", "kielettä"] },
-  { g: "iold", tag: "Тип -i (старые)", base: "uusi", suf: "ssa", form: "uudessa", ru: "новый → в новом", fakes: ["uusissa", "uudissa", "uutta"] },
-  { g: "iold", tag: "Тип -i (старые)", base: "uusi", suf: "tta", form: "uutta", ru: "новый → нового", fakes: ["uusia", "uudea", "uusita"] },
-  { g: "iold", tag: "Тип -i (старые)", base: "vesi", suf: "ttä", form: "vettä", ru: "вода → воды", fakes: ["vesiä", "vedettä", "vedessä"] },
-  { g: "iold", tag: "Тип -i (старые)", base: "käsi", suf: "ssä", form: "kädessä", ru: "рука → в руке", fakes: ["käsissä", "kädissä", "kättä"] },
-  { g: "iold", tag: "Тип -i (старые)", base: "vuosi", suf: "n", form: "vuoden", ru: "год → года", fakes: ["vuosin", "vuodin", "vuotta"] }
+  { g: "iold", tag: "Тип -i (старые)", base: "ovi", suf: "n", form: "oven", ru: "дверь → двери", fakes: ["ovin", "ovetta", "ovelta"] },
+  { g: "iold", tag: "Тип -i (старые)", base: "ovi", suf: "a", form: "ovea", ru: "дверь → дверь (кого/что?)", fakes: ["ovia", "ovetta", "ovelta"] },
+  { g: "iold", tag: "Тип -i (старые)", base: "Suomi", suf: "a", form: "suomea", ru: "финский язык → финского языка", fakes: ["suomia", "suometta", "suomelta"] },
+  { g: "iold", tag: "Тип -i (старые)", base: "nimi", suf: "n", form: "nimen", ru: "имя → имени", fakes: ["nimin", "nimeä", "nimettä"] },
+  { g: "iold", tag: "Тип -i (старые)", base: "pieni", suf: "ssä", form: "pienessä", ru: "маленький → в маленьком", fakes: ["pienissä", "pienettä", "pienellä"] },
+  { g: "iold", tag: "Тип -i (старые)", base: "pieni", suf: "tä", form: "pientä", ru: "маленький → маленького", fakes: ["pieniä", "pieneä", "pienissä"] },
+  { g: "iold", tag: "Тип -i (старые)", base: "kieli", suf: "tä", form: "kieltä", ru: "язык → языка", fakes: ["kieliä", "kieleä", "kielissä"] },
+  { g: "iold", tag: "Тип -i (старые)", base: "uusi", suf: "ssa", form: "uudessa", ru: "новый → в новом", fakes: ["uusissa", "uudissa", "uudelta"] },
+  { g: "iold", tag: "Тип -i (старые)", base: "uusi", suf: "tta", form: "uutta", ru: "новый → нового", fakes: ["uusia", "uudea", "uusilta"] },
+  { g: "iold", tag: "Тип -i (старые)", base: "vesi", suf: "ttä", form: "vettä", ru: "вода → воды", fakes: ["vesiä", "vedettä", "vedeltä"] },
+  { g: "iold", tag: "Тип -i (старые)", base: "käsi", suf: "ssä", form: "kädessä", ru: "рука → в руке", fakes: ["käsissä", "kädissä", "kädeltä"] },
+  { g: "iold", tag: "Тип -i (старые)", base: "vuosi", suf: "n", form: "vuoden", ru: "год → года", fakes: ["vuosin", "vuodin", "vuodelta"] }
 ];
-
 
 const trainer = createTrainer({
   storageKey: 'sm1_sanatyypit_learned_v1',
