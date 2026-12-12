@@ -1,4 +1,4 @@
-const CACHE_NAME = 'suomi-treeni-v141';
+const CACHE_NAME = 'suomi-treeni-v144';
 const ASSETS = [
   './',
   './index.html',
@@ -12,13 +12,12 @@ const ASSETS = [
   './rektiot.html',
   './imperatiivi.html',
   './style.css',
-  './manifest.json',
-  './icon-192-v2.png',
-  './icon-512-v2.png',
-  './core.js'
-
-
+  './core.js',
+  './manifest.json?v=2',
+  './icon-v2.svg',
+  './icon-192.png?v=2'
 ];
+
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();
@@ -39,6 +38,7 @@ self.addEventListener('activate', (e) => {
 
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
+  if (e.request.url.includes('mc.yandex.ru')) return;
   e.respondWith(
     fetch(e.request)
       .then((res) => {
@@ -51,6 +51,7 @@ self.addEventListener('fetch', (e) => {
       .catch(() => caches.match(e.request))
   );
 });
+
 
 
 
