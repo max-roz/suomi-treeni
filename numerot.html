@@ -440,8 +440,16 @@ function renderAnalogClock(h, m) {
 }
 
 function normalizeAns(s) {
-  return s.toLowerCase().replace(/\s+/g, '').replace(/^0(?=\d:)/, '').replace(/\.$/, '');
+  return s
+    .toLowerCase()
+    .replace(/\([^)]*\)/g, '') // убираем пояснения в скобках вроде (дня)
+    .replace(/^в\s+/i, '')     // убираем предлог «в» перед временем
+    .replace(/^kelloon\s+/i, '')
+    .replace(/\s+/g, '')
+    .replace(/^0(?=\d:)/, '')
+    .replace(/\.$/, '');
 }
+
 
 const trainer = createTrainer({
   storageKey: 'sm1_numerot_learned_v1',
@@ -517,8 +525,11 @@ const trainer = createTrainer({
 
   checkAnswer(item, user) {
     const expected = direction === 'to-fi' ? item.fi : item.prompt;
-    return normalizeAns(user) === normalizeAns(expected);
+    const u = normalizeAns(user);
+    const e = normalizeAns(expected);
+    return u === e || u.replace(/^kelloon/, '') === e.replace(/^kelloon/, '');
   },
+
 
   formatFeedback(item) {
     return `${item.fi}<span class="fb-trans">${item.prompt} · ${item.sub}</span>`;
@@ -548,3 +559,5 @@ function toggleRoundSize() { trainer.toggleRoundSize(); }
 
 trainer.init();
 </script>
+</body>
+</html>
