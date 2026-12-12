@@ -158,21 +158,34 @@ const questions = [
 
 // Специальные формы для генерации вариантов
 const SPECIAL_FORMS = {
+  'minä': ['minun', 'minua', 'minulla', 'minulle'],
+  'sinä': ['sinun', 'sinua', 'sinulla', 'sinulle'],
+  'hän': ['hänen', 'häntä', 'hänellä', 'hänelle'],
+  'me': ['meidän', 'meitä', 'meillä', 'meille'],
+  'te': ['teidän', 'teitä', 'teillä', 'teille'],
+  'he': ['heidän', 'heitä', 'heillä', 'heille'],
   'äiti': ['äidin', 'äitiä', 'äidillä', 'äidille'],
-  'isä': ['isän', 'isää', 'isällä'],
-  'lapsi': ['lasta', 'lapsen', 'lapsella'],
-  'veli': ['veljeä', 'veljen', 'veljellä'],
-  'perhe': ['perhettä', 'perheen', 'perheellä'],
-  'tyttö': ['tytön', 'tyttöä', 'tytöllä'],
-  'mies': ['miehen', 'miestä', 'miehellä'],
-  'nainen': ['naisen', 'naista', 'naisella'],
-  'suomi': ['suomen', 'suomea', 'suomessa'],
-  // можно добавить ещё по необходимости
+  'isä': ['isän', 'isää', 'isällä', 'isälle'],
+  'lapsi': ['lasta', 'lapsen', 'lapsella', 'lapselle'],
+  'veli': ['veljeä', 'veljen', 'veljellä', 'veljelle'],
+  'perhe': ['perhettä', 'perheen', 'perheellä', 'perheelle'],
+  'tyttö': ['tytön', 'tyttöä', 'tytöllä', 'tytölle'],
+  'mies': ['miehen', 'miestä', 'miehellä', 'miehelle'],
+  'nainen': ['naisen', 'naista', 'naisella', 'naiselle'],
+  'suomi': ['suomen', 'suomea', 'suomessa', 'suomeen'],
+  'paita': ['paidan', 'paitaa', 'paidassa', 'paidalla'],
+  'takki': ['takin', 'takkia', 'takissa', 'takilla']
 };
+
+const taggedQuestions = questions.map(q => ({
+  ...q,
+  tag: q.type === 'gen' ? 'Genetiivi · kenen?' : 'Partitiivi · mitä?'
+}));
 
 const trainer = createTrainer({
   storageKey: 'sm1_sijamuodot_learned_v1',
-  db: questions,
+  db: taggedQuestions,
+
   getKey: item => item.sentence,
   defaultTopics: new Set(['gen', 'part']),
 
@@ -206,9 +219,10 @@ const trainer = createTrainer({
       SPECIAL_FORMS[lowBase].forEach(f => candidates.add(formatCase(f)));
     }
 
-    if (lowBase) {
-      const isFront = /[äöy]/.test(lowBase) && !/[aou]/.test(lowBase);
+       if (lowBase) {
+      const isFront = !/[aou]/.test(lowBase);
       const v = isFront ? 'ä' : 'a';
+
       const stem = lowBase.endsWith('i') ? lowBase.slice(0, -1) + 'e' : lowBase;
 
       candidates.add(formatCase(lowBase));
@@ -322,8 +336,9 @@ const RULES_HTML = `
         <div>• Глаголы процесса: auttaa, etsiä, katsoa, odottaa, puhua, rakastaa, soittaa…</div>
       </div>
 
-      <div class="type-memo" style="margin-top:12px;">Образование (без KPT)</div>
-      <div class="rules-grid-2 no-italic"">
+            <div class="type-memo" style="margin-top:12px;">Образование (без KPT)</div>
+      <div class="rules-grid-2 no-italic">
+
         <span class="rules-ex">1 гласная (не e)</span><span></span><span></span>
         <span></span>
         <span class="rules-ex">talo</span><span class="rules-arr">→</span><b>taloa</b>
@@ -350,8 +365,9 @@ const RULES_HTML = `
         <div>Minulla on <b>nälkä, jano, kiire, kylmä, kuuma</b></div>
       </div>
 
-      <div class="type-memo" style="margin-top:12px;">Местоимения</div>
-      <div class="rules-grid-2 no-italic"">
+            <div class="type-memo" style="margin-top:12px;">Местоимения</div>
+      <div class="rules-grid-2 no-italic">
+
         <span class="rules-ex">minä</span><span class="rules-arr">→</span><b>minua</b>
         <span></span>
         <span class="rules-ex">me</span><span class="rules-arr">→</span><b>meitä</b>
@@ -379,3 +395,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
 trainer.init();
 </script>
+</body>
+</html>
+
