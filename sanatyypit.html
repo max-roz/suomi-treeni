@@ -291,9 +291,10 @@ const trainer = createTrainer({
     return [item.form, ...fakes].sort(() => Math.random() - 0.5);
   },
 
-  checkAnswer(item, user) {
-    return user.toLowerCase() === item.form.toLowerCase();
+   checkAnswer(item, user) {
+    return user.trim().toLowerCase() === item.form.toLowerCase();
   },
+
 
   formatFeedback(item) {
     return `${item.base} + -${item.suf} → <span style="color:var(--word-accent);font-weight:700">${item.form}</span>
@@ -310,3 +311,5 @@ function toggleRoundSize() { trainer.toggleRoundSize(); }
 
 trainer.init();
 </script>
+</body>
+</html>
