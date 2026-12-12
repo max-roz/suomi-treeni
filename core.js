@@ -287,7 +287,7 @@ function createTrainer(config) {
   // --- Основные методы ---
   function clearProgress() {
     if (!confirm('Сбросить прогресс для выбранных разделов?')) return;
-    const relevant = db.filter(item => {
+    const relevant = config.db.filter(item => {
       const topic = item.g || item.type || item.k;
       return selectedTopics.has(topic);
     });
@@ -309,9 +309,10 @@ function createTrainer(config) {
     resetSession();
   }
 
-   function selectAllTopics(all) {
+     function selectAllTopics(all) {
     const chips = document.querySelectorAll('#topicBar .chip, #lessonsContainer .chip');
-    const allTopicIds = [...new Set(db.map(x => x.g || x.type || x.k).filter(Boolean))];
+    const allTopicIds = [...new Set(config.db.map(x => x.g || x.type || x.k).filter(Boolean))];
+
     if (all) {
       selectedTopics = new Set(allTopicIds);
       chips.forEach(c => c.classList.add('active'));
@@ -362,11 +363,12 @@ function createTrainer(config) {
     function resetSession(onlyMistakes = false, all = false) {
     if (onlyMistakes && sessionMistakes.size > 0) {
       pool = [...sessionMistakes.values()].sort(() => Math.random() - 0.5);
-    } else {
-      let inTopics = db.filter(item => {
+        } else {
+      let inTopics = config.db.filter(item => {
         const topic = item.g || item.type || item.k;
         return selectedTopics.has(topic);
       });
+
 
       // В режиме карточек оставляем по 1 карточке на каждый уникальный глагол (инфинитив)
       if (currentMode === 'flashcards') {
@@ -396,11 +398,12 @@ function createTrainer(config) {
   }
 
 
-  function renderCard() {
-    const inTopics = db.filter(item => {
+    function renderCard() {
+    const inTopics = config.db.filter(item => {
       const topic = item.g || item.type || item.k;
       return selectedTopics.has(topic);
     });
+
     const done = inTopics.filter(item => learnedSet.has(getKey(item))).length;
 
     const globalStat = $('globalStatText');
@@ -618,11 +621,15 @@ if (currentMode === 'flashcards') {
     }
 
 
+     const promptData = renderPrompt(item, direction);
+    const audioPhrase = promptData.speakText || item.form || item.answer || item.fi || item.full;
+
     btns.innerHTML = `<button class="btn-primary" onclick="trainer.nextItem(${ok})">Дальше</button>`;
     btns.style.display = 'flex';
     playTone(ok);
-    setTimeout(() => speak(item.form || item.answer || item.fi || item.full, false), isAndroid && !isMuted ? 120 : 0);
+    setTimeout(() => speak(audioPhrase, false), isAndroid && !isMuted ? 120 : 0);
   }
+
 
   function checkTyping() {
     if (answered) return;
@@ -642,9 +649,13 @@ if (currentMode === 'flashcards') {
     inp.classList.add(ok ? 'correct' : 'wrong');
     $('typeBtns').innerHTML = `<button class="btn-primary" onclick="trainer.nextItem(${ok})">Дальше</button>`;
 
+      const promptData = renderPrompt(item, direction);
+    const audioPhrase = promptData.speakText || item.form || item.answer || item.fi || item.full;
+
     playTone(ok);
-    setTimeout(() => speak(item.form || item.answer || item.fi || item.full, false), isAndroid && !isMuted ? 120 : 0);
+    setTimeout(() => speak(audioPhrase, false), isAndroid && !isMuted ? 120 : 0);
   }
+
 
    function nextItem(ok, studyOnly = false) {
     window.__flashFlipped = false;
@@ -711,9 +722,12 @@ const api = {
   nextItem,
   showHint,
   renderCard,          
-  get answered() { return answered; },
+   get answered() { return answered; },
   get currentMode() { return currentMode; },
+  get db() { return config.db; },
+  set db(newDb) { config.db = newDb; },
 };
+
 
 
   return api;
