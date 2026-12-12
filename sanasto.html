@@ -79,12 +79,13 @@
       <span id="errorsText" style="display:none"></span>
       <span id="learnedText"></span>
     </div>
-        <div class="footer-bar footer-landscape">
-            <button type="button" class="link-btn footer-icon-btn mute-btn-icon" onclick="toggleMute()" aria-label="Звук" title="Выключить звук">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              <div class="footer-bar footer-landscape">
+      <button type="button" class="link-btn footer-icon-btn" id="themeBtnLand" onclick="toggleTheme()" aria-label="Сменить тему" title="Сменить тему">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
       </button>
 
       <button type="button" class="link-btn footer-rules-btn" onclick="toggleModal('rulesModal', true)">
+
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
         <span>Темы</span>
       </button>
@@ -134,12 +135,8 @@
     <div class="topic-item"><span class="topic-num">7</span><span class="topic-dash">–</span><span class="topic-text">Город, достопримечательности, отель, транспорт</span></div>
     <div class="topic-item"><span class="topic-num">8</span><span class="topic-dash">–</span><span class="topic-text">Праздники, еда, напитки, посуда, направления</span></div>
     <div class="topic-item"><span class="topic-num">9</span><span class="topic-dash">–</span><span class="topic-text">Работа, офис, профессии и ресторан</span></div>
-  </div>
+   </div>
 </div>
-</div>
-</div>
-
-
 </div>
 
 
@@ -1365,18 +1362,20 @@ function checkQuiz(btn, ok) {
 function checkTyping() {
   const inp = $("typeInput");
   if (!inp || inp.disabled) return;
-  const val = inp.value.trim().toLowerCase().replace(/[!?.]/g, '');
+  const norm = s => s.trim().toLowerCase().replace(/ё/g, 'e').replace(/[!?.]/g, '').replace(/\s+/g, ' ');
+  const val = norm(inp.value);
   inp.blur(); inp.disabled = true;
   const w = pool.at(0), isFi = direction === 'fi-ru';
   let ok = false, rightText = w.fi;
   if (isFi) {
     const cleanRu = w.ru.toLowerCase().replace(/\([^)]*\)/g, '');
-    const variants = cleanRu.split(/[,/]/).map(s => s.replace(/[!?.]/g, '').trim()).filter(Boolean);
+    const variants = cleanRu.split(/[,/]/).map(s => norm(s)).filter(Boolean);
     ok = variants.includes(val);
     rightText = w.ru;
   } else {
-    ok = val === w.fi.trim().toLowerCase().replace(/[!?.]/g, '');
+    ok = val === norm(w.fi);
   }
+
   $("typeFeedback").innerHTML = '<div class="feedback-box ' + (ok ? 'correct' : 'wrong') + '">' + rightText + '</div>';
   inp.classList.add(ok ? 'correct' : 'wrong');
   $("typeBtns").innerHTML = '<button class="btn-primary" onclick="nextCard(' + ok + ')">Дальше</button>';
