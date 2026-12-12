@@ -309,7 +309,6 @@ const kptDB = [
   // === 1. double: kk → k, pp → p, tt → t ===
   { g: "double", rule: "kk → k", base: "kukka", suf: "n", form: "kukan", ru: "цветок (цветка)" },
   { g: "double", rule: "kk → k", base: "takki", suf: "ssa", form: "takissa", ru: "куртка (в куртке)" },
-  { g: "double", rule: "kk → k", base: "pankki", suf: "in", form: "pankkiin", ru: "банк (в банк  -  сильная в illatiivi)" },
   { g: "double", rule: "kk → k", base: "pankki", suf: "ssa", form: "pankissa", ru: "банк (в банке)" },
   { g: "double", rule: "kk → k", base: "luokka", suf: "ssa", form: "luokassa", ru: "класс (в классе)" },
   { g: "double", rule: "kk → k", base: "sukka", suf: "t", form: "sukat", ru: "носок (носки)" },
@@ -320,34 +319,33 @@ const kptDB = [
   { g: "double", rule: "tt → t", base: "matto", suf: "lla", form: "matolla", ru: "ковёр (на ковре)" },
   { g: "double", rule: "tt → t", base: "tyttö", suf: "n", form: "tytön", ru: "девочка (девочки)" },
   { g: "double", rule: "tt → t", base: "katto", suf: "lla", form: "katolla", ru: "крыша (на крыше)" },
-  { g: "double", rule: "tt → t", base: "hattu", suf: "a", form: "hattua", ru: "шляпа (шляпу)" },
+  { g: "double", rule: "tt → t", base: "hattu", suf: "n", form: "hatun", ru: "шляпа (шляпы)" },
   { g: "double", rule: "tt → t", base: "setti", suf: "ssä", form: "setissä", ru: "набор (в наборе)" },
 
   // === 2. single: k / p / t ===
   { g: "single", rule: "k →  - ", base: "jalka", suf: "n", form: "jalan", ru: "нога (ноги)" },
-  { g: "single", rule: "k →  - ", base: "ruoka", suf: "a", form: "ruokaa", ru: "еда (еду)" },
-  { g: "single", rule: "k →  - ", base: "paikka", suf: "ssa", form: "paikassa", ru: "место (в месте)" },
+  { g: "single", rule: "k →  - ", base: "ruoka", suf: "n", form: "ruoan", ru: "еда (еды)" },
+  { g: "single", rule: "k → j", base: "poika", suf: "n", form: "pojan", ru: "мальчик (мальчика)" },
   { g: "single", rule: "p → v", base: "kylpy", suf: "ssä", form: "kylvyssä", ru: "ванна (в ванне)" },
-  { g: "single", rule: "p → v", base: "leipä", suf: "ä", form: "leipää", ru: "хлеб (хлеба)" },
+  { g: "single", rule: "p → v", base: "leipä", suf: "n", form: "leivän", ru: "хлеб (хлеба)" },
   { g: "single", rule: "p → v", base: "lupaus", suf: "n", form: "lupauksen", ru: "обещание (обещания)" },
   { g: "single", rule: "t → d", base: "koti", suf: "ssa", form: "kodissa", ru: "дом (дома)" },
   { g: "single", rule: "t → d", base: "äiti", suf: "n", form: "äidin", ru: "мама (мамы)" },
   { g: "single", rule: "t → d", base: "pöytä", suf: "llä", form: "pöydällä", ru: "стол (на столе)" },
   { g: "single", rule: "t → d", base: "vesi", suf: "ssä", form: "vedessä", ru: "вода (в воде)" },
-
   // === 3. son: nk / nt / mp ===
   { g: "son", rule: "nk → ng", base: "sänky", suf: "ssä", form: "sängyssä", ru: "кровать (в кровати)" },
-  { g: "son", rule: "nk → ng", base: "kenkä", suf: "ä", form: "kenkää", ru: "ботинок (ботинок)" },
+  { g: "son", rule: "nk → ng", base: "kenkä", suf: "n", form: "kengän", ru: "ботинок (ботинка)" },
   { g: "son", rule: "nt → nn", base: "ranta", suf: "lla", form: "rannalla", ru: "берег (на берегу)" },
-  { g: "son", rule: "nt → nn", base: "lunta", suf: "a", form: "lunta", ru: "снег (снега)" },
+  { g: "son", rule: "nt → nn", base: "lintu", suf: "n", form: "linnun", ru: "птица (птицы)" },
   { g: "son", rule: "mp → mm", base: "kampa", suf: "lla", form: "kammalla", ru: "расчёска (расчёской)" },
   { g: "son", rule: "mp → mm", base: "lammas", suf: "n", form: "lampaan", ru: "овца (овцы)" },
 
   // === 4. liq: lt / rt ===
   { g: "liq", rule: "lt → ll", base: "silta", suf: "lla", form: "sillalla", ru: "мост (на мосту)" },
-  { g: "liq", rule: "lt → ll", base: "kulta", suf: "a", form: "kultaa", ru: "золото (золота)" },
+  { g: "liq", rule: "lt → ll", base: "kulta", suf: "n", form: "kullan", ru: "золото (золота)" },
   { g: "liq", rule: "rt → rr", base: "kerta", suf: "lla", form: "kerralla", ru: "раз (за раз)" },
-  { g: "liq", rule: "rt → rr", base: "parta", suf: "a", form: "partaa", ru: "борода (бороду)" },
+  { g: "liq", rule: "rt → rr", base: "parta", suf: "n", form: "parran", ru: "борода (бороды)" },
 
   // === 5. none: без чередования ===
   { g: "none", rule: "hk / sk / st", base: "tasku", suf: "ssa", form: "taskussa", ru: "карман (в кармане)" },
@@ -358,8 +356,9 @@ const kptDB = [
   { g: "none", rule: "2 гласные", base: "kone", suf: "ella", form: "koneella", ru: "машина / компьютер (на компьютере)" },
   { g: "none", rule: "2 гласные", base: "kirje", suf: "en", form: "kirjeen", ru: "письмо (письма)" },
   { g: "none", rule: "2 гласные", base: "vene", suf: "ellä", form: "veneellä", ru: "лодка (на лодке)" },
-  { g: "none", rule: "2 гласные", base: "tila", suf: "ssa", form: "tilassa", ru: "помещение / состояние (в помещении)" }
+  { g: "none", rule: "2 гласные", base: "keittiö", suf: "ssä", form: "keittiössä", ru: "кухня (на кухне)" }
 ];
+
 
 let direction = 'strong-to-weak'; // 'strong-to-weak' | 'weak-to-strong'
 
@@ -403,7 +402,8 @@ const trainer = createTrainer({
     const s = item.suf;
     const noChange = b + s;
     const iToE = b.endsWith('i') ? b.slice(0, -1) + 'e' + s : noChange;
-    const doubleIt = item.form.replace(/([kpt])([aeiouyäö])/, '$1$1$2');
+        const doubleIt = item.form.replace(/([aeiouyäö])([kpt])([aeiouyäö])/, '$1$2$2$3');
+
     const soften = b
       .replace(/kk/g, 'k').replace(/pp/g, 'p').replace(/tt/g, 't')
       .replace(/nk/g, 'ng').replace(/nt/g, 'nn').replace(/mp/g, 'mm')
@@ -480,3 +480,5 @@ function toggleRoundSize() { trainer.toggleRoundSize(); }
 
 trainer.init();
 </script>
+</body>
+</html>
