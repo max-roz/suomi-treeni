@@ -656,3 +656,46 @@ button { font-family: inherit; border: none; cursor: pointer; background: none; 
 .dir-swap-btn:active {
   background: var(--surface-hover);
 }
+
+/* Кнопка-подсказка (💡) */
+.btn-explain {
+  flex: 0 0 48px;
+  padding: 0;
+  font-size: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  border-radius: 14px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+.btn-explain:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-active);
+}
+
+/* Окошко с объяснением */
+.explain-box {
+  margin-top: 10px;
+  padding: 10px 14px;
+  background: var(--card-bg);
+  border: 1px dashed var(--border-active);
+  border-radius: 12px;
+  font-size: 13.5px;
+  color: var(--text-main);
+  text-align: left;
+  line-height: 1.45;
+  animation: slideDown 0.2s ease;
+}
+.explain-box b {
+  color: var(--word-accent);
+  font-weight: 600;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}

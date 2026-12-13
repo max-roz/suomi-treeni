@@ -231,38 +231,37 @@
         </div>
       </div>
 
-      <!-- Тип 3 -->
+           <!-- Тип 3 -->
       <div class="rules-acc">
         <button class="rules-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
           Тип 3  -  -lla / -nna / -rra / -sta…
         </button>
         <div class="rules-content">
-          <div class="type-memo">Отсекаем 2 последние буквы и добавляем <b>-e-</b> · <span class="grade-strong">обратное</span> чередование</div>
-          <div class="rules-grid-1">
-            <span class="rules-ex">tulla</span><span class="rules-arr">→</span><b>tule-</b>
-            <span class="rules-ex">pestä</span><span class="rules-arr">→</span><b>pese-</b>
-            <span class="rules-ex">juosta</span><span class="rules-arr">→</span><b>juokse-</b>
+          <div class="type-memo">Отсекаем окончание инфинитива и добавляем <b>-e-</b> · обратное чередование</div>
+          
+          <!-- Базовое правило (где оно работает чисто) -->
+          <div class="rules-grid-1" style="margin-top:8px;">
+            <span class="rules-ex">tulla <span style="font-size:11px;color:var(--text-subtle);">(−la)</span></span><span class="rules-arr">→</span><b>tule-</b>
+            <span class="rules-ex">mennä <span style="font-size:11px;color:var(--text-subtle);">(−nä)</span></span><span class="rules-arr">→</span><b>mene-</b>
+            <span class="rules-ex">ajatella <span style="font-size:11px;color:var(--text-subtle);">(−la)</span></span><span class="rules-arr">→</span><b>ajatt(e)le-</b>
           </div>
 
           <p style="margin:10px 0 8px;">
             В инфинитиве — <span class="grade-weak">слабая</span> ступень, во всех личных формах и в отрицании — <span class="grade-strong">сильная</span>.
           </p>
 
-          <div class="rules-grid-1" style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--border);">
-            <span class="rules-ex">ajatella</span><span class="rules-arr">→</span><b>ajattelen</b>
-            <span class="rules-ex">kuunnella</span><span class="rules-arr">→</span><b>kuuntelen</b>
-            <span class="rules-ex">ommella</span><span class="rules-arr">→</span><b>ompelen</b>
-          </div>
-
-          <div class="exceptions">
-            <b>Особый случай:</b>
-            <div class="rules-grid-1" style="margin-top:4px; margin-bottom:0;">
-              <span class="rules-ex">olla</span><span class="rules-arr">→</span><span><b>ole-</b> (но <b>hän on</b>, <b>he ovat</b>)</span>
+                   <!-- Исключения и нюансы -->
+          <div class="exceptions" style="margin-top:12px;">
+            <div style="margin-bottom:6px; color:var(--text-main);"><b>Нюансы и исключения:</b></div>
+            <div style="display:flex; flex-direction:column; gap:4px; font-size:13px; line-height:1.4;">
+              <div><span class="rules-ex">juosta</span> → <b>juokse-</b> <span style="font-size:12px; color:var(--text-muted);">(добавляем -kse- к основе)</span></div>
+              <div><span class="rules-ex">pestä</span> → <b>pese-</b> <span style="font-size:12px; color:var(--text-muted);">(отсекаем только -tä, s остается)</span></div>
+              <div><span class="rules-ex">nousta</span> → <b>nouse-</b> <span style="font-size:12px; color:var(--text-muted);">(отсекаем -sta, st → s)</span></div>
+              <div><span class="rules-ex">olla</span> → <b>ole-</b> <span style="font-size:12px; color:var(--text-muted);">(в 3 л. on, во мн. ч. ovat)</span></div>
             </div>
           </div>
         </div>
       </div>
-
       <!-- Тип 4 -->
       <div class="rules-acc">
         <button class="rules-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
@@ -819,58 +818,211 @@ var direction = 'inf-to-form'; // inf-to-form | form-to-inf
 
 },
 
-   getQuizOptions(item) {
-  const ans = direction === 'inf-to-form' ? item.answer : item.inf;
-  const ansLow = ans.toLowerCase();
 
-  // Собираем кандидатов
-  const candidates = new Set();
-
-  // Базовые
-  candidates.add(item.inf);
-  candidates.add(item.form);
-  candidates.add(item.v.s1);
-  candidates.add(item.v.s1 + 'n');
-  candidates.add(item.v.s1 + 't');
-  candidates.add(item.v.s1 + 'mme');
-  candidates.add(item.v.s1 + 'tte');
-
-  // Для отрицания добавляем ошибочные формы с окончанием или сильной ступенью
-  if (item.isNeg) {
-    candidates.add(item.form + 'n');
-    if (item.v.v3) candidates.add(item.v.v3);
-  }
-
-  // Добавляем формы других лиц
-  PERSONS.forEach(p => {
-    try {
-      const f = buildForm(item.v, p);
-      if (f) candidates.add(f);
-    } catch(e) {}
-  });
-
-  // Фильтруем
-  let fakes = [...candidates]
-    .filter(f => f && f.toLowerCase() !== ansLow)
-    .sort(() => Math.random() - 0.5);
-
-  // Если всё ещё мало  -  добиваем искусственными
-  const extras = [
-    ans + 'n', ans + 't', ans.slice(0, -1), 
-    item.v.s1 + 'vat', item.v.s1 + 'vät',
-    'en ' + item.v.s1, 'ei ' + item.v.s1
-  ];
-  
-  for (const e of extras) {
-    if (fakes.length >= 3) break;
-    if (e.toLowerCase() !== ansLow && !fakes.includes(e)) {
-      fakes.push(e);
+   getExplanation(item) {
+    if (item.isNeg) {
+      return `<div style="font-size:15px;display:flex;align-items:center;flex-wrap:wrap;gap:6px;">
+                <b style="color:var(--word-accent);font-weight:700;">${item.p.neg}</b>
+                <span style="color:var(--text-muted)">+</span>
+                <b style="color:var(--word-accent);font-weight:700;">${item.v.s1}</b>
+                <span style="color:var(--text-muted);font-size:13px;">(чистая основа)</span>
+              </div>`;
     }
-  }
 
-  fakes = fakes.slice(0, 3);
-  return [ans, ...fakes].sort(() => Math.random() - 0.5);
-},
+    const inf = item.v.inf;
+    const base = item.v.s1;
+    const type = item.v.t;
+    const person = item.p;
+
+    // 1. Отделяем инфинитивное окончание
+    let cut = "";
+    if (inf.endsWith('llä')) cut = "llä";
+    else if (inf.endsWith('lla')) cut = "lla";
+    else if (inf.endsWith('stä')) cut = "tä"; 
+    else if (inf.endsWith('sta')) cut = "ta"; 
+    else if (inf.endsWith('nnä')) cut = "nnä";
+    else if (inf.endsWith('nna')) cut = "nna";
+    else if (inf.endsWith('rrä')) cut = "rrä";
+    else if (inf.endsWith('rra')) cut = "rra";
+    else if (inf.endsWith('dä')) cut = "dä";
+    else if (inf.endsWith('da')) cut = "da";
+    else if (inf.endsWith('tä')) cut = "tä";
+    else if (inf.endsWith('ta')) cut = "ta";
+    else if (inf.endsWith('ää')) cut = "ää";
+    else if (inf.endsWith('aa')) cut = "aa";
+    else if (inf.endsWith('ia')) cut = "a"; 
+    else if (inf.endsWith('iä')) cut = "ä";
+    else if (inf.endsWith('ua')) cut = "a"; 
+    else if (inf.endsWith('yä')) cut = "ä";
+    else if (inf.endsWith('ea')) cut = "a";
+    else if (inf.endsWith('ä')) cut = "ä";
+    else if (inf.endsWith('a')) cut = "a";
+
+    let displayKeep = inf.slice(0, inf.length - cut.length);
+    let displayCut = cut;
+    
+    if (type === 1 && cut.length === 2 && cut[0] === cut[1]) {
+      displayCut = cut[1]; 
+      displayKeep = displayKeep + cut[0]; 
+    }
+
+    const infHtml = `<span style="color:var(--text-main);font-weight:600;">${displayKeep}</span><span style="color:var(--text-muted);text-decoration:line-through;text-decoration-color:var(--error-text);text-decoration-thickness:2px;">${displayCut}</span>`;
+
+    // 2. Ищем отличия
+    let baseHtml = "";
+    let kptNote = "";
+
+    // Жестко обрабатываем nousta
+    if (inf === 'nousta') {
+      kptNote = ` <span style="color:var(--text-muted);font-size:14px;">(st → s)</span>`;
+      baseHtml = `<span style="color:var(--text-main)">nou</span><span style="color:var(--word-accent);font-weight:700">s</span>`;
+    } else {
+      let diffIdx = -1;
+      for (let i = 0; i < Math.min(displayKeep.length, base.length); i++) {
+        if (displayKeep[i] !== base[i]) {
+          diffIdx = i;
+          break;
+        }
+      }
+
+      if (diffIdx !== -1) {
+        let start = diffIdx;
+        let end = diffIdx;
+        while (start > 0 && displayKeep[start - 1] === displayKeep[start]) start--;
+        while (end < displayKeep.length - 1 && displayKeep[end + 1] === displayKeep[end]) end++;
+        if (start === end && end < displayKeep.length - 1 && /[kpt]/.test(displayKeep[end]) && /[mnlr]/.test(displayKeep[end+1])) {
+           end++;
+        }
+
+        const oldSeq = displayKeep.slice(start, end + 1);
+        const newSeq = base.slice(start, end + 1);
+        
+        const before = base.slice(0, start);
+        const after = base.slice(end + 1);
+        
+        baseHtml = `<span style="color:var(--text-main)">${before}</span><span style="color:var(--word-accent);font-weight:700">${newSeq}</span><span style="color:var(--text-main)">${after}</span>`;
+        kptNote = ` <span style="color:var(--text-muted);font-size:14px;">(${oldSeq} → ${newSeq})</span>`;
+      } else if (base.length > displayKeep.length) {
+        const extra = base.slice(displayKeep.length);
+        const before = base.slice(0, displayKeep.length);
+        
+        baseHtml = `<span style="color:var(--text-main)">${before}</span><span style="color:var(--word-accent);font-weight:700">${extra}</span>`;
+        
+        if (type === 3) {
+          // Если окончание тоже 'e', не пишем (+ e), чтобы не было дубля
+          if (person.key !== 'hän') {
+             kptNote = ` <span style="color:var(--text-muted);font-size:14px;">(+ e)</span>`;
+          }
+        } else if (type === 5) {
+          kptNote = ` <span style="color:var(--text-muted);font-size:14px;">(+ tse)</span>`;
+        }
+      } else {
+        baseHtml = `<b style="color:var(--word-accent);font-weight:700;">${base}</b>`;
+      }
+    }
+
+    // 3. Окончание
+    let endStr = '';
+    let endType = '';
+    if (person.key === 'hän') {
+      if (type === 1) { endStr = 'e'; endType = 'hän'; }
+      else if (type === 3) { 
+         // Для типа 3 в 3-м лице окончание e сливается с той e, что мы добавили в основу.
+         // Поэтому мы не добавляем его еще раз.
+         endStr = ''; 
+         endType = 'none'; 
+      }
+      else { endStr = ''; endType = 'none'; }
+    } else if (person.key === 'he') {
+      endStr = 'vat / vät';
+    } else {
+      endStr = person.end || '';
+    }
+
+    let rightHtml = baseHtml;
+    
+    // Если это тип 3 и hän, мы просто показываем основу (pese) как итог, без прибавления + e
+    if (type === 3 && person.key === 'hän') {
+       rightHtml += ` <span style="color:var(--text-muted);font-size:14px;">(основа совпадает с формой)</span>`;
+    } else if (endStr) {
+      rightHtml += ` <span style="color:var(--text-muted)">+</span> <b style="color:var(--text-main)">${endStr}</b>`;
+    }
+
+    return `
+      <div style="font-size:15px;display:flex;align-items:center;flex-wrap:wrap;gap:6px;line-height:1.5;">
+        <span>${infHtml}${kptNote}</span>
+        <span style="color:var(--text-muted);margin:0 4px;">→</span>
+        <span>${rightHtml}</span>
+      </div>`;
+  },
+   getQuizOptions(item) {
+    const ans = direction === 'inf-to-form' ? item.answer : item.inf;
+    const ansLow = ans.toLowerCase();
+    const fakes = new Set();
+
+    // 1. Ошибка в чередовании KPT (если применимо)
+    // Пытаемся заменить слабую ступень на сильную (типичная ошибка)
+    const kptStrong = ans
+      .replace(/k/g, 'kk').replace(/p/g, 'pp').replace(/t/g, 'tt')
+      .replace(/v/g, 'p').replace(/d/g, 't').replace(/ng/g, 'nk')
+      .replace(/nn/g, 'nt').replace(/mm/g, 'mp').replace(/ll/g, 'lt')
+      .replace(/rr/g, 'rt');
+    if (kptStrong !== ans) fakes.add(kptStrong);
+
+    // 2. Ошибка в основе (для типа 3 часто забывают e, для других - добавляют)
+    if (item.v.t === 3) {
+      fakes.add(ans + 'e'); // tullen -> tullene
+    } else if (item.v.t === 1 || item.v.t === 4) {
+      // Типичная ошибка для типа 1 и 4 - потеря/добавление гласной основы
+      fakes.add(ans.replace(/([aeiouyäö])([aeiouyäö])/g, '$1')); 
+    }
+
+    // 3. Неправильная гармония гласных (a <-> ä, o <-> ö, u <-> y)
+    const swapVowels = (str) => {
+      const map = { 'a': 'ä', 'ä': 'a', 'o': 'ö', 'ö': 'o', 'u': 'y', 'y': 'u' };
+      const lastVowel = str.match(/[aeiouyäö]/g)?.pop() || 'a';
+      // Меняем именно последнюю гласную, чтобы ошибка была правдоподобной
+      return str.slice(0, -1) + (map[str.slice(-1)] || str.slice(-1));
+    };
+    if (ans.match(/[aouy]$/)) {
+       fakes.add(swapVowels(ans));
+    }
+    
+    // 4. Ошибка окончания (для типа 1 часто путают -n, -t, -vat)
+    if (direction === 'inf-to-form') {
+       fakes.add(ans + 'n'); 
+       fakes.add(ans + 't');
+    } else {
+       fakes.add(ans + 'a');
+       fakes.add(ans + 'e');
+    }
+
+    // Убираем правильные ответы, пустые строки и дубликаты
+    let finalFakes = [...fakes].filter(f => 
+      f && 
+      f.toLowerCase() !== ansLow && 
+      f.length > 2 &&
+      !item.isNeg // не подмешиваем фейки с отрицанием, если их нет в базе
+    );
+
+    // Если фейков оказалось меньше 3 (например, KPT не сработало),
+    // добиваем случайными неверными словами из базы того же типа
+    if (finalFakes.length < 3) {
+      const extra = verbsDB
+        .filter(v => v.t === item.v.t && v.inf !== item.inf)
+        .map(v => direction === 'inf-to-form' ? buildForm(v, item.p) : v.inf)
+        .filter(f => f && f.toLowerCase() !== ansLow && !finalFakes.includes(f))
+        .sort(() => Math.random() - 0.5);
+        
+      for (const f of extra) {
+        if (finalFakes.length >= 3) break;
+        finalFakes.push(f);
+      }
+    }
+
+    finalFakes = finalFakes.sort(() => Math.random() - 0.5).slice(0, 3);
+    return [ans, ...finalFakes].sort(() => Math.random() - 0.5);
+  },
 
       checkAnswer(item, user) {
         const expected = direction === 'inf-to-form' ? item.answer : item.inf;

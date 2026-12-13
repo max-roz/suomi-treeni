@@ -221,6 +221,9 @@ function showHint() {
   }
 }
 
+
+  
+
 // --- Автоматическая стрелка для кнопок «Дальше» ---
 const ARROW_SVG = '<svg style="position:absolute; right:12px; top:50%; transform:translateY(-50%); pointer-events:none;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
 
@@ -590,7 +593,7 @@ if (currentMode === 'flashcards') {
     }
   }
 
-  function checkQuiz(btn, chosen) {
+   function checkQuiz(btn, chosen) {
     if (answered) return;
     answered = true;
     document.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
@@ -603,7 +606,7 @@ if (currentMode === 'flashcards') {
     const okCircle = `<svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="var(--success-text)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg>`;
     const badCircle = `<svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="var(--error-text)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>`;
 
-        if (ok) {
+    if (ok) {
       btn.classList.add('correct');
       btn.insertAdjacentHTML('beforeend', okCircle);
       if (!config.hideQuizFeedback) {
@@ -623,18 +626,23 @@ if (currentMode === 'flashcards') {
       }
     }
 
-
-     const promptData = renderPrompt(item, direction);
+    const promptData = renderPrompt(item, direction);
     const audioPhrase = promptData.speakText || item.form || item.answer || item.fi || item.full;
 
-    btns.innerHTML = `<button class="btn-primary" onclick="trainer.nextItem(${ok})">Дальше</button>`;
+    // === ДОБАВЛЕНА КНОПКА 💡 ===
+    let explainBtn = '';
+    if (typeof config.getExplanation === 'function') {
+      explainBtn = `<button class="btn-secondary btn-explain" onclick="trainer.showExplain()" title="Как образовано?">💡</button>`;
+    }
+    
+    btns.innerHTML = explainBtn + `<button class="btn-primary" onclick="trainer.nextItem(${ok})">Дальше</button>`;
     btns.style.display = 'flex';
     playTone(ok);
     setTimeout(() => speak(audioPhrase, false), isAndroid && !isMuted ? 120 : 0);
   }
 
 
-  function checkTyping() {
+   function checkTyping() {
     if (answered) return;
     const inp = $('typeInput');
     const raw = inp?.value.trim();
@@ -650,11 +658,17 @@ if (currentMode === 'flashcards') {
 
     $('typeFeedback').innerHTML = `<div class="feedback-box ${ok ? 'correct' : 'wrong'}">${feedback}</div>`;
     inp.classList.add(ok ? 'correct' : 'wrong');
-    $('typeBtns').innerHTML = `<button class="btn-primary" onclick="trainer.nextItem(${ok})">Дальше</button>`;
 
-      const promptData = renderPrompt(item, direction);
+    const promptData = renderPrompt(item, direction);
     const audioPhrase = promptData.speakText || item.form || item.answer || item.fi || item.full;
 
+    // === ДОБАВЛЕНА КНОПКА 💡 ===
+    let explainBtn = '';
+    if (typeof config.getExplanation === 'function') {
+      explainBtn = `<button class="btn-secondary btn-explain" onclick="trainer.showExplain()" title="Как образовано?">💡</button>`;
+    }
+
+    $('typeBtns').innerHTML = explainBtn + `<button class="btn-primary" onclick="trainer.nextItem(${ok})">Дальше</button>`;
     playTone(ok);
     setTimeout(() => speak(audioPhrase, false), isAndroid && !isMuted ? 120 : 0);
   }
@@ -685,6 +699,37 @@ if (currentMode === 'flashcards') {
     const ans = item.form || item.answer || item.fi;
     const masked = ans.length <= 2 ? ans : [ans[0], ...Array(ans.length - 2).fill('_'), ans.at(-1)].join(' ');
     $('typeFeedback').innerHTML = `<div class="feedback-box correct" style="letter-spacing:1px;">${masked}</div>`;
+  }
+
+  function showExplain() {
+    if (typeof config.getExplanation !== 'function') return;
+    const item = pool[0];
+    if (!item) return;
+
+    let box = $('explainBox');
+    if (box) {
+      box.remove(); // если открыт — закрываем (toggle)
+      return;
+    }
+
+    const html = config.getExplanation(item);
+    if (!html) return;
+
+    box = document.createElement('div');
+    box.id = 'explainBox';
+    box.className = 'explain-box';
+    box.innerHTML = html;
+
+    // Показываем под фидбеком (или после кнопок, если фидбека нет)
+    const feedback = $('typeFeedback');
+    if (feedback) {
+      feedback.appendChild(box);
+    } else {
+      const btns = $('typeBtns');
+      if (btns && btns.parentNode) {
+        btns.parentNode.insertBefore(box, btns.nextSibling);
+      }
+    }
   }
 
  function renderModesBar() {
@@ -725,8 +770,9 @@ const api = {
   checkTyping,
   nextItem,
   showHint,
+  showExplain, // <--- ДОБАВЛЕНО
   renderCard,          
-   get answered() { return answered; },
+  get answered() { return answered; },
   get currentMode() { return currentMode; },
   get db() { return config.db; },
   set db(newDb) { config.db = newDb; },
