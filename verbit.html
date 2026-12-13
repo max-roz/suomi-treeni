@@ -818,9 +818,11 @@ var direction = 'inf-to-form'; // inf-to-form | form-to-inf
 
 },
 
+  
 
- 
-     getExplanation(item) {
+
+
+  getExplanation(item) {
     if (item.isNeg) {
       return `<div style="font-size:15px;display:flex;align-items:center;flex-wrap:wrap;gap:6px;">
                 <b style="color:var(--word-accent);font-weight:700;">${item.p.neg}</b>
@@ -830,111 +832,177 @@ var direction = 'inf-to-form'; // inf-to-form | form-to-inf
               </div>`;
     }
 
-    const inf = item.v.inf;
-    const base = item.v.s1;
-    const type = item.v.t;
-    const person = item.p;
+    const v = item.v;
+    const p = item.p;
+    const type = v.t;
+    const inf = v.inf;
+    const base = v.s1;
 
-    // 1. Отделяем инфинитивное окончание
-    let cut = "";
-    if (type === 1) cut = inf.slice(-1); 
-    else if (type === 3) {
-      if (inf.endsWith('stä')) cut = "tä"; 
-      else if (inf.endsWith('sta')) cut = "sta"; 
-      else if (inf.endsWith('llä')) cut = "lä"; 
-      else if (inf.endsWith('lla')) cut = "la"; 
-      else cut = inf.slice(-2); 
-    } else if (type === 4) cut = inf.slice(-2); 
-    else cut = inf.slice(-2);
-
-    const displayKeep = inf.slice(0, inf.length - cut.length);
-    const infHtml = `<span style="color:var(--text-main);font-weight:600;">${displayKeep}</span><span style="color:var(--text-muted);text-decoration:line-through;text-decoration-color:var(--error-text);text-decoration-thickness:2px;">${cut}</span>`;
-
-    // 2. Формируем основу и ищем чередования
-    let baseHtml = "";
-    let kptNote = "";
-
-    let diffIdx = -1;
-    for (let i = 0; i < Math.min(displayKeep.length, base.length); i++) {
-      if (displayKeep[i] !== base[i]) {
-        diffIdx = i;
-        break;
-      }
+    function strike(keep, cut) {
+      return `<span style="color:var(--text-main);font-weight:600">${keep}</span><span style="color:var(--text-muted);text-decoration:line-through;text-decoration-color:var(--error-text);text-decoration-thickness:1.5px">${cut}</span>`;
+    }
+    function accent(text) {
+      return `<b style="color:var(--word-accent);font-weight:700">${text}</b>`;
     }
 
-    if (diffIdx !== -1) {
-      let start = diffIdx;
-      let end = diffIdx;
+    function getGradation(displayKeep, currentBase, isStrong) {
+      const pairs = [
+        { s: 'kk', w: 'k' }, { s: 'pp', w: 'p' }, { s: 'tt', w: 't' },
+        { s: 'nt', w: 'nn' }, { s: 'nk', w: 'ng' }, { s: 'mp', w: 'mm' },
+        { s: 'lt', w: 'll' }, { s: 'rt', w: 'rr' },
+        { s: 'k', w: '' }, { s: 'p', w: 'v' }, { s: 't', w: 'd' }
+      ];
 
-      while (start > 0 && displayKeep[start - 1] === displayKeep[start]) start--;
-      while (end < displayKeep.length - 1 && displayKeep[end + 1] === displayKeep[end]) end++;
-      
-      if (start === end && end < displayKeep.length - 1 && /[kpt]/.test(displayKeep[end]) && /[mnlr]/.test(displayKeep[end+1])) {
-         end++;
-      }
+      for (const pair of pairs) {
+        if (displayKeep.includes(pair.s) && (currentBase === displayKeep.replace(pair.s, pair.w) || (isStrong && currentBase === displayKeep))) {
+          // Исключения для ks, st, tk, hk
+          if ((pair.s === 'k' && (displayKeep.includes('ks') || displayKeep.includes('st') || displayKeep.includes('tk') || displayKeep.includes('hk'))) ||
+              (pair.s === 't' && (displayKeep.includes('st') || displayKeep.includes('lt') || displayKeep.includes('nt') || displayKeep.includes('rt'))) ||
+              (pair.s === 'p' && displayKeep.includes('mp'))) {
+             continue; 
+          }
 
-      const oldSeq = displayKeep.slice(start, end + 1); 
-      const newSeq = base.slice(start, end + 1);       
-
-      // ГЛАВНАЯ ПРОВЕРКА: ищем разницу ТОЛЬКО среди согласных k, p, t
-      let isKpt = false;
-      for (let i = 0; i < oldSeq.length; i++) {
-        if (oldSeq[i] !== newSeq[i]) {
-          if (/[kpt]/.test(oldSeq[i]) || /[kpt]/.test(newSeq[i])) {
-             isKpt = true;
+          if (isStrong) {
+             const idx = displayKeep.indexOf(pair.s);
+             const hlBase = displayKeep.slice(0, idx) + accent(pair.s) + displayKeep.slice(idx + pair.s.length);
+             return { note: ` <span style="color:var(--text-muted);font-size:12px;">(${pair.s}→${pair.s})</span>`, html: hlBase };
+          } else {
+             const idx = currentBase.indexOf(pair.w);
+             if (pair.w === '') {
+                return { note: ` <span style="color:var(--text-muted);font-size:12px;">(${pair.s}→—)</span>`, html: currentBase };
+             }
+             const hlBase = currentBase.slice(0, idx) + accent(pair.w) + currentBase.slice(idx + pair.w.length);
+             return { note: ` <span style="color:var(--text-muted);font-size:12px;">(${pair.s}→${pair.w})</span>`, html: hlBase };
           }
         }
       }
+      return { note: '', html: currentBase };
+    }
 
-      if (isKpt) {
-         // Если это реальное чередование (tt -> t, t -> d и т.д.)
-         if (person.key === 'hän' || person.key === 'he') {
-            kptNote = ` <span style="color:var(--text-muted);font-size:13px;">(сильн: ${oldSeq})</span>`;
-            baseHtml = `<span style="color:var(--text-main)">${base.slice(0, start)}</span><span style="color:var(--word-accent);font-weight:700">${oldSeq}</span><span style="color:var(--text-main)">${base.slice(end + 1)}</span>`;
-         } else {
-            kptNote = ` <span style="color:var(--text-muted);font-size:13px;">(${oldSeq} → ${newSeq})</span>`;
-            baseHtml = `<span style="color:var(--text-main)">${base.slice(0, start)}</span><span style="color:var(--word-accent);font-weight:700">${newSeq}</span><span style="color:var(--text-main)">${base.slice(end + 1)}</span>`;
-         }
-      } else {
-         // Если разница не связана с KPT (например, просто изменилась гласная)
-         baseHtml = `<b style="color:var(--word-accent);font-weight:700;">${base}</b>`;
+    // ========== ТИП 1 ==========
+    if (type === 1) {
+      const cut = inf.slice(-1);
+      const keep = inf.slice(0, -1);
+      const isStrong = (p.key === 'hän' || p.key === 'he');
+      
+      const grad = getGradation(keep, base, isStrong);
+      
+      let endingPart = '';
+      if (p.key === 'hän') endingPart = ` + ${accent(base.slice(-1))}`;
+      else if (p.key === 'he') endingPart = ` + ${accent('vat/vät')}`;
+      else endingPart = ` + ${accent(p.end)}`;
+
+      return `<div style="font-size:15px;line-height:1.45">
+                ${strike(keep, cut)}${grad.note}
+                <span style="color:var(--text-muted);margin:0 5px">→</span>
+                ${grad.html}${endingPart}
+              </div>`;
+    }
+
+    // ========== ТИП 2 ==========
+    if (type === 2) {
+      if (inf === 'tehdä' || inf === 'nähdä') {
+        const special = inf === 'tehdä' ? { keep: 'teh', stem: 'tee' } : { keep: 'näh', stem: 'näe' };
+        let endingPart = '';
+        if (p.key === 'hän') endingPart = ` + ${accent('e')}`;
+        else if (p.key === 'he') endingPart = ` + ${accent('vat/vät')}`;
+        else endingPart = ` + ${accent(p.end)}`;
+
+        return `<div style="font-size:15px;line-height:1.45">
+                  ${strike(special.keep, 'dä')} → ${accent(special.stem)}${endingPart}
+                  <div style="font-size:12px;color:var(--text-muted);margin-top:2px">(исключение)</div>
+                </div>`;
       }
-    } else {
-      baseHtml = `<b style="color:var(--word-accent);font-weight:700;">${base}</b>`;
+
+      const cut = inf.slice(-2);
+      const keep = inf.slice(0, -2);
+      const isStrong = (p.key === 'hän' || p.key === 'he');
+      const grad = getGradation(keep, base, isStrong);
+
+      let endingPart = '';
+      if (p.key === 'hän') endingPart = ` <span style="color:var(--text-muted);font-size:12px;">(без оконч.)</span>`;
+      else if (p.key === 'he') endingPart = ` + ${accent('vat/vät')}`;
+      else endingPart = ` + ${accent(p.end)}`;
+
+      return `<div style="font-size:15px;line-height:1.45">
+                ${strike(keep, cut)}${grad.note}
+                <span style="color:var(--text-muted);margin:0 5px">→</span>
+                ${grad.html}${endingPart}
+              </div>`;
     }
 
-    // 3. Окончание
-    let endStr = '';
-    if (person.key === 'hän') {
-      if (type === 1) endStr = base.slice(-1); 
-      else if (type === 3) endStr = ''; 
-      else endStr = '';
-    } else if (person.key === 'he') {
-      endStr = 'vat / vät';
-    } else {
-      endStr = person.end || '';
-    }
-
-    let rightHtml = baseHtml;
-    
-    if (type === 3 && person.key === 'hän') {
-       rightHtml += ` <span style="color:var(--text-muted);font-size:13px;">(без оконч.)</span>`;
-    } else if (endStr) {
-      if (type === 1 && person.key === 'hän') {
-        rightHtml += ` <span style="color:var(--text-muted)">+</span> <b style="color:var(--text-main)">${endStr}</b> <span style="color:var(--text-muted);font-size:13px;">(удв.)</span>`;
-      } else {
-        rightHtml += ` <span style="color:var(--text-muted)">+</span> <b style="color:var(--text-main)">${endStr}</b>`;
+    // ========== ТИП 3 ==========
+    if (type === 3) {
+      let cutLen = 2;
+      if (inf.endsWith('sta') || inf.endsWith('stä')) cutLen = 3;
+      const cut = inf.slice(-cutLen);
+      const keep = inf.slice(0, -cutLen);
+      const isStrong = (p.key === 'hän' || p.key === 'he');
+      
+      const grad = getGradation(keep + 'e', base, isStrong);
+      
+      const baseHasE = base.endsWith('e');
+      let note = grad.note;
+      let stem = grad.html;
+      
+      if (!note && keep + 'e' !== base && keep !== base) {
+        note = ` <span style="color:var(--text-muted);font-size:12px;">(черед.)</span>`;
       }
+
+      let endingPart = '';
+      if (p.key === 'hän') {
+        endingPart = baseHasE ? ` <span style="color:var(--text-muted);font-size:12px;">(без оконч.)</span>` : ` + ${accent('e')}`;
+      } else if (p.key === 'he') {
+        endingPart = baseHasE ? ` + ${accent('vat/vät')}` : ` + ${accent('e')} + ${accent('vat/vät')}`;
+      } else {
+        endingPart = baseHasE ? ` + ${accent(p.end)}` : ` + ${accent('e' + p.end)}`;
+      }
+
+      return `<div style="font-size:15px;line-height:1.45">
+                ${strike(keep, cut)}${note}
+                <span style="color:var(--text-muted);margin:0 5px">→</span>
+                ${stem}${endingPart}
+              </div>`;
     }
 
-    return `
-      <div style="font-size:15px;display:flex;align-items:center;flex-wrap:wrap;gap:5px;line-height:1.4;">
-        <span>${infHtml}${kptNote}</span>
-        <span style="color:var(--text-muted);margin:0 2px;">→</span>
-        <span>${rightHtml}</span>
-      </div>`;
+    // ========== ТИП 4 ==========
+    if (type === 4) {
+      const cut = inf.slice(-2);
+      const keep = inf.slice(0, -2);
+      const isStrong = (p.key === 'hän' || p.key === 'he');
+      const grad = getGradation(keep + 'a', base, isStrong);
+
+      let endingPart = '';
+      if (p.key === 'hän') endingPart = ` + ${accent(base.slice(-1))}`;
+      else if (p.key === 'he') endingPart = ` + ${accent('vat/vät')}`;
+      else endingPart = ` + ${accent(p.end)}`;
+
+      return `<div style="font-size:15px;line-height:1.45">
+                ${strike(keep, cut)}${grad.note}
+                <span style="color:var(--text-muted);margin:0 5px">→</span>
+                ${grad.html}${endingPart}
+              </div>`;
+    }
+
+    // ========== ТИП 5 ==========
+    if (type === 5) {
+      const cut = inf.slice(-2);
+      const keep = inf.slice(0, -2);
+
+      let endingPart = '';
+      if (p.key === 'hän') endingPart = ` + ${accent('e')}`;
+      else if (p.key === 'he') endingPart = ` + ${accent('vat/vät')}`;
+      else endingPart = ` + ${accent(p.end)}`;
+
+      return `<div style="font-size:15px;line-height:1.45">
+                ${strike(keep, cut)} + ${accent('tse')}
+                <span style="color:var(--text-muted);margin:0 5px">→</span>
+                ${accent(base)}${endingPart}
+              </div>`;
+    }
+
+    return `<div style="font-size:15px">${inf} → <b style="color:var(--word-accent)">${form}</b></div>`;
   },
-
 
 
 
