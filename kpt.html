@@ -344,7 +344,7 @@ const kptDB = [
   { g: "son", rule: "nt → nn", base: "ranta", suf: "lla", form: "rannalla", ru: "берег (на берегу)" },
   { g: "son", rule: "nt → nn", base: "lintu", suf: "n", form: "linnun", ru: "птица (птицы)" },
   { g: "son", rule: "mp → mm", base: "kampa", suf: "lla", form: "kammalla", ru: "расчёска (расчёской)" },
-   { g: "son", rule: "mm → mp (в словах на -as)", base: "lammas", suf: "n", form: "lampaan", ru: "овца (овцы)" },
+  { g: "son", rule: "mm → mp", base: "lammas", suf: "n", form: "lampaan", ru: "овца (овцы)" },
 
   // === 4. liq: lt / rt ===
   { g: "liq", rule: "lt → ll", base: "silta", suf: "lla", form: "sillalla", ru: "мост (на мосту)" },
@@ -395,6 +395,73 @@ const trainer = createTrainer({
         speakText: item.base
       };
     }
+  },
+
+  
+
+  getExplanation(item) {
+    const base = item.base;
+    const form = item.form;
+    const suffix = item.suf || '';
+    
+    let kptNote = "";
+    let baseHtml = "";
+
+    const cleanRule = (item.rule || "").trim();
+    
+    if (cleanRule && cleanRule.includes('→') && cleanRule !== "hk / sk / st") {
+      const parts = cleanRule.split('→');
+      const strongPart = parts[0].trim(); // "mp"
+      const weakPart = parts[1].trim();   // "mm"
+
+      kptNote = ` <span style="color:var(--text-muted);font-size:14px;">(${cleanRule})</span>`;
+      
+      // Ищем сильную часть в базовом слове (инфинитиве), чтобы узнать, где именно происходит замена
+      const baseIdx = base.indexOf(strongPart);
+      
+      if (baseIdx !== -1) {
+        // Если нашли (например, "mp" в "kampa"), то в итоговом слове на этом же месте будет "mm"
+        const before = form.slice(0, baseIdx);
+        const changed = form.slice(baseIdx, baseIdx + weakPart.length);
+        const after = form.slice(baseIdx + weakPart.length);
+        
+        // Если результат замены — прочерк (буква исчезла), то просто подсвечиваем основу без окончания
+        if (weakPart === '-' || weakPart === '—' || weakPart === '') {
+           baseHtml = `<b style="color:var(--word-accent);font-weight:700;">${form}</b>`;
+        } else {
+           baseHtml = `<span style="color:var(--text-main)">${before}</span><span style="color:var(--word-accent);font-weight:700">${changed}</span><span style="color:var(--text-main)">${after}</span>`;
+        }
+      } else {
+        // Если правило странное (например, ищем "mp" в "lammas", где его нет)
+        // Просто подсвечиваем ту часть, которая поменялась вручную
+        const idx = form.indexOf(weakPart);
+        if (idx !== -1) {
+           const before = form.slice(0, idx);
+           const changed = form.slice(idx, idx + weakPart.length);
+           const after = form.slice(idx + weakPart.length);
+           baseHtml = `<span style="color:var(--text-main)">${before}</span><span style="color:var(--word-accent);font-weight:700">${changed}</span><span style="color:var(--text-main)">${after}</span>`;
+        } else {
+           baseHtml = `<b style="color:var(--word-accent);font-weight:700;">${form}</b>`;
+        }
+      }
+    } 
+    else {
+      const idx = form.lastIndexOf(suffix);
+      if (idx !== -1 && suffix) {
+        baseHtml = `<span style="color:var(--text-main)">${form.slice(0, idx)}</span><span style="color:var(--word-accent);font-weight:700">${form.slice(idx)}</span>`;
+      } else {
+        baseHtml = `<b style="color:var(--word-accent);font-weight:700;">${form}</b>`;
+      }
+      kptNote = "";
+    }
+
+    return `
+      <div style="font-size:15px;display:flex;align-items:center;flex-wrap:wrap;gap:6px;line-height:1.5;">
+        <span style="color:var(--text-main);font-weight:600;">${base}</span>
+        ${kptNote}
+        <span style="color:var(--text-muted);margin:0 4px;">→</span>
+        <span>${baseHtml}</span>
+      </div>`;
   },
 
   getQuizOptions(item) {
