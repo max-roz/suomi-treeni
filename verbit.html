@@ -821,7 +821,6 @@ var direction = 'inf-to-form'; // inf-to-form | form-to-inf
   
 
 
-
   getExplanation(item) {
     if (item.isNeg) {
       return `<div style="font-size:15px;display:flex;align-items:center;flex-wrap:wrap;gap:6px;">
@@ -845,7 +844,14 @@ var direction = 'inf-to-form'; // inf-to-form | form-to-inf
       return `<b style="color:var(--word-accent);font-weight:700">${text}</b>`;
     }
 
+    // Функция поиска чередований
     function getGradation(displayKeep, currentBase, isStrong) {
+      const kptWords = ['ottaa', 'lukea', 'nukkua', 'tietää', 'antaa', 'hiihtää', 'pysähtyä', 'lähteä', 'ymmärtää', 'ymmärtää', 'kieltää'];
+      
+      if (!kptWords.includes(inf) && displayKeep === currentBase) {
+         return { note: '', html: currentBase };
+      }
+
       const pairs = [
         { s: 'kk', w: 'k' }, { s: 'pp', w: 'p' }, { s: 'tt', w: 't' },
         { s: 'nt', w: 'nn' }, { s: 'nk', w: 'ng' }, { s: 'mp', w: 'mm' },
@@ -855,7 +861,6 @@ var direction = 'inf-to-form'; // inf-to-form | form-to-inf
 
       for (const pair of pairs) {
         if (displayKeep.includes(pair.s) && (currentBase === displayKeep.replace(pair.s, pair.w) || (isStrong && currentBase === displayKeep))) {
-          // Исключения для ks, st, tk, hk
           if ((pair.s === 'k' && (displayKeep.includes('ks') || displayKeep.includes('st') || displayKeep.includes('tk') || displayKeep.includes('hk'))) ||
               (pair.s === 't' && (displayKeep.includes('st') || displayKeep.includes('lt') || displayKeep.includes('nt') || displayKeep.includes('rt'))) ||
               (pair.s === 'p' && displayKeep.includes('mp'))) {
@@ -869,7 +874,8 @@ var direction = 'inf-to-form'; // inf-to-form | form-to-inf
           } else {
              const idx = currentBase.indexOf(pair.w);
              if (pair.w === '') {
-                return { note: ` <span style="color:var(--text-muted);font-size:12px;">(${pair.s}→—)</span>`, html: currentBase };
+                // ЗАМЕНА ТИРЕ НА ДЕФИС С ПРОБЕЛАМИ
+                return { note: ` <span style="color:var(--text-muted);font-size:12px;">(${pair.s} → -)</span>`, html: currentBase };
              }
              const hlBase = currentBase.slice(0, idx) + accent(pair.w) + currentBase.slice(idx + pair.w.length);
              return { note: ` <span style="color:var(--text-muted);font-size:12px;">(${pair.s}→${pair.w})</span>`, html: hlBase };
@@ -1012,13 +1018,21 @@ var direction = 'inf-to-form'; // inf-to-form | form-to-inf
     const ansLow = ans.toLowerCase();
     const fakes = new Set();
 
-    // 1. Ошибка в чередовании KPT (если применимо)
+        // 1. Ошибка в чередовании KPT (если применимо)
     // Пытаемся заменить слабую ступень на сильную (типичная ошибка)
-    const kptStrong = ans
-      .replace(/k/g, 'kk').replace(/p/g, 'pp').replace(/t/g, 'tt')
-      .replace(/v/g, 'p').replace(/d/g, 't').replace(/ng/g, 'nk')
-      .replace(/nn/g, 'nt').replace(/mm/g, 'mp').replace(/ll/g, 'lt')
-      .replace(/rr/g, 'rt');
+    let kptStrong = ans;
+    
+    // Безопасная замена, которая не трогает уже удвоенные буквы
+    kptStrong = kptStrong.replace(/(?<![kpt])([kpt])(?![kpt])/g, (match) => {
+      if (match === 'k') return 'kk';
+      if (match === 'p') return 'pp';
+      if (match === 't') return 'tt';
+      return match;
+    });
+    
+    // Для обратных чередований (например, v -> p, d -> t)
+    kptStrong = kptStrong.replace(/v/g, 'p').replace(/d/g, 't');
+    
     if (kptStrong !== ans) fakes.add(kptStrong);
 
     // 2. Ошибка в основе (для типа 3 часто забывают e, для других - добавляют)
