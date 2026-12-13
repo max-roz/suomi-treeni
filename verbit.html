@@ -819,7 +819,8 @@ var direction = 'inf-to-form'; // inf-to-form | form-to-inf
 },
 
 
-   getExplanation(item) {
+ 
+    getExplanation(item) {
     if (item.isNeg) {
       return `<div style="font-size:15px;display:flex;align-items:center;flex-wrap:wrap;gap:6px;">
                 <b style="color:var(--word-accent);font-weight:700;">${item.p.neg}</b>
@@ -834,49 +835,40 @@ var direction = 'inf-to-form'; // inf-to-form | form-to-inf
     const type = item.v.t;
     const person = item.p;
 
-    // 1. Отделяем инфинитивное окончание
+    // 1. Определяем, что вычеркиваем (строго по правилам)
     let cut = "";
-    if (inf.endsWith('llä')) cut = "llä";
-    else if (inf.endsWith('lla')) cut = "lla";
-    else if (inf.endsWith('stä')) cut = "tä"; 
-    else if (inf.endsWith('sta')) cut = "ta"; 
-    else if (inf.endsWith('nnä')) cut = "nnä";
-    else if (inf.endsWith('nna')) cut = "nna";
-    else if (inf.endsWith('rrä')) cut = "rrä";
-    else if (inf.endsWith('rra')) cut = "rra";
-    else if (inf.endsWith('dä')) cut = "dä";
-    else if (inf.endsWith('da')) cut = "da";
-    else if (inf.endsWith('tä')) cut = "tä";
-    else if (inf.endsWith('ta')) cut = "ta";
-    else if (inf.endsWith('ää')) cut = "ää";
-    else if (inf.endsWith('aa')) cut = "aa";
-    else if (inf.endsWith('ia')) cut = "a"; 
-    else if (inf.endsWith('iä')) cut = "ä";
-    else if (inf.endsWith('ua')) cut = "a"; 
-    else if (inf.endsWith('yä')) cut = "ä";
-    else if (inf.endsWith('ea')) cut = "a";
-    else if (inf.endsWith('ä')) cut = "ä";
-    else if (inf.endsWith('a')) cut = "a";
-
-    let displayKeep = inf.slice(0, inf.length - cut.length);
-    let displayCut = cut;
-    
-    if (type === 1 && cut.length === 2 && cut[0] === cut[1]) {
-      displayCut = cut[1]; 
-      displayKeep = displayKeep + cut[0]; 
+    if (type === 1) {
+      // Для типа 1 отсекаем только одну гласную (a/ä), т.к. вторая - часть основы
+      cut = inf.slice(-1); 
+    } else if (type === 3) {
+      if (inf.endsWith('stä')) cut = "tä"; 
+      else if (inf.endsWith('sta')) cut = "sta"; 
+      else if (inf.endsWith('llä')) cut = "lä"; 
+      else if (inf.endsWith('lla')) cut = "la"; 
+      else cut = inf.slice(-2); 
+    } else if (type === 4) {
+      cut = inf.slice(-2); // ta/tä
+    } else {
+      cut = inf.slice(-2);
     }
 
-    const infHtml = `<span style="color:var(--text-main);font-weight:600;">${displayKeep}</span><span style="color:var(--text-muted);text-decoration:line-through;text-decoration-color:var(--error-text);text-decoration-thickness:2px;">${displayCut}</span>`;
+    const displayKeep = inf.slice(0, inf.length - cut.length);
+    const infHtml = `<span style="color:var(--text-main);font-weight:600;">${displayKeep}</span><span style="color:var(--text-muted);text-decoration:line-through;text-decoration-color:var(--error-text);text-decoration-thickness:2px;">${cut}</span>`;
 
-    // 2. Ищем отличия
+    // 2. Формируем основу
     let baseHtml = "";
     let kptNote = "";
 
-    // Жестко обрабатываем nousta
     if (inf === 'nousta') {
       kptNote = ` <span style="color:var(--text-muted);font-size:14px;">(st → s)</span>`;
       baseHtml = `<span style="color:var(--text-main)">nou</span><span style="color:var(--word-accent);font-weight:700">s</span>`;
-    } else {
+    } 
+    else if (base === displayKeep || (type === 1 && base === displayKeep + cut)) {
+      // Если основа совпадает с тем, что осталось, или это просто отсечение
+      baseHtml = `<b style="color:var(--word-accent);font-weight:700;">${base}</b>`;
+    } 
+    else {
+      // Ищем чередование
       let diffIdx = -1;
       for (let i = 0; i < Math.min(displayKeep.length, base.length); i++) {
         if (displayKeep[i] !== base[i]) {
@@ -886,53 +878,35 @@ var direction = 'inf-to-form'; // inf-to-form | form-to-inf
       }
 
       if (diffIdx !== -1) {
-        let start = diffIdx;
-        let end = diffIdx;
-        while (start > 0 && displayKeep[start - 1] === displayKeep[start]) start--;
-        while (end < displayKeep.length - 1 && displayKeep[end + 1] === displayKeep[end]) end++;
-        if (start === end && end < displayKeep.length - 1 && /[kpt]/.test(displayKeep[end]) && /[mnlr]/.test(displayKeep[end+1])) {
-           end++;
-        }
+         let start = diffIdx, end = diffIdx;
+         while (start > 0 && displayKeep[start - 1] === displayKeep[start]) start--;
+         while (end < displayKeep.length - 1 && displayKeep[end + 1] === displayKeep[end]) end++;
+         if (start === end && end < displayKeep.length - 1 && /[kpt]/.test(displayKeep[end]) && /[mnlr]/.test(displayKeep[end+1])) end++;
 
-        const oldSeq = displayKeep.slice(start, end + 1);
-        const newSeq = base.slice(start, end + 1);
-        
-        const before = base.slice(0, start);
-        const after = base.slice(end + 1);
-        
-        baseHtml = `<span style="color:var(--text-main)">${before}</span><span style="color:var(--word-accent);font-weight:700">${newSeq}</span><span style="color:var(--text-main)">${after}</span>`;
-        kptNote = ` <span style="color:var(--text-muted);font-size:14px;">(${oldSeq} → ${newSeq})</span>`;
-      } else if (base.length > displayKeep.length) {
-        const extra = base.slice(displayKeep.length);
-        const before = base.slice(0, displayKeep.length);
-        
-        baseHtml = `<span style="color:var(--text-main)">${before}</span><span style="color:var(--word-accent);font-weight:700">${extra}</span>`;
-        
-        if (type === 3) {
-          // Если окончание тоже 'e', не пишем (+ e), чтобы не было дубля
-          if (person.key !== 'hän') {
-             kptNote = ` <span style="color:var(--text-muted);font-size:14px;">(+ e)</span>`;
-          }
-        } else if (type === 5) {
-          kptNote = ` <span style="color:var(--text-muted);font-size:14px;">(+ tse)</span>`;
-        }
+         const oldSeq = displayKeep.slice(start, end + 1);
+         const newSeq = base.slice(start, end + 1);
+         baseHtml = `<span style="color:var(--text-main)">${base.slice(0, start)}</span><span style="color:var(--word-accent);font-weight:700">${newSeq}</span><span style="color:var(--text-main)">${base.slice(end + 1)}</span>`;
+         kptNote = ` <span style="color:var(--text-muted);font-size:14px;">(${oldSeq} → ${newSeq})</span>`;
       } else {
-        baseHtml = `<b style="color:var(--word-accent);font-weight:700;">${base}</b>`;
+         // Просто добавилась буква (e для типа 3 или tse для типа 5)
+         const extra = base.slice(displayKeep.length);
+         baseHtml = `<span style="color:var(--text-main)">${displayKeep}</span><span style="color:var(--word-accent);font-weight:700">${extra}</span>`;
+         if (type === 3) kptNote = ` <span style="color:var(--text-muted);font-size:14px;">(+ e)</span>`;
+         if (type === 5) kptNote = ` <span style="color:var(--text-muted);font-size:14px;">(+ tse)</span>`;
       }
     }
 
     // 3. Окончание
     let endStr = '';
-    let endType = '';
     if (person.key === 'hän') {
-      if (type === 1) { endStr = 'e'; endType = 'hän'; }
-      else if (type === 3) { 
-         // Для типа 3 в 3-м лице окончание e сливается с той e, что мы добавили в основу.
-         // Поэтому мы не добавляем его еще раз.
-         endStr = ''; 
-         endType = 'none'; 
+      if (type === 1) {
+        // В типе 1 для hän происходит удвоение последней гласной основы
+        endStr = base.slice(-1); 
+      } else if (type === 3) {
+        endStr = ''; // В типе 3 основа уже с e, окончания нет
+      } else {
+        endStr = '';
       }
-      else { endStr = ''; endType = 'none'; }
     } else if (person.key === 'he') {
       endStr = 'vat / vät';
     } else {
@@ -941,11 +915,15 @@ var direction = 'inf-to-form'; // inf-to-form | form-to-inf
 
     let rightHtml = baseHtml;
     
-    // Если это тип 3 и hän, мы просто показываем основу (pese) как итог, без прибавления + e
     if (type === 3 && person.key === 'hän') {
-       rightHtml += ` <span style="color:var(--text-muted);font-size:14px;">(основа совпадает с формой)</span>`;
+       rightHtml += ` <span style="color:var(--text-muted);font-size:13px;">(без окончания)</span>`;
     } else if (endStr) {
-      rightHtml += ` <span style="color:var(--text-muted)">+</span> <b style="color:var(--text-main)">${endStr}</b>`;
+      if (type === 1 && person.key === 'hän') {
+        // Для hän типа 1 пишем "удвоение"
+        rightHtml += ` <span style="color:var(--text-muted)">+</span> <b style="color:var(--text-main)">${endStr}</b> <span style="color:var(--text-muted);font-size:13px;">(удвоение)</span>`;
+      } else {
+        rightHtml += ` <span style="color:var(--text-muted)">+</span> <b style="color:var(--text-main)">${endStr}</b>`;
+      }
     }
 
     return `
@@ -955,6 +933,8 @@ var direction = 'inf-to-form'; // inf-to-form | form-to-inf
         <span>${rightHtml}</span>
       </div>`;
   },
+
+
    getQuizOptions(item) {
     const ans = direction === 'inf-to-form' ? item.answer : item.inf;
     const ansLow = ans.toLowerCase();
