@@ -120,29 +120,19 @@
 <div class="modal-overlay" id="rulesModal" onclick="if(event.target===this)toggleModal('rulesModal',false)">
   <div class="modal-box">
     <div class="modal-head">
-      <h2>Спряжение глаголов (5 типов)</h2>
+      <h2>Спряжение глаголов</h2>
       <button type="button" class="modal-close" onclick="toggleModal('rulesModal',false)">×</button>
     </div>
 
     <div class="modal-body">
 
-      <!-- Компактная шпаргалка -->
-      <div class="rules-note cheat-sheet">
-        <div class="cheat-grid">
-          <b class="cheat-head-left">Окончания типов</b><b class="cheat-head-right">Чередование</b>
-          <span class="cheat-num">1</span><span>−a/−ä</span><span>прямое</span>
-          <span class="cheat-num">2</span><span>−da/−dä</span><span>почти нет</span>
-          <span class="cheat-num">3</span><span>−2 буквы + −e</span><span>обратное</span>
-          <span class="cheat-num">4</span><span>−t + −a/−ä</span><span>обратное</span>
-          <span class="cheat-num">5</span><span>−ta/−tä + −tse</span><span>нет</span>
-        </div>
-      </div>
+      
 
 
-      <!-- 1. Личные окончания -->
+      <!-- Личные окончания -->
       <div class="rules-acc">
         <button class="rules-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
-          1. Личные окончания
+          Личные окончания
         </button>
         <div class="rules-content">
           <p style="margin:0 0 8px;">Окончание добавляется к <b>основе глагола</b> (инфинитив без типового окончания). В отрицании после <b>en/et/ei…</b> идёт та же основа, но без личного окончания.</p>
