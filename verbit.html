@@ -820,7 +820,7 @@ var direction = 'inf-to-form'; // inf-to-form | form-to-inf
 
 
  
-    getExplanation(item) {
+   getExplanation(item) {
     if (item.isNeg) {
       return `<div style="font-size:15px;display:flex;align-items:center;flex-wrap:wrap;gap:6px;">
                 <b style="color:var(--word-accent);font-weight:700;">${item.p.neg}</b>
@@ -835,10 +835,9 @@ var direction = 'inf-to-form'; // inf-to-form | form-to-inf
     const type = item.v.t;
     const person = item.p;
 
-    // 1. Определяем, что вычеркиваем (строго по правилам)
+    // 1. Определяем, что вычеркиваем
     let cut = "";
     if (type === 1) {
-      // Для типа 1 отсекаем только одну гласную (a/ä), т.к. вторая - часть основы
       cut = inf.slice(-1); 
     } else if (type === 3) {
       if (inf.endsWith('stä')) cut = "tä"; 
@@ -847,7 +846,7 @@ var direction = 'inf-to-form'; // inf-to-form | form-to-inf
       else if (inf.endsWith('lla')) cut = "la"; 
       else cut = inf.slice(-2); 
     } else if (type === 4) {
-      cut = inf.slice(-2); // ta/tä
+      cut = inf.slice(-2); 
     } else {
       cut = inf.slice(-2);
     }
@@ -864,17 +863,21 @@ var direction = 'inf-to-form'; // inf-to-form | form-to-inf
       baseHtml = `<span style="color:var(--text-main)">nou</span><span style="color:var(--word-accent);font-weight:700">s</span>`;
     } 
     else if (base === displayKeep || (type === 1 && base === displayKeep + cut)) {
-      // Если основа совпадает с тем, что осталось, или это просто отсечение
       baseHtml = `<b style="color:var(--word-accent);font-weight:700;">${base}</b>`;
     } 
     else {
-      // Ищем чередование
       let diffIdx = -1;
       for (let i = 0; i < Math.min(displayKeep.length, base.length); i++) {
         if (displayKeep[i] !== base[i]) {
           diffIdx = i;
           break;
         }
+      }
+
+      // Проверяем, есть ли добавление букв в конце (для типа 3 это e)
+      let extraStr = "";
+      if (base.length > displayKeep.length) {
+        extraStr = base.slice(displayKeep.length);
       }
 
       if (diffIdx !== -1) {
@@ -885,14 +888,23 @@ var direction = 'inf-to-form'; // inf-to-form | form-to-inf
 
          const oldSeq = displayKeep.slice(start, end + 1);
          const newSeq = base.slice(start, end + 1);
-         baseHtml = `<span style="color:var(--text-main)">${base.slice(0, start)}</span><span style="color:var(--word-accent);font-weight:700">${newSeq}</span><span style="color:var(--text-main)">${base.slice(end + 1)}</span>`;
-         kptNote = ` <span style="color:var(--text-muted);font-size:14px;">(${oldSeq} → ${newSeq})</span>`;
-      } else {
-         // Просто добавилась буква (e для типа 3 или tse для типа 5)
-         const extra = base.slice(displayKeep.length);
-         baseHtml = `<span style="color:var(--text-main)">${displayKeep}</span><span style="color:var(--word-accent);font-weight:700">${extra}</span>`;
+         
+         baseHtml = `<span style="color:var(--text-main)">${base.slice(0, start)}</span><span style="color:var(--word-accent);font-weight:700">${newSeq}</span><span style="color:var(--text-main)">${base.slice(end + 1, base.length - extraStr.length)}</span>`;
+         
+         // Если есть и чередование, и добавление (kuunnella: nn->nt + e)
+         if (extraStr) {
+           baseHtml += `<span style="color:var(--word-accent);font-weight:700">${extraStr}</span>`;
+           kptNote = ` <span style="color:var(--text-muted);font-size:14px;">(${oldSeq} → ${newSeq}, + ${extraStr})</span>`;
+         } else {
+           kptNote = ` <span style="color:var(--text-muted);font-size:14px;">(${oldSeq} → ${newSeq})</span>`;
+         }
+      } else if (extraStr) {
+         // Только добавление (tulla: tul + e)
+         baseHtml = `<span style="color:var(--text-main)">${displayKeep}</span><span style="color:var(--word-accent);font-weight:700">${extraStr}</span>`;
          if (type === 3) kptNote = ` <span style="color:var(--text-muted);font-size:14px;">(+ e)</span>`;
          if (type === 5) kptNote = ` <span style="color:var(--text-muted);font-size:14px;">(+ tse)</span>`;
+      } else {
+         baseHtml = `<b style="color:var(--word-accent);font-weight:700;">${base}</b>`;
       }
     }
 
@@ -900,10 +912,9 @@ var direction = 'inf-to-form'; // inf-to-form | form-to-inf
     let endStr = '';
     if (person.key === 'hän') {
       if (type === 1) {
-        // В типе 1 для hän происходит удвоение последней гласной основы
         endStr = base.slice(-1); 
       } else if (type === 3) {
-        endStr = ''; // В типе 3 основа уже с e, окончания нет
+        endStr = ''; 
       } else {
         endStr = '';
       }
@@ -919,7 +930,6 @@ var direction = 'inf-to-form'; // inf-to-form | form-to-inf
        rightHtml += ` <span style="color:var(--text-muted);font-size:13px;">(без окончания)</span>`;
     } else if (endStr) {
       if (type === 1 && person.key === 'hän') {
-        // Для hän типа 1 пишем "удвоение"
         rightHtml += ` <span style="color:var(--text-muted)">+</span> <b style="color:var(--text-main)">${endStr}</b> <span style="color:var(--text-muted);font-size:13px;">(удвоение)</span>`;
       } else {
         rightHtml += ` <span style="color:var(--text-muted)">+</span> <b style="color:var(--text-main)">${endStr}</b>`;
