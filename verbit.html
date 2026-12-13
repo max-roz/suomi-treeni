@@ -820,7 +820,7 @@ var direction = 'inf-to-form'; // inf-to-form | form-to-inf
 
 
  
-   getExplanation(item) {
+     getExplanation(item) {
     if (item.isNeg) {
       return `<div style="font-size:15px;display:flex;align-items:center;flex-wrap:wrap;gap:6px;">
                 <b style="color:var(--word-accent);font-weight:700;">${item.p.neg}</b>
@@ -835,89 +835,80 @@ var direction = 'inf-to-form'; // inf-to-form | form-to-inf
     const type = item.v.t;
     const person = item.p;
 
-    // 1. Определяем, что вычеркиваем
+    // 1. Отделяем инфинитивное окончание
     let cut = "";
-    if (type === 1) {
-      cut = inf.slice(-1); 
-    } else if (type === 3) {
+    if (type === 1) cut = inf.slice(-1); 
+    else if (type === 3) {
       if (inf.endsWith('stä')) cut = "tä"; 
       else if (inf.endsWith('sta')) cut = "sta"; 
       else if (inf.endsWith('llä')) cut = "lä"; 
       else if (inf.endsWith('lla')) cut = "la"; 
       else cut = inf.slice(-2); 
-    } else if (type === 4) {
-      cut = inf.slice(-2); 
-    } else {
-      cut = inf.slice(-2);
-    }
+    } else if (type === 4) cut = inf.slice(-2); 
+    else cut = inf.slice(-2);
 
     const displayKeep = inf.slice(0, inf.length - cut.length);
     const infHtml = `<span style="color:var(--text-main);font-weight:600;">${displayKeep}</span><span style="color:var(--text-muted);text-decoration:line-through;text-decoration-color:var(--error-text);text-decoration-thickness:2px;">${cut}</span>`;
 
-    // 2. Формируем основу
+    // 2. Формируем основу и ищем чередования
     let baseHtml = "";
     let kptNote = "";
 
-    if (inf === 'nousta') {
-      kptNote = ` <span style="color:var(--text-muted);font-size:14px;">(st → s)</span>`;
-      baseHtml = `<span style="color:var(--text-main)">nou</span><span style="color:var(--word-accent);font-weight:700">s</span>`;
-    } 
-    else if (base === displayKeep || (type === 1 && base === displayKeep + cut)) {
-      baseHtml = `<b style="color:var(--word-accent);font-weight:700;">${base}</b>`;
-    } 
-    else {
-      let diffIdx = -1;
-      for (let i = 0; i < Math.min(displayKeep.length, base.length); i++) {
-        if (displayKeep[i] !== base[i]) {
-          diffIdx = i;
-          break;
+    let diffIdx = -1;
+    for (let i = 0; i < Math.min(displayKeep.length, base.length); i++) {
+      if (displayKeep[i] !== base[i]) {
+        diffIdx = i;
+        break;
+      }
+    }
+
+    if (diffIdx !== -1) {
+      let start = diffIdx;
+      let end = diffIdx;
+
+      while (start > 0 && displayKeep[start - 1] === displayKeep[start]) start--;
+      while (end < displayKeep.length - 1 && displayKeep[end + 1] === displayKeep[end]) end++;
+      
+      if (start === end && end < displayKeep.length - 1 && /[kpt]/.test(displayKeep[end]) && /[mnlr]/.test(displayKeep[end+1])) {
+         end++;
+      }
+
+      const oldSeq = displayKeep.slice(start, end + 1); 
+      const newSeq = base.slice(start, end + 1);       
+
+      // ГЛАВНАЯ ПРОВЕРКА: ищем разницу ТОЛЬКО среди согласных k, p, t
+      let isKpt = false;
+      for (let i = 0; i < oldSeq.length; i++) {
+        if (oldSeq[i] !== newSeq[i]) {
+          if (/[kpt]/.test(oldSeq[i]) || /[kpt]/.test(newSeq[i])) {
+             isKpt = true;
+          }
         }
       }
 
-      // Проверяем, есть ли добавление букв в конце (для типа 3 это e)
-      let extraStr = "";
-      if (base.length > displayKeep.length) {
-        extraStr = base.slice(displayKeep.length);
-      }
-
-      if (diffIdx !== -1) {
-         let start = diffIdx, end = diffIdx;
-         while (start > 0 && displayKeep[start - 1] === displayKeep[start]) start--;
-         while (end < displayKeep.length - 1 && displayKeep[end + 1] === displayKeep[end]) end++;
-         if (start === end && end < displayKeep.length - 1 && /[kpt]/.test(displayKeep[end]) && /[mnlr]/.test(displayKeep[end+1])) end++;
-
-         const oldSeq = displayKeep.slice(start, end + 1);
-         const newSeq = base.slice(start, end + 1);
-         
-         baseHtml = `<span style="color:var(--text-main)">${base.slice(0, start)}</span><span style="color:var(--word-accent);font-weight:700">${newSeq}</span><span style="color:var(--text-main)">${base.slice(end + 1, base.length - extraStr.length)}</span>`;
-         
-         // Если есть и чередование, и добавление (kuunnella: nn->nt + e)
-         if (extraStr) {
-           baseHtml += `<span style="color:var(--word-accent);font-weight:700">${extraStr}</span>`;
-           kptNote = ` <span style="color:var(--text-muted);font-size:14px;">(${oldSeq} → ${newSeq}, + ${extraStr})</span>`;
+      if (isKpt) {
+         // Если это реальное чередование (tt -> t, t -> d и т.д.)
+         if (person.key === 'hän' || person.key === 'he') {
+            kptNote = ` <span style="color:var(--text-muted);font-size:13px;">(сильн: ${oldSeq})</span>`;
+            baseHtml = `<span style="color:var(--text-main)">${base.slice(0, start)}</span><span style="color:var(--word-accent);font-weight:700">${oldSeq}</span><span style="color:var(--text-main)">${base.slice(end + 1)}</span>`;
          } else {
-           kptNote = ` <span style="color:var(--text-muted);font-size:14px;">(${oldSeq} → ${newSeq})</span>`;
+            kptNote = ` <span style="color:var(--text-muted);font-size:13px;">(${oldSeq} → ${newSeq})</span>`;
+            baseHtml = `<span style="color:var(--text-main)">${base.slice(0, start)}</span><span style="color:var(--word-accent);font-weight:700">${newSeq}</span><span style="color:var(--text-main)">${base.slice(end + 1)}</span>`;
          }
-      } else if (extraStr) {
-         // Только добавление (tulla: tul + e)
-         baseHtml = `<span style="color:var(--text-main)">${displayKeep}</span><span style="color:var(--word-accent);font-weight:700">${extraStr}</span>`;
-         if (type === 3) kptNote = ` <span style="color:var(--text-muted);font-size:14px;">(+ e)</span>`;
-         if (type === 5) kptNote = ` <span style="color:var(--text-muted);font-size:14px;">(+ tse)</span>`;
       } else {
+         // Если разница не связана с KPT (например, просто изменилась гласная)
          baseHtml = `<b style="color:var(--word-accent);font-weight:700;">${base}</b>`;
       }
+    } else {
+      baseHtml = `<b style="color:var(--word-accent);font-weight:700;">${base}</b>`;
     }
 
     // 3. Окончание
     let endStr = '';
     if (person.key === 'hän') {
-      if (type === 1) {
-        endStr = base.slice(-1); 
-      } else if (type === 3) {
-        endStr = ''; 
-      } else {
-        endStr = '';
-      }
+      if (type === 1) endStr = base.slice(-1); 
+      else if (type === 3) endStr = ''; 
+      else endStr = '';
     } else if (person.key === 'he') {
       endStr = 'vat / vät';
     } else {
@@ -927,22 +918,25 @@ var direction = 'inf-to-form'; // inf-to-form | form-to-inf
     let rightHtml = baseHtml;
     
     if (type === 3 && person.key === 'hän') {
-       rightHtml += ` <span style="color:var(--text-muted);font-size:13px;">(без окончания)</span>`;
+       rightHtml += ` <span style="color:var(--text-muted);font-size:13px;">(без оконч.)</span>`;
     } else if (endStr) {
       if (type === 1 && person.key === 'hän') {
-        rightHtml += ` <span style="color:var(--text-muted)">+</span> <b style="color:var(--text-main)">${endStr}</b> <span style="color:var(--text-muted);font-size:13px;">(удвоение)</span>`;
+        rightHtml += ` <span style="color:var(--text-muted)">+</span> <b style="color:var(--text-main)">${endStr}</b> <span style="color:var(--text-muted);font-size:13px;">(удв.)</span>`;
       } else {
         rightHtml += ` <span style="color:var(--text-muted)">+</span> <b style="color:var(--text-main)">${endStr}</b>`;
       }
     }
 
     return `
-      <div style="font-size:15px;display:flex;align-items:center;flex-wrap:wrap;gap:6px;line-height:1.5;">
+      <div style="font-size:15px;display:flex;align-items:center;flex-wrap:wrap;gap:5px;line-height:1.4;">
         <span>${infHtml}${kptNote}</span>
-        <span style="color:var(--text-muted);margin:0 4px;">→</span>
+        <span style="color:var(--text-muted);margin:0 2px;">→</span>
         <span>${rightHtml}</span>
       </div>`;
   },
+
+
+
 
 
    getQuizOptions(item) {
