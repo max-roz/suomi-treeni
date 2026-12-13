@@ -152,7 +152,26 @@ const questions = [
   { type: "part", sentence: "En puhu [...] (ranska).", answer: "ranskaa", hint: "Отрицание + язык → partitiivi", fullSentence: "En puhu ranskaa.", translation: "Я не говорю по-французски." },
   { type: "part", sentence: "Kesällä on usein [...] (kuuma).", answer: "kuumaa", hint: "Погода: летом часто жарко (partitiivi)", fullSentence: "Kesällä on usein kuumaa.", translation: "Летом часто жарко." },
   { type: "part", sentence: "Syksyllä syön aamulla usein [...] (puuro).", answer: "puuroa", hint: "Долгая гласная (oo) + a → partitiivi", fullSentence: "Syksyllä syön aamulla usein puuroa.", translation: "Осенью я часто ем кашу по утрам." },
-    { type: "part", sentence: "Minulla ei ole [...] (kiire).", answer: "kiire", hint: "Устойчивое выражение, как nälkä: Minulla ei ole kiire (без partitiivi)", fullSentence: "Minulla ei ole kiire.", translation: "Я не тороплюсь." }
+    { type: "part", sentence: "Minulla ei ole [...] (kiire).", answer: "kiire", hint: "Устойчивое выражение, как nälkä: Minulla ei ole kiire (без partitiivi)", fullSentence: "Minulla ei ole kiire.", translation: "Я не тороплюсь." },
+  
+
+  // --- ДОБАВЛЕННЫЕ ПРИМЕРЫ ДЛЯ ГЕНЕТИВА ---
+  { type: "gen", sentence: "[...] (Opettaja) nimi on Liisa.", answer: "Opettajan", hint: "Genetiivi: «имя учителя»", fullSentence: "Opettajan nimi on Liisa.", translation: "Учителя зовут Лийса." },
+  { type: "gen", sentence: "Tämä on [...] (kaupunki) kartta.", answer: "kaupungin", hint: "Genetiivi + чередование (nk → ng)", fullSentence: "Tämä on kaupungin kartta.", translation: "Это карта города." },
+  { type: "gen", sentence: "[...] (Talo) katto on punainen.", answer: "Talon", hint: "Genetiivi: «крыша дома»", fullSentence: "Talon katto on punainen.", translation: "Крыша дома красная." },
+  { type: "gen", sentence: "Väri on [...] (kukka).", answer: "kukan", hint: "Genetiivi + чередование (kk → k)", fullSentence: "Väri on kukan.", translation: "Цвет — у цветка." },
+  { type: "gen", sentence: "[...] (Poika) nimi on Jussi.", answer: "Pojan", hint: "Genetiivi (выпадение k)", fullSentence: "Pojan nimi on Jussi.", translation: "Мальчика зовут Юсси." },
+  { type: "gen", sentence: "Tämä on [...] (veli) auto.", answer: "veljen", hint: "Genetiivi (особая форма: veli → velje-)", fullSentence: "Tämä on veljen auto.", translation: "Это машина брата." },
+  { type: "gen", sentence: "[...] (Lapsi) lelu on rikki.", answer: "Lapsen", hint: "Genetiivi (особая форма: lapsi → lapse-)", fullSentence: "Lapsen lelu on rikki.", translation: "Игрушка ребенка сломана." },
+  { type: "gen", sentence: "Luemme [...] (kirja) alkua.", answer: "kirjan", hint: "Genetiivi: «начало книги»", fullSentence: "Luemme kirjan alkua.", translation: "Мы читаем начало книги." },
+  { type: "gen", sentence: "[...] (Me) täytyy lähteä.", answer: "Meidän", hint: "Genetiivi местоимения me", fullSentence: "Meidän täytyy lähteä.", translation: "Нам нужно уходить." },
+  { type: "gen", sentence: "[...] (Te) nimi on Virtanen.", answer: "Teidän", hint: "Genetiivi местоимения te", fullSentence: "Teidän nimi on Virtanen.", translation: "Ваша фамилия Виртанен." },
+  { type: "gen", sentence: "Tämä on [...] (hän) koira.", answer: "hänen", hint: "Genetiivi местоимения hän", fullSentence: "Tämä on hänen koira.", translation: "Это его/её собака." },
+  { type: "gen", sentence: "Nämä ovat [...] (he) tavarat.", answer: "heidän", hint: "Genetiivi местоимения he", fullSentence: "Nämä ovat heidän tavaransa.", translation: "Это их вещи." },
+  { type: "gen", sentence: "[...] (Nainen) takki on uusi.", answer: "Naisen", hint: "Genetiivi (nen → se)", fullSentence: "Naisen takki on uusi.", translation: "Пальто женщины новое." },
+  { type: "gen", sentence: "[...] (Mies) auto on sininen.", answer: "Miehen", hint: "Genetiivi (особая форма: mies → miehe-)", fullSentence: "Miehen auto on sininen.", translation: "Машина мужчины синяя." }
+
+
   ];
 
 // Специальные формы для генерации вариантов
@@ -205,6 +224,120 @@ const trainer = createTrainer({
     };
   },
 
+
+     getExplanation(item) {
+    const answer = item.answer;
+    const ansLow = answer.toLowerCase();
+    
+    // Найдем исходное слово из скобок
+    const baseMatch = item.sentence.match(/\(([^)]+)\)/);
+    const baseWord = baseMatch ? baseMatch[1].trim() : '';
+    const baseLow = baseWord.toLowerCase();
+
+    let kptNote = "";
+    let baseHtml = "";
+    let afterNote = "";
+
+    const isPronoun = ['minä', 'sinä', 'hän', 'me', 'te', 'he'].includes(baseLow);
+    const isFixed = ['nälkä', 'jano', 'kiire', 'kylmä', 'kuuma'].includes(baseLow);
+    const isSpecial = ['mies', 'lapsi', 'poika', 'veli'].includes(baseLow);
+
+    // Вспомогательная функция для безопасной подсветки
+    const highlight = (originalWord, suffixLength) => {
+      if (originalWord.length <= suffixLength) return `<b style="color:var(--word-accent);">${originalWord}</b>`;
+      const before = originalWord.slice(0, -suffixLength);
+      const changed = originalWord.slice(-suffixLength);
+      return `<span style="color:var(--text-main)">${before}</span><span style="color:var(--word-accent);font-weight:700">${changed}</span>`;
+    };
+
+    // === 1. ОСОБЫЕ ФОРМЫ ===
+    if (isSpecial) {
+      afterNote = " <span style='color:var(--text-muted);font-size:13px;'>(особая форма)</span>";
+      if (item.type === 'gen') {
+         baseHtml = highlight(answer, 1); 
+      } else {
+         if (ansLow.endsWith('a') || ansLow.endsWith('ä')) baseHtml = highlight(answer, 1);
+         else if (ansLow.endsWith('ta') || ansLow.endsWith('tä')) baseHtml = highlight(answer, 2);
+         else baseHtml = `<b style="color:var(--word-accent);font-weight:700;">${answer}</b>`;
+      }
+    }
+    // === 2. УСТОЙЧИВЫЕ ВЫРАЖЕНИЯ ===
+    else if (isFixed) {
+      kptNote = " <span style='color:var(--text-muted);font-size:14px;'>(устойчивое выражение)</span>";
+      baseHtml = `<b style="color:var(--word-accent);font-weight:700;">${answer}</b>`;
+    }
+    // === 3. МЕСТОИМЕНИЯ ===
+    else if (isPronoun) {
+      baseHtml = `<b style="color:var(--word-accent);font-weight:700;">${answer}</b>`;
+    }
+    // === 4. ГЕНЕТИВ ===
+    else if (item.type === 'gen') {
+      if (baseLow.endsWith('nen')) {
+        kptNote = " <span style='color:var(--text-muted);font-size:14px;'>(nen → se)</span>";
+        baseHtml = highlight(answer, 2);
+      } else if (baseLow.includes('tt') && !ansLow.includes('tt')) {
+        kptNote = " <span style='color:var(--text-muted);font-size:14px;'>(tt → t)</span>";
+        // Ищем tt в нижнем регистре, чтобы не сбиться из-за заглавной буквы
+        const idx = baseLow.indexOf('tt'); 
+        const before = answer.slice(0, idx);
+        const changed = answer.slice(idx, idx + 1);
+        const after = answer.slice(idx + 1, -1);
+        baseHtml = `<span style="color:var(--text-main)">${before}</span><span style="color:var(--word-accent);font-weight:700">${changed}</span><span style="color:var(--text-main)">${after}</span><span style="color:var(--word-accent);font-weight:700">n</span>`;
+      } else if (baseLow.includes('kk') && !ansLow.includes('kk')) {
+        kptNote = " <span style='color:var(--text-muted);font-size:14px;'>(kk → k)</span>";
+        const idx = baseLow.indexOf('kk');
+        baseHtml = `<span style="color:var(--text-main)">${answer.slice(0, idx)}</span><span style="color:var(--word-accent);font-weight:700">${answer.slice(idx, idx+1)}</span><span style="color:var(--text-main)">${answer.slice(idx+1, -1)}</span><span style="color:var(--word-accent);font-weight:700">n</span>`;
+      } else if (baseLow.includes('pp') && !ansLow.includes('pp')) {
+        kptNote = " <span style='color:var(--text-muted);font-size:14px;'>(pp → p)</span>";
+        const idx = baseLow.indexOf('pp');
+        baseHtml = `<span style="color:var(--text-main)">${answer.slice(0, idx)}</span><span style="color:var(--word-accent);font-weight:700">${answer.slice(idx, idx+1)}</span><span style="color:var(--text-main)">${answer.slice(idx+1, -1)}</span><span style="color:var(--word-accent);font-weight:700">n</span>`;
+      } else if (baseLow.includes('nt') && ansLow.includes('nn')) {
+        kptNote = " <span style='color:var(--text-muted);font-size:14px;'>(nt → nn)</span>";
+        const idx = baseLow.indexOf('nt');
+        baseHtml = `<span style="color:var(--text-main)">${answer.slice(0, idx)}</span><span style="color:var(--word-accent);font-weight:700">${answer.slice(idx, idx+2)}</span><span style="color:var(--text-main)">${answer.slice(idx+2, -1)}</span><span style="color:var(--word-accent);font-weight:700">n</span>`;
+      } else if (baseLow.includes('nk') && ansLow.includes('ng')) {
+        kptNote = " <span style='color:var(--text-muted);font-size:14px;'>(nk → ng)</span>";
+        const idx = baseLow.indexOf('nk');
+        baseHtml = `<span style="color:var(--text-main)">${answer.slice(0, idx)}</span><span style="color:var(--word-accent);font-weight:700">${answer.slice(idx, idx+2)}</span><span style="color:var(--text-main)">${answer.slice(idx+2, -1)}</span><span style="color:var(--word-accent);font-weight:700">n</span>`;
+      } else if (baseLow.includes('p') && ansLow.includes('v')) {
+        kptNote = " <span style='color:var(--text-muted);font-size:14px;'>(p → v)</span>";
+        const idx = baseLow.indexOf('p');
+        baseHtml = `<span style="color:var(--text-main)">${answer.slice(0, idx)}</span><span style="color:var(--word-accent);font-weight:700">${answer.slice(idx, idx+1)}</span><span style="color:var(--text-main)">${answer.slice(idx+1, -1)}</span><span style="color:var(--word-accent);font-weight:700">n</span>`;
+      } else if (baseLow.includes('t') && ansLow.includes('d')) {
+        kptNote = " <span style='color:var(--text-muted);font-size:14px;'>(t → d)</span>";
+        const idx = baseLow.indexOf('t');
+        baseHtml = `<span style="color:var(--text-main)">${answer.slice(0, idx)}</span><span style="color:var(--word-accent);font-weight:700">${answer.slice(idx, idx+1)}</span><span style="color:var(--text-main)">${answer.slice(idx+1, -1)}</span><span style="color:var(--word-accent);font-weight:700">n</span>`;
+      } else {
+        baseHtml = highlight(answer, 1); // Только n
+      }
+    } 
+    // === 5. ПАРТИТИВ ===
+    else if (item.type === 'part') {
+      if (baseLow.endsWith('nen')) {
+        afterNote = " <span style='color:var(--text-muted);font-size:13px;'>(особая форма / -nen)</span>";
+        const suffix = ansLow.endsWith('sta') || ansLow.endsWith('stä') ? 3 : 2;
+        baseHtml = highlight(answer, suffix);
+      } else {
+        let suffix = 1;
+        if (ansLow.endsWith('tta') || ansLow.endsWith('ttä')) suffix = 3;
+        else if (ansLow.endsWith('ta') || ansLow.endsWith('tä')) suffix = 2;
+        
+        baseHtml = highlight(answer, suffix);
+      }
+    }
+
+    return `
+      <div style="font-size:15px;display:flex;flex-direction:column;gap:4px;">
+        <div style="font-size:15px;display:flex;align-items:center;flex-wrap:wrap;gap:6px;">
+          <span style="color:var(--text-main);font-weight:600;">${baseWord}</span>
+          ${kptNote}
+          <span style="color:var(--text-muted);margin:0 4px;">→</span>
+          <span>${baseHtml}</span>
+          ${afterNote}
+        </div>
+      </div>`;
+  },
+  
   getQuizOptions(q) {
     const baseMatch = q.sentence.match(/\(([^)]+)\)/);
     const rawBase = baseMatch ? baseMatch[1].trim() : '';
@@ -294,28 +427,63 @@ function toggleRoundSize() { trainer.toggleRoundSize(); }
 
 // ===== ГРАММАТИКА =====
 const RULES_HTML = `
-  <div class="rules-acc">
+      <div class="rules-acc">
     <button class="rules-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
       Genetiivi  -  когда и как
     </button>
     <div class="rules-content">
       <div class="type-memo">Чей? Кого? Чего? — принадлежность и послелоги</div>
       <div class="stem-list">
-        <div><i>kenen?</i>  -  чей? · <i>minkä?</i>  -  чего?</div>
+        <div><i>kenen?</i> - чей? · <i>minkä?</i> - чего?</div>
         <div><b>Послелоги</b> требуют genetiivi: kanssa, luona, edessä…</div>
       </div>
 
-      <div class="type-memo" style="margin-top:12px;">Образование: основа в слабой ступени + <b>-n</b></div>
-      <div class="rules-grid-1">
-        <span class="rules-ex">talo</span><span class="rules-arr">→</span><b>talon</b>
-        <span class="rules-ex">nainen</span><span class="rules-arr">→</span><b>naisen</b>
-        <span class="rules-ex">huone</span><span class="rules-arr">→</span><b>huoneen</b>
-        <span class="rules-ex">mies</span><span class="rules-arr">→</span><b>miehen</b>
-        <span class="rules-ex">lapsi</span><span class="rules-arr">→</span><b>lapsen</b>
-        <span class="rules-ex">poika</span><span class="rules-arr">→</span><b>pojan</b>
-        <span class="rules-ex">veli</span><span class="rules-arr">→</span><b>veljen</b>
+      <div class="type-memo" style="margin-top:12px;">Образование: <b>основа в слабой ступени + -n</b></div>
+      
+            <table class="rules-table">
+        <tr><th>Тип слова</th><th>Окончание</th><th>Пример</th></tr>
+        <tr>
+          <td>Обычные слова</td>
+          <td><b style="color:var(--word-accent)">-n</b></td>
+          <td><i>talo</i> → talo<b style="color:var(--word-accent)">n</b></td>
+        </tr>
+        <tr>
+          <td>На -nen</td>
+          <td><b style="color:var(--word-accent)">-n</b> <br><span style="font-size:11px;color:var(--text-muted)">(nen → se)</span></td>
+          <td><i>nainen</i> → nai<b style="color:var(--word-accent)">se</b>n</td>
+        </tr>
+        <tr>
+          <td>На -e</td>
+          <td><b style="color:var(--word-accent)">-n</b> <br><span style="font-size:11px;color:var(--text-muted)">(e → ee)</span></td>
+          <td><i>huone</i> → huonee<b style="color:var(--word-accent)">n</b></td>
+        </tr>
+        <tr>
+          <td>На -i (новые)</td>
+          <td><b style="color:var(--word-accent)">-n</b></td>
+          <td><i>pankki</i> → panki<b style="color:var(--word-accent)">n</b></td>
+        </tr>
+        <tr>
+          <td>На -i (старые)</td>
+          <td><b style="color:var(--word-accent)">-n</b> <br><span style="font-size:11px;color:var(--text-muted)">(i → e)</span></td>
+          <td><i>nimi</i> → nime<b style="color:var(--word-accent)">n</b></td>
+        </tr>
+      </table>
+
+            <p style="margin:8px 0 6px; font-size:12.5px; color:var(--text-muted);">
+        * Если в слове есть <b>k, p, t</b>, перед добавлением <b>-n</b> срабатывает чередование: <br>
+        <i>kukka</i> → ku<span style="color:var(--word-accent);font-weight:700">k</span>a<span style="color:var(--text-main)">n</span>
+      </p>
+
+      <!-- Блок с особыми формами -->
+      <div class="exceptions" style="margin-top:8px; padding:8px 10px;">
+        <b>Особые формы:</b>
+        <div style="display:flex; flex-direction:column; gap:4px; font-size:12.5px; margin-top:6px; line-height:1.4;">
+          <div><i>mies</i> → miehe<b style="color:var(--word-accent)">n</b> <span style="color:var(--text-muted);font-size:11.5px;">(s → h + e)</span></div>
+          <div><i>lapsi</i> → lapse<b style="color:var(--word-accent)">n</b> <span style="color:var(--text-muted);font-size:11.5px;">(i → e)</span></div>
+          <div><i>poika</i> → poja<b style="color:var(--word-accent)">n</b> <span style="color:var(--text-muted);font-size:11.5px;">(k → j / выпадение k)</span></div>
+          <div><i>veli</i> → velje<b style="color:var(--word-accent)">n</b> <span style="color:var(--text-muted);font-size:11.5px;">(i → je)</span></div>
+        </div>
       </div>
-      <p style="margin:8px 0 0;">Если в основе есть k/p/t — сначала чередование (слабая ступень), затем <b>-n</b>: <i>poika → pojan</i>.</p>
 
       <div class="type-memo" style="margin-top:12px;">Местоимения</div>
       <div class="rules-grid-2 no-italic">
@@ -334,7 +502,7 @@ const RULES_HTML = `
     </div>
   </div>
 
-  <div class="rules-acc">
+    <div class="rules-acc">
     <button class="rules-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
       Partitiivi  -  когда и как
     </button>
@@ -347,29 +515,36 @@ const RULES_HTML = `
       </div>
 
       <div class="type-memo" style="margin-top:12px;">Окончание зависит от конца основы (<b>KPT не чередуется</b>)</div>
-      <div class="rules-grid-2 no-italic">
-
-        <span class="rules-ex">1 гласная (не e)</span><span></span><span></span>
-        <span></span>
-        <span class="rules-ex">talo</span><span class="rules-arr">→</span><b>taloa</b>
-
-        <span class="rules-ex">2 гласные / согл.</span><span></span><span></span>
-        <span></span>
-        <span class="rules-ex">maa</span><span class="rules-arr">→</span><b>maata</b>
-
-        <span></span><span></span><span></span>
-        <span></span>
-        <span class="rules-ex">mies</span><span class="rules-arr">→</span><b>miestä</b>
-
-        <span class="rules-ex">на -e</span><span></span><span></span>
-        <span></span>
-        <span class="rules-ex">huone</span><span class="rules-arr">→</span><b>huonetta</b>
-
-        <span class="rules-ex">на -nen</span><span></span><span></span>
-        <span></span>
-        <span class="rules-ex">nainen</span><span class="rules-arr">→</span><b>naista</b>
-      </div>
-      <p style="margin:8px 0 0;">Выбор: <b>-a/-ä</b> после 1 гласной; <b>-ta/-tä</b> после 2 гласных или согласной; <b>-tta/-ttä</b> на -e; <b>-sta/-stä</b> на -nen.</p>
+      
+      <!-- Новая таблица с условиями и выделенными окончаниями -->
+      <table class="rules-table">
+        <tr><th>Условие</th><th>Окончание</th><th>Пример</th></tr>
+        <tr>
+          <td>1 гласная (не e)</td>
+          <td><b style="color:var(--word-accent)">-a / -ä</b></td>
+          <td><i>talo</i> → talo<b style="color:var(--word-accent)">a</b></td>
+        </tr>
+        <tr>
+          <td>2 гласные</td>
+          <td><b style="color:var(--word-accent)">-ta / -tä</b></td>
+          <td><i>maa</i> → maa<b style="color:var(--word-accent)">ta</b></td>
+        </tr>
+        <tr>
+          <td>Согласная</td>
+          <td><b style="color:var(--word-accent)">-ta / -tä</b></td>
+          <td><i>mies</i> → mies<b style="color:var(--word-accent)">tä</b></td>
+        </tr>
+        <tr>
+          <td>На -e</td>
+          <td><b style="color:var(--word-accent)">-tta / -ttä</b></td>
+          <td><i>huone</i> → huone<b style="color:var(--word-accent)">tta</b></td>
+        </tr>
+        <tr>
+          <td>На -nen</td>
+          <td><b style="color:var(--word-accent)">-sta / -stä</b></td>
+          <td><i>nainen</i> → nai<b style="color:var(--word-accent)">sta</b></td>
+        </tr>
+      </table>
 
       <div class="type-memo" style="margin-top:12px;">Устойчивые выражения (nominatiivi)</div>
       <div class="stem-list">
@@ -378,7 +553,6 @@ const RULES_HTML = `
 
       <div class="type-memo" style="margin-top:12px;">Местоимения</div>
       <div class="rules-grid-2 no-italic">
-
         <span class="rules-ex">minä</span><span class="rules-arr">→</span><b>minua</b>
         <span></span>
         <span class="rules-ex">me</span><span class="rules-arr">→</span><b>meitä</b>
