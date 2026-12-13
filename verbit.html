@@ -811,7 +811,7 @@ var direction = 'inf-to-form'; // inf-to-form | form-to-inf
   
 
 
-  getExplanation(item) {
+     getExplanation(item) {
     if (item.isNeg) {
       return `<div style="font-size:15px;display:flex;align-items:center;flex-wrap:wrap;gap:6px;">
                 <b style="color:var(--word-accent);font-weight:700;">${item.p.neg}</b>
@@ -834,9 +834,8 @@ var direction = 'inf-to-form'; // inf-to-form | form-to-inf
       return `<b style="color:var(--word-accent);font-weight:700">${text}</b>`;
     }
 
-    // Функция поиска чередований
     function getGradation(displayKeep, currentBase, isStrong) {
-      const kptWords = ['ottaa', 'lukea', 'nukkua', 'tietää', 'antaa', 'hiihtää', 'pysähtyä', 'lähteä', 'ymmärtää', 'ymmärtää', 'kieltää'];
+      const kptWords = ['ottaa', 'lukea', 'nukkua', 'tietää', 'antaa', 'hiihtää', 'pysähtyä', 'lähteä', 'ymmärtää', 'kieltää'];
       
       if (!kptWords.includes(inf) && displayKeep === currentBase) {
          return { note: '', html: currentBase };
@@ -860,11 +859,10 @@ var direction = 'inf-to-form'; // inf-to-form | form-to-inf
           if (isStrong) {
              const idx = displayKeep.indexOf(pair.s);
              const hlBase = displayKeep.slice(0, idx) + accent(pair.s) + displayKeep.slice(idx + pair.s.length);
-             return { note: ` <span style="color:var(--text-muted);font-size:12px;">(${pair.s}→${pair.s})</span>`, html: hlBase };
+             return { note: ``, html: hlBase };
           } else {
              const idx = currentBase.indexOf(pair.w);
              if (pair.w === '') {
-                // ЗАМЕНА ТИРЕ НА ДЕФИС С ПРОБЕЛАМИ
                 return { note: ` <span style="color:var(--text-muted);font-size:12px;">(${pair.s} → -)</span>`, html: currentBase };
              }
              const hlBase = currentBase.slice(0, idx) + accent(pair.w) + currentBase.slice(idx + pair.w.length);
@@ -997,7 +995,7 @@ var direction = 'inf-to-form'; // inf-to-form | form-to-inf
               </div>`;
     }
 
-    return `<div style="font-size:15px">${inf} → <b style="color:var(--word-accent)">${form}</b></div>`;
+    return "";
   },
 
 
@@ -1088,42 +1086,48 @@ var direction = 'inf-to-form'; // inf-to-form | form-to-inf
                (direction === 'inf-to-form' && item.isNeg && val === fullNeg.toLowerCase());
       },
 
-      formatFeedback(item) {
-  const fiObj = item.v.obj ? ' ' + item.v.obj : '';
-  const targetWord = item.isNeg ? `${item.p.neg} ${item.v.s1}` : item.form;
-  const fullFi = item.isNeg
-    ? `${item.p.neg} ${item.v.s1}${fiObj}.`
-    : `${item.p.key} ${item.form}${fiObj}.`;
 
-  // Подсветка целевой формы (включая отрицательный глагол при отрицании)
-  const highlighted = typeof hl === 'function'
-    ? hl(fullFi, targetWord)
-    : fullFi.replace(
-        new RegExp(`(${targetWord.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'i'),
-        '<span style="color:var(--word-accent);font-weight:700">$1</span>'
-      );
 
-  // Русский перевод (с учётом особого перевода для olla)
-  const idx = PERSONS.findIndex(p => p.key === item.p.key);
-  let translation = '';
+    formatFeedback(item) {
+    const fiObj = item.v.obj ? '\u00A0' + item.v.obj : '';
+    const targetWord = item.isNeg ? `${item.p.neg} ${item.v.s1}` : item.form;
+    
+    let fullFi = item.isNeg
+      ? `${item.p.neg}\u00A0${item.v.s1}${fiObj}.`
+      : `${item.p.key}\u00A0${item.form}${fiObj}.`;
 
-  if (item.inf === 'olla' && typeof OLLA_RU !== 'undefined' && idx >= 0) {
-    translation = OLLA_RU[item.isNeg ? 'neg' : 'pos'][idx];
-  } else {
-    const pron = PRON_RU[item.p.key][item.isNeg ? 'neg' : 'pos'];
-    const ruData = RU_DATA[item.inf];
-    let ruForm = item.v.ru;
-    if (ruData && ruData.f && idx >= 0 && ruData.f[idx]) {
-      ruForm = ruData.f[idx];
-    }
+    // Делаем первую букву заглавной
+    fullFi = fullFi.charAt(0).toUpperCase() + fullFi.slice(1);
+
+    // Подсветка целевой формы
+    const highlighted = typeof hl === 'function'
+      ? hl(fullFi, targetWord)
+      : fullFi.replace(
+          new RegExp(`(${targetWord.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'i'),
+          '<span style="color:var(--word-accent);font-weight:700">$1</span>'
+        );
+
+    // Русский перевод
+    const idx = PERSONS.findIndex(p => p.key === item.p.key);
+    let translation = '';
+
+    if (item.inf === 'olla' && typeof OLLA_RU !== 'undefined' && idx >= 0) {
+      translation = OLLA_RU[item.isNeg ? 'neg' : 'pos'][idx];
+    } else {
+      const pron = PRON_RU[item.p.key][item.isNeg ? 'neg' : 'pos'];
+      const ruData = RU_DATA[item.inf];
+      let ruForm = item.v.ru;
+      if (ruData && ruData.f && idx >= 0 && ruData.f[idx]) {
+        ruForm = ruData.f[idx];
+      }
       const objText = ruData ? (item.isNeg && ruData.oneg ? ruData.oneg : ruData.o) : '';
-    const ruObj = objText ? ' ' + objText : '';
-    translation = `${pron} ${ruForm}${ruObj}.`;
+      const ruObj = objText ? '\u00A0' + objText : '';
+      translation = `${pron}\u00A0${ruForm}${ruObj}.`;
+    }
 
-  }
+    return `${highlighted}<span class="fb-trans">${translation}</span>`;
+  },
 
-  return `${highlighted}<span class="fb-trans">${translation}</span>`;
-}
 
     });
 

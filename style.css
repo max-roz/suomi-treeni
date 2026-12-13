@@ -677,25 +677,59 @@ button { font-family: inherit; border: none; cursor: pointer; background: none; 
   border-color: var(--border-active);
 }
 
-/* Окошко с объяснением */
-.explain-box {
-  margin-top: 10px;
-  padding: 10px 14px;
-  background: var(--card-bg);
-  border: 1px dashed var(--border-active);
-  border-radius: 12px;
-  font-size: 13.5px;
-  color: var(--text-main);
-  text-align: left;
-  line-height: 1.45;
-  animation: slideDown 0.2s ease;
-}
-.explain-box b {
-  color: var(--word-accent);
-  font-weight: 600;
+/* Контейнер для фидбека и объяснения */
+#typeFeedback {
+  min-height: 75px;
+  margin-top: 8px;
+  position: relative;
 }
 
-@keyframes slideDown {
-  from { opacity: 0; transform: translateY(-4px); }
-  to { opacity: 1; transform: translateY(0); }
+/* Общие стили для плашек */
+.feedback-box, .explain-box {
+  position: relative;
+  min-height: 75px;
+  margin-top: 8px;
+  box-sizing: border-box;
+  padding: 8px 12px;
+  border-radius: 12px;
+  
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+/* Только фидбек сохраняет пробелы */
+.feedback-box > div {
+  width: 100%;
+  display: block;
+  white-space: pre-wrap;
+}
+
+.explain-box > div {
+  width: 100%;
+  display: block;
+}
+
+/* Стили для перевода */
+.feedback-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 15px; 
+}
+
+/* Стили для объяснения */
+.explain-box {
+  background: var(--surface);
+  border: 1px solid var(--border-active);
+  color: var(--text-main);
+  font-size: 14px;
+}
+
+.fb-trans {
+  display: block;
+  width: 100%;
+  margin-top: 2px;
 }

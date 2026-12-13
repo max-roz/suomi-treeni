@@ -610,7 +610,7 @@ if (currentMode === 'flashcards') {
       btn.classList.add('correct');
       btn.insertAdjacentHTML('beforeend', okCircle);
       if (!config.hideQuizFeedback) {
-        $('typeFeedback').innerHTML = `<div class="feedback-box correct">${feedback}</div>`;
+        $('typeFeedback').innerHTML = `<div class="feedback-box correct"><div>${feedback}</div></div>`;
       }
     } else {
       btn.classList.add('wrong');
@@ -701,34 +701,39 @@ if (currentMode === 'flashcards') {
     $('typeFeedback').innerHTML = `<div class="feedback-box correct" style="letter-spacing:1px;">${masked}</div>`;
   }
 
-  function showExplain() {
+      function showExplain() {
     if (typeof config.getExplanation !== 'function') return;
     const item = pool[0];
     if (!item) return;
 
+    const btn = document.querySelector('.btn-explain');
     let box = $('explainBox');
+    const feedback = $('typeFeedback');
+
+    // Если уже открыто — закрываем и возвращаем фидбек
     if (box) {
-      box.remove(); // если открыт — закрываем (toggle)
+      box.remove();
+      if (feedback && feedback.dataset.original) {
+         feedback.innerHTML = feedback.dataset.original;
+      }
+      if (btn) btn.classList.remove('active');
       return;
     }
 
     const html = config.getExplanation(item);
     if (!html) return;
 
-    box = document.createElement('div');
-    box.id = 'explainBox';
-    box.className = 'explain-box';
-    box.innerHTML = html;
-
-    // Показываем под фидбеком (или после кнопок, если фидбека нет)
-    const feedback = $('typeFeedback');
     if (feedback) {
-      feedback.appendChild(box);
-    } else {
-      const btns = $('typeBtns');
-      if (btns && btns.parentNode) {
-        btns.parentNode.insertBefore(box, btns.nextSibling);
+      // Сохраняем оригинальный фидбек перед заменой
+      if (!feedback.dataset.original) {
+         feedback.dataset.original = feedback.innerHTML;
       }
+      
+      // Заменяем содержимое на объяснение
+      feedback.innerHTML = `<div id="explainBox" class="explain-box"><div>${html}</div></div>`;
+      
+      // Подсвечиваем кнопку
+      if (btn) btn.classList.add('active');
     }
   }
 
