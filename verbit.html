@@ -153,10 +153,10 @@
         </div>
       </div>
 
-      <!-- Тип 1 -->
+           <!-- Тип 1 -->
       <div class="rules-acc">
         <button class="rules-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
-          Тип 1  -  -a / -ä (после гласной)
+          Тип 1&nbsp;&nbsp;&nbsp;&nbsp;      -a / -ä (после гласной)
         </button>
         <div class="rules-content">
           <div class="type-memo">Отсекаем <b>-a/-ä</b> — получаем основу</div>
@@ -182,10 +182,11 @@
           </div>
         </div>
       </div>
+
       <!-- Тип 2 -->
       <div class="rules-acc">
         <button class="rules-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
-          Тип 2  -  -da / -dä
+          Тип 2&nbsp;&nbsp;&nbsp; -da / -dä
         </button>
         <div class="rules-content">
           <div class="type-memo">Отсекаем <b>-da/-dä</b> — получаем основу</div>
@@ -227,7 +228,7 @@
       <!-- Тип 3 -->
       <div class="rules-acc">
         <button class="rules-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
-          Тип 3  -  -lla / -nna / -rra / -sta…
+          Тип 3 &nbsp;&nbsp;&nbsp; -nna / -rra / -sta / -lla
         </button>
         <div class="rules-content">
           <div class="type-memo">Отсекаем <b>две последние буквы</b> и добавляем <b>-e-</b></div>
@@ -254,10 +255,11 @@
           </div>
         </div>
       </div>
-       <!-- Тип 4 -->
+
+      <!-- Тип 4 -->
       <div class="rules-acc">
         <button class="rules-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
-          Тип 4  -  -ata / -ätä / -ota / -uta…
+          Тип 4 &nbsp;&nbsp;&nbsp; -ata / -ätä / -ota / -uta…
         </button>
         <div class="rules-content">
           <div class="type-memo">Отсекаем <b>-t-</b> и добавляем <b>-a/-ä</b></div>
@@ -280,10 +282,11 @@
           </div>
         </div>
       </div>
+
       <!-- Тип 5 -->
       <div class="rules-acc">
         <button class="rules-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
-          Тип 5  -  -ita / -itä
+          Тип 5 &nbsp;&nbsp;&nbsp; -ita / -itä
         </button>
         <div class="rules-content">
           <div class="type-memo">Отсекаем <b>-ta/-tä</b> и добавляем <b>-tse-</b></div>
@@ -840,7 +843,7 @@ var direction = 'inf-to-form'; // inf-to-form | form-to-inf
       return `<b style="color:var(--word-accent);font-weight:700">${text}</b>`;
     }
 
-    function getGradation(displayKeep, currentBase, isStrong) {
+        function getGradation(displayKeep, currentBase, isStrong) {
       const kptWords = ['ottaa', 'lukea', 'nukkua', 'tietää', 'antaa', 'hiihtää', 'pysähtyä', 'lähteä', 'ymmärtää', 'kieltää'];
       
       if (!kptWords.includes(inf) && displayKeep === currentBase) {
@@ -854,50 +857,48 @@ var direction = 'inf-to-form'; // inf-to-form | form-to-inf
         { s: 'k', w: '' }, { s: 'p', w: 'v' }, { s: 't', w: 'd' }
       ];
 
-      for (const pair of pairs) {
-        // Вариант 1: сильная в инфинитиве, слабая в основе
-        if (displayKeep.includes(pair.s)) {
-          let idx = displayKeep.indexOf(pair.s);
-          while (idx !== -1) {
-            const expected = displayKeep.slice(0, idx) + pair.w + displayKeep.slice(idx + pair.s.length);
-            if (expected === currentBase) {
-              if ((pair.s === 'k' && (displayKeep.includes('ks') || displayKeep.includes('st') || displayKeep.includes('tk') || displayKeep.includes('hk'))) ||
-                  (pair.s === 't' && (displayKeep.includes('st') || displayKeep.includes('lt') || displayKeep.includes('nt') || displayKeep.includes('rt'))) ||
-                  (pair.s === 'p' && displayKeep.includes('mp'))) {
-                 break; 
-              }
+      // Проверка запрета (ks, st, tk, hk, lt, nt, rt, mp)
+      const isBlocked = (pair, str) => {
+        if (pair.s === 'k' && (str.includes('ks') || str.includes('st') || str.includes('tk') || str.includes('hk'))) return true;
+        if (pair.s === 't' && (str.includes('st') || str.includes('lt') || str.includes('nt') || str.includes('rt'))) return true;
+        if (pair.s === 'p' && str.includes('mp')) return true;
+        return false;
+      };
 
-              if (isStrong) {
-                 const hlBase = displayKeep.slice(0, idx) + accent(pair.s) + displayKeep.slice(idx + pair.s.length);
-                 return { note: ``, html: hlBase };
-              } else {
-                 if (pair.w === '') {
-                    return { note: ` <span style="color:var(--text-muted);font-size:12px;">(${pair.s} → -)</span>`, html: currentBase };
-                 }
-                 const hlBase = currentBase.slice(0, idx) + accent(pair.w) + currentBase.slice(idx + pair.w.length);
-                 return { note: ` <span style="color:var(--text-muted);font-size:12px;">(${pair.s}→${pair.w})</span>`, html: hlBase };
+      for (const pair of pairs) {
+        // === Вариант 1: сильная в displayKeep → слабая в currentBase ===
+        if (pair.s && displayKeep.includes(pair.s)) {
+          for (let idx = 0; idx <= displayKeep.length - pair.s.length; idx++) {
+            if (displayKeep.slice(idx, idx + pair.s.length) !== pair.s) continue;
+            
+            const expected = displayKeep.slice(0, idx) + pair.w + displayKeep.slice(idx + pair.s.length);
+            if (expected !== currentBase) continue;
+            if (isBlocked(pair, displayKeep)) break;
+
+            if (isStrong) {
+              const hlBase = displayKeep.slice(0, idx) + accent(pair.s) + displayKeep.slice(idx + pair.s.length);
+              return { note: '', html: hlBase };
+            } else {
+              if (pair.w === '') {
+                return { note: ` <span style="color:var(--text-muted);font-size:12px;">(${pair.s} → -)</span>`, html: currentBase };
               }
+              const hlBase = currentBase.slice(0, idx) + accent(pair.w) + currentBase.slice(idx + pair.w.length);
+              return { note: ` <span style="color:var(--text-muted);font-size:12px;">(${pair.s}→${pair.w})</span>`, html: hlBase };
             }
-            idx = displayKeep.indexOf(pair.s, idx + 1);
           }
         }
 
-        // Вариант 2: слабая в инфинитиве, сильная в основе (обратное чередование)
-        if (displayKeep.includes(pair.w)) {
-          let idx = displayKeep.indexOf(pair.w);
-          while (idx !== -1) {
+        // === Вариант 2: слабая в displayKeep → сильная в currentBase (обратное чередование) ===
+        if (pair.w && displayKeep.includes(pair.w)) {
+          for (let idx = 0; idx <= displayKeep.length - pair.w.length; idx++) {
+            if (displayKeep.slice(idx, idx + pair.w.length) !== pair.w) continue;
+            
             const expected = displayKeep.slice(0, idx) + pair.s + displayKeep.slice(idx + pair.w.length);
-            if (expected === currentBase) {
-              if ((pair.w === 'k' && (displayKeep.includes('ks') || displayKeep.includes('st') || displayKeep.includes('tk') || displayKeep.includes('hk'))) ||
-                  (pair.w === 't' && (displayKeep.includes('st') || displayKeep.includes('lt') || displayKeep.includes('nt') || displayKeep.includes('rt'))) ||
-                  (pair.w === 'p' && displayKeep.includes('mp'))) {
-                 break; 
-              }
+            if (expected !== currentBase) continue;
+            if (isBlocked(pair, displayKeep)) break;
 
-              const hlBase = currentBase.slice(0, idx) + accent(pair.s) + currentBase.slice(idx + pair.s.length);
-              return { note: ` <span style="color:var(--text-muted);font-size:12px;">(${pair.w}→${pair.s})</span>`, html: hlBase };
-            }
-            idx = displayKeep.indexOf(pair.w, idx + 1);
+            const hlBase = currentBase.slice(0, idx) + accent(pair.s) + currentBase.slice(idx + pair.s.length);
+            return { note: ` <span style="color:var(--text-muted);font-size:12px;">(${pair.w}→${pair.s})</span>`, html: hlBase };
           }
         }
       }
