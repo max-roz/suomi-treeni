@@ -1367,6 +1367,7 @@ function renderChips() {
 }
 
 function toggleGroup(g) {
+  if (groupMode === 'lessons') g = Number(g); // ← добавить эту строку
   if (selectedGroups.has(g)) {
     if (selectedGroups.size > 1) selectedGroups.delete(g);
   } else {
@@ -1375,6 +1376,7 @@ function toggleGroup(g) {
   renderChips();
   resetSession();
 }
+
 
 function selectAll(all) {
   const list = getAllGroups();
