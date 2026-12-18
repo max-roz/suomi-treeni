@@ -454,13 +454,14 @@ const trainer = createTrainer({
       kptNote = "";
     }
 
-    return `
-      <div style="font-size:15px;display:flex;align-items:center;flex-wrap:wrap;gap:6px;line-height:1.5;">
+        return `
+      <div style="font-size:15px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;line-height:1.5;">
         <span style="color:var(--text-main);font-weight:600;">${base}</span>
         ${kptNote}
         <span style="color:var(--text-muted);margin:0 4px;">→</span>
         <span>${baseHtml}</span>
       </div>`;
+
   },
 
   getQuizOptions(item) {

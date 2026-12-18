@@ -145,27 +145,50 @@
 
   </div>
 
-    <div class="footer-bar home-footer">
-  <!-- Слева: смена темы -->
-  <button type="button" class="link-btn footer-icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Сменить тему" title="Сменить тему"></button>
+     </div>
 
-  <!-- По центру: копирайт -->
-  <span>© 2026 <a href="https://github.com/max-roz/suomi-treeni" target="_blank" rel="noopener" style="color:inherit; text-decoration:none;">max-roz</a></span>
+  <div class="footer-bar home-footer">
+    <button type="button" class="link-btn footer-icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Сменить тему" title="Сменить тему">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+    </button>
+    <button type="button" class="link-btn footer-rules-btn" onclick="toggleModal('rulesModal', true)">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <span>Справка</span>
+    </button>
+    <button type="button" class="link-btn footer-icon-btn mute-btn-icon" onclick="toggleMute()" aria-label="Звук" title="Выключить звук">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+    </button>
+  </div>
 
-<!-- Справа: кнопка выкл звук -->
-  <button type="button" class="link-btn footer-icon-btn mute-btn-icon" id="muteBtnIcon" onclick="toggleMute()" aria-label="Звук" title="Выключить звук">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-  </button>
+</div>
 
+<div class="modal-overlay" id="rulesModal" onclick="if(event.target===this)toggleModal('rulesModal',false)">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2>О тренажёре</h2>
+      <button type="button" class="modal-close" onclick="toggleModal('rulesModal',false)">×</button>
+    </div>
+
+    <div class="modal-body" style="line-height: 1.5;">
+      <p style="margin: 0 0 10px;">
+        Тренажёр базовой лексики и грамматики финского языка (уровень <b>A1</b>).
+      </p>
+      <ul style="margin: 0 0 12px; padding-left: 16px;">
+        <li><b>Режимы:</b> карточки для знакомства, тест с выбором ответа и ручной ввод.</li>
+        <li><b>Прогресс:</b> сохраняется в браузере автоматически при верных ответах в тесте и вводе.</li>
+        <li><b>Подсказки:</b> кнопка <b>💡</b> после ответа показывает правило образования формы.</li>
+      </ul>
+      <div style="margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border); font-size: 12px; color: var(--text-subtle); text-align: center;">
+        <span>© 2026 <a href="https://github.com" target="_blank" rel="noopener" style="color:inherit; text-decoration:none;">max-roz</a></span>
+      </div>
+    </div>
+
+    <button type="button" class="btn-primary" style="width:100%; flex:none;" onclick="toggleModal('rulesModal',false)">Закрыть</button>
+  </div>
 </div>
 
 <script src="core.js"></script>
-</div>
-
 <script>
-// Тема и звук — из core.js (applyTheme, toggleTheme, updateMuteBtn).
-// Здесь только то, чего нет в core.js.
-
 window.addEventListener('pageshow', () => {
   if (document.activeElement) document.activeElement.blur();
   window.scrollTo(0, 0);
