@@ -224,7 +224,26 @@
         </div>
       </div>
 
+      <!-- Согласование -->
+      <div class="rules-acc">
+        <button class="rules-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
+          4. Согласование (прилагательное + существительное)
+        </button>
+        <div class="rules-content">
+          <div class="type-memo">Определение ставится в тот же падеж, что и существительное</div>
+          <div class="stem-list" style="line-height: 1.5;">
+            <div><i>iso kauppa</i> → <b>isoon kauppaan</b> (в большой магазин)</div>
+            <div><i>uusi talo</i> → <b>uudessa talossa</b> (в новом доме)</div>
+            <div><i>pieni pöytä</i> → <b>pieneltä pöydältä</b> (с маленького стола)</div>
+          </div>
+          <p style="margin:8px 0 0; font-size:12.5px; color:var(--text-muted);">
+            Исключения: слова <i>ensi</i> (следующий), <i>viime</i> (прошлый) и <i>koko</i> (весь) не склоняются – <i>ensi viikolla</i>.
+          </p>
+        </div>
+      </div>
+
     </div>
+
 
 
     <button type="button" class="btn-primary" style="width:100%; flex:none;" onclick="toggleModal('rulesModal',false)">Закрыть</button>
@@ -300,7 +319,21 @@ const placesDB = [
   { g: "mihin", tag: "Mihin? · На поверхность", sentence: "Lähdemme ensi viikolla [...] (loma).", answer: "lomalle", full: "Lähdemme ensi viikolla lomalle.", ru: "На следующей неделе мы уезжаем в отпуск.", fakes: ["lomaan", "lomalla", "lomalta"] },
   { g: "mihin", tag: "Mihin? · На поверхность", sentence: "Menen suomen [...] (kurssi).", answer: "kurssille", full: "Menen suomen kurssille.", ru: "Я иду на курсы финского.", fakes: ["kurssiin", "kurssilla", "kurssilta"] },
   { g: "mihin", tag: "Mihin? · Особое", sentence: "Menen nyt [...] (koti).", answer: "kotiin", full: "Menen nyt kotiin.", ru: "Я иду сейчас домой.", fakes: ["kotona", "kotoa", "kodille"] },
-  { g: "mihin", tag: "Mihin? · Особое", sentence: "Hän menee aamulla [...] (työ).", answer: "töihin", full: "Hän menee aamulla töihin.", ru: "Утром он/она идёт на работу.", fakes: ["työhön", "töissä", "töistä"] }
+  { g: "mihin", tag: "Mihin? · Особое", sentence: "Hän menee aamulla [...] (työ).", answer: "töihin", full: "Hän menee aamulla töihin.", ru: "Утром он/она идёт на работу.", fakes: ["työhön", "töissä", "töistä"] },
+
+  // === СОГЛАСОВАНИЕ (прилагательное + существительное) ===
+  { g: "mihin", tag: "Mihin? · Внутрь", sentence: "Muutamme [...] (uusi talo).", answer: "uuteen taloon", full: "Muutamme uuteen taloon.", ru: "Мы переезжаем в новый дом.", fakes: ["uusi taloon", "uudessa talossa", "uudesta talosta"] },
+  { g: "mihin", tag: "Mihin? · Внутрь", sentence: "Menemme [...] (iso kauppa).", answer: "isoon kauppaan", full: "Menemme isoon kauppaan.", ru: "Мы идём в большой магазин.", fakes: ["iso kauppaan", "isossa kaupassa", "isosta kaupasta"] },
+  { g: "mihin", tag: "Mihin? · На поверхность", sentence: "Laitan kirjan [...] (pieni pöytä).", answer: "pienelle pöydälle", full: "Laitan kirjan pienelle pöydälle.", ru: "Я кладу книгу на маленький стол.", fakes: ["pieni pöydälle", "pienellä pöydällä", "pieneltä pöydältä"] },
+
+  { g: "missa", tag: "Missä? · Внутри", sentence: "Asumme [...] (uusi talo).", answer: "uudessa talossa", full: "Asumme uudessa talossa.", ru: "Мы живём в новом доме.", fakes: ["uusi talossa", "uuteen taloon", "uudesta talosta"] },
+  { g: "missa", tag: "Missä? · Внутри", sentence: "Olemme [...] (iso kauppa).", answer: "isossa kaupassa", full: "Olemme isossa kaupassa.", ru: "Мы находимся в большом магазине.", fakes: ["iso kaupassa", "isoon kauppaan", "isosta kaupasta"] },
+  { g: "missa", tag: "Missä? · Внешний", sentence: "Kuppi on [...] (pieni pöytä).", answer: "pienellä pöydällä", full: "Kuppi on pienellä pöydällä.", ru: "Чашка стоит на маленьком столе.", fakes: ["pieni pöydällä", "pienelle pöydälle", "pieneltä pöydältä"] },
+
+  { g: "mista", tag: "Mistä? · Изнутри", sentence: "Tulemme [...] (uusi talo).", answer: "uudesta talosta", full: "Tulemme uudesta talosta.", ru: "Мы выходим из нового дома.", fakes: ["uusi talosta", "uudessa talossa", "uuteen taloon"] },
+  { g: "mista", tag: "Mistä? · Изнутри", sentence: "Ostin tämän [...] (iso kauppa).", answer: "isosta kaupasta", full: "Ostin tämän isosta kaupasta.", ru: "Я купил это в большом магазине.", fakes: ["iso kaupasta", "isossa kaupassa", "isoon kauppaan"] },
+  { g: "mista", tag: "Mistä? · С поверхности", sentence: "Otin kirjan [...] (pieni pöytä).", answer: "pieneltä pöydältä", full: "Otin kirjan pieneltä pöydältä.", ru: "Я взял книгу с маленького стола.", fakes: ["pieni pöydältä", "pienellä pöydällä", "pienelle pöydälle"] }
+
 ];
 
 const trainer = createTrainer({
@@ -321,12 +354,11 @@ const trainer = createTrainer({
     };
   },
 
-  getExplanation(item) {
+    getExplanation(item) {
     const baseMatch = item.sentence.match(/\(([^)]+)\)/);
-    const baseWord = baseMatch ? baseMatch[1].trim() : '';
-    const baseLow = baseWord.toLowerCase();
-    const ans = item.answer;
-    const ansLow = ans.toLowerCase();
+    const basePhrase = baseMatch ? baseMatch[1].trim() : '';
+    const baseWords = basePhrase.split(/\s+/);
+    const ansWords = item.answer.split(/\s+/);
 
     const accent = txt => `<b style="color:var(--word-accent);font-weight:700">${txt}</b>`;
     const highlightEnd = (word, len) => {
@@ -334,50 +366,66 @@ const trainer = createTrainer({
       return `<span style="color:var(--text-main);font-weight:600">${word.slice(0, -len)}</span>${accent(word.slice(-len))}`;
     };
 
-    // 1. Особые слова (koti, työ)
-    if (baseLow === 'koti' || baseLow === 'työ') {
-      return `
-        <div style="font-size:15px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;">
-          <span style="color:var(--text-main);font-weight:600">${baseWord}</span>
-          <span style="color:var(--text-muted)">→</span>
-          ${accent(ans)}
-          <span style="color:var(--text-muted);font-size:13px;">(особая форма)</span>
-        </div>`;
-    }
-
-    // 2. Определяем чередование KPT в основе
-    let kptNote = '';
     const kptRules = [
       { s: 'kk', w: 'k' }, { s: 'pp', w: 'p' }, { s: 'tt', w: 't' },
       { s: 'nk', w: 'ng' }, { s: 'nt', w: 'nn' }, { s: 'lt', w: 'll' },
       { s: 'rt', w: 'rr' }, { s: 'mp', w: 'mm' },
       { s: 'p', w: 'v' }, { s: 't', w: 'd' }
     ];
-    for (const r of kptRules) {
-      if (baseLow.includes(r.s) && !ansLow.includes(r.s) && ansLow.includes(r.w)) {
-        kptNote = ` <span style="color:var(--text-muted);font-size:13px;">(${r.s} → ${r.w})</span>`;
-        break;
-      }
-    }
 
-    // 3. Выделяем падежное окончание
-    let formattedAns = ans;
-    if (item.g === 'missa' || item.g === 'mista') {
-      formattedAns = highlightEnd(ans, 3); // -ssa/-ssä, -lla/-llä, -sta/-stä, -lta/-ltä
-    } else if (item.g === 'mihin') {
-      if (ansLow.endsWith('seen')) formattedAns = highlightEnd(ans, 4);      // -seen
-      else if (ansLow.endsWith('lle')) formattedAns = highlightEnd(ans, 3);  // -lle
-      else formattedAns = highlightEnd(ans, 2);                              // -Vn (an, en, in, on, un...)
-    }
+    const notes = [];
+    const formattedParts = ansWords.map((ans, idx) => {
+      const base = baseWords[idx] || '';
+      const baseLow = base.toLowerCase();
+      const ansLow = ans.toLowerCase();
+
+      if (baseLow === 'koti' || baseLow === 'työ') {
+        notes.push('особая форма');
+        return accent(ans);
+      }
+
+      if (baseLow === 'uusi' && ansLow.startsWith('uute')) {
+        notes.push('uusi → uute-');
+      } else if (baseLow === 'uusi' && ansLow.startsWith('uude')) {
+        notes.push('uusi → uude-');
+      } else {
+        for (const r of kptRules) {
+          if (baseLow.includes(r.s) && !ansLow.includes(r.s) && ansLow.includes(r.w)) {
+            notes.push(`${r.s} → ${r.w}`);
+            break;
+          }
+        }
+      }
+
+      if (item.g === 'missa' || item.g === 'mista') {
+        return highlightEnd(ans, 3);
+      }
+      if (ansLow.endsWith('seen')) return highlightEnd(ans, 4);
+      if (ansLow.endsWith('lle')) return highlightEnd(ans, 3);
+      return highlightEnd(ans, 2);
+    });
+
+    const noteHtml = notes.length
+      ? ` <span style="color:var(--text-muted);font-size:13px;">(${notes.join(', ')})</span>`
+      : '';
 
     return `
       <div style="font-size:15px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;">
-        <span style="color:var(--text-main);font-weight:600">${baseWord}</span>
-        ${kptNote}
+        <span style="color:var(--text-main);font-weight:600">${basePhrase}</span>
+        ${noteHtml}
         <span style="color:var(--text-muted)">→</span>
-        <span>${formattedAns}</span>
+        <span>${formattedParts.join(' ')}</span>
       </div>`;
   },
+
+  showHint(item) {
+    const masked = item.answer
+      .split(/\s+/)
+      .map(w => w.length <= 2 ? w : [w[0], ...Array(w.length - 2).fill('_'), w.at(-1)].join(' '))
+      .join(' &nbsp;&nbsp; ');
+    $('typeFeedback').innerHTML = `<div class="feedback-box correct" style="letter-spacing:1px;"><b>${masked}</b></div>`;
+  },
+
 
 
 
