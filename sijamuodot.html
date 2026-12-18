@@ -326,9 +326,9 @@ const trainer = createTrainer({
       }
     }
 
-    return `
-      <div style="font-size:15px;display:flex;flex-direction:column;gap:4px;">
-        <div style="font-size:15px;display:flex;align-items:center;flex-wrap:wrap;gap:6px;">
+        return `
+      <div style="font-size:15px;display:flex;flex-direction:column;align-items:center;gap:4px;">
+        <div style="font-size:15px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;">
           <span style="color:var(--text-main);font-weight:600;">${baseWord}</span>
           ${kptNote}
           <span style="color:var(--text-muted);margin:0 4px;">→</span>
@@ -336,6 +336,7 @@ const trainer = createTrainer({
           ${afterNote}
         </div>
       </div>`;
+
   },
   
   getQuizOptions(q) {

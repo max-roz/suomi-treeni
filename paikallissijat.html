@@ -50,10 +50,10 @@
         <span>НАПРАВЛЕНИЕ:</span>
     </div>
 
-    <div class="modes-row-2" id="topicBar" style="display:grid; grid-template-columns:repeat(3,1fr); background:none; border:none; padding:0; gap:6px;">
+<div class="modes-row-2" id="topicBar" style="display:grid; grid-template-columns:repeat(3,1fr); background:none; border:none; padding:0; gap:6px;">
+      <div class="chip active" onclick="toggleTopic('mihin', this)">Mihin? (Куда)</div>
       <div class="chip active" onclick="toggleTopic('missa', this)">Missä? (Где)</div>
       <div class="chip active" onclick="toggleTopic('mista', this)">Mistä? (Откуда)</div>
-      <div class="chip active" onclick="toggleTopic('mihin', this)">Mihin? (Куда)</div>
     </div>
 
     <div class="global-progress">
@@ -121,32 +121,59 @@
           1. Внутренние и внешние
         </button>
         <div class="rules-content">
-          <p style="margin:0 0 8px;">Шесть местных падежей: три «внутри» (с <b>−s−</b>) и три «снаружи» (с <b>−l−</b>). В каждой тройке — где? / откуда? / куда?</p>
+          <p style="margin:0 0 8px; line-height: 1.55;">
+            Шесть местных падежей:<br>
+            • три «внутри» – с <b style="color:var(--word-accent); font-size:15px;">S</b> (<i>sisällä</i>)<br>
+            • три «снаружи» – с <b style="color:var(--word-accent); font-size:15px;">L</b> (<i>päällä, lähellä</i>)<br>
+            В каждой тройке – куда? / где? / откуда?
+          </p>
           <table class="rules-table">
             <tr>
-              <th>Вопрос</th>
-              <th>Внутри<br>(−s−)</th>
-              <th>Снаружи<br>(−l−)</th>
+              <th></th>
+              <th><b>Mihin?</b><br><span style="font-weight:400; font-size:11.5px; color:var(--text-muted)">Куда?</span></th>
+              <th><b>Missä?</b><br><span style="font-weight:400; font-size:11.5px; color:var(--text-muted)">Где?</span></th>
+              <th><b>Mistä?</b><br><span style="font-weight:400; font-size:11.5px; color:var(--text-muted)">Откуда?</span></th>
             </tr>
             <tr>
-              <td><b>Missä?</b><br>Где?</td>
-              <td><b>−ssa/−ssä</b><br><i>talossa</i></td>
-              <td><b>−lla/−llä</b><br><i>asemalla</i></td>
+              <td><b style="color:var(--word-accent); font-size:15px;">S</b><br><span style="font-size:11px; color:var(--text-muted)">внутри</span></td>
+              <td><b>−Vn / −seen</b><br><i>taloon</i><br><i>huoneeseen</i></td>
+              <td><b>−ssa / −ssä</b><br><i>talossa</i></td>
+              <td><b>−sta / −stä</b><br><i>talosta</i></td>
             </tr>
             <tr>
-              <td><b>Mistä?</b><br>Откуда?</td>
-              <td><b>−sta/−stä</b><br><i>talosta</i></td>
-              <td><b>−lta/−ltä</b><br><i>asemalta</i></td>
-            </tr>
-            <tr>
-              <td><b>Mihin?</b><br>Куда?</td>
-              <td><b>−Vn / −seen</b><br><i>taloon</i><br><i>maahan</i></td>
+              <td><b style="color:var(--word-accent); font-size:15px;">L</b><br><span style="font-size:11px; color:var(--text-muted)">снаружи</span></td>
               <td><b>−lle</b><br><i>asemalle</i></td>
+              <td><b>−lla / −llä</b><br><i>asemalla</i></td>
+              <td><b>−lta / −ltä</b><br><i>asemalta</i></td>
             </tr>
           </table>
-          <p style="margin:8px 0 0;">Внутренний <b>Mihin?</b>: <b>−Vn</b> (удвоение гласной + n) — обычно; <b>−seen</b> — в словах на <i>‑us/‑ys, ‑as/‑äs, ‑is</i> и некоторых других (<i>maahan, taloon, kysymykseen</i>).</p>
+
+          <div class="type-memo" style="margin-top:10px;">Как выбрать окончание для внутреннего Mihin? (Куда?):</div>
+          <div class="stem-list" style="margin-top:4px; line-height:1.5;">
+            <div>
+              <b>−Vn</b> (удвоение гласной + n) – короткие слова, оканчивающиеся на одну гласную:<br>
+              <i>talo → taloon</i><br>
+              <i>Suomi → Suomeen</i><br>
+              <i>pankki → pankkiin</i>
+            </div>
+            <div style="margin-top:6px;">
+              <b>−hVn</b> – короткие слова, оканчивающиеся на две гласные или дифтонг:<br>
+              <i>maa → maahan</i><br>
+              <i>työ → työhön</i><br>
+              <i>yö → yöhön</i>
+            </div>
+            <div style="margin-top:6px;">
+              <b>−seen</b> – слова, основа которых оканчивается на две одинаковые гласные:<br>
+              <i>huone (huonee-) → huoneeseen</i><br>
+              <i>kaunis (kaunii-) → kauniiseen</i>
+            </div>
+          </div>
         </div>
       </div>
+
+
+
+
 
       <!-- Чередование -->
       <div class="rules-acc">
@@ -154,16 +181,16 @@
           2. Чередование ступеней
         </button>
         <div class="rules-content">
-          <div class="type-memo">Слабая ступень — в Missä?, Mistä? и во всех внешних (−lla/−lta/−lle)</div>
-          <div class="stem-list">
-            <div>kauppa → <i>kaupassa, kaupasta, kaupalle</i></div>
-            <div>pöytä → <i>pöydällä, pöydältä, pöydälle</i></div>
-          </div>
-
           <div class="type-memo">Сильная ступень — только во внутреннем Mihin?</div>
           <div class="stem-list">
             <div>kauppa → <i>kauppaan</i></div>
             <div>pankki → <i>pankkiin</i></div>
+          </div>
+
+          <div class="type-memo" style="margin-top:8px;">Слабая ступень — в Missä?, Mistä? и во всех внешних (−lla/−lta/−lle)</div>
+          <div class="stem-list">
+            <div>kauppa → <i>kaupassa, kaupasta, kaupalle</i></div>
+            <div>pöytä → <i>pöydällä, pöydältä, pöydälle</i></div>
           </div>
         </div>
       </div>
@@ -181,23 +208,24 @@
             <div><i>Tampereella, Vantaalla</i></div>
           </div>
 
-          <div class="type-memo">Исключение koti — внутренние падежи, но с другой основой</div>
+          <div class="type-memo" style="margin-top:8px;">Исключение koti — внутренние падежи, но с другой основой</div>
           <div class="stem-list">
+            <div>kotiin  -  домой</div>
             <div>kotona  -  дома</div>
             <div>kotoa  -  из дома</div>
-            <div>kotiin  -  домой</div>
           </div>
 
-          <div class="type-memo">Исключение työ — основа töi-</div>
+          <div class="type-memo" style="margin-top:8px;">Исключение työ — основа töi-</div>
           <div class="stem-list">
+            <div>töihin  -  на работу</div>
             <div>töissä  -  на работе</div>
             <div>töistä  -  с работы</div>
-            <div>töihin  -  на работу</div>
           </div>
         </div>
       </div>
 
     </div>
+
 
     <button type="button" class="btn-primary" style="width:100%; flex:none;" onclick="toggleModal('rulesModal',false)">Закрыть</button>
   </div>
@@ -279,7 +307,7 @@ const trainer = createTrainer({
   storageKey: 'sm1_places_learned_v1',
   db: placesDB,
   getKey: item => item.g + '_' + item.answer,
-  defaultTopics: new Set(['missa', 'mista', 'mihin']),
+    defaultTopics: new Set(['mihin', 'missa', 'mista']),
 
   renderPrompt(item) {
     const formatted = item.sentence
@@ -292,6 +320,66 @@ const trainer = createTrainer({
       speakText: item.full
     };
   },
+
+  getExplanation(item) {
+    const baseMatch = item.sentence.match(/\(([^)]+)\)/);
+    const baseWord = baseMatch ? baseMatch[1].trim() : '';
+    const baseLow = baseWord.toLowerCase();
+    const ans = item.answer;
+    const ansLow = ans.toLowerCase();
+
+    const accent = txt => `<b style="color:var(--word-accent);font-weight:700">${txt}</b>`;
+    const highlightEnd = (word, len) => {
+      if (word.length <= len) return accent(word);
+      return `<span style="color:var(--text-main);font-weight:600">${word.slice(0, -len)}</span>${accent(word.slice(-len))}`;
+    };
+
+    // 1. Особые слова (koti, työ)
+    if (baseLow === 'koti' || baseLow === 'työ') {
+      return `
+        <div style="font-size:15px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;">
+          <span style="color:var(--text-main);font-weight:600">${baseWord}</span>
+          <span style="color:var(--text-muted)">→</span>
+          ${accent(ans)}
+          <span style="color:var(--text-muted);font-size:13px;">(особая форма)</span>
+        </div>`;
+    }
+
+    // 2. Определяем чередование KPT в основе
+    let kptNote = '';
+    const kptRules = [
+      { s: 'kk', w: 'k' }, { s: 'pp', w: 'p' }, { s: 'tt', w: 't' },
+      { s: 'nk', w: 'ng' }, { s: 'nt', w: 'nn' }, { s: 'lt', w: 'll' },
+      { s: 'rt', w: 'rr' }, { s: 'mp', w: 'mm' },
+      { s: 'p', w: 'v' }, { s: 't', w: 'd' }
+    ];
+    for (const r of kptRules) {
+      if (baseLow.includes(r.s) && !ansLow.includes(r.s) && ansLow.includes(r.w)) {
+        kptNote = ` <span style="color:var(--text-muted);font-size:13px;">(${r.s} → ${r.w})</span>`;
+        break;
+      }
+    }
+
+    // 3. Выделяем падежное окончание
+    let formattedAns = ans;
+    if (item.g === 'missa' || item.g === 'mista') {
+      formattedAns = highlightEnd(ans, 3); // -ssa/-ssä, -lla/-llä, -sta/-stä, -lta/-ltä
+    } else if (item.g === 'mihin') {
+      if (ansLow.endsWith('seen')) formattedAns = highlightEnd(ans, 4);      // -seen
+      else if (ansLow.endsWith('lle')) formattedAns = highlightEnd(ans, 3);  // -lle
+      else formattedAns = highlightEnd(ans, 2);                              // -Vn (an, en, in, on, un...)
+    }
+
+    return `
+      <div style="font-size:15px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;">
+        <span style="color:var(--text-main);font-weight:600">${baseWord}</span>
+        ${kptNote}
+        <span style="color:var(--text-muted)">→</span>
+        <span>${formattedAns}</span>
+      </div>`;
+  },
+
+
 
   getQuizOptions(item) {
     const fakes = item.fakes

@@ -701,6 +701,7 @@ button { font-family: inherit; border: none; cursor: pointer; background: none; 
   text-align: center;
 }
 
+
 /* Только фидбек сохраняет пробелы */
 .feedback-box > div {
   width: 100%;
@@ -733,3 +734,63 @@ button { font-family: inherit; border: none; cursor: pointer; background: none; 
   width: 100%;
   margin-top: 2px;
 }
+
+
+/* Компактный переключатель «По темам / По урокам» в top-bar */
+.group-switch {
+  justify-self: end;
+  display: inline-flex;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 2px;
+  gap: 2px;
+}
+.group-switch-btn {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 3px 7px;
+  border-radius: 6px;
+  line-height: 1;
+  transition: background 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+.group-switch-btn.active {
+  background: var(--accent-dim);
+  color: var(--accent);
+}
+
+/* Справка: описание режимов */
+.rules-intro {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0 0 10px;
+  line-height: 1.45;
+}
+.rules-modes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.rules-mode {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.rules-mode-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.rules-mode-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+

@@ -35,9 +35,6 @@ function loadStorage() {
     isMuted = localStorage.getItem(MUTE_KEY) === '1';
     isDark = localStorage.getItem(THEME_KEY) !== 'light';
 
-    // Совместимость со старыми страницами, где STORAGE_KEY был глобальным.
-    // В новом ядре прогресс хранится внутри createTrainer, поэтому эта ветка
-    // обычно не срабатывает — она защищена typeof.
     if (typeof STORAGE_KEY !== 'undefined' && STORAGE_KEY) {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
       if (typeof learnedSet !== 'undefined') learnedSet = new Set(saved);
@@ -86,8 +83,6 @@ function updateMuteBtn() {
   });
 }
 
-
-
 function toggleMute() {
   isMuted = !isMuted;
   saveStorage();
@@ -121,6 +116,7 @@ function toggleModal(id, show) {
   const el = $(id);
   if (el) el.classList.toggle('open', show);
 }
+
 // --- Аудио и озвучка ---
 document.addEventListener('touchstart', () => {
   try {
@@ -164,7 +160,6 @@ function playTone(ok) {
     }
   } catch (e) {}
 }
-
 
 function speak(text, manual = false, onDone = null) {
   const finish = () => { if (onDone) { const cb = onDone; onDone = null; cb(); } };
@@ -215,14 +210,10 @@ function clearHintOnEdit() {
 }
 
 function showHint() {
-  // Глобальная заглушка: если есть trainer — делегируем ему.
   if (window.trainer && typeof window.trainer.showHint === 'function') {
     return window.trainer.showHint();
   }
 }
-
-
-  
 
 // --- Автоматическая стрелка для кнопок «Дальше» ---
 const ARROW_SVG = '<svg style="position:absolute; right:12px; top:50%; transform:translateY(-50%); pointer-events:none;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
@@ -240,27 +231,24 @@ function markNextButtons() {
 new MutationObserver(markNextButtons).observe(document.documentElement, { childList: true, subtree: true });
 document.addEventListener('DOMContentLoaded', markNextButtons);
 
-
-
-
 // ==================== УНИВЕРСАЛЬНЫЙ ДВИЖОК ТРЕНАЖЁРА ====================
 
 function createTrainer(config) {
   const {
     storageKey,
     db,
-    getKey,                 // (item) => string
-    getTopics = () => [],   // () => [{id, label}]
-      defaultTopics = null,   // Set или null (все)
+    getKey,
+    getTopics = () => [],
+    defaultTopics = null,
     enableFlashcards = false,
     defaultMode = enableFlashcards ? 'flashcards' : 'quiz',
     defaultRoundLimit = 10,
-    renderPrompt,           // (item, direction?) => { html, speakText, sub? }
-    getQuizOptions,         // (item) => string[]
-    checkAnswer,            // (item, userAnswer) => boolean
-    formatFeedback,         // (item, ok) => string  (HTML)
+    renderPrompt,
+    getQuizOptions,
+    checkAnswer,
+    formatFeedback,
     onInit = () => {},
-    extraButtons = '',      // дополнительный HTML в settings-row
+    extraButtons = '',
   } = config;
 
   // --- Состояние ---
@@ -274,7 +262,7 @@ function createTrainer(config) {
   let errorCount = 0;
   let answered = false;
   let sessionMistakes = new Map();
-  let direction = config.defaultDirection || null; // опционально
+  let direction = config.defaultDirection || null;
 
   // --- Хранилище ---
   function load() {
@@ -291,16 +279,18 @@ function createTrainer(config) {
   }
 
   // --- Основные методы ---
-  function clearProgress() {
-    if (!confirm('Сбросить прогресс для выбранных разделов?')) return;
+    function clearProgress() {
     const relevant = config.db.filter(item => {
-      const topic = item.g || item.type || item.k;
-      return selectedTopics.has(topic);
+      const groups = typeof config.getGroups === 'function'
+        ? config.getGroups(item)
+        : [item.g || item.type || item.k].filter(Boolean);
+      return groups.some(g => selectedTopics.has(g));
     });
     relevant.forEach(item => learnedSet.delete(getKey(item)));
     save();
     resetSession();
   }
+
 
   function toggleTopic(id, el) {
     if (selectedTopics.has(id)) {
@@ -315,9 +305,15 @@ function createTrainer(config) {
     resetSession();
   }
 
-     function selectAllTopics(all) {
+  function selectAllTopics(all) {
     const chips = document.querySelectorAll('#topicBar .chip, #lessonsContainer .chip');
-    const allTopicIds = [...new Set(config.db.map(x => x.g || x.type || x.k).filter(Boolean))];
+    const allTopicIds = [...new Set(
+      config.db.flatMap(x =>
+        typeof config.getGroups === 'function'
+          ? config.getGroups(x)
+          : [x.g || x.type || x.k].filter(Boolean)
+      )
+    )];
 
     if (all) {
       selectedTopics = new Set(allTopicIds);
@@ -329,7 +325,6 @@ function createTrainer(config) {
     }
     resetSession();
   }
-
 
   let cardsStarted = false;
 
@@ -348,8 +343,6 @@ function createTrainer(config) {
       if (btn) btn.classList.toggle('active', mode === m);
     });
 
-    
-
     if (typeof window.onModeChange === 'function') {
       window.onModeChange(m);
     }
@@ -357,26 +350,23 @@ function createTrainer(config) {
     resetSession();
   }
 
-
-
   function toggleRoundSize() {
     roundLimit = roundLimit === 10 ? 20 : roundLimit === 20 ? 0 : 10;
     const btn = $('sizeBtn');
     if (btn) btn.textContent = roundLimit ? roundLimit + ' слов' : 'Все слова';
     resetSession();
   }
-
-    function resetSession(onlyMistakes = false, all = false) {
+  function resetSession(onlyMistakes = false, all = false) {
     if (onlyMistakes && sessionMistakes.size > 0) {
       pool = [...sessionMistakes.values()].sort(() => Math.random() - 0.5);
-        } else {
+    } else {
       let inTopics = config.db.filter(item => {
-        const topic = item.g || item.type || item.k;
-        return selectedTopics.has(topic);
+        const groups = typeof config.getGroups === 'function'
+          ? config.getGroups(item)
+          : [item.g || item.type || item.k].filter(Boolean);
+        return groups.some(g => selectedTopics.has(g));
       });
 
-
-      // В режиме карточек оставляем по 1 карточке на каждый уникальный глагол (инфинитив)
       if (currentMode === 'flashcards') {
         const seenInf = new Set();
         inTopics = inTopics.filter(item => {
@@ -393,7 +383,6 @@ function createTrainer(config) {
       const shuffled = unlearned.sort(() => Math.random() - 0.5);
       const limit = currentMode === 'flashcards' ? 0 : roundLimit;
       pool = limit ? shuffled.slice(0, limit) : shuffled;
-
     }
     totalInRound = pool.length;
     learnedCount = 0;
@@ -403,11 +392,12 @@ function createTrainer(config) {
     renderCard();
   }
 
-
-    function renderCard() {
-    const inTopics = config.db.filter(item => {
-      const topic = item.g || item.type || item.k;
-      return selectedTopics.has(topic);
+  function renderCard() {
+    let inTopics = config.db.filter(item => {
+      const groups = typeof config.getGroups === 'function'
+        ? config.getGroups(item)
+        : [item.g || item.type || item.k].filter(Boolean);
+      return groups.some(g => selectedTopics.has(g));
     });
 
     const done = inTopics.filter(item => learnedSet.has(getKey(item))).length;
@@ -417,93 +407,84 @@ function createTrainer(config) {
       globalStat.innerHTML = `Освоено: <b>${done}</b> из <b>${inTopics.length}</b>`;
     }
 
- 
-
     const area = $('gameArea');
     if (!area) return;
 
+    const statsBar = document.querySelector('.stats');
+    if (statsBar) {
+      if (currentMode === 'flashcards') {
+        statsBar.style.display = 'none';
+      } else {
+        statsBar.style.display = '';
+        const progressText = $('progressText');
+        if (progressText) progressText.textContent = pool.length ? `Осталось: ${pool.length}` : 'Готово!';
 
-// Скрываем нижний счётчик (ошибки / ответы / осталось) в режиме карточек
-const statsBar = document.querySelector('.stats');
-if (statsBar) {
-  if (currentMode === 'flashcards') {
-    statsBar.style.display = 'none';
-  } else {
-    statsBar.style.display = '';
-    const progressText = $('progressText');
-    if (progressText) progressText.textContent = pool.length ? `Осталось: ${pool.length}` : 'Готово!';
-
-    const learnedText = $('learnedText');
-    if (learnedText) {
-      learnedText.innerHTML = `Ответы: <span style="color:var(--success-text)">${learnedCount}</span> / <span style="color:var(--error-text)">${errorCount}</span>`;
+        const learnedText = $('learnedText');
+        if (learnedText) {
+          learnedText.innerHTML = `Ответы: <span style="color:var(--success-text)">${learnedCount}</span> / <span style="color:var(--error-text)">${errorCount}</span>`;
+        }
+      }
     }
-  }
-}
 
+    // ========== РЕЖИМ КАРТОЧЕК ==========
+    if (currentMode === 'flashcards') {
+      if (!pool.length) {
+        area.innerHTML = `
+          <div class="word-box">
+            <div style="color:var(--success-text)">${ICONS.trophy || '🏆'}</div>
+            <div class="word-main" style="color:var(--success-text)">Hyvää työtä!</div>
+            <div class="word-trans" style="border:none">Все карточки просмотрены!</div>
+          </div>
+          <div class="buttons">
+            <button class="btn-primary" onclick="trainer.resetSession(false, true)">Дальше</button>
+          </div>`;
+        return;
+      }
 
- 
-// ========== РЕЖИМ КАРТОЧЕК ==========
-if (currentMode === 'flashcards') {
-  if (!pool.length) {
-    area.innerHTML = `
-      <div class="word-box">
-        <div style="color:var(--success-text)">${ICONS.trophy || '🏆'}</div>
-        <div class="word-main" style="color:var(--success-text)">Hyvää työtä!</div>
-        <div class="word-trans" style="border:none">Все карточки просмотрены!</div>
-      </div>
-      <div class="buttons">
-        <button class="btn-primary" onclick="trainer.resetSession(false, true)">Дальше</button>
-      </div>`;
-    return;
-  }
+      const item = pool[0];
+      const isFlipped = window.__flashFlipped || false;
+      const dir = window.direction || direction || null;
+      const isFi = dir !== 'form-to-inf';
 
-  const item = pool[0];
-  const isFlipped = window.__flashFlipped || false;
+      const fiWord = item.inf || item.base || item.prompt || '';
+      const ruWord = item.v?.ru || item.ru || item.fullSentence || item.form || '';
 
-        const dir = window.direction || direction || null;
+      const front = isFi ? fiWord : ruWord;
+      const back = isFi ? ruWord : fiWord;
 
-  const isFi = dir !== 'form-to-inf';
+      const rawSpeak = item.inf || item.fullSentence || item.form || '';
+      const speakText = rawSpeak.replace(/'/g, "\\'");
+      const speakBtn = isAndroid
+        ? `<button type="button" class="btn-speak" id="speakBtn" onclick="speak('${speakText}', true)" title="Произнести">${ICONS.speak}</button>`
+        : '';
 
-  const fiWord = item.inf || item.base || item.prompt || '';
-  const ruWord = item.v?.ru || item.ru || item.fullSentence || item.form || '';
+      const tagText = item.v ? `Тип ${item.v.t}` : (item.tag || '');
 
-  const front = isFi ? fiWord : ruWord;
-  const back = isFi ? ruWord : fiWord;
+      let btnHTML = '';
+      if (!cardsStarted) {
+        btnHTML = `<button class="btn-primary" onclick="trainer.startCards()">Начать</button>`;
+      } else if (!isFlipped) {
+        btnHTML = `<button class="btn-primary" onclick="window.__flashFlipped=true; trainer.renderCard()">Показать перевод</button>`;
+      } else {
+        btnHTML = `<button class="btn-primary" onclick="window.__flashFlipped=false; trainer.nextItem(true, true)">Следующее слово</button>`;
+      }
 
-  const rawSpeak = item.inf || item.fullSentence || item.form || '';
-  const speakText = rawSpeak.replace(/'/g, "\\'");
-  const speakBtn = isAndroid
-    ? `<button type="button" class="btn-speak" id="speakBtn" onclick="speak('${speakText}', true)" title="Произнести">${ICONS.speak}</button>`
-    : '';
+      area.innerHTML = `
+        <div class="header-row">
+          <span class="tag">${tagText}</span>
+          ${speakBtn}
+        </div>
+        <div class="word-box fixed-card">
+          <div class="word-main">${front}</div>
+          <div class="word-trans">${isFlipped ? back : ''}</div>
+        </div>
+        <div class="buttons">${btnHTML}</div>`;
 
-  const tagText = item.v ? `Тип ${item.v.t}` : (item.tag || '');
-
-  let btnHTML = '';
-  if (!cardsStarted) {
-    btnHTML = `<button class="btn-primary" onclick="trainer.startCards()">Начать</button>`;
-  } else if (!isFlipped) {
-    btnHTML = `<button class="btn-primary" onclick="window.__flashFlipped=true; trainer.renderCard()">Показать перевод</button>`;
-  } else {
-    btnHTML = `<button class="btn-primary" onclick="window.__flashFlipped=false; trainer.nextItem(true, true)">Следующее слово</button>`;
-  }
-
-  area.innerHTML = `
-    <div class="header-row">
-      <span class="tag">${tagText}</span>
-      ${speakBtn}
-    </div>
-    <div class="word-box fixed-card">
-      <div class="word-main">${front}</div>
-      <div class="word-trans">${isFlipped ? back : ''}</div>
-    </div>
-    <div class="buttons">${btnHTML}</div>`;
-
-  if (cardsStarted && ((isFi && !isFlipped) || (!isFi && isFlipped))) {
-    speak(rawSpeak, false);
-  }
-  return;
-}
-
+      if (cardsStarted && ((isFi && !isFlipped) || (!isFi && isFlipped))) {
+        speak(rawSpeak, false);
+      }
+      return;
+    }
 
     // Конец раунда
     if (!pool.length) {
@@ -561,7 +542,7 @@ if (currentMode === 'flashcards') {
                    ${umlauts}${speakBtn}
                  </div>`;
 
-        if (currentMode === 'quiz') {
+    if (currentMode === 'quiz') {
       const opts = getQuizOptions(item);
       const gridClass = config.singleCol ? 'options-grid single-col' : 'options-grid';
       area.innerHTML = hdr +
@@ -570,7 +551,6 @@ if (currentMode === 'flashcards') {
            ${prompt.sub ? `<div class="word-sub">${prompt.sub}</div>` : ''}
          </div>
          <div class="${gridClass}">
-
            ${opts.map(o => `<button class="opt-btn" onclick="trainer.checkQuiz(this, '${o.replace(/'/g, "\\'")}')">${o}</button>`).join('')}
          </div>
          <div id="typeFeedback"></div>
@@ -592,8 +572,7 @@ if (currentMode === 'flashcards') {
          </div>`;
     }
   }
-
-   function checkQuiz(btn, chosen) {
+  function checkQuiz(btn, chosen) {
     if (answered) return;
     answered = true;
     document.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
@@ -609,9 +588,10 @@ if (currentMode === 'flashcards') {
     if (ok) {
       btn.classList.add('correct');
       btn.insertAdjacentHTML('beforeend', okCircle);
-      if (!config.hideQuizFeedback) {
-        $('typeFeedback').innerHTML = `<div class="feedback-box correct"><div>${feedback}</div></div>`;
+            if (!config.hideQuizFeedback) {
+        $('typeFeedback').innerHTML = `<div class="feedback-box wrong"><div>${feedback}</div></div>`;
       }
+
     } else {
       btn.classList.add('wrong');
       btn.insertAdjacentHTML('beforeend', badCircle);
@@ -622,27 +602,25 @@ if (currentMode === 'flashcards') {
         }
       });
       if (!config.hideQuizFeedback) {
-        $('typeFeedback').innerHTML = `<div class="feedback-box wrong">${feedback}</div>`;
+        $('typeFeedback').innerHTML = `<div class="feedback-box wrong"><div>${feedback}</div></div>`;
       }
     }
 
     const promptData = renderPrompt(item, direction);
     const audioPhrase = promptData.speakText || item.form || item.answer || item.fi || item.full;
 
-    // === ДОБАВЛЕНА КНОПКА 💡 ===
     let explainBtn = '';
     if (typeof config.getExplanation === 'function') {
       explainBtn = `<button class="btn-secondary btn-explain" onclick="trainer.showExplain()" title="Как образовано?">💡</button>`;
     }
-    
+
     btns.innerHTML = explainBtn + `<button class="btn-primary" onclick="trainer.nextItem(${ok})">Дальше</button>`;
     btns.style.display = 'flex';
     playTone(ok);
     setTimeout(() => speak(audioPhrase, false), isAndroid && !isMuted ? 120 : 0);
   }
 
-
-   function checkTyping() {
+  function checkTyping() {
     if (answered) return;
     const inp = $('typeInput');
     const raw = inp?.value.trim();
@@ -656,13 +634,13 @@ if (currentMode === 'flashcards') {
     const ok = checkAnswer(item, raw);
     const feedback = formatFeedback(item, ok);
 
-    $('typeFeedback').innerHTML = `<div class="feedback-box ${ok ? 'correct' : 'wrong'}">${feedback}</div>`;
+    $('typeFeedback').innerHTML = `<div class="feedback-box ${ok ? 'correct' : 'wrong'}"><div>${feedback}</div></div>`;
+
     inp.classList.add(ok ? 'correct' : 'wrong');
 
     const promptData = renderPrompt(item, direction);
     const audioPhrase = promptData.speakText || item.form || item.answer || item.fi || item.full;
 
-    // === ДОБАВЛЕНА КНОПКА 💡 ===
     let explainBtn = '';
     if (typeof config.getExplanation === 'function') {
       explainBtn = `<button class="btn-secondary btn-explain" onclick="trainer.showExplain()" title="Как образовано?">💡</button>`;
@@ -673,8 +651,7 @@ if (currentMode === 'flashcards') {
     setTimeout(() => speak(audioPhrase, false), isAndroid && !isMuted ? 120 : 0);
   }
 
-
-    function nextItem(ok, studyOnly = false) {
+  function nextItem(ok, studyOnly = false) {
     window.__flashFlipped = false;
     const c = pool.shift();
     if (!c) { answered = false; renderCard(); return; }
@@ -693,7 +670,6 @@ if (currentMode === 'flashcards') {
   }
 
   function showHint() {
-    // Можно переопределить через config
     if (config.showHint) return config.showHint(pool[0]);
     const item = pool[0];
     const ans = item.form || item.answer || item.fi;
@@ -701,7 +677,7 @@ if (currentMode === 'flashcards') {
     $('typeFeedback').innerHTML = `<div class="feedback-box correct" style="letter-spacing:1px;">${masked}</div>`;
   }
 
-      function showExplain() {
+  function showExplain() {
     if (typeof config.getExplanation !== 'function') return;
     const item = pool[0];
     if (!item) return;
@@ -710,11 +686,10 @@ if (currentMode === 'flashcards') {
     let box = $('explainBox');
     const feedback = $('typeFeedback');
 
-    // Если уже открыто — закрываем и возвращаем фидбек
     if (box) {
       box.remove();
       if (feedback && feedback.dataset.original) {
-         feedback.innerHTML = feedback.dataset.original;
+        feedback.innerHTML = feedback.dataset.original;
       }
       if (btn) btn.classList.remove('active');
       return;
@@ -724,66 +699,59 @@ if (currentMode === 'flashcards') {
     if (!html) return;
 
     if (feedback) {
-      // Сохраняем оригинальный фидбек перед заменой
       if (!feedback.dataset.original) {
-         feedback.dataset.original = feedback.innerHTML;
+        feedback.dataset.original = feedback.innerHTML;
       }
-      
-      // Заменяем содержимое на объяснение
       feedback.innerHTML = `<div id="explainBox" class="explain-box"><div>${html}</div></div>`;
-      
-      // Подсвечиваем кнопку
       if (btn) btn.classList.add('active');
     }
   }
 
- function renderModesBar() {
-  const bar = $('modesBar');
-  if (!bar) return;
+  function renderModesBar() {
+    const bar = $('modesBar');
+    if (!bar) return;
 
-  let html = '';
-  if (enableFlashcards) {
-    html += `<button class="mode-btn ${currentMode === 'flashcards' ? 'active' : ''}" id="btnFlash" onclick="trainer.setMode('flashcards')">${ICONS.cards || '🃏'} Карточки</button>`;
+    let html = '';
+    if (enableFlashcards) {
+      html += `<button class="mode-btn ${currentMode === 'flashcards' ? 'active' : ''}" id="btnFlash" onclick="trainer.setMode('flashcards')">${ICONS.cards || '🃏'} Карточки</button>`;
+    }
+    html += `
+      <button class="mode-btn ${currentMode === 'quiz' ? 'active' : ''}" id="btnQuiz" onclick="trainer.setMode('quiz')">${ICONS.quiz} Тест</button>
+      <button class="mode-btn ${currentMode === 'typing' ? 'active' : ''}" id="btnTyping" onclick="trainer.setMode('typing')">${ICONS.type} Ввод</button>`;
+    bar.innerHTML = html;
   }
-  html += `
-    <button class="mode-btn ${currentMode === 'quiz' ? 'active' : ''}" id="btnQuiz" onclick="trainer.setMode('quiz')">${ICONS.quiz} Тест</button>
-    <button class="mode-btn ${currentMode === 'typing' ? 'active' : ''}" id="btnTyping" onclick="trainer.setMode('typing')">${ICONS.type} Ввод</button>`;
-  bar.innerHTML = html;
-}
 
   // --- Публичный API ---
-const api = {
-  init() {
-    load();
-    renderModesBar();
-    syncUIState();
-    onInit();
-    window.trainer = api;
-    setMode(currentMode);
-  },
-  startCards() {
-    cardsStarted = true;
-    renderCard();
-  },
-  resetSession,
-  clearProgress,
-  setMode,
-  toggleRoundSize,
-  toggleTopic,
-  selectAllTopics,
-  checkQuiz,
-  checkTyping,
-  nextItem,
-  showHint,
-  showExplain, // <--- ДОБАВЛЕНО
-  renderCard,          
-  get answered() { return answered; },
-  get currentMode() { return currentMode; },
-  get db() { return config.db; },
-  set db(newDb) { config.db = newDb; },
-};
-
-
+  const api = {
+    init() {
+      load();
+      renderModesBar();
+      syncUIState();
+      onInit();
+      window.trainer = api;
+      setMode(currentMode);
+    },
+    startCards() {
+      cardsStarted = true;
+      renderCard();
+    },
+    resetSession,
+    clearProgress,
+    setMode,
+    toggleRoundSize,
+    toggleTopic,
+    selectAllTopics,
+    checkQuiz,
+    checkTyping,
+    nextItem,
+    showHint,
+    showExplain,
+    renderCard,
+    get answered() { return answered; },
+    get currentMode() { return currentMode; },
+    get db() { return config.db; },
+    set db(newDb) { config.db = newDb; },
+  };
 
   return api;
 }
