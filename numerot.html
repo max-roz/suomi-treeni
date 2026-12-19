@@ -536,12 +536,76 @@ const trainer = createTrainer({
     return `${item.fi}<span class="fb-trans">${item.prompt} · ${item.sub}</span>`;
   },
 
-  showHint(item) {
-    const ans = direction === 'to-fi' ? item.fi : item.prompt;
-    const masked = ans.length <= 2 ? ans : [ans[0], ...Array(ans.length - 2).fill('_'), ans.at(-1)].join(' ');
-    $('typeFeedback').innerHTML = `<div class="feedback-box correct" style="letter-spacing:1px;"><b>${masked}</b></div>`;
+  getExplanation(item) {
+    const accent = t => `<b style="color:var(--word-accent);font-weight:700">${t}</b>`;
+
+    // В обратном направлении (с финского на цифры/русский) показываем маску ответа, чтобы не выдавать ответ сразу
+    if (direction === 'from-fi') {
+      const ans = item.prompt;
+      const masked = ans.length <= 2 ? ans : [ans[0], ...Array(ans.length - 2).fill('_'), ans.at(-1)].join(' ');
+      return `<span style="font-size:17px;letter-spacing:1.5px"><b>${masked}</b></span>`;
+    }
+
+    const fi = item.fi;
+
+    // 1. ЧИСЛА
+    if (item.g === 'num') {
+      if (fi.endsWith('toista')) {
+        const base = fi.slice(0, -6);
+        return `<div style="font-size:15px;line-height:1.45">${base} + ${accent('toista')} <span style="color:var(--text-muted);font-size:12px;">(второго десятка)</span></div>`;
+      }
+      if (fi.includes('kymmentä')) {
+        const parts = fi.split('kymmentä');
+        const tail = parts[1] ? ` + ${accent(parts[1])}` : '';
+        return `<div style="font-size:15px;line-height:1.45">${parts[0]} + ${accent('kymmentä')}${tail}</div>`;
+      }
+      if (fi.endsWith('sataa')) {
+        const base = fi.slice(0, -5);
+        return `<div style="font-size:15px;line-height:1.45">${base} + ${accent('sataa')} <span style="color:var(--text-muted);font-size:12px;">(партитив от sata)</span></div>`;
+      }
+      return `<div style="font-size:15px;line-height:1.45">${accent(fi)} <span style="color:var(--text-muted);font-size:12px;">(${item.sub})</span></div>`;
+    }
+
+    // 2. ВРЕМЯ
+    if (item.g === 'time') {
+      if (fi.startsWith('puoli ')) {
+        const hour = fi.slice(6);
+        const extra = fi.endsWith('lta') || fi.endsWith('ltä') ? ' + окончание -lta/-ltä' : ' (следующий час)';
+        return `<div style="font-size:15px;line-height:1.45">${accent('puoli')} + ${hour} <span style="color:var(--text-muted);font-size:12px;">${extra}</span></div>`;
+      }
+      if (fi.includes(' yli ')) {
+        const [min, hour] = fi.split(' yli ');
+        return `<div style="font-size:15px;line-height:1.45">${min} + ${accent('yli')} + ${hour} <span style="color:var(--text-muted);font-size:12px;">(после)</span></div>`;
+      }
+      if (fi.includes(' vaille ')) {
+        const [min, hour] = fi.split(' vaille ');
+        return `<div style="font-size:15px;line-height:1.45">${min} + ${accent('vaille')} + ${hour} <span style="color:var(--text-muted);font-size:12px;">(до след. часа)</span></div>`;
+      }
+      if (item.tag.includes('Во сколько')) {
+        return `<div style="font-size:15px;line-height:1.45">вопрос <b>Mihin aikaan?</b> → основа + ${accent('-lta / -ltä')}</div>`;
+      }
+      if (item.tag.includes('Время суток')) {
+        return `<div style="font-size:15px;line-height:1.45">вопрос <b>Milloin?</b> → время суток + ${accent('-lla / -llä')}</div>`;
+      }
+      return `<div style="font-size:15px;line-height:1.45">${accent('kello on')} + ${fi.replace('kello on ', '')}</div>`;
+    }
+
+    // 3. МЕСЯЦЫ
+    if (item.g === 'month') {
+      const base = fi.slice(0, -3);
+      return `<div style="font-size:15px;line-height:1.45">${base} + ${accent('kuu')} <span style="color:var(--text-muted);font-size:12px;">(месяц)</span></div>`;
+    }
+
+    // 4. ДАТЫ
+    if (item.g === 'date') {
+      const [ord, month] = fi.split(' ');
+      return `<div style="font-size:15px;line-height:1.45">${accent(ord)} <span style="color:var(--text-muted);font-size:12px;">(порядк.)</span> + ${month.slice(0, -2)}${accent(month.slice(-2))} <span style="color:var(--text-muted);font-size:12px;">(партитив)</span></div>`;
+    }
+
+    return '';
   }
 });
+
 
 // Переключение направления
 function toggleDirection() {

@@ -518,14 +518,9 @@ const trainer = createTrainer({
     const pair = `${item.base} + ${item.suf} → <span style="color:var(--word-accent);font-weight:700">${item.form}</span>`;
     const ru = item.ru.replace(/\s*\(([^)]+)\)/, ' → $1');
     return `${pair}<span class="fb-trans">${ru}</span>`;
-  },
-
-    showHint(item) {
-    const ans = direction === 'strong-to-weak' ? item.form : item.base;
-    const masked = ans.length <= 2 ? ans : [ans[0], ...Array(ans.length - 2).fill('_'), ans.at(-1)].join(' ');
-    $('typeFeedback').innerHTML = `<div class="feedback-box correct" style="letter-spacing:1px;"><b>${masked}</b></div>`;
   }
 
+ 
 });
 
 // Переключение направления

@@ -279,6 +279,116 @@ const trainer = createTrainer({
   getKey: item => item.g + '_' + item.base + '_' + item.suf,
   defaultTopics: new Set(['nen', 'e', 'inew', 'iold']),
 
+
+  getExplanation(item) {
+    const strike = (keep, cut) =>
+      `<span style="color:var(--text-main);font-weight:600">${keep}</span><span style="color:var(--text-muted);text-decoration:line-through;text-decoration-color:var(--error-text);text-decoration-thickness:1.5px">${cut}</span>`;
+    const accent = t => `<b style="color:var(--word-accent);font-weight:700">${t}</b>`;
+
+    const base = item.base;
+    const suf = item.suf;
+    const form = item.form;
+    const g = item.g;
+
+    // 1. Тип -nen
+    if (g === 'nen') {
+      const root = base.slice(0, -3); // nainen -> nai
+      // Партитив (-ta/-tä): naista, ihmistä
+      if (suf === 'ta' || suf === 'tä') {
+        return `<div style="font-size:15px;line-height:1.45">
+                  ${strike(root, 'nen')} <span style="color:var(--text-muted);font-size:12px;">(партитив)</span>
+                  <span style="color:var(--text-muted);margin:0 5px">→</span>
+                  ${root}${accent('s')} + ${accent(suf)}
+                </div>`;
+      }
+      // Остальные падежи: основа -se-
+      return `<div style="font-size:15px;line-height:1.45">
+                ${strike(root, 'nen')}
+                <span style="color:var(--text-muted);margin:0 5px">→</span>
+                ${root}${accent('se')} + ${accent(suf)}
+              </div>`;
+    }
+
+    // 2. Тип -e
+    if (g === 'e') {
+      const root = base.slice(0, -1); // huone -> huon, parveke -> parvek
+      // Партитив (-tta/-ttä): huonetta, perhettä
+      if (suf === 'tta' || suf === 'ttä') {
+        return `<div style="font-size:15px;line-height:1.45">
+                  ${base} <span style="color:var(--text-muted);font-size:12px;">(партитив)</span>
+                  <span style="color:var(--text-muted);margin:0 5px">→</span>
+                  ${base} + ${accent(suf)}
+                </div>`;
+      }
+      // Основа -ee- (с проверкой KPT: parveke -> parvekke)
+      const stem = form.slice(0, -suf.length); // parvekkee, huonee
+      const stemWithoutEE = stem.slice(0, -2);  // parvekk, huon
+      const kptNote = stemWithoutEE !== root
+        ? ` <span style="color:var(--text-muted);font-size:12px;">(${root}→${stemWithoutEE})</span>`
+        : '';
+
+      return `<div style="font-size:15px;line-height:1.45">
+                ${strike(root, 'e')}${kptNote}
+                <span style="color:var(--text-muted);margin:0 5px">→</span>
+                ${stemWithoutEE}${accent('ee')} + ${accent(suf)}
+              </div>`;
+    }
+
+    // 3. Тип -i (новые)
+    if (g === 'inew') {
+      const stem = form.slice(0, -suf.length); // panki, äidi, pankki
+      const kptNote = stem.toLowerCase() !== base.toLowerCase()
+        ? ` <span style="color:var(--text-muted);font-size:12px;">(${base}→${stem})</span>`
+        : '';
+      return `<div style="font-size:15px;line-height:1.45">
+                ${base} <span style="color:var(--text-muted);font-size:12px;">(основа -i)</span>${kptNote}
+                <span style="color:var(--text-muted);margin:0 5px">→</span>
+                ${accent(stem)} + ${accent(suf)}
+              </div>`;
+    }
+
+    // 4. Тип -i (старые)
+    if (g === 'iold') {
+      const root = base.slice(0, -1); // ovi -> ov, vesi -> ves, pieni -> pien
+      // Слова на -si -> основа -de- (или партитив -tta/-ttä: vettä, uutta)
+      if (base.endsWith('si')) {
+        if (suf === 'tta' || suf === 'ttä') {
+          const shortRoot = base.slice(0, -2); // vesi -> ve, uusi -> uu
+          return `<div style="font-size:15px;line-height:1.45">
+                    ${strike(shortRoot, 'si')} <span style="color:var(--text-muted);font-size:12px;">(партитив)</span>
+                    <span style="color:var(--text-muted);margin:0 5px">→</span>
+                    ${shortRoot} + ${accent(suf)}
+                  </div>`;
+        }
+        const shortRoot = base.slice(0, -2);
+        return `<div style="font-size:15px;line-height:1.45">
+                  ${strike(shortRoot, 'si')} <span style="color:var(--text-muted);font-size:12px;">(-si → -de-)</span>
+                  <span style="color:var(--text-muted);margin:0 5px">→</span>
+                  ${shortRoot}${accent('de')} + ${accent(suf)}
+                </div>`;
+      }
+
+      // Партитив от согласной основы (pientä, kieltä)
+      if (suf === 'tä' || suf === 'ta') {
+        return `<div style="font-size:15px;line-height:1.45">
+                  ${strike(root, 'i')} <span style="color:var(--text-muted);font-size:12px;">(партитив)</span>
+                  <span style="color:var(--text-muted);margin:0 5px">→</span>
+                  ${root} + ${accent(suf)}
+                </div>`;
+      }
+
+      // Обычные старые -i -> -e- (ovi -> ove + n)
+      return `<div style="font-size:15px;line-height:1.45">
+                ${strike(root.toLowerCase(), 'i')}
+                <span style="color:var(--text-muted);margin:0 5px">→</span>
+                ${root.toLowerCase()}${accent('e')} + ${accent(suf)}
+              </div>`;
+    }
+
+    return '';
+  },
+
+
   renderPrompt(item) {
     return {
       html: `${item.base} <span style="color:var(--word-accent)">+ -${item.suf}</span>`,

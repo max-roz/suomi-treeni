@@ -240,6 +240,67 @@ const trainer = createTrainer({
   getKey: item => item.g + '_' + item.full,
   defaultTopics: new Set(['pos', 'neg']),
 
+  getExplanation(item) {
+    const strike = (keep, cut) =>
+      `<span style="color:var(--text-main);font-weight:600">${keep}</span><span style="color:var(--text-muted);text-decoration:line-through;text-decoration-color:var(--error-text);text-decoration-thickness:1.5px">${cut}</span>`;
+    const accent = t => `<b style="color:var(--word-accent);font-weight:700">${t}</b>`;
+
+    const match = item.sentence.match(/\(([^)]+)\)/);
+    if (!match) return '';
+
+    const inf = match[1]; // например: puhua, ottaa, avata
+    const stem = item.answer.toLowerCase(); // ota, lue, avaa, tule
+    const isNeg = item.g === 'neg';
+    const prefix = isNeg ? `${accent('älä')} + ` : '';
+
+    // Определяем, сколько букв отсекается от инфинитива
+    let cutLen = 1; // Тип 1 (-a/-ä)
+    let added = ''; // что добавляется к основе (для типов 3, 4, 5)
+
+    if (item.tag.includes('Тип 2')) {
+      cutLen = 2; // -da/-dä
+    } else if (item.tag.includes('Тип 3')) {
+      cutLen = 2; // -lla/-nna/-sta
+      added = 'e';
+    } else if (item.tag.includes('Тип 4')) {
+      cutLen = 2; // -ta/-tä
+      added = stem.slice(-1); // a / ä
+    } else if (item.tag.includes('Тип 5')) {
+      cutLen = 2; // -ta/-tä
+      added = 'tse';
+    }
+
+    const keep = inf.slice(0, -cutLen);
+    const cut = inf.slice(-cutLen);
+
+    // Исключение tehdä -> tee
+    if (inf === 'tehdä') {
+      return `<div style="font-size:15px;line-height:1.45">
+                ${strike('teh', 'dä')} <span style="color:var(--text-muted);font-size:12px;">(искл.)</span>
+                <span style="color:var(--text-muted);margin:0 5px">→</span>
+                ${prefix}${accent('tee')}
+              </div>`;
+    }
+
+    // Проверяем, изменилась ли основа (KPT-чередование)
+    const cleanStem = added ? stem.slice(0, -added.length) : stem;
+    const kptNote = cleanStem !== keep
+      ? ` <span style="color:var(--text-muted);font-size:12px;">(${keep}→${cleanStem})</span>`
+      : '';
+
+    const stemDisplay = added
+      ? `${cleanStem}${accent(added)}`
+      : accent(stem);
+
+    return `<div style="font-size:15px;line-height:1.45">
+              ${strike(keep, cut)}${kptNote}
+              <span style="color:var(--text-muted);margin:0 5px">→</span>
+              ${prefix}${stemDisplay}
+            </div>`;
+  },
+
+
+
   renderPrompt(item) {
     const formatted = item.sentence
       .replace('[...]', '<span class="blank-wrap"><span class="blank-slot"></span></span>')

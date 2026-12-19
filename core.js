@@ -193,8 +193,13 @@ function addChar(c) {
 
 function clearHint() {
   const fb = $("typeFeedback");
-  if (fb && !fb.querySelector('.wrong')) fb.innerHTML = '';
+  if (fb && !fb.querySelector('.wrong')) {
+    fb.innerHTML = '';
+    const btn = document.querySelector('#typeBtns .btn-explain');
+    if (btn) btn.classList.remove('active');
+  }
 }
+
 
 function makeMask(ans) {
   return ans.length <= 2 ? ans : [ans.at(0), ...Array(ans.length - 2).fill('_'), ans.at(-1)].join(' ');
@@ -214,6 +219,8 @@ function showHint() {
     return window.trainer.showHint();
   }
 }
+
+
 
 // --- Автоматическая стрелка для кнопок «Дальше» ---
 const ARROW_SVG = '<svg style="position:absolute; right:12px; top:50%; transform:translateY(-50%); pointer-events:none;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
@@ -565,11 +572,20 @@ function createTrainer(config) {
                 autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
                 onfocus="this.removeAttribute('readonly');clearHint()" oninput="clearHint()"
                 onkeydown="if(event.key==='Enter')(trainer.answered?trainer.nextItem(false):trainer.checkTyping())">
-         <div id="typeFeedback"></div>
+            <div id="typeFeedback"></div>
          <div class="buttons" id="typeBtns">
-           <button class="btn-secondary" onclick="trainer.showHint()">Подсказка</button>
-           <button class="btn-primary" onclick="trainer.checkTyping()">Проверить</button>
+           <button type="button" class="btn-secondary btn-explain"
+                   onpointerdown="trainer.toggleHint(true, this)"
+                   onpointerup="trainer.toggleHint(false, this)"
+                   onpointerleave="trainer.toggleHint(false, this)"
+                   onpointercancel="trainer.toggleHint(false, this)"
+                   oncontextmenu="return false"
+                   title="Удерживайте для подсказки">💡</button>
+           <button type="button" class="btn-primary" onclick="trainer.checkTyping()">Проверить</button>
          </div>`;
+
+
+
     }
   }
   function checkQuiz(btn, chosen) {
@@ -609,10 +625,15 @@ function createTrainer(config) {
     const promptData = renderPrompt(item, direction);
     const audioPhrase = promptData.speakText || item.form || item.answer || item.fi || item.full;
 
-    let explainBtn = '';
-    if (typeof config.getExplanation === 'function') {
-      explainBtn = `<button class="btn-secondary btn-explain" onclick="trainer.showExplain()" title="Как образовано?">💡</button>`;
-    }
+      const explainBtn = `<button type="button" class="btn-secondary btn-explain"
+                                onpointerdown="trainer.toggleExplain(true, this)"
+                                onpointerup="trainer.toggleExplain(false, this)"
+                                onpointerleave="trainer.toggleExplain(false, this)"
+                                onpointercancel="trainer.toggleExplain(false, this)"
+                                oncontextmenu="return false"
+                                title="Удерживайте для объяснения">💡</button>`;
+
+
 
     btns.innerHTML = explainBtn + `<button class="btn-primary" onclick="trainer.nextItem(${ok})">Дальше</button>`;
     btns.style.display = 'flex';
@@ -641,10 +662,17 @@ function createTrainer(config) {
     const promptData = renderPrompt(item, direction);
     const audioPhrase = promptData.speakText || item.form || item.answer || item.fi || item.full;
 
-    let explainBtn = '';
+       let explainBtn = '';
     if (typeof config.getExplanation === 'function') {
-      explainBtn = `<button class="btn-secondary btn-explain" onclick="trainer.showExplain()" title="Как образовано?">💡</button>`;
+      explainBtn = `<button type="button" class="btn-secondary btn-explain"
+                            onpointerdown="trainer.toggleExplain(true, this)"
+                            onpointerup="trainer.toggleExplain(false, this)"
+                            onpointerleave="trainer.toggleExplain(false, this)"
+                            onpointercancel="trainer.toggleExplain(false, this)"
+                            oncontextmenu="return false"
+                            title="Удерживайте для объяснения">💡</button>`;
     }
+
 
     $('typeBtns').innerHTML = explainBtn + `<button class="btn-primary" onclick="trainer.nextItem(${ok})">Дальше</button>`;
     playTone(ok);
@@ -669,15 +697,87 @@ function createTrainer(config) {
     renderCard();
   }
 
-  function showHint() {
-    if (config.showHint) return config.showHint(pool[0]);
-    const item = pool[0];
-    const ans = item.form || item.answer || item.fi;
-    const masked = ans.length <= 2 ? ans : [ans[0], ...Array(ans.length - 2).fill('_'), ans.at(-1)].join(' ');
-    $('typeFeedback').innerHTML = `<div class="feedback-box correct" style="letter-spacing:1px;">${masked}</div>`;
+  function toggleHint(show, btnEl = null) {
+    const btn = btnEl || document.querySelector('#typeBtns .btn-explain');
+    const feedback = $('typeFeedback');
+    if (!feedback) return;
+
+    if (!show) {
+      feedback.innerHTML = '';
+      if (btn) {
+        btn.classList.remove('active');
+        btn.blur();
+      }
+      return;
+    }
+
+       const item = pool[0];
+    if (!item) return;
+    if (typeof config.showHint === 'function') {
+      config.showHint(item);
+      if (btn) btn.classList.add('active');
+      return;
+    }
+
+
+    let content = '';
+    if (typeof config.getExplanation === 'function') {
+      content = config.getExplanation(item);
+    } else {
+      const ans = (direction === 'form-to-inf' && item.inf) ? item.inf : (item.form || item.answer || item.fi);
+      content = ans.length <= 2 ? ans : [ans[0], ...Array(ans.length - 2).fill('_'), ans.at(-1)].join(' ');
+    }
+
+    if (content) {
+      feedback.innerHTML = `<div id="hintBox" class="explain-box"><div>${content}</div></div>`;
+      if (btn) btn.classList.add('active');
+    }
   }
 
-  function showExplain() {
+   function toggleExplain(show, btnEl = null) {
+    const btn = btnEl || document.querySelector('#typeBtns .btn-explain');
+    const feedback = $('typeFeedback');
+    if (!feedback) return;
+
+    if (!show) {
+      if (feedback.dataset.original !== undefined) {
+        feedback.innerHTML = feedback.dataset.original;
+        delete feedback.dataset.original;
+      }
+      if (btn) {
+        btn.classList.remove('active');
+        btn.blur();
+      }
+      return;
+    }
+
+    const item = pool[0];
+    if (!item) return;
+
+    let html = '';
+    if (typeof config.getExplanation === 'function') {
+      html = config.getExplanation(item);
+    } else {
+      const ans = (direction === 'form-to-inf' && item.inf) ? item.inf : (item.form || item.answer || item.fi);
+      if (ans) {
+        const masked = ans.length <= 2 ? ans : [ans[0], ...Array(ans.length - 2).fill('_'), ans.at(-1)].join(' ');
+        html = `<span style="font-size:17px;letter-spacing:1.5px"><b>${masked}</b></span>`;
+      }
+    }
+
+    if (!html) return;
+
+    if (!feedback.querySelector('#explainBox') && feedback.dataset.original === undefined) {
+      feedback.dataset.original = feedback.innerHTML;
+    }
+    feedback.innerHTML = `<div id="explainBox" class="explain-box"><div>${html}</div></div>`;
+    if (btn) btn.classList.add('active');
+  }
+
+
+
+
+   function showExplain() {
     if (typeof config.getExplanation !== 'function') return;
     const item = pool[0];
     if (!item) return;
@@ -690,8 +790,12 @@ function createTrainer(config) {
       box.remove();
       if (feedback && feedback.dataset.original) {
         feedback.innerHTML = feedback.dataset.original;
+        delete feedback.dataset.original; // заодно очищаем кэш, чтобы не мешал на следующих карточках
       }
-      if (btn) btn.classList.remove('active');
+      if (btn) {
+        btn.classList.remove('active');
+        btn.blur(); // снимаем фокус с кнопки
+      }
       return;
     }
 
@@ -706,6 +810,7 @@ function createTrainer(config) {
       if (btn) btn.classList.add('active');
     }
   }
+
 
   function renderModesBar() {
     const bar = $('modesBar');
@@ -744,8 +849,8 @@ function createTrainer(config) {
     checkQuiz,
     checkTyping,
     nextItem,
-    showHint,
-    showExplain,
+    toggleHint,
+    toggleExplain,
     renderCard,
     get answered() { return answered; },
     get currentMode() { return currentMode; },

@@ -248,6 +248,75 @@ const trainer = createTrainer({
   getKey: item => item.g + '_' + item.full,
   defaultTopics: new Set(['sta', 'mihin', 'taytyy']),
 
+  getExplanation(item) {
+    const accent = t => `<b style="color:var(--word-accent);font-weight:700">${t}</b>`;
+    const match = item.sentence.match(/\(([^)]+)\)/);
+    const word = match ? match[1] : '';
+
+    // 1. Раздел -sta / -stä
+    if (item.g === 'sta') {
+      const verb = item.full.split(' ')[0].toLowerCase();
+      let rule = 'глагол требует «о ком/чём?» (Elatiivi)';
+      if (verb.startsWith('pidä') || verb.startsWith('tykkä')) {
+        rule = 'pitää / tykätä + «что нравится?»';
+      } else if (verb.startsWith('puhu') || verb.startsWith('kerto') || verb.startsWith('keskustel')) {
+        rule = 'puhua / kertoa + «о чём?»';
+      } else if (verb === 'kiitos') {
+        rule = 'kiitos + «спасибо за что?»';
+      }
+      return `<div style="font-size:14.5px;line-height:1.4">
+                <span style="color:var(--text-muted)">${rule}</span><br>
+                основа ${accent(word)} + ${accent('-sta / -stä')}
+              </div>`;
+    }
+
+    // 2. Раздел Mihin / Missä
+    if (item.g === 'mihin') {
+      if (item.tag.includes('käydä')) {
+        return `<div style="font-size:14.5px;line-height:1.4">
+                  <b>käydä</b> → вопрос ${accent('Missä?')} (где?)<br>
+                  основа ${accent(word)} + ${accent('-ssa/-ssä')} или ${accent('-lla/-llä')}
+                </div>`;
+      }
+      if (item.tag.includes('lähteä')) {
+        return `<div style="font-size:14.5px;line-height:1.4">
+                  <b>lähteä</b> → вопрос ${accent('Mistä?')} (откуда?)<br>
+                  основа ${accent(word)} + ${accent('-sta/-stä')} или ${accent('-lta/-ltä')}
+                </div>`;
+      }
+      // Mihin? (mennä, tulla, jäädä, saapua, unohtaa)
+      const isVerb = item.answer.endsWith('maan') || item.answer.endsWith('mään');
+      if (isVerb) {
+        return `<div style="font-size:14.5px;line-height:1.4">
+                  <b>mennä</b> + действие → ${accent('Mihin?')} (3-й инф.)<br>
+                  основа + ${accent('-maan / -mään')}
+                </div>`;
+      }
+      return `<div style="font-size:14.5px;line-height:1.4">
+                движение к цели → вопрос ${accent('Mihin?')} (куда?)<br>
+                основа ${accent(word)} + ${accent('-Vn / -seen / -lle')}
+              </div>`;
+    }
+
+    // 3. Раздел Täytyy
+    if (item.g === 'taytyy') {
+      if (item.tag.includes('Генитив')) {
+        return `<div style="font-size:14.5px;line-height:1.4">
+                  <b>Кто должен?</b> → ставим в ${accent('Genetiivi')}<br>
+                  ${accent(word)} → основа + ${accent('-n')}
+                </div>`;
+      }
+      return `<div style="font-size:14.5px;line-height:1.4">
+                после <b>täytyy</b> глагол не меняется<br>
+                ставим начальную форму (${accent('1-й инфинитив')})
+              </div>`;
+    }
+
+    return '';
+  },
+
+
+
   renderPrompt(item) {
     const formatted = item.sentence
       .replace('[...]', '<span class="blank-wrap"><span class="blank-slot"></span></span>')
