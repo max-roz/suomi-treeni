@@ -625,15 +625,9 @@ function createTrainer(config) {
     const promptData = renderPrompt(item, direction);
     const audioPhrase = promptData.speakText || item.form || item.answer || item.fi || item.full;
 
-      const explainBtn = `<button type="button" class="btn-secondary btn-explain"
-                                onpointerdown="trainer.toggleExplain(true, this)"
-                                onpointerup="trainer.toggleExplain(false, this)"
-                                onpointerleave="trainer.toggleExplain(false, this)"
-                                onpointercancel="trainer.toggleExplain(false, this)"
-                                oncontextmenu="return false"
-                                title="Удерживайте для объяснения">💡</button>`;
-
-
+     const explainBtn = `<button type="button" class="btn-secondary btn-explain"
+                                onclick="trainer.showExplain(this)"
+                                title="Как образовано?">💡</button>`;
 
     btns.innerHTML = explainBtn + `<button class="btn-primary" onclick="trainer.nextItem(${ok})">Дальше</button>`;
     btns.style.display = 'flex';
@@ -777,39 +771,11 @@ function createTrainer(config) {
 
 
 
-   function showExplain() {
-    if (typeof config.getExplanation !== 'function') return;
-    const item = pool[0];
-    if (!item) return;
-
-    const btn = document.querySelector('.btn-explain');
-    let box = $('explainBox');
-    const feedback = $('typeFeedback');
-
-    if (box) {
-      box.remove();
-      if (feedback && feedback.dataset.original) {
-        feedback.innerHTML = feedback.dataset.original;
-        delete feedback.dataset.original; // заодно очищаем кэш, чтобы не мешал на следующих карточках
-      }
-      if (btn) {
-        btn.classList.remove('active');
-        btn.blur(); // снимаем фокус с кнопки
-      }
-      return;
-    }
-
-    const html = config.getExplanation(item);
-    if (!html) return;
-
-    if (feedback) {
-      if (!feedback.dataset.original) {
-        feedback.dataset.original = feedback.innerHTML;
-      }
-      feedback.innerHTML = `<div id="explainBox" class="explain-box"><div>${html}</div></div>`;
-      if (btn) btn.classList.add('active');
-    }
+    function showExplain(btnEl = null) {
+    const isOpen = !!$('explainBox');
+    toggleExplain(!isOpen, btnEl);
   }
+
 
 
   function renderModesBar() {
@@ -848,9 +814,10 @@ function createTrainer(config) {
     selectAllTopics,
     checkQuiz,
     checkTyping,
-    nextItem,
+   nextItem,
     toggleHint,
     toggleExplain,
+    showExplain,
     renderCard,
     get answered() { return answered; },
     get currentMode() { return currentMode; },
