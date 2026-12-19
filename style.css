@@ -77,7 +77,21 @@ body {
   flex-direction: column;
   align-items: center;
   padding: calc(8px + env(safe-area-inset-top, 0px)) 10px calc(14px + env(safe-area-inset-bottom, 0px));
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
+
+.word-box,
+.feedback-box,
+.explain-box,
+.modal-body,
+input {
+  user-select: text;
+  -webkit-user-select: text;
+  -webkit-touch-callout: default;
+}
+
 
 
 
