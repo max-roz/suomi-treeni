@@ -144,7 +144,46 @@ function playTone(ok) {
     osc.connect(gain);
     gain.connect(audioCtx.destination);
     osc.type = 'triangle';
-    if (ok) {
+    if (ok === 'fanfare') {
+      // Фильтр для благородного тембра духовых фанфар
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(1600, now);
+      filter.frequency.linearRampToValueAtTime(2600, now + 0.22); // «раскрытие» звука на аккорде
+      filter.frequency.exponentialRampToValueAtTime(900, now + 1.5);
+      filter.connect(audioCtx.destination);
+
+      const voices = [
+        // 1. Затакт «Та-» (доминанта Соль — создаёт торжественное ожидание)
+        [196.00, 0.00, 0.14, 0.22, 'triangle'], // Соль3
+        [392.00, 0.00, 0.14, 0.20, 'sawtooth'], // Соль4
+        [493.88, 0.00, 0.14, 0.18, 'sawtooth'], // Си4
+
+        // 2. Разрешение в мощный аккорд «-даааа!» (0.15с, 1.45с)
+        [130.81, 0.15, 1.45, 0.34, 'sine'],     // До3 (глубокий оркестровый бас)
+        [261.63, 0.15, 1.45, 0.26, 'triangle'], // До4
+        [329.63, 0.15, 1.45, 0.20, 'sawtooth'], // Ми4 (духовой тембр)
+        [392.00, 0.15, 1.45, 0.20, 'sawtooth'], // Соль4
+        [523.25, 0.15, 1.45, 0.22, 'sawtooth'], // До5
+        [525.50, 0.15, 1.45, 0.14, 'triangle'], // До5 хорус (объём зала)
+        [659.25, 0.15, 1.45, 0.16, 'triangle']  // Ми5 (яркая верхушка)
+      ];
+
+      voices.forEach(([freq, start, dur, vol, type]) => {
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = type;
+        o.connect(g);
+        g.connect(filter);
+        o.frequency.setValueAtTime(freq, now + start);
+        g.gain.setValueAtTime(0.001, now + start);
+        g.gain.linearRampToValueAtTime(vol, now + start + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + start + dur);
+        o.start(now + start);
+        o.stop(now + start + dur + 0.04);
+      });
+    } else if (ok) {
+
       osc.frequency.setValueAtTime(523.25, now);
       osc.frequency.setValueAtTime(659.25, now + 0.11);
       gain.gain.setValueAtTime(0.001, now);
@@ -153,6 +192,7 @@ function playTone(ok) {
       osc.start(now);
       osc.stop(now + 0.34);
     } else {
+
       osc.frequency.setValueAtTime(165, now);
       osc.frequency.linearRampToValueAtTime(135, now + 0.22);
       gain.gain.setValueAtTime(0.001, now);
@@ -539,25 +579,30 @@ function createTrainer(config) {
         return;
       }
 
-      const mArr = [...sessionMistakes.values()];
+     const mArr = [...sessionMistakes.values()];
       const mHTML = mArr.length
         ? `<div class="mistakes-list">
-             <div style="font-weight:700;margin-bottom:4px;">Ошибки (${mArr.length}):</div>
-             ${mArr.map(m => `<div><b>${m.full || m.form || m.fi || m.answer}</b> — ${m.ru || m.sub || ''}</div>`).join('')}
+             ${mArr.map(m => {
+               const fi = m.full || m.form || m.fi || m.answer || '';
+               const ru = m.v?.ru || m.ru || m.translation || m.sub || '';
+               return `<div><b>${fi}</b>${ru ? ` - ${ru}` : ''}</div>`;
+             }).join('')}
            </div>`
         : '';
 
+      playTone('fanfare');
       area.innerHTML = `
         <div class="word-box">
           <div style="color:var(--success-text)">${ICONS.trophy}</div>
           <div class="word-main" style="color:var(--success-text)">Hyvää työtä!</div>
-          <div style="font-size:13px;color:var(--text-muted);margin-top:6px;">Раунд завершён!${mHTML}</div>
+          <div class="word-trans" style="border:none"><b>${errorCount}</b> ошибок ${mHTML}</div>
         </div>
         <div class="buttons">
-          ${mArr.length ? `<button class="btn-wrong" onclick="trainer.resetSession(true)">Повторить ошибки</button>` : ''}
-          <button class="btn-primary" onclick="trainer.resetSession(false)">Следующий раунд →</button>
+          ${mArr.length ? `<button class="btn-wrong" onclick="trainer.resetSession(true)">Исправить</button>` : ''}
+          <button class="btn-primary" onclick="trainer.resetSession(false)">Дальше</button>
         </div>`;
       return;
+
     }
 
     const item = pool[0];
