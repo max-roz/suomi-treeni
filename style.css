@@ -840,3 +840,9 @@ button {
   line-height: 1.4;
 }
 
+/* Защита от разрыва длинных слов в карточках */
+.word-main {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  hyphens: none;
+}
