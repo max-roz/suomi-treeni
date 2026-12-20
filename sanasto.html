@@ -1290,7 +1290,7 @@ function renderChips() {
 }
 
 function toggleGroup(g) {
-  if (groupMode === 'lessons') g = Number(g); // ← добавить эту строку
+  if (groupMode === 'lessons') g = Number(g); 
   if (selectedGroups.has(g)) {
     if (selectedGroups.size > 1) selectedGroups.delete(g);
   } else {
@@ -1473,7 +1473,7 @@ function nextCard(k, studyOnly = false) {
   else if (k) {
     learnedCount++;
     learnedWords.add(c.fi);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify([...learnedWords])); // ← добавить эту строку
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([...learnedWords])); 
   }
   else { errorCount++; sessionMistakes.set(c.fi, c); }
   isFlipped = false;
