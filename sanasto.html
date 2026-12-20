@@ -1451,12 +1451,18 @@ const tagText = groupMode === 'lessons' ? `Урок ${w.k}` : `Тема ${topicN
   } else if (currentMode === 'typing') {
     const ph = isFi ? 'Напишите по-русски...' : 'Напишите по-фински...';
     area.innerHTML = hdr + '<div class="word-box"><div class="word-main">' + boxWord + '</div></div>' +
-      '<input type="search" id="typeInput" class="answer-input" placeholder="' + ph + '" readonly autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" onfocus="this.removeAttribute(\'readonly\');clearHint()" oninput="clearHint()" onkeydown="if(event.key===\'Enter\')checkTyping()">' +
-            '<div id="typeFeedback"></div><div class="buttons" id="typeBtns">' +
-      '<button type="button" class="btn-secondary btn-explain" ' +
-      'onpointerdown="toggleAns(true)" onpointerup="toggleAns(false)" onpointerleave="toggleAns(false)" onpointercancel="toggleAns(false)" ' +
-      'oncontextmenu="return false" title="Удерживайте для подсказки">💡</button>' +
-      '<button type="button" class="btn-primary" onclick="checkTyping()">Проверить</button></div>';
+              '<input type="search" id="typeInput" class="answer-input" placeholder="' + ph + '" readonly autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" onfocus="this.removeAttribute(\'readonly\');clearHint()" oninput="clearHint()" onkeydown="if(event.key===\'Enter\')checkTyping()">' +
+            `<div id="typeFeedback"></div>
+       <div class="buttons" id="typeBtns">
+         <button type="button" class="btn-secondary btn-explain"
+
+
+                 onpointerdown="toggleAns(true)" onpointerup="toggleAns(false)"
+                 onpointerleave="toggleAns(false)" onpointercancel="toggleAns(false)"
+                 oncontextmenu="return false" title="Удерживайте для подсказки">${ICONS.eye}</button>
+         <button type="button" class="btn-primary" onclick="checkTyping()">Проверить</button>
+       </div>`;
+
   }
 }
 
@@ -1514,11 +1520,12 @@ function checkTyping() {
 
    $("typeFeedback").innerHTML = '<div class="feedback-box ' + (ok ? 'correct' : 'wrong') + '">' + rightText + '</div>';
   inp.classList.add(ok ? 'correct' : 'wrong');
-  $("typeBtns").innerHTML =
-    '<button type="button" class="btn-secondary btn-explain" ' +
-    'onpointerdown="toggleAns(true)" onpointerup="toggleAns(false)" onpointerleave="toggleAns(false)" onpointercancel="toggleAns(false)" ' +
-    'oncontextmenu="return false" title="Удерживайте для подсказки">💡</button>' +
-    '<button type="button" class="btn-primary" onclick="nextCard(' + ok + ')">Дальше</button>';
+   $("typeBtns").innerHTML = `
+    <button type="button" class="btn-secondary btn-explain"
+            onpointerdown="toggleAns(true)" onpointerup="toggleAns(false)"
+            onpointerleave="toggleAns(false)" onpointercancel="toggleAns(false)"
+            oncontextmenu="return false" title="Удерживайте для подсказки">${ICONS.eye}</button>
+    <button type="button" class="btn-primary" onclick="nextCard(${ok})">Дальше</button>`;
 
   playTone(ok);
   setTimeout(() => speak(w.fi, false), isAndroid && !isMuted ? 120 : 0);
