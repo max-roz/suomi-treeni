@@ -52,8 +52,8 @@
 
 <div class="modes-row-2" id="topicBar" style="display:grid; grid-template-columns:repeat(3,1fr); background:none; border:none; padding:0; gap:6px;">
       <div class="chip active" onclick="toggleTopic('mihin', this)">Mihin? (Куда)</div>
-      <div class="chip active" onclick="toggleTopic('missa', this)">Missä? (Где)</div>
-      <div class="chip active" onclick="toggleTopic('mista', this)">Mistä? (Откуда)</div>
+      <div class="chip" onclick="toggleTopic('missa', this)">Missä? (Где)</div>
+      <div class="chip" onclick="toggleTopic('mista', this)">Mistä? (Откуда)</div>
     </div>
 
     <div class="global-progress">
@@ -340,7 +340,7 @@ const trainer = createTrainer({
   storageKey: 'sm1_places_learned_v1',
   db: placesDB,
   getKey: item => item.g + '_' + item.answer,
-    defaultTopics: new Set(['mihin', 'missa', 'mista']),
+    defaultTopics: new Set(['mihin']),
 
   renderPrompt(item) {
     const formatted = item.sentence
