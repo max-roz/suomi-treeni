@@ -51,10 +51,10 @@
 
       <div class="types-grid" id="lessonsContainer">
         <div class="chip active" data-id="1" onclick="toggleType(1, this)">Тип 1</div>
-        <div class="chip active" data-id="2" onclick="toggleType(2, this)">Тип 2</div>
-        <div class="chip active" data-id="3" onclick="toggleType(3, this)">Тип 3</div>
-        <div class="chip active" data-id="4" onclick="toggleType(4, this)">Тип 4</div>
-        <div class="chip active" data-id="5" onclick="toggleType(5, this)">Тип 5</div>
+        <div class="chip" data-id="2" onclick="toggleType(2, this)">Тип 2</div>
+        <div class="chip" data-id="3" onclick="toggleType(3, this)">Тип 3</div>
+        <div class="chip" data-id="4" onclick="toggleType(4, this)">Тип 4</div>
+        <div class="chip" data-id="5" onclick="toggleType(5, this)">Тип 5</div>
       </div>
 
       <div class="global-progress">
@@ -787,7 +787,7 @@ var direction = 'inf-to-form'; // inf-to-form | form-to-inf
       storageKey: 'sm1_verbit_learned_v1',
       db: currentDB,
       getKey: item => `${item.inf}_${item.p.key}_${item.isNeg ? 'neg' : 'pos'}_${direction}`,
-      defaultTopics: new Set(['1','2','3','4','5']),
+      defaultTopics: new Set(['1']),
       // defaultMode: 'quiz',
 
 
