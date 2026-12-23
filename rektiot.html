@@ -52,8 +52,8 @@
 
     <div class="modes-row-2" id="topicBar" style="display:grid; grid-template-columns:repeat(3,1fr); background:none; border:none; padding:0; gap:6px;">
       <div class="chip active" onclick="toggleTopic('sta', this)">-sta / -stä</div>
-      <div class="chip active" onclick="toggleTopic('mihin', this)">Mihin / Missä</div>
-      <div class="chip active" onclick="toggleTopic('taytyy', this)">Täytyy</div>
+      <div class="chip" onclick="toggleTopic('mihin', this)">Mihin / Missä</div>
+      <div class="chip" onclick="toggleTopic('taytyy', this)">Täytyy</div>
     </div>
 
     <div class="global-progress">
@@ -246,7 +246,7 @@ const trainer = createTrainer({
   storageKey: 'sm1_rektiot_learned_v1',
   db: rektiotDB,
   getKey: item => item.g + '_' + item.full,
-  defaultTopics: new Set(['sta', 'mihin', 'taytyy']),
+  defaultTopics: new Set(['sta']),
 
   getExplanation(item) {
     const accent = t => `<b style="color:var(--word-accent);font-weight:700">${t}</b>`;
