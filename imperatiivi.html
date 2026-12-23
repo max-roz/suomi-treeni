@@ -51,7 +51,7 @@
 
     <div class="modes-row-2" id="topicBar" style="display:grid; grid-template-columns:repeat(2,1fr); background:none; border:none; padding:0; gap:6px;">
       <div class="chip active" onclick="toggleTopic('pos', this)">Утвердительные (+)</div>
-      <div class="chip active" onclick="toggleTopic('neg', this)">Отрицательные (Älä...)</div>
+      <div class="chip" onclick="toggleTopic('neg', this)">Отрицательные (Älä...)</div>
     </div>
 
     <div class="global-progress">
@@ -238,7 +238,7 @@ const trainer = createTrainer({
   storageKey: 'sm1_imp_learned_v1',
   db: impDB,
   getKey: item => item.g + '_' + item.full,
-  defaultTopics: new Set(['pos', 'neg']),
+  defaultTopics: new Set(['pos']),
 
   getExplanation(item) {
     const strike = (keep, cut) =>
