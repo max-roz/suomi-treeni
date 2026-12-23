@@ -67,10 +67,10 @@
 
       <div class="types-grid" id="topicBar">
         <div class="chip active" onclick="toggleTopic('double', this)">kk/pp/tt</div>
-        <div class="chip active" onclick="toggleTopic('single', this)">k / p / t</div>
-        <div class="chip active" onclick="toggleTopic('son', this)">nk/nt/mp</div>
-        <div class="chip active" onclick="toggleTopic('liq', this)">lt / rt</div>
-        <div class="chip active" onclick="toggleTopic('none', this)">Без KPT</div>
+        <div class="chip" onclick="toggleTopic('single', this)">k / p / t</div>
+        <div class="chip" onclick="toggleTopic('son', this)">nk/nt/mp</div>
+        <div class="chip" onclick="toggleTopic('liq', this)">lt / rt</div>
+        <div class="chip" onclick="toggleTopic('none', this)">Без KPT</div>
       </div>
 
       <div class="global-progress">
@@ -379,7 +379,7 @@ const trainer = createTrainer({
   storageKey: 'sm1_kpt_learned_v1',
   db: kptDB,
   getKey: item => item.base + '_' + item.suf + '_' + direction,
-  defaultTopics: new Set(['double', 'single', 'son', 'liq', 'none']),
+  defaultTopics: new Set(['double']),
   // defaultMode: 'typing',
 
   renderPrompt(item) {
