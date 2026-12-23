@@ -51,9 +51,9 @@
 
     <div class="modes-row-2" id="topicBar" style="display:grid; grid-template-columns:repeat(4,1fr); background:none; border:none; padding:0; gap:5px;">
       <div class="chip active" onclick="toggleTopic('num', this)">Числа</div>
-      <div class="chip active" onclick="toggleTopic('time', this)">Время</div>
-      <div class="chip active" onclick="toggleTopic('month', this)">Месяцы</div>
-      <div class="chip active" onclick="toggleTopic('date', this)">Даты</div>
+      <div class="chip" onclick="toggleTopic('time', this)">Время</div>
+      <div class="chip" onclick="toggleTopic('month', this)">Месяцы</div>
+      <div class="chip" onclick="toggleTopic('date', this)">Даты</div>
     </div>
 
     <div class="global-progress">
@@ -458,7 +458,7 @@ const trainer = createTrainer({
   db: numDB,
 
   getKey: item => item.g + '_' + item.prompt + '_' + direction,
-  defaultTopics: new Set(['num', 'time', 'month', 'date']),
+  defaultTopics: new Set(['num']),
 
   renderPrompt(item) {
     const isClock = item.g === 'time' && direction === 'to-fi' && typeof item.h === 'number';
