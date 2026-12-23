@@ -51,9 +51,9 @@
 
     <div class="modes-row-2" id="topicBar" style="display:grid; grid-template-columns:repeat(4,1fr); background:none; border:none; padding:0; gap:5px;">
       <div class="chip active" onclick="toggleTopic('nen', this)">-nen</div>
-      <div class="chip active" onclick="toggleTopic('e', this)">-e</div>
-      <div class="chip active" onclick="toggleTopic('inew', this)">-i (нов.)</div>
-      <div class="chip active" onclick="toggleTopic('iold', this)">-i (стар.)</div>
+      <div class="chip" onclick="toggleTopic('e', this)">-e</div>
+      <div class="chip" onclick="toggleTopic('inew', this)">-i (нов.)</div>
+      <div class="chip" onclick="toggleTopic('iold', this)">-i (стар.)</div>
     </div>
 
     <div class="global-progress">
@@ -277,7 +277,7 @@ const trainer = createTrainer({
   storageKey: 'sm1_sanatyypit_learned_v1',
   db: typesDB,
   getKey: item => item.g + '_' + item.base + '_' + item.suf,
-  defaultTopics: new Set(['nen', 'e', 'inew', 'iold']),
+  defaultTopics: new Set(['nen']),
 
 
   getExplanation(item) {
