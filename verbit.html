@@ -1231,20 +1231,21 @@ getQuizOptions(item) {
     });
 
     // ====================== УПРАВЛЕНИЕ ======================
-    function toggleType(t, el) {
-      if (selectedTypes.has(t)) {
-        if (selectedTypes.size > 1) {
-          selectedTypes.delete(t);
-          el.classList.remove('active');
-        }
-      } else {
-        selectedTypes.add(t);
-        el.classList.add('active');
-      }
-      currentDB = buildTasks();
-      trainer.db = currentDB;
-      trainer.resetSession();
+   function toggleType(t, el) {
+  t = Number(t); // Превращаем '2' в число 2
+  if (selectedTypes.has(t)) {
+    if (selectedTypes.size > 1) {
+      selectedTypes.delete(t);
+      el.classList.remove('active');
     }
+  } else {
+    selectedTypes.add(t);
+    el.classList.add('active');
+  }
+  currentDB = buildTasks();
+  trainer.db = currentDB;
+  trainer.resetSession();
+}
 
 
     function selectAll(all) {
