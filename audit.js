@@ -257,14 +257,4 @@ async function auditDeep() {
 // Автозапуск всех проверок подряд:
 (async () => { auditData(); await auditUI(); await auditDeep(); })();
 
-<FeedbackBlock>
-  <FeedbackQuestion
-    question="Удобно ли такое объединение скриптов?"
-    options="Нужна помощь со Snippets|Всё отлично, сохраню"
-  />
-  <FeedbackQuestion
-    question="Нужны ли ещё проверки для тренажёров?"
-    options="Добавить проверку озвучки|Пока достаточно"
-  />
-</FeedbackBlock>
 
