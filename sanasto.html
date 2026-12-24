@@ -1421,7 +1421,7 @@ function renderCard() {
   const speakBtnHTML = isAndroid
     ? `<button type="button" class="btn-speak" id="speakBtn" onclick="speak('${safeFi}', true)" title="Произнести">${ICONS.speak}</button>` : '';
   const umlautHTML = (!isFi && currentMode === 'typing')
-    ? `<div class="umlauts"><button type="button" class="umlaut-btn" onclick="addChar('ä')">ä</button><button type="button" class="umlaut-btn" onclick="addChar('ö')">ö</button><button type="button" class="umlaut-btn" onclick="addChar('å')">å</button></div>` : '';
+    ? `<div class="umlauts"><button type="button" class="umlaut-btn" onclick="addChar('ä')">ä</button><button type="button" class="umlaut-btn" onclick="addChar('ö')">ö</button></div>` : '';
   const activeTopics = (w.topics || []).filter(t => selectedGroups.has(t));
 const topicNums = (activeTopics.length ? activeTopics : (w.topics || ['t1']))
   .map(t => t.replace('t', ''))

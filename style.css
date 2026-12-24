@@ -9,7 +9,7 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; a
   --border: #2A2F37;
   --border-active: #F5B841;
   --accent: #F5B841;
-  --accent-dim: rgba(245, 184, 65, 0.14);
+  --accent-dim: #373125;
   --accent-text: #111317;
   --btn-bg: #F5B841;
   --text-main: #F3F4F6;
@@ -157,8 +157,45 @@ button {
 }
 .header-row { display: flex; justify-content: center; align-items: center; position: relative; min-height: 32px; margin-bottom: 4px; }
 .tag { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; color: var(--text-muted); text-transform: uppercase; }
-.umlauts { position: absolute; left: 0; display: flex; gap: 5px; }
-.umlaut-btn { width: 34px; height: 32px; border-radius: 9px; background: var(--surface); border: 1px solid var(--border); color: var(--accent); font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+
+
+.umlauts {
+  position: absolute;
+  left: 0;
+  display: flex;
+  gap: 5px;
+}
+
+.umlaut-btn {
+  width: 34px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 15px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.umlaut-btn.active,
+.umlaut-btn:active {
+  background: var(--accent-dim);
+  border-color: var(--border-active);
+  color: var(--accent);
+}
+
+@media (hover: hover) {
+  .umlaut-btn:hover {
+    background: var(--surface-hover);
+    color: var(--accent);
+  }
+}
+
+
 .btn-speak { position: absolute; right: 0; width: 34px; height: 32px; border-radius: 9px; background: var(--surface); border: 1px solid var(--border); color: var(--text-muted); display: flex; align-items: center; justify-content: center; }
 
 .word-box { text-align: center; padding: 10px 4px 12px; display: flex; flex-direction: column; justify-content: flex-start; }
@@ -667,17 +704,26 @@ button {
   background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: 10px;
-  color: var(--text-main);
+  color: var(--text-muted);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   padding: 0;
-  transition: background-color 0.15s, border-color 0.15s;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
 }
 
 .dir-swap-btn:active {
   background: var(--surface-hover);
+  color: var(--accent);
+}
+
+
+
+.dir-swap-btn:active {
+  background: var(--accent-dim);
+  border-color: var(--border-active);
+  color: var(--accent);
 }
 
 /* Кнопка-подсказка (💡) */
@@ -687,7 +733,7 @@ button {
   font-size: 18px;
   background: var(--surface);
   border: 1px solid var(--border);
-  color: var(--text-main);
+  color: var(--text-muted);
   border-radius: 14px;
   height: 48px;
   display: flex;
