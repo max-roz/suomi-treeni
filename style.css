@@ -63,7 +63,8 @@ html.light {
 [data-trainer="2"] { --chip-active-bg: #3D6636; } /* 2. Kiwi */
 [data-trainer="3"] { --chip-active-bg: #544278; } /* 3. Jelly */
 [data-trainer="4"] { --chip-active-bg: #7D4E2D; } /* 4. Pumpkin */
-[data-trainer="5"] { --chip-active-bg: #7A3B42; } /* 5. Strawberry */
+[data-trainer="5"] { --chip-active-bg: #3D527A; } /* 5. Slate Indigo */
+
 [data-trainer="6"] { --chip-active-bg: #7A6228; } /* 6. Banana */
 [data-trainer="7"] { --chip-active-bg: #2C635B; } /* 7. Mint */
 [data-trainer="8"] { --chip-active-bg: #6E3B59; } /* 8. Rose */
@@ -74,7 +75,7 @@ html.light[data-trainer="1"], html.light [data-trainer="1"] { --chip-active-bg: 
 html.light[data-trainer="2"], html.light [data-trainer="2"] { --chip-active-bg: #4C8043 !important; }
 html.light[data-trainer="3"], html.light [data-trainer="3"] { --chip-active-bg: #685294 !important; }
 html.light[data-trainer="4"], html.light [data-trainer="4"] { --chip-active-bg: #B55D35 !important; }
-html.light[data-trainer="5"], html.light [data-trainer="5"] { --chip-active-bg: #9E434D !important; }
+html.light[data-trainer="5"], html.light [data-trainer="5"] { --chip-active-bg: #4A6494 !important; }
 html.light[data-trainer="6"], html.light [data-trainer="6"] { --chip-active-bg: #A38129 !important; }
 html.light[data-trainer="7"], html.light [data-trainer="7"] { --chip-active-bg: #2E7D73 !important; }
 html.light[data-trainer="8"], html.light [data-trainer="8"] { --chip-active-bg: #8A4A70 !important; }
