@@ -137,69 +137,76 @@ function playTone(ok) {
   if (isMuted) return;
   try {
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    const now = audioCtx.currentTime;
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.type = 'triangle';
-    if (ok === 'fanfare') {
-      // Фильтр для благородного тембра духовых фанфар
-      const filter = audioCtx.createBiquadFilter();
-      filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(1600, now);
-      filter.frequency.linearRampToValueAtTime(2600, now + 0.22); // «раскрытие» звука на аккорде
-      filter.frequency.exponentialRampToValueAtTime(900, now + 1.5);
-      filter.connect(audioCtx.destination);
+    const run = () => {
+      const now = audioCtx.currentTime;
+      if (ok === 'fanfare') {
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(1600, now);
+        filter.frequency.linearRampToValueAtTime(2600, now + 0.22);
+        filter.frequency.exponentialRampToValueAtTime(900, now + 1.5);
+        filter.connect(audioCtx.destination);
 
-      const voices = [
-        // 1. Затакт «Та-» (доминанта Соль — создаёт торжественное ожидание)
-        [196.00, 0.00, 0.14, 0.22, 'triangle'], // Соль3
-        [392.00, 0.00, 0.14, 0.20, 'sawtooth'], // Соль4
-        [493.88, 0.00, 0.14, 0.18, 'sawtooth'], // Си4
+        const voices = [
+          [196.00, 0.00, 0.14, 0.22, 'triangle'],
+          [392.00, 0.00, 0.14, 0.20, 'sawtooth'],
+          [493.88, 0.00, 0.14, 0.18, 'sawtooth'],
+          [130.81, 0.15, 1.45, 0.34, 'sine'],
+          [261.63, 0.15, 1.45, 0.26, 'triangle'],
+          [329.63, 0.15, 1.45, 0.20, 'sawtooth'],
+          [392.00, 0.15, 1.45, 0.20, 'sawtooth'],
+          [523.25, 0.15, 1.45, 0.22, 'sawtooth'],
+          [525.50, 0.15, 1.45, 0.14, 'triangle'],
+          [659.25, 0.15, 1.45, 0.16, 'triangle']
+        ];
 
-        // 2. Разрешение в мощный аккорд «-даааа!» (0.15с, 1.45с)
-        [130.81, 0.15, 1.45, 0.34, 'sine'],     // До3 (глубокий оркестровый бас)
-        [261.63, 0.15, 1.45, 0.26, 'triangle'], // До4
-        [329.63, 0.15, 1.45, 0.20, 'sawtooth'], // Ми4 (духовой тембр)
-        [392.00, 0.15, 1.45, 0.20, 'sawtooth'], // Соль4
-        [523.25, 0.15, 1.45, 0.22, 'sawtooth'], // До5
-        [525.50, 0.15, 1.45, 0.14, 'triangle'], // До5 хорус (объём зала)
-        [659.25, 0.15, 1.45, 0.16, 'triangle']  // Ми5 (яркая верхушка)
-      ];
+        voices.forEach(([freq, start, dur, vol, type]) => {
+          const o = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          o.type = type;
+          o.connect(g);
+          g.connect(filter);
+          o.frequency.setValueAtTime(freq, now + start);
+          g.gain.setValueAtTime(0.001, now + start);
+          g.gain.linearRampToValueAtTime(vol, now + start + 0.03);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + start + dur);
+          o.start(now + start);
+          o.stop(now + start + dur + 0.04);
+        });
+        return;
+      }
 
-      voices.forEach(([freq, start, dur, vol, type]) => {
-        const o = audioCtx.createOscillator();
-        const g = audioCtx.createGain();
-        o.type = type;
-        o.connect(g);
-        g.connect(filter);
-        o.frequency.setValueAtTime(freq, now + start);
-        g.gain.setValueAtTime(0.001, now + start);
-        g.gain.linearRampToValueAtTime(vol, now + start + 0.03);
-        g.gain.exponentialRampToValueAtTime(0.0001, now + start + dur);
-        o.start(now + start);
-        o.stop(now + start + dur + 0.04);
-      });
-    } else if (ok) {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
 
-      osc.frequency.setValueAtTime(523.25, now);
-      osc.frequency.setValueAtTime(659.25, now + 0.11);
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.linearRampToValueAtTime(0.65, now + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.32);
-      osc.start(now);
-      osc.stop(now + 0.34);
+      if (ok) {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(523.25, now);
+        osc.frequency.setValueAtTime(659.25, now + 0.11);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.65, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.32);
+        osc.start(now);
+        osc.stop(now + 0.34);
+      } else {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(220.00, now);        // Ля3
+        osc.frequency.setValueAtTime(174.61, now + 0.13); // Фа3
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.75, now + 0.015);
+        gain.gain.setValueAtTime(0.70, now + 0.13);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.36);
+        osc.start(now);
+        osc.stop(now + 0.38);
+      }
+    };
+
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume().then(run).catch(() => {});
     } else {
-
-      osc.frequency.setValueAtTime(165, now);
-      osc.frequency.linearRampToValueAtTime(135, now + 0.22);
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.linearRampToValueAtTime(0.45, now + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
-      osc.start(now);
-      osc.stop(now + 0.26);
+      run();
     }
   } catch (e) {}
 }
@@ -488,7 +495,7 @@ function createTrainer(config) {
     const area = $('gameArea');
     if (!area) return;
 
-     const statsBar = document.querySelector('.stats');
+    const statsBar = document.querySelector('.stats');
     if (statsBar) {
       if (currentMode === 'flashcards') {
         statsBar.style.display = 'none';
@@ -497,13 +504,15 @@ function createTrainer(config) {
         const doneInRound = totalInRound - pool.length;
         const percent = totalInRound > 0 ? Math.round((doneInRound / totalInRound) * 100) : 0;
 
-        statsBar.innerHTML = `
-          <div class="progress-track">
-            <div class="progress-fill" style="width: ${percent}%"></div>
-          </div>
-        `;
+        let fill = statsBar.querySelector('.progress-fill');
+        if (!fill) {
+          statsBar.innerHTML = '<div class="progress-track"><div class="progress-fill"></div></div>';
+          fill = statsBar.querySelector('.progress-fill');
+        }
+        fill.style.width = `${percent}%`;
       }
     }
+
 
 
 

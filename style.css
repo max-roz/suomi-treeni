@@ -162,8 +162,26 @@ button {
 .top-bar .back-btn { justify-self: start; }
 .top-bar > span { justify-self: center; }
 .back-btn { display: inline-flex; align-items: center; gap: 5px; color: var(--text-main); text-decoration: none; font-size: 13px; font-weight: 600; }
-.link-btn { color: var(--text-muted); font-size: 12px; font-weight: 500; padding: 0; }
-.link-btn:hover { color: var(--accent); }
+.link-btn {
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 0;
+  transition: color 0.15s;
+}
+
+@media (hover: hover) {
+  .link-btn:hover {
+    color: var(--chip-active-bg);
+  }
+}
+
+.link-btn:active,
+.link-btn.active {
+  color: var(--chip-active-bg);
+}
+
+
 /* Сетки выбора тем/типов для разных тренажёров */
 .lessons-grid { display: grid; grid-template-columns: repeat(9, 1fr); gap: 5px; }
 .types-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
@@ -455,10 +473,25 @@ html.light .btn-primary.is-wrong {
   width: 26px;
   height: 22px;
   color: var(--text-muted);
+  transition: color 0.15s;
 }
 
-.footer-icon-btn:hover {
-  color: var(--accent);
+@media (hover: hover) {
+  .footer-icon-btn:hover {
+    color: var(--chip-active-bg);
+  }
+}
+
+.footer-icon-btn:active,
+.footer-icon-btn.active {
+  color: var(--chip-active-bg);
+}
+
+
+.footer-icon-btn:active,
+.footer-icon-btn.active {
+  background: var(--chip-active-bg);
+  color: var(--chip-active-text);
 }
 .footer-landscape { display: none; }
 #gameArea { display: flex; flex-direction: column; flex: 1; }
