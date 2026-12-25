@@ -293,7 +293,7 @@ button {
 
 .btn-speak { position: absolute; right: 0; width: 34px; height: 32px; border-radius: 9px; background: var(--surface); border: 1px solid var(--border); color: var(--text-muted); display: flex; align-items: center; justify-content: center; }
 
-.word-box { text-align: center; padding: 10px 4px 12px; display: flex; flex-direction: column; justify-content: flex-start; }
+.word-box { text-align: center; padding: 6px 4px 8px; display: flex; flex-direction: column; justify-content: flex-start; }
 .word-box.fixed-card { height: 145px; }
 .word-trans:empty { display: none; }
 .word-main { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 32px; font-weight: 700; letter-spacing: -0.5px; color: var(--text-main); line-height: 1.2; word-break: break-word; }
@@ -380,7 +380,8 @@ button {
 .fb-trans { font-style: italic; color: var(--text-muted); font-size: 14.5px; margin-top: 4px; display: block; }
 
 /* Кнопки действий */
-.buttons { display: flex; gap: 8px; margin-top: 14px; padding-top: 4px; }
+.buttons { display: flex; gap: 8px; margin-top: 8px; }
+
 
 .btn-primary, .btn-success {
   flex: 1;
