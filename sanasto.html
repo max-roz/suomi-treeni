@@ -1377,7 +1377,7 @@ function renderCard() {
   const inL = dictionary.filter(inSelectedGroups);
   const done = inL.filter(w => learnedWords.has(w.fi)).length;
   $("globalStatText").innerHTML = `Освоено: <b>${done}</b> из <b>${inL.length}</b>`;
-const statsBar = document.querySelector('.stats');
+  const statsBar = document.querySelector('.stats');
   if (statsBar) {
     if (currentMode === 'flashcards') {
       statsBar.style.display = 'none';
@@ -1386,13 +1386,15 @@ const statsBar = document.querySelector('.stats');
       const doneInRound = totalInRound - pool.length;
       const percent = totalInRound > 0 ? Math.round((doneInRound / totalInRound) * 100) : 0;
 
-      statsBar.innerHTML = `
-        <div class="progress-track">
-          <div class="progress-fill" style="width: ${percent}%"></div>
-        </div>
-      `;
+      let fill = statsBar.querySelector('.progress-fill');
+      if (!fill) {
+        statsBar.innerHTML = '<div class="progress-track"><div class="progress-fill"></div></div>';
+        fill = statsBar.querySelector('.progress-fill');
+      }
+      fill.style.width = `${percent}%`;
     }
   }
+
 
   const area = $("gameArea");
   if (!pool.length) {
