@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru" style="background-color: #111317;">
+<html lang="ru" style="background-color: #111317;" data-trainer="1">
 <head>
 <meta charset="UTF-8">
 <meta name="referrer" content="no-referrer">
@@ -79,11 +79,9 @@
 
    <div class="panel-main">
     <div id="gameArea"></div>
-    <div class="stats">
-      <span id="progressText"></span>
-      <span id="errorsText" style="display:none"></span>
-      <span id="learnedText"></span>
-    </div>
+     <div class="stats"></div>
+
+
               <div class="footer-bar footer-landscape">
       <button type="button" class="link-btn footer-icon-btn" id="themeBtnLand" onclick="toggleTheme()" aria-label="Сменить тему" title="Сменить тему">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
@@ -1378,22 +1376,29 @@ function renderCard() {
   const inL = dictionary.filter(inSelectedGroups);
   const done = inL.filter(w => learnedWords.has(w.fi)).length;
   $("globalStatText").innerHTML = `Освоено: <b>${done}</b> из <b>${inL.length}</b>`;
-  const statsBar = document.querySelector('.stats');
-  if (currentMode === 'flashcards') {
-    statsBar.style.display = 'none';
-  } else {
-    statsBar.style.display = 'flex';
-    $("progressText").textContent = pool.length ? `Осталось: ${pool.length}` : 'Готово!';
-    $("errorsText").textContent = '';
-    $("learnedText").innerHTML = `Ответы: <span style="color:var(--success-text)">${learnedCount}</span> / <span style="color:var(--error-text)">${errorCount}</span>`;
+const statsBar = document.querySelector('.stats');
+  if (statsBar) {
+    if (currentMode === 'flashcards') {
+      statsBar.style.display = 'none';
+    } else {
+      statsBar.style.display = 'flex';
+      const doneInRound = totalInRound - pool.length;
+      const percent = totalInRound > 0 ? Math.round((doneInRound / totalInRound) * 100) : 0;
+
+      statsBar.innerHTML = `
+        <div class="progress-track">
+          <div class="progress-fill" style="width: ${percent}%"></div>
+        </div>
+      `;
+    }
   }
 
   const area = $("gameArea");
   if (!pool.length) {
     if (totalInRound === 0) {
       area.innerHTML =
-        `<div class="word-box"><div style="color:var(--success-text)">${ICONS.trophy}</div>` +
-        `<div class="word-main" style="color:var(--success-text)">Все слова выучены!</div>` +
+        `<div class="word-box"><div style="color:var(--word-accent)">${ICONS.trophy}</div>` +
+        `<div class="word-main" style="color:var(--word-accent)">Все слова выучены!</div>` +
         `<div class="word-trans" style="border:none">Неизученных слов не осталось.</div></div>` +
         `<div class="buttons"><button class="btn-secondary" onclick="resetSession(false, true)">Повторить вразброс</button>` +
         `<button class="btn-wrong" onclick="clearProgress()">Сбросить прогресс</button></div>`;
@@ -1407,10 +1412,10 @@ function renderCard() {
       : '';
     area.innerHTML =
 
-      `<div class="word-box"><div style="color:var(--success-text)">${ICONS.trophy}</div>` +
-      `<div class="word-main" style="color:var(--success-text)">Hyvää työtä!</div>` +
-      `<div class="word-trans" style="border:none">${currentMode === 'flashcards' ? '' : `<b>${errorCount}</b> ошибок `}${mHTML}</div></div>` +
-      `<div class="buttons">${mArr.length ? `<button class="btn-wrong" onclick="resetSession(true)">Исправить</button>` : ''}` +
+        `<div class="word-box"><div style="color:var(--word-accent)">${ICONS.trophy}</div>` +
+      `<div class="word-main" style="color:var(--word-accent)">Hyvää työtä!</div>` +
+      `<div class="word-trans" style="border:none; color:${errorCount > 0 ? 'var(--error-text)' : 'var(--text-muted)'}">${currentMode === 'flashcards' ? '' : `<b>${errorCount}</b> ошибок `}${mHTML}</div></div>` +
+     `<div class="buttons">${mArr.length ? `<button class="btn-wrong" onclick="resetSession(true)">Исправить</button>` : ''}` +
       `<button class="btn-primary" onclick="resetSession(false)">Дальше</button></div>`;
     return;
   }
@@ -1488,14 +1493,15 @@ function checkQuiz(btn, ok) {
   const w = pool.at(0), btns = $("typeBtns");
   const exp = direction === 'fi-ru' ? w.ru : w.fi;
   if (ok) {
-    btn.classList.add('correct'); btn.insertAdjacentHTML('beforeend', OK_CIRCLE);
+    btn.classList.add('correct');
   } else {
-    btn.classList.add('wrong'); btn.insertAdjacentHTML('beforeend', BAD_CIRCLE);
+    btn.classList.add('wrong');
     document.querySelectorAll('.opt-btn').forEach(b => {
-      if (b.textContent.trim() === exp) { b.classList.add('correct'); b.insertAdjacentHTML('beforeend', OK_CIRCLE); }
+      if (b.textContent.trim() === exp) { b.classList.add('correct'); }
     });
   }
-  btns.innerHTML = '<button class="btn-primary" onclick="nextCard(' + ok + ')">Дальше</button>';
+
+  btns.innerHTML = '<button class="btn-primary ' + (ok ? 'is-correct' : 'is-wrong') + '" onclick="nextCard(' + ok + ')">Дальше</button>';
   btns.style.display = 'flex';
   playTone(ok);
   setTimeout(() => speak(w.fi, false), isAndroid && !isMuted ? 120 : 0);
@@ -1522,12 +1528,12 @@ function checkTyping() {
 
    $("typeFeedback").innerHTML = '<div class="feedback-box ' + (ok ? 'correct' : 'wrong') + '">' + rightText + '</div>';
   inp.classList.add(ok ? 'correct' : 'wrong');
-   $("typeBtns").innerHTML = `
+    $("typeBtns").innerHTML = `
     <button type="button" class="btn-secondary btn-explain"
             onpointerdown="toggleAns(true)" onpointerup="toggleAns(false)"
             onpointerleave="toggleAns(false)" onpointercancel="toggleAns(false)"
             oncontextmenu="return false" title="Удерживайте для подсказки">${ICONS.eye}</button>
-    <button type="button" class="btn-primary" onclick="nextCard(${ok})">Дальше</button>`;
+    <button type="button" class="btn-primary ${ok ? 'is-correct' : 'is-wrong'}" onclick="nextCard(${ok})">Дальше</button>`;
 
   playTone(ok);
   setTimeout(() => speak(w.fi, false), isAndroid && !isMuted ? 120 : 0);

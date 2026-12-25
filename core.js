@@ -488,31 +488,36 @@ function createTrainer(config) {
     const area = $('gameArea');
     if (!area) return;
 
-    const statsBar = document.querySelector('.stats');
+     const statsBar = document.querySelector('.stats');
     if (statsBar) {
       if (currentMode === 'flashcards') {
         statsBar.style.display = 'none';
       } else {
-        statsBar.style.display = '';
-        const progressText = $('progressText');
-        if (progressText) progressText.textContent = pool.length ? `Осталось: ${pool.length}` : 'Готово!';
+        statsBar.style.display = 'flex';
+        const doneInRound = totalInRound - pool.length;
+        const percent = totalInRound > 0 ? Math.round((doneInRound / totalInRound) * 100) : 0;
 
-        const learnedText = $('learnedText');
-        if (learnedText) {
-          learnedText.innerHTML = `Ответы: <span style="color:var(--success-text)">${learnedCount}</span> / <span style="color:var(--error-text)">${errorCount}</span>`;
-        }
+        statsBar.innerHTML = `
+          <div class="progress-track">
+            <div class="progress-fill" style="width: ${percent}%"></div>
+          </div>
+        `;
       }
     }
 
+
+
+
     // ========== РЕЖИМ КАРТОЧЕК ==========
     if (currentMode === 'flashcards') {
-      if (!pool.length) {
+            if (!pool.length) {
         area.innerHTML = `
           <div class="word-box">
-            <div style="color:var(--success-text)">${ICONS.trophy || '🏆'}</div>
-            <div class="word-main" style="color:var(--success-text)">Hyvää työtä!</div>
+            <div style="color:var(--word-accent)">${ICONS.trophy || '🏆'}</div>
+            <div class="word-main" style="color:var(--word-accent)">Hyvää työtä!</div>
             <div class="word-trans" style="border:none">Все карточки просмотрены!</div>
           </div>
+
           <div class="buttons">
             <button class="btn-primary" onclick="trainer.resetSession(false, true)">Дальше</button>
           </div>`;
@@ -566,12 +571,13 @@ function createTrainer(config) {
 
     // Конец раунда
     if (!pool.length) {
-      if (totalInRound === 0) {
+            if (totalInRound === 0) {
         area.innerHTML = `
           <div class="word-box">
-            <div style="color:var(--success-text)">${ICONS.trophy}</div>
-            <div class="word-main" style="color:var(--success-text)">Всё пройдено!</div>
+            <div style="color:var(--word-accent)">${ICONS.trophy}</div>
+            <div class="word-main" style="color:var(--word-accent)">Всё пройдено!</div>
           </div>
+
           <div class="buttons">
             <button class="btn-secondary" onclick="trainer.resetSession(false, true)">Повторить вразброс</button>
             <button class="btn-wrong" onclick="trainer.clearProgress()">Сбросить прогресс</button>
@@ -590,13 +596,15 @@ function createTrainer(config) {
            </div>`
         : '';
 
-      playTone('fanfare');
+          playTone('fanfare');
       area.innerHTML = `
         <div class="word-box">
-          <div style="color:var(--success-text)">${ICONS.trophy}</div>
-          <div class="word-main" style="color:var(--success-text)">Hyvää työtä!</div>
-          <div class="word-trans" style="border:none"><b>${errorCount}</b> ошибок ${mHTML}</div>
+          <div style="color:var(--word-accent)">${ICONS.trophy}</div>
+          <div class="word-main" style="color:var(--word-accent)">Hyvää työtä!</div>
+          <div class="word-trans" style="border:none; color:${errorCount > 0 ? 'var(--error-text)' : 'var(--text-muted)'}"><b>${errorCount}</b> ошибок ${mHTML}</div>
         </div>
+
+
         <div class="buttons">
           ${mArr.length ? `<button class="btn-wrong" onclick="trainer.resetSession(true)">Исправить</button>` : ''}
           <button class="btn-primary" onclick="trainer.resetSession(false)">Дальше</button>
@@ -675,29 +683,23 @@ function createTrainer(config) {
     const btns = $('typeBtns');
     const feedback = formatFeedback(item, ok);
 
-    const okCircle = `<svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="var(--success-text)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg>`;
-    const badCircle = `<svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="var(--error-text)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>`;
-
-    if (ok) {
+      if (ok) {
       btn.classList.add('correct');
-      btn.insertAdjacentHTML('beforeend', okCircle);
-            if (!config.hideQuizFeedback) {
+      if (!config.hideQuizFeedback) {
         $('typeFeedback').innerHTML = `<div class="feedback-box wrong"><div>${feedback}</div></div>`;
       }
-
     } else {
       btn.classList.add('wrong');
-      btn.insertAdjacentHTML('beforeend', badCircle);
       document.querySelectorAll('.opt-btn').forEach(b => {
         if (checkAnswer(item, b.textContent)) {
           b.classList.add('correct');
-          b.insertAdjacentHTML('beforeend', okCircle);
         }
       });
       if (!config.hideQuizFeedback) {
         $('typeFeedback').innerHTML = `<div class="feedback-box wrong"><div>${feedback}</div></div>`;
       }
     }
+
 
     const promptData = renderPrompt(item, direction);
     const audioPhrase = promptData.speakText || item.form || item.answer || item.fi || item.full;
@@ -706,8 +708,8 @@ function createTrainer(config) {
                                 onclick="trainer.showExplain(this)"
                                 title="Как образовано?">${ICONS.bulb}</button>`;
 
-    btns.innerHTML = explainBtn + `<button class="btn-primary" onclick="trainer.nextItem(${ok})">Дальше</button>`;
-    btns.style.display = 'flex';
+      btns.innerHTML = explainBtn + `<button class="btn-primary ${ok ? 'is-correct' : 'is-wrong'}" onclick="trainer.nextItem(${ok})">Дальше</button>`;
+   btns.style.display = 'flex';
     playTone(ok);
     setTimeout(() => speak(audioPhrase, false), isAndroid && !isMuted ? 120 : 0);
   }
@@ -747,8 +749,8 @@ function createTrainer(config) {
 
 
 
-    $('typeBtns').innerHTML = explainBtn + `<button class="btn-primary" onclick="trainer.nextItem(${ok})">Дальше</button>`;
-    playTone(ok);
+      $('typeBtns').innerHTML = explainBtn + `<button class="btn-primary ${ok ? 'is-correct' : 'is-wrong'}" onclick="trainer.nextItem(${ok})">Дальше</button>`;
+  playTone(ok);
     setTimeout(() => speak(audioPhrase, false), isAndroid && !isMuted ? 120 : 0);
   }
 

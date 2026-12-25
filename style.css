@@ -15,16 +15,21 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; a
   --text-main: #F3F4F6;
   --text-muted: #9CA3AF;
   --text-subtle: #6B7280;
-  --success-bg: #143026;
-  --success-border: #2E8B63;
-  --success-text: #4ADE80;
-  --error-bg: #32181C;
-  --error-border: #B93848;
-  --error-text: #c06d6d;
+  --success-bg: rgba(94, 168, 124, 0.14);
+  --success-border: #5EA87C;
+  --success-text: #6EBE8E;
+  --error-bg: rgba(201, 107, 114, 0.14);
+  --error-border: #C96B72;
+  --error-text: #D47A81;
+
   --word-accent: #F5B841;
   --text-soft: #D1D5DB;
+   --chip-active-bg: #7A6228;   /* Базовый глубокий цвет */
+  --chip-active-text: #F3F4F6; /* Мягкий белый текст и иконки */
 }
-html.light, body.light {
+
+
+html.light {
   --bg: #EFEFEF;
   --card-bg: #FFFFFF;
   --surface: #ececec;
@@ -38,15 +43,55 @@ html.light, body.light {
   --text-main: #272a2e;
   --text-muted: #525866;
   --text-subtle: #8C93A0;
-  --success-bg: #ECFDF5;
-  --success-border: #34D399;
-  --success-text: #059669;
-  --error-bg: #FEF2F2;
-  --error-border: #F87171;
-  --error-text: #c58181;
+
+  /* Цвета ответов в стиле Duolingo (полупрозрачный фон + чёткая рамка и текст) */
+  --success-bg: rgba(46, 125, 82, 0.10);
+  --success-border: #2E7D52;
+  --success-text: #256B45;
+  --error-bg: rgba(176, 68, 78, 0.10);
+  --error-border: #B0444E;
+  --error-text: #9E3842;
+
   --word-accent: #b45309;
-   --text-soft: #374151;
+  --text-soft: #374151;
+  --chip-active-bg: #997B32;
+  --chip-active-text: #FFFFFF;
 }
+
+/* === ПАЛИТРА ДЛЯ 9 ТРЕНАЖЁРОВ (Тёмная тема) === */
+[data-trainer="1"] { --chip-active-bg: #2B5B78; } /* 1. Blueberry */
+[data-trainer="2"] { --chip-active-bg: #3D6636; } /* 2. Kiwi */
+[data-trainer="3"] { --chip-active-bg: #544278; } /* 3. Jelly */
+[data-trainer="4"] { --chip-active-bg: #7D4E2D; } /* 4. Pumpkin */
+[data-trainer="5"] { --chip-active-bg: #7A3B42; } /* 5. Strawberry */
+[data-trainer="6"] { --chip-active-bg: #7A6228; } /* 6. Banana */
+[data-trainer="7"] { --chip-active-bg: #2C635B; } /* 7. Mint */
+[data-trainer="8"] { --chip-active-bg: #6E3B59; } /* 8. Rose */
+[data-trainer="9"] { --chip-active-bg: #634E3C; } /* 9. Cocoa */
+
+/* === ПАЛИТРА ДЛЯ 9 ТРЕНАЖЁРОВ (Светлая тема) === */
+html.light[data-trainer="1"], html.light [data-trainer="1"] { --chip-active-bg: #367396 !important; }
+html.light[data-trainer="2"], html.light [data-trainer="2"] { --chip-active-bg: #4C8043 !important; }
+html.light[data-trainer="3"], html.light [data-trainer="3"] { --chip-active-bg: #685294 !important; }
+html.light[data-trainer="4"], html.light [data-trainer="4"] { --chip-active-bg: #B55D35 !important; }
+html.light[data-trainer="5"], html.light [data-trainer="5"] { --chip-active-bg: #9E434D !important; }
+html.light[data-trainer="6"], html.light [data-trainer="6"] { --chip-active-bg: #A38129 !important; }
+html.light[data-trainer="7"], html.light [data-trainer="7"] { --chip-active-bg: #2E7D73 !important; }
+html.light[data-trainer="8"], html.light [data-trainer="8"] { --chip-active-bg: #8A4A70 !important; }
+html.light[data-trainer="9"], html.light [data-trainer="9"] { --chip-active-bg: #58697A !important; }
+
+
+
+/* Плотные цвета кнопки «Дальше» после ответа в светлой теме */
+html.light .btn-primary.is-correct {
+  background: #2E7D52;
+  color: #FFFFFF;
+}
+html.light .btn-primary.is-wrong {
+  background: #B0444E;
+  color: #FFFFFF;
+}
+
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html {
@@ -123,18 +168,48 @@ button {
 .types-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
 .cases-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
 .chip { height: 34px; border-radius: 9px; background: var(--surface); border: 0px solid var(--border); color: var(--text-muted); font-size: 12.5px; font-weight: 600; display: flex; align-items: center; justify-content: center; cursor: pointer; user-select: none; padding: 0 2px; text-align: center; }
-.chip.active { background: var(--accent-dim); border-color: var(--border-active); color: var(--accent); }
+.chip.active {
+  background: var(--chip-active-bg);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: var(--chip-active-text);
+}
 
 /* Глобальный прогресс */
 .global-progress { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; font-weight: 400; color: var(--text-muted); padding: 0 2px; }
 .global-progress b { color: var(--text-muted); font-weight: 600; }
-.reset-link { color: var(--error-text); font-weight: 400; font-size: 12.5px; display: inline-flex; align-items: center; gap: 5px; }
+.reset-link {
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+@media (hover: hover) {
+  .reset-link:hover {
+    background: var(--surface);
+    color: var(--text-main);
+  }
+}
+
+.reset-link:active {
+  background: var(--surface-hover);
+  color: var(--text-main);
+}
 
 /* Режимы (на 3 и на 2 кнопки) */
 .modes-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 13px; padding: 4px; }
 .modes-row-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 13px; padding: 4px; }
 .tab-btn, .mode-btn { height: 36px; border-radius: 9px; font-size: 13px; font-weight: 600; color: var(--text-muted); display: flex; align-items: center; justify-content: center; gap: 6px; border: 0px solid transparent; }
-.tab-btn.active, .mode-btn.active { background: var(--accent-dim); border-color: var(--border-active); color: var(--accent); }
+.tab-btn.active, .mode-btn.active {
+  background: var(--chip-active-bg);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: var(--chip-active-text);
+}
 
 /* Настройки (на 3 и на 4 кнопки) */
 .settings-row { display: grid; grid-template-columns: 1.25fr 0.85fr 0.9fr; gap: 6px; }
@@ -183,17 +258,18 @@ button {
 
 .umlaut-btn.active,
 .umlaut-btn:active {
-  background: var(--accent-dim);
-  border-color: var(--border-active);
-  color: var(--accent);
+  background: var(--chip-active-bg);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: var(--chip-active-text);
 }
 
 @media (hover: hover) {
   .umlaut-btn:hover {
     background: var(--surface-hover);
-    color: var(--accent);
+    color: var(--text-main);
   }
 }
+
 
 
 .btn-speak { position: absolute; right: 0; width: 34px; height: 32px; border-radius: 9px; background: var(--surface); border: 1px solid var(--border); color: var(--text-muted); display: flex; align-items: center; justify-content: center; }
@@ -246,8 +322,16 @@ button {
   height: 17px;
   pointer-events: none;
 }
-.opt-btn.correct { background: var(--success-bg); border-color: var(--success-border); color: var(--text-main); }
-.opt-btn.wrong { background: var(--error-bg); border-color: var(--error-border); color: var(--text-main); }
+.opt-btn.correct {
+  background: var(--success-bg);
+  border: 1.5px solid var(--success-border);
+  color: var(--success-text);
+}
+.opt-btn.wrong {
+  background: var(--error-bg);
+  border: 1.5px solid var(--error-border);
+  color: var(--error-text);
+}
 
 
 .answer-input { width: 100%; height: 46px; border-radius: 12px; background: var(--surface); border: 1.5px solid var(--border); color: var(--text-main); font-size: 17px; font-weight: 500; text-align: center; padding: 0 12px; outline: none; }
@@ -255,13 +339,14 @@ button {
 .answer-input.correct {
   background: var(--success-bg);
   border-color: var(--success-border);
-  color: var(--text-main);
+  color: var(--success-text);
 }
 .answer-input.wrong {
   background: var(--error-bg);
   border-color: var(--error-border);
-  color: var(--text-main);
+  color: var(--error-text);
 }
+
 
 .feedback-box { margin-top: 8px; padding: 10px 12px; border-radius: 12px; font-size: 16.5px; font-weight: 500; text-align: center; }
 .feedback-box.correct,
@@ -278,13 +363,74 @@ button {
 /* Кнопки действий */
 .buttons { display: flex; gap: 8px; margin-top: 14px; padding-top: 4px; }
 
-.btn-primary, .btn-success { flex: 1; height: 48px; border-radius: 14px; background: var(--btn-bg); color: var(--accent-text); font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; position: relative; padding: 0 10px; }
-.btn-wrong { flex: 1; height: 48px; border-radius: 14px; background: var(--error-bg); border: 1.5px solid var(--error-border); color: var(--error-text); font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; padding: 0 10px; }
+.btn-primary, .btn-success {
+  flex: 1;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--chip-active-bg);
+  border: none;
+  color: var(--chip-active-text);
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  position: relative;
+  padding: 0 10px;
+  transition: background-color 0.2s;
+}
+
+
+/* Плотные цвета кнопки «Дальше» после ответа в Тесте и Вводе */
+.btn-primary.is-correct {
+  background: #3B7A57; /* Плотный матовый зелёный */
+  color: #FFFFFF;
+}
+.btn-primary.is-wrong {
+  background: #96424A; /* Плотный матовый красный */
+  color: #FFFFFF;
+}
+
+html.light .btn-primary.is-correct {
+  background: #2E7D52;
+  color: #FFFFFF;
+}
+html.light .btn-primary.is-wrong {
+  background: #B0444E;
+  color: #FFFFFF;
+}
+.btn-wrong { flex: 1; height: 48px; border-radius: 14px; background: var(--error-bg); border: 1.5px solid var(--error-border); color: var(--error-text); font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; padding: 0 10px; }
 .btn-secondary { flex: 1; height: 48px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); color: var(--text-main); font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center; padding: 0 10px; }
 .arrow-r { position: absolute; right: 16px; }
 
-/* Статистика, футер и ошибки */
-.stats { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--text-muted); font-weight: 400; }
+/* Прогресс-бар внизу карточки */
+.stats {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+}
+
+
+.progress-track {
+  flex: 1;
+  height: 10px;
+  background: var(--surface);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--chip-active-bg); /* Цвет текущего тренажёра */
+  border-radius: 99px;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+
+
 .footer-bar {
   flex-shrink: 0;
   margin-top: auto;
@@ -372,13 +518,14 @@ button {
   width: 40px;
   height: 40px;
   border-radius: 11px;
-  background: var(--accent-dim);
-  color: var(--accent);
+  background: var(--chip-active-bg);
+  color: var(--chip-active-text);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 }
+
 .mod-title { font-size: 15.5px; font-weight: 700; color: var(--text-main); line-height: 1.22; }
 .mod-desc { font-size: 12px; color: var(--text-muted); margin-top: 2px; line-height: 1.25; }
 
@@ -388,9 +535,10 @@ button {
 .module-btn:focus, .module-btn:focus-visible { outline: none; }
 
 @media (hover: hover) {
-  .module-btn:hover { border-color: var(--border-active); background: var(--surface-hover); }
+  .module-btn:hover {
+    background: var(--surface-hover);
+  }
 }
-
 
 .rules-scroll { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
 .rules-scroll::-webkit-scrollbar { width: 5px; }
@@ -454,10 +602,11 @@ button {
   grid-template-columns: 1fr;
 }
 .options-grid.single-col .opt-btn {
-  padding: 10px 28px;
+  padding: 10px 14px;
   font-size: 17px;
   min-height: 44px;
 }
+
 
  /* (удалено — используется второе определение .rules-acc / .rules-toggle ниже) */
 
@@ -714,17 +863,18 @@ button {
 }
 
 .dir-swap-btn:active {
-  background: var(--surface-hover);
-  color: var(--accent);
+  background: var(--chip-active-bg);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: var(--chip-active-text);
 }
 
-
-
-.dir-swap-btn:active {
-  background: var(--accent-dim);
-  border-color: var(--border-active);
-  color: var(--accent);
+@media (hover: hover) {
+  .dir-swap-btn:hover {
+    background: var(--surface-hover);
+    color: var(--text-main);
+  }
 }
+
 
 /* Кнопка-подсказка (💡) */
 .btn-explain {
@@ -747,17 +897,19 @@ button {
 }
 .btn-explain.active,
 .btn-explain:active {
-  background: var(--accent-dim);
-  border-color: var(--border-active);
-  color: var(--accent);
+  background: var(--chip-active-bg);
+  border-color: transparent;
+  color: var(--chip-active-text);
 }
+
 
 @media (hover: hover) {
   .btn-explain:hover {
     background: var(--surface-hover);
-    color: var(--accent);
+    color: var(--text-main);
   }
 }
+
 
 .btn-explain:focus {
   outline: none;
@@ -816,10 +968,11 @@ button {
 /* Стили для объяснения */
 .explain-box {
   background: var(--surface);
-  border: 1px solid var(--border-active);
+  border: 1.5px solid var(--chip-active-bg);
   color: var(--text-main);
   font-size: 14px;
 }
+
 
 .fb-trans {
   display: block;
@@ -849,9 +1002,10 @@ button {
   white-space: nowrap;
 }
 .group-switch-btn.active {
-  background: var(--accent-dim);
-  color: var(--accent);
+  background: var(--chip-active-bg);
+  color: var(--chip-active-text);
 }
+
 
 /* Справка: описание режимов */
 .rules-intro {
@@ -892,3 +1046,5 @@ button {
   word-wrap: break-word;
   hyphens: none;
 }
+
+
