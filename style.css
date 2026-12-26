@@ -24,7 +24,8 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; a
 
   --word-accent: #F5B841;
   --text-soft: #D1D5DB;
-   --chip-active-bg: #7A6228;   /* Базовый глубокий цвет */
+   --chip-active-bg: #2B5B78;
+
   --chip-active-text: #F3F4F6; /* Мягкий белый текст и иконки */
 }
 
@@ -54,7 +55,8 @@ html.light {
 
   --word-accent: #b45309;
   --text-soft: #374151;
-  --chip-active-bg: #997B32;
+    --chip-active-bg: #367396;
+
   --chip-active-text: #FFFFFF;
 }
 
@@ -162,12 +164,20 @@ button {
 .top-bar .back-btn { justify-self: start; }
 .top-bar > span { justify-self: center; }
 .back-btn { display: inline-flex; align-items: center; gap: 5px; color: var(--text-main); text-decoration: none; font-size: 13px; font-weight: 600; }
-.link-btn {
-  color: var(--text-muted);
+.link-btn,
+.link-btn:hover,
+.link-btn:focus,
+.link-btn:active {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  padding: 0;
   font-size: 12px;
   font-weight: 500;
-  padding: 0;
-  transition: color 0.15s;
+  color: var(--text-muted);
 }
 
 @media (hover: hover) {
@@ -176,10 +186,40 @@ button {
   }
 }
 
-.link-btn:active,
-.link-btn.active {
+.link-btn:active {
   color: var(--chip-active-bg);
 }
+
+
+.footer-icon-btn,
+.footer-icon-btn:hover,
+.footer-icon-btn:focus,
+.footer-icon-btn:active {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 22px;
+  color: var(--text-muted);
+}
+
+@media (hover: hover) {
+  .footer-icon-btn:hover {
+    color: var(--text-main);
+  }
+}
+
+.footer-icon-btn:active {
+  color: var(--text-main);
+}
+
 
 
 /* Сетки выбора тем/типов для разных тренажёров */
@@ -467,27 +507,6 @@ html.light .btn-primary.is-wrong {
 
 
 
-.footer-icon-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 22px;
-  color: var(--text-muted);
-  background: transparent !important;
-  outline: none !important;
-  -webkit-tap-highlight-color: transparent !important;
-  transition: color 0.15s;
-}
-
-.footer-icon-btn:focus,
-.footer-icon-btn:focus-visible,
-.footer-icon-btn:active {
-  background: transparent !important;
-  outline: none !important;
-  box-shadow: none !important;
-}
-
 
 @media (hover: hover) {
   .footer-icon-btn:hover {
@@ -501,11 +520,7 @@ html.light .btn-primary.is-wrong {
 }
 
 
-.footer-icon-btn:active,
-.footer-icon-btn.active {
-  background: var(--chip-active-bg);
-  color: var(--chip-active-text);
-}
+
 .footer-landscape { display: none; }
 #gameArea { display: flex; flex-direction: column; flex: 1; }
 .mistakes-list { text-align: left; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); font-size: 13px; color: var(--text-muted); }
