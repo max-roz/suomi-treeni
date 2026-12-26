@@ -33,15 +33,17 @@
 * **Стек:** чистый HTML5, CSS3 и Vanilla JavaScript без внешних фреймворков.
 
 ---
-<img width="250" height="470" alt="image" src="https://github.com/user-attachments/assets/377bdafe-6aa6-4088-944b-7722cd7b7855" />
 
-<img width="250" height="470" alt="image" src="https://github.com/user-attachments/assets/21b4eec9-9aa3-4468-8b1a-c6bdebd71e78" />
+<img width="360" height="719" alt="Index" src="https://github.com/user-attachments/assets/3914dae3-8fa8-4b96-a62f-fd4f2c9a44d5" />
+<img width="360" height="719" alt="Sanasto" src="https://github.com/user-attachments/assets/3e89200e-5891-4615-97da-4f0a6b637188" />
+
 
 
 
 ## 📄 Лицензия
 
 Проект распространяется по лицензии **CC BY-NC-SA 4.0** с прямым разрешением для образовательных целей: языковые школы, курсы, преподаватели и репетиторы (включая коммерческие организации) могут свободно использовать и встраивать тренажёр в учебный процесс при сохранении указания авторства (`max-roz`) и ссылки на оригинал. Подробнее — в файле [LICENSE](LICENSE).
+
 
 
 
