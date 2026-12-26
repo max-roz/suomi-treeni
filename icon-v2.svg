@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#111317"/>
+  <rect width="512" height="512" fill="#2B5B78"/>
   <!-- Outer book silhouette -->
-  <path d="M198 148 H346 V364 H198 A32 32 0 0 1 166 332 V180 A32 32 0 0 1 198 148 Z" fill="#F7C244"/>
+  <path d="M198 148 H346 V364 H198 A32 32 0 0 1 166 332 V180 A32 32 0 0 1 198 148 Z" fill="#F3F4F6"/>
   <!-- Top cover interior -->
-  <path d="M202 172 H322 V280 H202 A12 12 0 0 1 190 268 V184 A12 12 0 0 1 202 172 Z" fill="#111317"/>
+  <path d="M202 172 H322 V280 H202 A12 12 0 0 1 190 268 V184 A12 12 0 0 1 202 172 Z" fill="#2B5B78"/>
   <!-- Bottom page block cutout -->
-  <path d="M208 304 H348 V340 H208 A18 18 0 0 1 190 322 A18 18 0 0 1 208 304 Z" fill="#111317"/>
+  <path d="M208 304 H348 V340 H208 A18 18 0 0 1 190 322 A18 18 0 0 1 208 304 Z" fill="#2B5B78"/>
   <!-- Curved page edge imitation on the right -->
-  <path d="M326 302 H340 Q330 322 340 342 H326 Q316 322 326 302 Z" fill="#F7C244"/>
+  <path d="M326 302 H340 Q330 322 340 342 H326 Q316 322 326 302 Z" fill="#F3F4F6"/>
   <!-- Centered Fi -->
-  <text x="256" y="256" fill="#F7C244" font-family="Inter, Arial, Helvetica, sans-serif" font-weight="800" font-size="88" text-anchor="middle">Fi</text>
+  <text x="256" y="256" fill="#F3F4F6" font-family="Inter, Arial, Helvetica, sans-serif" font-weight="800" font-size="88" text-anchor="middle">Fi</text>
 </svg>
