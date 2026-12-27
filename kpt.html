@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru" style="background-color: #111317;" data-trainer="2">
+<html lang="ru" data-trainer="2">
 
 <head>
   <meta charset="UTF-8">
@@ -8,15 +8,8 @@
     content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#111317">
   <style>
-    html,
-    body {
-      background-color: #111317 !important;
-    }
-
-    html.light,
-    html.light body {
-      background-color: #EFEFEF !important;
-    }
+    html, body { background-color: #111317; }
+    html.light, html.light body { background-color: #EFEFEF; }
   </style>
 
   <script>
@@ -30,8 +23,10 @@
 
 
   <title>K-P-T-vaihtelu  -  Чередование согласных</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap
-">
+  <link rel="icon" type="image/svg+xml" href="./icon-v2.svg">
+<link rel="apple-touch-icon" href="./icon-192-v2.png">
+<link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="style.css">
   <!-- Yandex.Metrika counter -->
   <script type="text/javascript">
@@ -63,7 +58,9 @@
           </svg>
           МЕНЮ
         </a>
-        <span>ГРУППЫ K-P-T:</span>      </div>
+        <span>ЧЕРЕДОВАНИЕ K-P-T</span>
+      </div>
+
 
       <div class="types-grid" id="topicBar">
         <div class="chip active" onclick="toggleTopic('double', this)">kk/pp/tt</div>
@@ -416,13 +413,14 @@ const trainer = createTrainer({
 
       if (base === 'poika') {
         baseHtml = mainSpan('po') + hlSpan('j') + mainSpan('an');
-      } else if (weakPart === '-' || weakPart === '–' || weakPart === '—' || weakPart === '') {
-        const kIdx = base.indexOf('k');
+       } else if (weakPart === '-' || weakPart === '–' || weakPart === '—' || weakPart === '') {
+        const kIdx = base.lastIndexOf('k');
         if (kIdx > 0) {
-          baseHtml = mainSpan(form.slice(0, kIdx - 1)) + hlSpan(form.slice(kIdx - 1, kIdx + 1)) + mainSpan(form.slice(kIdx + 1));
+          baseHtml = mainSpan(form.slice(0, kIdx)) + hlSpan(form.slice(kIdx, kIdx + 1)) + mainSpan(form.slice(kIdx + 1));
         } else {
           baseHtml = hlSpan(form);
         }
+
       } else {
         const baseIdx = base.indexOf(strongPart);
         const targetIdx = baseIdx !== -1 ? baseIdx : form.indexOf(weakPart);
