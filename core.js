@@ -298,10 +298,17 @@ function fitWordSize() {
   });
 }
 
+let mutateScheduled = false;
 function onDomMutate() {
-  markNextButtons();
-  fitWordSize();
+  if (mutateScheduled) return;
+  mutateScheduled = true;
+  requestAnimationFrame(() => {
+    mutateScheduled = false;
+    markNextButtons();
+    fitWordSize();
+  });
 }
+
 
 function markNextButtons() {
   document.querySelectorAll('.btn-primary').forEach(btn => {
@@ -713,11 +720,14 @@ function createTrainer(config) {
     const promptData = renderPrompt(item, direction);
     const audioPhrase = promptData.speakText || item.form || item.answer || item.fi || item.full;
 
-        const explainBtn = `<button type="button" class="btn-secondary btn-explain"
-                                onclick="trainer.showExplain(this)"
-                                title="Как образовано?">${ICONS.bulb}</button>`;
+    let explainBtn = '';
+    if (typeof config.getExplanation === 'function') {
+      explainBtn = `<button type="button" class="btn-secondary btn-explain"
+                            onclick="trainer.showExplain(this)"
+                            title="Как образовано?">${ICONS.bulb}</button>`;
+    }
 
-      btns.innerHTML = explainBtn + `<button class="btn-primary ${ok ? 'is-correct' : 'is-wrong'}" onclick="trainer.nextItem(${ok})">Дальше</button>`;
+    btns.innerHTML = explainBtn + `<button class="btn-primary ${ok ? 'is-correct' : 'is-wrong'}" onclick="trainer.nextItem(${ok})">Дальше</button>`;
    btns.style.display = 'flex';
     playTone(ok);
     setTimeout(() => speak(audioPhrase, false), isAndroid && !isMuted ? 120 : 0);

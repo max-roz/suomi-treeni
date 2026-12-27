@@ -1,4 +1,4 @@
-const CACHE_NAME = 'suomi-treeni-v198';
+const CACHE_NAME = 'suomi-treeni-v199';
 const ASSETS = [
   './',
   './index.html',
@@ -13,11 +13,11 @@ const ASSETS = [
   './imperatiivi.html',
   './style.css',
   './core.js',
-  './manifest.json?v=2',
+  './manifest.json',
   './icon-v2.svg',
-  './icon-192.png?v=2'
+  './icon-192-v2.png',
+  './icon-512-v2.png'
 ];
-
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();
@@ -51,12 +51,3 @@ self.addEventListener('fetch', (e) => {
       .catch(() => caches.match(e.request))
   );
 });
-
-
-
-
-
-
-
-
-
