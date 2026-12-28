@@ -17,27 +17,27 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://max-roz.github.io/suomi-treeni/kpt.html</loc>
+    <loc>https://max-roz.github.io/suomi-treeni/numerot.html</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://github.io</loc>
+      <loc>https://max-roz.github.io/suomi-treeni/paikallissijat.html</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://github.io</loc>
+      <loc>https://max-roz.github.io/suomi-treeni/sanatyypit.html</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://github.io</loc>
+      <loc>https://max-roz.github.io/suomi-treeni/rektiot.html</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://github.io</loc>
+      <loc>https://max-roz.github.io/suomi-treeni/imperatiivi.html</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://github.io</loc>
+      <loc>https://max-roz.github.io/suomi-treeni/kpt.html</loc>
     <priority>0.8</priority>
   </url>
 </urlset>
