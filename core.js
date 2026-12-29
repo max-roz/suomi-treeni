@@ -115,23 +115,39 @@ window.addEventListener('storage', (e) => {
   }
 });
 
+let modalHistoryPushed = false;
+
 function toggleModal(id, show) {
   const el = $(id);
-  if (el) el.classList.toggle('open', show);
+  if (!el) return;
+
+  el.classList.toggle('open', show);
+
+  if (show) {
+    // Добавляем фиктивное состояние в историю, чтобы "Назад" закрыл окно, а не ушёл со страницы
+    if (!modalHistoryPushed) {
+      history.pushState({ modalOpen: id }, '');
+      modalHistoryPushed = true;
+    }
+  } else {
+    // Если окно закрыли крестиком или кликом по фону — убираем фиктивную запись из истории
+    if (modalHistoryPushed) {
+      modalHistoryPushed = false;
+      history.back();
+    }
+  }
 }
 
-// --- Аудио и озвучка ---
-document.addEventListener('touchstart', () => {
-  try {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    const buf = audioCtx.createBuffer(1, 1, 22050);
-    const src = audioCtx.createBufferSource();
-    src.buffer = buf;
-    src.connect(audioCtx.destination);
-    src.start(0);
-  } catch (e) {}
-}, { once: true });
+// Слушаем системную кнопку "Назад" (событие popstate)
+window.addEventListener('popstate', () => {
+  const openModal = document.querySelector('.help-modal.open, .modal-overlay.open');
+  if (openModal) {
+    modalHistoryPushed = false;
+    openModal.classList.remove('open');
+  }
+});
+
+
 
 function playTone(ok) {
   if (isMuted) return;
