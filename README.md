@@ -28,7 +28,7 @@
 
 * **Озвучка и удобство:** синтез финской речи на Android, быстрая панель для букв `ä`, `ö`, `å`, встроенная шпаргалка с правилами в каждом разделе, раздельное сохранение прогресса и тёмная/светлая тема.
 * **PWA и работа офлайн:** откройте сайт в мобильном браузере и нажмите *«Добавить на главный экран»* — приложение закэшируется и будет работать без интернета.
-* **Android APK:** установите готовый `Suomi-treeni.apk` из раздела [Releases](https://github.com/max-roz/suomi-treeni/releases/latest/download/Suomi-treeni.apk)**.
+* **Android APK:** установите готовый `Suomi-treeni.apk` из раздела [Releases](https://github.com/max-roz/suomi-treeni/releases/latest/download/Suomi-treeni.apk).
 * **Локальный запуск:** скачайте [ZIP-архив репозитория](https://github.com/max-roz/suomi-treeni/archive/refs/heads/main.zip), распакуйте его и откройте `index.html` в любом браузере.
 * **Стек:** чистый HTML5, CSS3 и Vanilla JavaScript без внешних фреймворков.
 
