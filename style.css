@@ -1791,3 +1791,52 @@ html.light .btn-primary.is-wrong {
     padding: 4px 4px;
   }
 }
+
+/* ==========================================================================
+   12. ФИКС КЛАВИАТУРЫ И АВТОМАСШТАБА ШРИФТА
+   ========================================================================== */
+
+html, body, .word-main, .sentence {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Когда открыта клавиатура (экран стал низким, но ширина портретная) */
+@media (max-height: 540px) and (max-width: 639px) {
+  /* Скрываем лишние панели настроек при открытой клавиатуре, чтобы освободить место для карточки */
+  body:has(#typeInput:focus) .lessons-grid,
+  body:has(#typeInput:focus) .types-grid,
+  body:has(#typeInput:focus) .cases-grid,
+  body:has(#typeInput:focus) .global-progress,
+  body:has(#typeInput:focus) .settings-row,
+  body:has(#typeInput:focus) .settings-row-4 {
+    display: none !important;
+  }
+
+  /* Уменьшаем пустое место под фидбек, пока пользователь печатает */
+  body:has(#typeInput:focus) #typeFeedback {
+    height: auto;
+    min-height: 0;
+    margin-top: 4px;
+  }
+
+  body:has(#typeInput:focus) #typeFeedback:empty {
+    display: none;
+  }
+}
+
+/* Единый плавный размер текста задания без резких скачков между предложениями */
+.word-main,
+.sentence {
+  font-size: clamp(20px, 5.8vw, 28px) !important;
+  line-height: 1.25 !important;
+}
+
+/* При открытой клавиатуре (низкий экран) чуть компактнее, но одинаково для всех фраз */
+@media (max-height: 540px) and (max-width: 639px) {
+  .word-main,
+  .sentence {
+    font-size: clamp(18px, 5vw, 23px) !important;
+    line-height: 1.2 !important;
+  }
+}
