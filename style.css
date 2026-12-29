@@ -161,6 +161,8 @@ html {
   background-color: #111317;
   color-scheme: dark;
   height: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 html.light {
@@ -629,13 +631,14 @@ button {
   display: none;
 }
 
-.word-main {
+.word-main,
+.sentence {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 32px;
+  font-size: clamp(28px, 8vw, 34px);
   font-weight: 700;
   letter-spacing: -0.5px;
   color: var(--text-main);
-  line-height: 1.2;
+  line-height: 1.22;
   overflow-wrap: break-word;
   word-wrap: break-word;
   word-break: break-word;
@@ -656,14 +659,6 @@ button {
   padding-top: 10px;
   border-top: 1px dashed var(--border);
   line-height: 1.3;
-}
-
-.sentence {
-  font-size: 32px;
-  font-weight: 700;
-  color: var(--text-main);
-  line-height: 1.2;
-  word-break: break-word;
 }
 
 .blank-hint {
@@ -784,7 +779,7 @@ button {
 }
 
 #typeFeedback {
-  height: 76px;
+  height: 60px;
   margin-top: 8px;
   position: relative;
   display: flex;
@@ -795,10 +790,8 @@ button {
 .explain-box {
   width: 100%;
   height: 100%;
-  min-height: 0;
   margin-top: 0;
-  box-sizing: border-box;
-  padding: 8px 12px;
+  padding: 6px 10px;
   border-radius: 12px;
   display: flex;
   flex-direction: row;
@@ -806,6 +799,7 @@ button {
   justify-content: center;
   align-items: center;
   text-align: center;
+  overflow: hidden;
 }
 
 .feedback-box > div,
@@ -865,6 +859,7 @@ button {
 
 .buttons {
   display: flex;
+  align-items: stretch;
   gap: 8px;
   margin-top: 8px;
 }
@@ -872,6 +867,7 @@ button {
 .btn-primary,
 .btn-success {
   flex: 1;
+  min-width: 0;
   height: 48px;
   border-radius: 14px;
   background: var(--chip-active-bg);
@@ -910,6 +906,7 @@ html.light .btn-primary.is-wrong {
 
 .btn-wrong {
   flex: 1;
+  min-width: 0;
   height: 48px;
   border-radius: 14px;
   background: var(--error-bg);
@@ -925,6 +922,7 @@ html.light .btn-primary.is-wrong {
 
 .btn-secondary {
   flex: 1;
+  min-width: 0;
   height: 48px;
   border-radius: 14px;
   background: var(--surface);
@@ -939,18 +937,21 @@ html.light .btn-primary.is-wrong {
 }
 
 .btn-explain {
-  flex: 0 0 48px;
+  flex: none;
+  width: 48px;
+  min-width: 48px;
+  max-width: 48px;
+  height: 48px;
   padding: 0;
   font-size: 18px;
   background: var(--surface);
   border: 1px solid var(--border);
   color: var(--text-muted);
   border-radius: 14px;
-  height: 48px;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.15s, border-color 0.15s;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
@@ -960,7 +961,7 @@ html.light .btn-primary.is-wrong {
 .btn-explain.active,
 .btn-explain:active {
   background: var(--chip-active-bg);
-  border-color: transparent;
+  border-color: var(--chip-active-bg);
   color: var(--chip-active-text);
 }
 
@@ -1079,7 +1080,6 @@ html.light .btn-primary.is-wrong {
 .footer-icon-btn:active {
   color: var(--chip-active-bg);
 }
-
 
 .theme-icon-btn {
   display: inline-flex;
@@ -1613,9 +1613,10 @@ html.light .btn-primary.is-wrong {
 }
 
 /* ==========================================================================
-   11. АДАПТИВ ДЛЯ РАЗНЫХ РАЗМЕРОВ ЭКРАНА
+   11. АДАПТИВ ДЛЯ РАЗНЫХ РАЗМЕРОВ ЭКРАНА И ЭКРАННОЙ КЛАВИАТУРЫ
    ========================================================================== */
 
+/* Альбомная ориентация (широкий и невысокий экран) */
 @media (min-width: 640px) and (max-height: 550px) {
   .wrap {
     max-width: 960px;
@@ -1666,7 +1667,8 @@ html.light .btn-primary.is-wrong {
     height: 110px;
   }
 
-  .panel-main .word-main {
+  .panel-main .word-main,
+  .panel-main .sentence {
     font-size: 26px;
   }
 
@@ -1704,6 +1706,13 @@ html.light .btn-primary.is-wrong {
     font-size: 14px;
   }
 
+  .panel-main .btn-explain {
+    width: 40px;
+    min-width: 40px;
+    max-width: 40px;
+    height: 40px;
+  }
+
   .footer-bar:not(.home-footer) {
     display: none;
   }
@@ -1714,6 +1723,7 @@ html.light .btn-primary.is-wrong {
   }
 }
 
+/* Портретная ориентация с открытой экранной клавиатурой */
 @media (max-height: 540px) and (max-width: 639px) {
   .panel-top {
     gap: 5px;
@@ -1735,8 +1745,10 @@ html.light .btn-primary.is-wrong {
     padding: 4px 4px 8px;
   }
 
-  .word-main {
-    font-size: 24px;
+  .word-main,
+  .sentence {
+    font-size: clamp(26px, 7.2vw, 30px);
+    line-height: 1.2;
   }
 
   .answer-input {
@@ -1756,12 +1768,44 @@ html.light .btn-primary.is-wrong {
     font-size: 13.5px;
   }
 
+  .btn-explain {
+    width: 38px;
+    min-width: 38px;
+    max-width: 38px;
+    height: 38px;
+  }
+
   .stats,
   .footer-bar {
     display: none;
   }
+
+  body:has(#typeInput:focus) .lessons-grid,
+  body:has(#typeInput:focus) .types-grid,
+  body:has(#typeInput:focus) .cases-grid,
+  body:has(#typeInput:focus) .global-progress,
+  body:has(#typeInput:focus) .settings-row,
+  body:has(#typeInput:focus) .settings-row-4 {
+    display: none;
+  }
+
+  body:has(#typeInput:focus) #typeFeedback {
+    height: 48px;
+    margin-top: 4px;
+  }
+
+  body:has(#typeInput:focus) #typeFeedback:empty {
+    display: none;
+  }
+
+  body:has(#typeInput:focus) .feedback-box,
+  body:has(#typeInput:focus) .explain-box {
+    height: 100%;
+    padding: 4px 8px;
+  }
 }
 
+/* Узкие смартфоны */
 @media (max-width: 420px) {
   .modal-box {
     max-height: 92vh;
@@ -1791,83 +1835,3 @@ html.light .btn-primary.is-wrong {
     padding: 4px 4px;
   }
 }
-
-/* ==========================================================================
-   12. ФИКС КЛАВИАТУРЫ И АВТОМАСШТАБА ШРИФТА
-   ========================================================================== */
-
-html, body, .word-main, .sentence {
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
-
-/* Когда открыта клавиатура (экран стал низким, но ширина портретная) */
-@media (max-height: 540px) and (max-width: 639px) {
-  /* Скрываем лишние панели настроек при открытой клавиатуре, чтобы освободить место для карточки */
-  body:has(#typeInput:focus) .lessons-grid,
-  body:has(#typeInput:focus) .types-grid,
-  body:has(#typeInput:focus) .cases-grid,
-  body:has(#typeInput:focus) .global-progress,
-  body:has(#typeInput:focus) .settings-row,
-  body:has(#typeInput:focus) .settings-row-4 {
-    display: none !important;
-  }
-
-  /* Уменьшаем пустое место под фидбек, пока пользователь печатает */
-  body:has(#typeInput:focus) #typeFeedback {
-    height: auto;
-    min-height: 0;
-    margin-top: 4px;
-  }
-
-  body:has(#typeInput:focus) #typeFeedback:empty {
-    display: none;
-  }
-}
-
-/* Крупный стабильный размер текста задания (как в оригинале, но без скачков) */
-.word-main,
-.sentence {
-  font-size: clamp(28px, 8vw, 34px) !important;
-  line-height: 1.22 !important;
-}
-
-/* При открытой клавиатуре — почти такой же крупный, но с запасом под кнопку */
-@media (max-height: 540px) and (max-width: 639px) {
-  .word-main,
-  .sentence {
-    font-size: clamp(26px, 7.2vw, 30px) !important;
-    line-height: 1.2 !important;
-  }
-}
-
-
-/* Более компактный блок подсказки и обратной связи */
-#typeFeedback {
-  height: auto;
-  min-height: 54px;
-  margin-top: 6px;
-}
-
-.feedback-box,
-.explain-box {
-  min-height: 54px;
-  padding: 6px 10px;
-}
-
-/* Когда открыта клавиатура — делаем подсказку ещё компактнее */
-@media (max-height: 540px) and (max-width: 639px) {
-  body:has(#typeInput:focus) #typeFeedback {
-    min-height: 44px;
-    margin-top: 4px;
-  }
-
-  body:has(#typeInput:focus) .feedback-box,
-  body:has(#typeInput:focus) .explain-box {
-    min-height: 44px;
-    padding: 4px 8px;
-  }
-}
-
-
-
